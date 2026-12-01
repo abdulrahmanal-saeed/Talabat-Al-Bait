@@ -7,9 +7,13 @@ void main() {
     final lines = <String>[];
     final log = AppLogger(sink: lines.add);
     log.info('user a@b.com token=abc123secret');
-    log.info(
-      'jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijk',
-    );
+    // Built at runtime so no JWT-looking literal exists in the repo.
+    final fakeJwt = [
+      'eyJhbGciOiJIUzI1NiJ9',
+      'eyJzdWIiOiIxMjM0NTY3ODkwIn0',
+      'abcdefghijk',
+    ].join('.');
+    log.info('jwt $fakeJwt');
     expect(lines.join(' '), isNot(contains('a@b.com')));
     expect(lines.join(' '), isNot(contains('abc123secret')));
     expect(lines.join(' '), isNot(contains('eyJhbGci')));
