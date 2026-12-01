@@ -1,0 +1,111 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/env/app_env.dart';
+import '../../../core/settings/digits.dart';
+import '../../../core/settings/settings_controller.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/sync_status_badge.dart';
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final s = ref.watch(settingsProvider);
+    final c = ref.read(settingsProvider.notifier);
+    final t = Theme.of(context);
+
+    Widget section(String title, Widget child) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(bottom: 8, top: 16),
+          child: Text(title, style: t.textTheme.titleMedium),
+        ),
+        AppCard(child: child),
+      ],
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: BackButton(onPressed: () => context.pop()),
+        title: Text(l.settings),
+      ),
+      body: ListView(
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
+        children: [
+          section(
+            l.language,
+            SegmentedButton<String>(
+              segments: [
+                ButtonSegment(value: 'ar', label: Text(l.languageArabic)),
+                ButtonSegment(value: 'en', label: Text(l.languageEnglish)),
+              ],
+              selected: {s.locale.languageCode},
+              onSelectionChanged: (v) => c.setLanguage(v.first),
+            ),
+          ),
+          section(
+            l.theme,
+            SegmentedButton<ThemeMode>(
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text(l.themeSystem),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  label: Text(l.themeLight),
+                ),
+                ButtonSegment(value: ThemeMode.dark, label: Text(l.themeDark)),
+              ],
+              selected: {s.themeMode},
+              onSelectionChanged: (v) => c.setThemeMode(v.first),
+            ),
+          ),
+          section(
+            l.digits,
+            SegmentedButton<DigitStyle>(
+              segments: [
+                ButtonSegment(
+                  value: DigitStyle.western,
+                  label: Text(l.digitsWestern),
+                ),
+                ButtonSegment(
+                  value: DigitStyle.arabicIndic,
+                  label: Text(l.digitsArabicIndic),
+                ),
+              ],
+              selected: {s.digits},
+              onSelectionChanged: (v) => c.setDigits(v.first),
+            ),
+          ),
+          section(
+            l.syncStatus,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SyncStatusBadge(),
+                if (!AppEnv.backendConfigured) ...[
+                  const SizedBox(height: 8),
+                  Text(l.syncNotConnected, style: t.textTheme.bodySmall),
+                ],
+              ],
+            ),
+          ),
+          section(
+            l.defaultCurrency,
+            Text(
+              '${l.defaultCurrencyValue}\n${l.timezone}: ${l.timezoneValue}',
+            ),
+          ),
+          const SizedBox(height: 24),
+        ],
+      ),
+    );
+  }
+}
