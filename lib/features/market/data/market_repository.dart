@@ -799,8 +799,7 @@ class MarketRepository {
           _db.localShoppingItems,
         )..where((t) => t.id.equals(updated.id))).write(_itemToLocal(updated));
       },
-      remote: () =>
-          _api!.updateItem(updated, operationId: opId, patch: patch),
+      remote: () => _api!.updateItem(updated, operationId: opId, patch: patch),
     );
   }
 

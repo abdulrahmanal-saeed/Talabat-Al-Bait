@@ -67,7 +67,9 @@ class StatefulMarketApi implements MarketApi {
         estimatedPrice: patch.containsKey('estimated_price')
             ? item.estimatedPrice
             : null,
-        actualPrice: patch.containsKey('actual_price') ? item.actualPrice : null,
+        actualPrice: patch.containsKey('actual_price')
+            ? item.actualPrice
+            : null,
         notes: patch.containsKey('notes') ? item.notes : null,
         status: patch.containsKey('status') ? item.status : null,
         purchasedBy: patch.containsKey('purchased_by')
@@ -76,8 +78,8 @@ class StatefulMarketApi implements MarketApi {
         purchasedAt: patch.containsKey('purchased_at')
             ? item.purchasedAt
             : null,
-        clearPurchase: patch.containsKey('purchased_by') &&
-            item.purchasedBy == null,
+        clearPurchase:
+            patch.containsKey('purchased_by') && item.purchasedBy == null,
       );
     } else if (patch == null) {
       server.items[item.id] = item;
