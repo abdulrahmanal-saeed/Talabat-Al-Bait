@@ -119,5 +119,147 @@
   "startupErrorTitle": "Couldn't reach the server",
   "startupRetry": "Retry",
   "startupContinueOffline": "Continue offline",
-  "offlineBanner": "Offline mode: your data stays on this device"
+  "offlineBanner": "Offline mode: your data stays on this device",
+  "marketQuickAddHint": "Type an item name...",
+  "marketEmptyTitle": "The list is empty",
+  "marketEmptyBody": "Type the first item in the add field above and it is saved instantly.",
+  "marketPurchasedSection": "Purchased ({count})",
+  "@marketPurchasedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketUndo": "Undo",
+  "marketItemDeleted": "Deleted \"{name}\"",
+  "@marketItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUrgent": "Urgent",
+  "marketNewList": "New list",
+  "marketListActions": "List actions",
+  "marketCopyList": "Copy list",
+  "marketShareList": "Share list",
+  "marketReuseList": "Reuse list",
+  "marketArchiveList": "Archive list",
+  "marketPreviousLists": "Previous lists",
+  "marketListCopied": "List copied",
+  "marketListNameHint": "List name",
+  "marketCreate": "Create",
+  "marketCancel": "Cancel",
+  "marketNoListsBody": "No lists yet. Create the first one and start adding items.",
+  "marketAddFailed": "The item was not saved. We will retry when the connection is back.",
+  "marketItemEditTitle": "Edit item",
+  "marketQuantity": "Quantity",
+  "marketUnit": "Unit",
+  "marketNotes": "Notes",
+  "marketEstimatedPrice": "Estimated price",
+  "marketSave": "Save",
+  "marketMarkBought": "Mark as purchased",
+  "marketRestore": "Restore to list",
+  "marketCategoryOther": "Other",
+  "recurringTitle": "Recurring items",
+  "recurringEmpty": "No recurring items yet. Add the first one from the button below.",
+  "recurringAdd": "New recurring item",
+  "recurringNameHint": "Product name",
+  "recurringFrequency": "Frequency",
+  "freqDaily": "Every day",
+  "freqInterval": "Every number of days",
+  "freqWeekly": "Every week",
+  "freqWeekdays": "Specific weekdays",
+  "freqMonthly": "Every month",
+  "freqSpecificDates": "Specific dates",
+  "recurringIntervalDays": "Every how many days?",
+  "recurringAutoAdd": "Adds to the list automatically",
+  "recurringAutoAddOff": "When off: you get a reminder to confirm",
+  "recurringNext": "Next: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPaused": "Paused",
+  "recurringPause": "Pause",
+  "recurringResume": "Resume",
+  "recurringSkip": "Skip next",
+  "recurringCancelRule": "Cancel recurrence",
+  "recurringEditTitle": "Edit recurring item",
+  "recurringSpecificDatesHint": "Dates like: 2026-12-05, 2026-12-20",
+  "weekdaySun": "Sun",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "shoppingModeTitle": "Shopping Mode",
+  "shoppingModeStart": "Start a shopping trip",
+  "shoppingModeStoreHint": "Supermarket name (optional)",
+  "shoppingModeBudgetHint": "Trip budget (optional)",
+  "shoppingModeStartCta": "Start",
+  "shoppingModeProgress": "{done} of {total}",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeEstimated": "Estimated: {amount}",
+  "@shoppingModeEstimated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeActual": "Actual: {amount}",
+  "@shoppingModeActual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeRemaining": "Remaining: {amount}",
+  "@shoppingModeRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeOverBudget": "Over budget!",
+  "shoppingModePause": "Pause",
+  "shoppingModeResume": "Resume",
+  "shoppingModeFinish": "Finish trip",
+  "shoppingModeActualPriceTitle": "Actual price",
+  "shoppingModeRemaining2": "Remaining ({count})",
+  "@shoppingModeRemaining2": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeDoneSection": "In the cart ({count})",
+  "@shoppingModeDoneSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeNoSession": "Start a shopping trip for a focused run: a simple screen, big checkboxes and a live total.",
+  "shoppingModeFinalizeFailed": "No connection. We will finish the trip as soon as it is back."
 }

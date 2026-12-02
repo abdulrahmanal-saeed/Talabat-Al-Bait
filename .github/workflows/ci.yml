@@ -25,9 +25,15 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter gen-l10n
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - name: Verify Dart formatting and generated sources
+        id: format
+        run: |
+          dart format lib test
+          git diff --exit-code -- lib test
       - run: flutter analyze
+        if: ${{ !cancelled() && (success() || steps.format.conclusion == 'failure') }}
       - run: flutter test
+        if: ${{ !cancelled() && (success() || steps.format.conclusion == 'failure') }}
       # Inject public backend config only when the owner added the secrets.
       # Without them the app builds exactly like the Phase 1 offline build.
       - name: Resolve backend build config
@@ -52,6 +58,48 @@ jobs:
           name: talabat-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
+  db-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres 14 with pgTAP
+        run: |
+          docker run -d --name pg \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=talabat_test \
+            postgres:14
+          for i in $(seq 1 30); do
+            docker exec pg pg_isready -U postgres && break || sleep 1
+          done
+          docker exec pg sh -c "apt-get update -qq && apt-get install -y -qq postgresql-14-pgtap"
+      - name: Apply Supabase mock, migrations and grants
+        run: |
+          psql() { docker exec -i pg psql -U postgres -d talabat_test -v ON_ERROR_STOP=1 -q "$@"; }
+          psql -f - < supabase/tests/local_mock.sql
+          psql -f - < supabase/migrations/20261202090000_phase2_identity.sql
+          psql -f - < supabase/migrations/20261202100000_phase2_notification_worker.sql
+          # pg_net is unavailable outside Supabase; net.http_post is mocked.
+          grep -v 'create extension if not exists pg_net' \
+            supabase/migrations/20261202110000_phase2_worker_trigger.sql > /tmp/m3_local.sql
+          psql -f - < /tmp/m3_local.sql
+          psql -f - < supabase/migrations/20261203120000_phase3_shopping.sql
+          psql -f - < supabase/tests/local_grants.sql
+      - name: Run pgTAP suites
+        run: |
+          psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
+          for suite in phase2_identity phase3_shopping; do
+            psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
+              cat "$suite.out"
+              exit 1
+            }
+            cat "$suite.out"
+            planned=$(sed -nE 's/^1\.\.([0-9]+)$/\1/p' "$suite.out")
+            passed=$(grep -cE '^ok [0-9]+' "$suite.out" || true)
+            if [ -z "$planned" ] || [ "$passed" -ne "$planned" ] || grep -qE '^not ok|Looks like you (failed|planned)' "$suite.out"; then
+              echo "::error::$suite: pgTAP plan mismatch or failed assertions"
+              exit 1
+            fi
+            echo "$suite assertions: $passed/$planned"
+          done
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
@@ -59,3 +107,76 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  phase3-signed-test:
+    # Only build owner-authorized test artifacts from this same-repository
+    # branch. Do not publish a release or tag; Obtainium stays on v1.1.1.
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 11 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'phase-3-shopping'
+    needs: [edge-function, flutter, db-tests, secrets-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '3.50.1', cache: true }
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter gen-l10n
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Require permanent signing and backend configuration
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY GOOGLE_SERVICES_JSON; do
+            if [ -z "${!key}" ]; then
+              echo "::error::Required configuration $key is missing"
+              exit 1
+            fi
+          done
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            release.keystore "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/key.properties
+          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
+          keytool -exportcert -keystore android/app/release.keystore -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD > "$RUNNER_TEMP/talabat-cert.der"
+          echo "DART_DEFINES=--dart-define SUPABASE_URL=$SUPABASE_URL --dart-define SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY --dart-define FIREBASE_ENABLED=true" >> "$GITHUB_ENV"
+      - name: Build permanently signed ARM64 APK
+        run: flutter build apk --release --target-platform android-arm64 $DART_DEFINES
+      - name: Verify certificate and APK version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools_dir=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          "$tools_dir/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-cert.txt"
+          expected=$(sha256sum "$RUNNER_TEMP/talabat-cert.der" | cut -d' ' -f1)
+          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-cert.txt" | tr '[:upper:]' '[:lower:]')
+          test "$expected" = "$actual"
+          "$tools_dir/aapt" dump badging "$apk" > "$RUNNER_TEMP/apk-badging.txt"
+          grep -q "^package: name='com.abdulrahmanalsaeed.talabatalbeit' versionCode='5' versionName='1.2.0'" "$RUNNER_TEMP/apk-badging.txt"
+          mkdir -p acceptance
+          cp "$apk" acceptance/talabat-al-bait-v1.2.0-test.apk
+          (cd acceptance && sha256sum talabat-al-bait-v1.2.0-test.apk > SHA256SUMS.txt)
+          printf 'Version: 1.2.0 (5)\nCommit: %s\nSigning certificate SHA-256: %s\n' "$(git rev-parse HEAD)" "$actual" > acceptance/BUILD.txt
+          cat acceptance/BUILD.txt acceptance/SHA256SUMS.txt
+      - name: Remove temporary signing and backend files
+        if: always()
+        run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json "$RUNNER_TEMP/talabat-cert.der"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: talabat-v1.2.0-signed-acceptance
+          path: acceptance/
+          if-no-files-found: error
+          retention-days: 14

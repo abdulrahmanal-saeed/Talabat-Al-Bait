@@ -691,6 +691,462 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز'**
   String get offlineBanner;
+
+  /// No description provided for @marketQuickAddHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم الطلب...'**
+  String get marketQuickAddHint;
+
+  /// No description provided for @marketEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القائمة فاضية'**
+  String get marketEmptyTitle;
+
+  /// No description provided for @marketEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.'**
+  String get marketEmptyBody;
+
+  /// No description provided for @marketPurchasedSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشرى ({count})'**
+  String marketPurchasedSection(int count);
+
+  /// No description provided for @marketUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get marketUndo;
+
+  /// No description provided for @marketItemDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحذف \"{name}\"'**
+  String marketItemDeleted(String name);
+
+  /// No description provided for @marketUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضروري'**
+  String get marketUrgent;
+
+  /// No description provided for @marketNewList.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة جديدة'**
+  String get marketNewList;
+
+  /// No description provided for @marketListActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات القائمة'**
+  String get marketListActions;
+
+  /// No description provided for @marketCopyList.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ القائمة'**
+  String get marketCopyList;
+
+  /// No description provided for @marketShareList.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة القائمة'**
+  String get marketShareList;
+
+  /// No description provided for @marketReuseList.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة استخدام القائمة'**
+  String get marketReuseList;
+
+  /// No description provided for @marketArchiveList.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة القائمة'**
+  String get marketArchiveList;
+
+  /// No description provided for @marketPreviousLists.
+  ///
+  /// In ar, this message translates to:
+  /// **'القوائم السابقة'**
+  String get marketPreviousLists;
+
+  /// No description provided for @marketListCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ القائمة'**
+  String get marketListCopied;
+
+  /// No description provided for @marketListNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم القائمة'**
+  String get marketListNameHint;
+
+  /// No description provided for @marketCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء'**
+  String get marketCreate;
+
+  /// No description provided for @marketCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get marketCancel;
+
+  /// No description provided for @marketNoListsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.'**
+  String get marketNoListsBody;
+
+  /// No description provided for @marketAddFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.'**
+  String get marketAddFailed;
+
+  /// No description provided for @marketItemEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الطلب'**
+  String get marketItemEditTitle;
+
+  /// No description provided for @marketQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get marketQuantity;
+
+  /// No description provided for @marketUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get marketUnit;
+
+  /// No description provided for @marketNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get marketNotes;
+
+  /// No description provided for @marketEstimatedPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر التقريبي'**
+  String get marketEstimatedPrice;
+
+  /// No description provided for @marketSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get marketSave;
+
+  /// No description provided for @marketMarkBought.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشرى'**
+  String get marketMarkBought;
+
+  /// No description provided for @marketRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجّعه للقائمة'**
+  String get marketRestore;
+
+  /// No description provided for @marketCategoryOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get marketCategoryOther;
+
+  /// No description provided for @recurringTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات البيت المتكررة'**
+  String get recurringTitle;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب متكرر جديد'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنتج'**
+  String get recurringNameHint;
+
+  /// No description provided for @recurringFrequency.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار'**
+  String get recurringFrequency;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get freqDaily;
+
+  /// No description provided for @freqInterval.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عدد من الأيام'**
+  String get freqInterval;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل أسبوع'**
+  String get freqWeekly;
+
+  /// No description provided for @freqWeekdays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام معينة في الأسبوع'**
+  String get freqWeekdays;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل شهر'**
+  String get freqMonthly;
+
+  /// No description provided for @freqSpecificDates.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ معينة'**
+  String get freqSpecificDates;
+
+  /// No description provided for @recurringIntervalDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل كام يوم؟'**
+  String get recurringIntervalDays;
+
+  /// No description provided for @recurringAutoAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'يضاف للقائمة لوحده'**
+  String get recurringAutoAdd;
+
+  /// No description provided for @recurringAutoAddOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو مقفول: هيجيلك تذكير تأكد منه'**
+  String get recurringAutoAddOff;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرة الجاية: {date}'**
+  String recurringNext(String date);
+
+  /// No description provided for @recurringPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتًا'**
+  String get recurringPaused;
+
+  /// No description provided for @recurringPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف مؤقت'**
+  String get recurringPause;
+
+  /// No description provided for @recurringResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل تاني'**
+  String get recurringResume;
+
+  /// No description provided for @recurringSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّي المرة الجاية'**
+  String get recurringSkip;
+
+  /// No description provided for @recurringCancelRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التكرار'**
+  String get recurringCancelRule;
+
+  /// No description provided for @recurringEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الطلب المتكرر'**
+  String get recurringEditTitle;
+
+  /// No description provided for @recurringSpecificDatesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ مثل: 2026-12-05, 2026-12-20'**
+  String get recurringSpecificDatesHint;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحد'**
+  String get weekdaySun;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In ar, this message translates to:
+  /// **'اثنين'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاثاء'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أربعاء'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In ar, this message translates to:
+  /// **'خميس'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمعة'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبت'**
+  String get weekdaySat;
+
+  /// No description provided for @shoppingModeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع التسوق'**
+  String get shoppingModeTitle;
+
+  /// No description provided for @shoppingModeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ جولة تسوق'**
+  String get shoppingModeStart;
+
+  /// No description provided for @shoppingModeStoreHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم السوبرماركت (اختياري)'**
+  String get shoppingModeStoreHint;
+
+  /// No description provided for @shoppingModeBudgetHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الجولة (اختياري)'**
+  String get shoppingModeBudgetHint;
+
+  /// No description provided for @shoppingModeStartCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get shoppingModeStartCta;
+
+  /// No description provided for @shoppingModeProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String shoppingModeProgress(int done, int total);
+
+  /// No description provided for @shoppingModeEstimated.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقريبي: {amount}'**
+  String shoppingModeEstimated(String amount);
+
+  /// No description provided for @shoppingModeActual.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفعلي: {amount}'**
+  String shoppingModeActual(String amount);
+
+  /// No description provided for @shoppingModeRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي: {amount}'**
+  String shoppingModeRemaining(String amount);
+
+  /// No description provided for @shoppingModeOverBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّيت الميزانية!'**
+  String get shoppingModeOverBudget;
+
+  /// No description provided for @shoppingModePause.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف مؤقت'**
+  String get shoppingModePause;
+
+  /// No description provided for @shoppingModeResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل'**
+  String get shoppingModeResume;
+
+  /// No description provided for @shoppingModeFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الجولة'**
+  String get shoppingModeFinish;
+
+  /// No description provided for @shoppingModeActualPriceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر الفعلي'**
+  String get shoppingModeActualPriceTitle;
+
+  /// No description provided for @shoppingModeRemaining2.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه ({count})'**
+  String shoppingModeRemaining2(int count);
+
+  /// No description provided for @shoppingModeDoneSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'في العربية ({count})'**
+  String shoppingModeDoneSection(int count);
+
+  /// No description provided for @shoppingModeNoSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.'**
+  String get shoppingModeNoSession;
+
+  /// No description provided for @shoppingModeFinalizeFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش نت. هنكمل الإنهاء أول ما يرجع.'**
+  String get shoppingModeFinalizeFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -15,3 +15,10 @@ Scope (PRODUCT_REQUIREMENTS.md): products, shopping lists, recurring items,
 Shopping Mode, sessions, offline. Rules unchanged: tests actually run,
 green CI, docs updated, PR per phase, owner review gate. Never modify
 production config, signing keys, or secrets without asking the owner.
+
+Phase 3 candidate: previous commit 380d800 passed all 177 automated tests
+(Phase 2 pgTAP 48, Phase 3 pgTAP 67, Flutter 54, Deno 8) and debug build.
+Preparing a permanently signed v1.2.0+5 acceptance artifact through CI,
+not a GitHub Release or tag. See docs/PHASE3_ACCEPTANCE.md.
+Production Phase 3 migration and matching worker deployment remain gated
+on separate owner approval. Two-device acceptance still pending; no merge.

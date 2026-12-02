@@ -319,4 +319,256 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineBanner => 'Offline mode: your data stays on this device';
+
+  @override
+  String get marketQuickAddHint => 'Type an item name...';
+
+  @override
+  String get marketEmptyTitle => 'The list is empty';
+
+  @override
+  String get marketEmptyBody =>
+      'Type the first item in the add field above and it is saved instantly.';
+
+  @override
+  String marketPurchasedSection(int count) {
+    return 'Purchased ($count)';
+  }
+
+  @override
+  String get marketUndo => 'Undo';
+
+  @override
+  String marketItemDeleted(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get marketUrgent => 'Urgent';
+
+  @override
+  String get marketNewList => 'New list';
+
+  @override
+  String get marketListActions => 'List actions';
+
+  @override
+  String get marketCopyList => 'Copy list';
+
+  @override
+  String get marketShareList => 'Share list';
+
+  @override
+  String get marketReuseList => 'Reuse list';
+
+  @override
+  String get marketArchiveList => 'Archive list';
+
+  @override
+  String get marketPreviousLists => 'Previous lists';
+
+  @override
+  String get marketListCopied => 'List copied';
+
+  @override
+  String get marketListNameHint => 'List name';
+
+  @override
+  String get marketCreate => 'Create';
+
+  @override
+  String get marketCancel => 'Cancel';
+
+  @override
+  String get marketNoListsBody =>
+      'No lists yet. Create the first one and start adding items.';
+
+  @override
+  String get marketAddFailed =>
+      'The item was not saved. We will retry when the connection is back.';
+
+  @override
+  String get marketItemEditTitle => 'Edit item';
+
+  @override
+  String get marketQuantity => 'Quantity';
+
+  @override
+  String get marketUnit => 'Unit';
+
+  @override
+  String get marketNotes => 'Notes';
+
+  @override
+  String get marketEstimatedPrice => 'Estimated price';
+
+  @override
+  String get marketSave => 'Save';
+
+  @override
+  String get marketMarkBought => 'Mark as purchased';
+
+  @override
+  String get marketRestore => 'Restore to list';
+
+  @override
+  String get marketCategoryOther => 'Other';
+
+  @override
+  String get recurringTitle => 'Recurring items';
+
+  @override
+  String get recurringEmpty =>
+      'No recurring items yet. Add the first one from the button below.';
+
+  @override
+  String get recurringAdd => 'New recurring item';
+
+  @override
+  String get recurringNameHint => 'Product name';
+
+  @override
+  String get recurringFrequency => 'Frequency';
+
+  @override
+  String get freqDaily => 'Every day';
+
+  @override
+  String get freqInterval => 'Every number of days';
+
+  @override
+  String get freqWeekly => 'Every week';
+
+  @override
+  String get freqWeekdays => 'Specific weekdays';
+
+  @override
+  String get freqMonthly => 'Every month';
+
+  @override
+  String get freqSpecificDates => 'Specific dates';
+
+  @override
+  String get recurringIntervalDays => 'Every how many days?';
+
+  @override
+  String get recurringAutoAdd => 'Adds to the list automatically';
+
+  @override
+  String get recurringAutoAddOff => 'When off: you get a reminder to confirm';
+
+  @override
+  String recurringNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get recurringPaused => 'Paused';
+
+  @override
+  String get recurringPause => 'Pause';
+
+  @override
+  String get recurringResume => 'Resume';
+
+  @override
+  String get recurringSkip => 'Skip next';
+
+  @override
+  String get recurringCancelRule => 'Cancel recurrence';
+
+  @override
+  String get recurringEditTitle => 'Edit recurring item';
+
+  @override
+  String get recurringSpecificDatesHint => 'Dates like: 2026-12-05, 2026-12-20';
+
+  @override
+  String get weekdaySun => 'Sun';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
+
+  @override
+  String get shoppingModeTitle => 'Shopping Mode';
+
+  @override
+  String get shoppingModeStart => 'Start a shopping trip';
+
+  @override
+  String get shoppingModeStoreHint => 'Supermarket name (optional)';
+
+  @override
+  String get shoppingModeBudgetHint => 'Trip budget (optional)';
+
+  @override
+  String get shoppingModeStartCta => 'Start';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String shoppingModeEstimated(String amount) {
+    return 'Estimated: $amount';
+  }
+
+  @override
+  String shoppingModeActual(String amount) {
+    return 'Actual: $amount';
+  }
+
+  @override
+  String shoppingModeRemaining(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String get shoppingModeOverBudget => 'Over budget!';
+
+  @override
+  String get shoppingModePause => 'Pause';
+
+  @override
+  String get shoppingModeResume => 'Resume';
+
+  @override
+  String get shoppingModeFinish => 'Finish trip';
+
+  @override
+  String get shoppingModeActualPriceTitle => 'Actual price';
+
+  @override
+  String shoppingModeRemaining2(int count) {
+    return 'Remaining ($count)';
+  }
+
+  @override
+  String shoppingModeDoneSection(int count) {
+    return 'In the cart ($count)';
+  }
+
+  @override
+  String get shoppingModeNoSession =>
+      'Start a shopping trip for a focused run: a simple screen, big checkboxes and a live total.';
+
+  @override
+  String get shoppingModeFinalizeFailed =>
+      'No connection. We will finish the trip as soon as it is back.';
 }

@@ -222,8 +222,9 @@ Deno.test('handler rejects callers without the worker secret (review 4)', async 
 Deno.test('handler accepts the worker secret and claims a batch (review 4)', async () => {
   resetTokenCache();
   const env = await makeEnv();
-  const { f } = makeFetch([
+  const { f, calls } = makeFetch([
     { match: (u) => u.includes('/rpc/claim_notification_batch'), respond: () => json([]) },
+    { match: (u) => u.includes('/rpc/process_recurring_due'), respond: () => json(2) },
   ]);
   const handler = createHandler(f, env);
   const res = await handler(
@@ -233,7 +234,30 @@ Deno.test('handler accepts the worker secret and claims a batch (review 4)', asy
     }),
   );
   assertEquals(res.status, 200);
-  assertEquals(await res.json(), { claimed: 0, results: [] });
+  assertEquals(await res.json(), { claimed: 0, results: [], recurring_processed: 2 });
+  // Every invocation also drives the recurring shopping scheduler (Phase 3).
+  assert(calls.some((c) => c.url.includes('/rpc/process_recurring_due')));
+});
+
+Deno.test('a recurring-scheduler failure never blocks notification delivery', async () => {
+  resetTokenCache();
+  const env = await makeEnv();
+  const { f } = makeFetch([
+    { match: (u) => u.includes('/rpc/claim_notification_batch'), respond: () => json([]) },
+    // process_recurring_due deliberately left unstubbed: the fetch throws.
+  ]);
+  const handler = createHandler(f, env);
+  const res = await handler(
+    new Request('https://fn', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${ENV.WORKER_SECRET}` },
+    }),
+  );
+  assertEquals(res.status, 200);
+  const body = await res.json();
+  assertEquals(body.claimed, 0);
+  assertEquals(body.recurring_processed, -1);
+  assertStringIncludes(String(body.results[0]), 'recurring error');
 });
 
 Deno.test('quietUntil: inside and outside the window', () => {

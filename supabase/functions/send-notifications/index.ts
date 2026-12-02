@@ -334,7 +334,22 @@ export function createHandler(f: FetchFn, env: Env) {
           results.push(`error: ${e}`);
         }
       }
-      return Response.json({ claimed: jobs.length, results });
+      // Phase 3: the same 5-minute invocation drives the recurring shopping
+      // scheduler. Server-side the RPC claims due rules with FOR UPDATE SKIP
+      // LOCKED and dedupes per (rule, occurrence), so overlapping invocations
+      // are safe. A scheduler failure must never block notification delivery.
+      let recurringProcessed = -1;
+      try {
+        recurringProcessed =
+          (await rpc(f, env, 'process_recurring_due', { p_batch: 50 })) ?? 0;
+      } catch (e) {
+        results.push(`recurring error: ${e}`);
+      }
+      return Response.json({
+        claimed: jobs.length,
+        results,
+        recurring_processed: recurringProcessed,
+      });
     } catch (e) {
       return Response.json({ error: String(e) }, { status: 500 });
     }

@@ -1,9 +1,12 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/market/data/market_providers.dart';
 import '../l10n/app_localizations.dart';
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
@@ -12,7 +15,9 @@ class AppShell extends StatelessWidget {
   static const Set<int> _quickAddBranches = {};
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Auto-sync (outbox flush on reconnect/resume) lives app-wide.
+    ref.watch(marketAutoSyncProvider);
     final l = AppLocalizations.of(context);
     final titles = [
       l.tabHome,

@@ -133,5 +133,147 @@
   "startupErrorTitle": "تعذّر الاتصال بالخادم",
   "startupRetry": "إعادة المحاولة",
   "startupContinueOffline": "المتابعة دون اتصال",
-  "offlineBanner": "وضع عدم الاتصال: بياناتك محلية على هذا الجهاز"
+  "offlineBanner": "وضع عدم الاتصال: بياناتك محلية على هذا الجهاز",
+  "marketQuickAddHint": "اكتب اسم الطلب...",
+  "marketEmptyTitle": "القائمة فاضية",
+  "marketEmptyBody": "اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.",
+  "marketPurchasedSection": "اتشرى ({count})",
+  "@marketPurchasedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketUndo": "تراجع",
+  "marketItemDeleted": "اتحذف \"{name}\"",
+  "@marketItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUrgent": "ضروري",
+  "marketNewList": "قائمة جديدة",
+  "marketListActions": "خيارات القائمة",
+  "marketCopyList": "نسخ القائمة",
+  "marketShareList": "مشاركة القائمة",
+  "marketReuseList": "إعادة استخدام القائمة",
+  "marketArchiveList": "أرشفة القائمة",
+  "marketPreviousLists": "القوائم السابقة",
+  "marketListCopied": "تم نسخ القائمة",
+  "marketListNameHint": "اسم القائمة",
+  "marketCreate": "إنشاء",
+  "marketCancel": "إلغاء",
+  "marketNoListsBody": "مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.",
+  "marketAddFailed": "الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.",
+  "marketItemEditTitle": "تعديل الطلب",
+  "marketQuantity": "الكمية",
+  "marketUnit": "الوحدة",
+  "marketNotes": "ملاحظات",
+  "marketEstimatedPrice": "السعر التقريبي",
+  "marketSave": "حفظ",
+  "marketMarkBought": "اتشرى",
+  "marketRestore": "رجّعه للقائمة",
+  "marketCategoryOther": "أخرى",
+  "recurringTitle": "طلبات البيت المتكررة",
+  "recurringEmpty": "مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.",
+  "recurringAdd": "طلب متكرر جديد",
+  "recurringNameHint": "اسم المنتج",
+  "recurringFrequency": "التكرار",
+  "freqDaily": "كل يوم",
+  "freqInterval": "كل عدد من الأيام",
+  "freqWeekly": "كل أسبوع",
+  "freqWeekdays": "أيام معينة في الأسبوع",
+  "freqMonthly": "كل شهر",
+  "freqSpecificDates": "تواريخ معينة",
+  "recurringIntervalDays": "كل كام يوم؟",
+  "recurringAutoAdd": "يضاف للقائمة لوحده",
+  "recurringAutoAddOff": "لو مقفول: هيجيلك تذكير تأكد منه",
+  "recurringNext": "المرة الجاية: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPaused": "متوقف مؤقتًا",
+  "recurringPause": "وقف مؤقت",
+  "recurringResume": "شغّل تاني",
+  "recurringSkip": "عدّي المرة الجاية",
+  "recurringCancelRule": "إلغاء التكرار",
+  "recurringEditTitle": "تعديل الطلب المتكرر",
+  "recurringSpecificDatesHint": "تواريخ مثل: 2026-12-05, 2026-12-20",
+  "weekdaySun": "أحد",
+  "weekdayMon": "اثنين",
+  "weekdayTue": "ثلاثاء",
+  "weekdayWed": "أربعاء",
+  "weekdayThu": "خميس",
+  "weekdayFri": "جمعة",
+  "weekdaySat": "سبت",
+  "shoppingModeTitle": "وضع التسوق",
+  "shoppingModeStart": "ابدأ جولة تسوق",
+  "shoppingModeStoreHint": "اسم السوبرماركت (اختياري)",
+  "shoppingModeBudgetHint": "ميزانية الجولة (اختياري)",
+  "shoppingModeStartCta": "ابدأ",
+  "shoppingModeProgress": "{done} من {total}",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeEstimated": "التقريبي: {amount}",
+  "@shoppingModeEstimated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeActual": "الفعلي: {amount}",
+  "@shoppingModeActual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeRemaining": "المتبقي: {amount}",
+  "@shoppingModeRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeOverBudget": "عدّيت الميزانية!",
+  "shoppingModePause": "وقف مؤقت",
+  "shoppingModeResume": "كمّل",
+  "shoppingModeFinish": "إنهاء الجولة",
+  "shoppingModeActualPriceTitle": "السعر الفعلي",
+  "shoppingModeRemaining2": "لسه ({count})",
+  "@shoppingModeRemaining2": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeDoneSection": "في العربية ({count})",
+  "@shoppingModeDoneSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeNoSession": "ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.",
+  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع."
 }

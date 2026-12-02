@@ -318,4 +318,255 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offlineBanner => 'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز';
+
+  @override
+  String get marketQuickAddHint => 'اكتب اسم الطلب...';
+
+  @override
+  String get marketEmptyTitle => 'القائمة فاضية';
+
+  @override
+  String get marketEmptyBody =>
+      'اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.';
+
+  @override
+  String marketPurchasedSection(int count) {
+    return 'اتشرى ($count)';
+  }
+
+  @override
+  String get marketUndo => 'تراجع';
+
+  @override
+  String marketItemDeleted(String name) {
+    return 'اتحذف \"$name\"';
+  }
+
+  @override
+  String get marketUrgent => 'ضروري';
+
+  @override
+  String get marketNewList => 'قائمة جديدة';
+
+  @override
+  String get marketListActions => 'خيارات القائمة';
+
+  @override
+  String get marketCopyList => 'نسخ القائمة';
+
+  @override
+  String get marketShareList => 'مشاركة القائمة';
+
+  @override
+  String get marketReuseList => 'إعادة استخدام القائمة';
+
+  @override
+  String get marketArchiveList => 'أرشفة القائمة';
+
+  @override
+  String get marketPreviousLists => 'القوائم السابقة';
+
+  @override
+  String get marketListCopied => 'تم نسخ القائمة';
+
+  @override
+  String get marketListNameHint => 'اسم القائمة';
+
+  @override
+  String get marketCreate => 'إنشاء';
+
+  @override
+  String get marketCancel => 'إلغاء';
+
+  @override
+  String get marketNoListsBody =>
+      'مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.';
+
+  @override
+  String get marketAddFailed => 'الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.';
+
+  @override
+  String get marketItemEditTitle => 'تعديل الطلب';
+
+  @override
+  String get marketQuantity => 'الكمية';
+
+  @override
+  String get marketUnit => 'الوحدة';
+
+  @override
+  String get marketNotes => 'ملاحظات';
+
+  @override
+  String get marketEstimatedPrice => 'السعر التقريبي';
+
+  @override
+  String get marketSave => 'حفظ';
+
+  @override
+  String get marketMarkBought => 'اتشرى';
+
+  @override
+  String get marketRestore => 'رجّعه للقائمة';
+
+  @override
+  String get marketCategoryOther => 'أخرى';
+
+  @override
+  String get recurringTitle => 'طلبات البيت المتكررة';
+
+  @override
+  String get recurringEmpty =>
+      'مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.';
+
+  @override
+  String get recurringAdd => 'طلب متكرر جديد';
+
+  @override
+  String get recurringNameHint => 'اسم المنتج';
+
+  @override
+  String get recurringFrequency => 'التكرار';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqInterval => 'كل عدد من الأيام';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqWeekdays => 'أيام معينة في الأسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqSpecificDates => 'تواريخ معينة';
+
+  @override
+  String get recurringIntervalDays => 'كل كام يوم؟';
+
+  @override
+  String get recurringAutoAdd => 'يضاف للقائمة لوحده';
+
+  @override
+  String get recurringAutoAddOff => 'لو مقفول: هيجيلك تذكير تأكد منه';
+
+  @override
+  String recurringNext(String date) {
+    return 'المرة الجاية: $date';
+  }
+
+  @override
+  String get recurringPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get recurringPause => 'وقف مؤقت';
+
+  @override
+  String get recurringResume => 'شغّل تاني';
+
+  @override
+  String get recurringSkip => 'عدّي المرة الجاية';
+
+  @override
+  String get recurringCancelRule => 'إلغاء التكرار';
+
+  @override
+  String get recurringEditTitle => 'تعديل الطلب المتكرر';
+
+  @override
+  String get recurringSpecificDatesHint => 'تواريخ مثل: 2026-12-05, 2026-12-20';
+
+  @override
+  String get weekdaySun => 'أحد';
+
+  @override
+  String get weekdayMon => 'اثنين';
+
+  @override
+  String get weekdayTue => 'ثلاثاء';
+
+  @override
+  String get weekdayWed => 'أربعاء';
+
+  @override
+  String get weekdayThu => 'خميس';
+
+  @override
+  String get weekdayFri => 'جمعة';
+
+  @override
+  String get weekdaySat => 'سبت';
+
+  @override
+  String get shoppingModeTitle => 'وضع التسوق';
+
+  @override
+  String get shoppingModeStart => 'ابدأ جولة تسوق';
+
+  @override
+  String get shoppingModeStoreHint => 'اسم السوبرماركت (اختياري)';
+
+  @override
+  String get shoppingModeBudgetHint => 'ميزانية الجولة (اختياري)';
+
+  @override
+  String get shoppingModeStartCta => 'ابدأ';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String shoppingModeEstimated(String amount) {
+    return 'التقريبي: $amount';
+  }
+
+  @override
+  String shoppingModeActual(String amount) {
+    return 'الفعلي: $amount';
+  }
+
+  @override
+  String shoppingModeRemaining(String amount) {
+    return 'المتبقي: $amount';
+  }
+
+  @override
+  String get shoppingModeOverBudget => 'عدّيت الميزانية!';
+
+  @override
+  String get shoppingModePause => 'وقف مؤقت';
+
+  @override
+  String get shoppingModeResume => 'كمّل';
+
+  @override
+  String get shoppingModeFinish => 'إنهاء الجولة';
+
+  @override
+  String get shoppingModeActualPriceTitle => 'السعر الفعلي';
+
+  @override
+  String shoppingModeRemaining2(int count) {
+    return 'لسه ($count)';
+  }
+
+  @override
+  String shoppingModeDoneSection(int count) {
+    return 'في العربية ($count)';
+  }
+
+  @override
+  String get shoppingModeNoSession =>
+      'ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.';
+
+  @override
+  String get shoppingModeFinalizeFailed =>
+      'مفيش نت. هنكمل الإنهاء أول ما يرجع.';
 }
