@@ -1,5 +1,23 @@
 # Changelog
 ## Unreleased
+- Phase 3 adds shared shopping lists, name-only quick add, product suggestions,
+  recurring rules, Shopping Mode and an offline Market outbox.
+- Acceptance and tag workflows verify the Android application ID, APK version
+  and permanent signing certificate. The tag workflow requires the signing
+  secrets and checks that the release tag matches `pubspec.yaml`.
+- Added the Phase 3 source audit and updated the two-device acceptance checklist.
+
+## v1.1.1 - 2026-12-02
+- Startup renders the first frame before backend initialization. Supabase
+  initialization has a timeout, retry and an offline option. Firebase Messaging
+  initializes after the first frame.
+
+## v1.1.0 - 2026-12-02
+- Added authentication, households, invitations, member roles, scoped local
+  databases, and push notifications.
+- First release signed with the permanent owner-controlled key.
+
+## Phase 1 corrections
 - Corrections round 1 (conditional Phase 1 approval):
   - Our Home tab: distinct family icon (family_restroom).
   - Quick-add FAB hidden until a module can use it.
@@ -7,7 +25,7 @@
   - Light theme: accent text now meets WCAG AA (#A15C1D); explicit status/navigation bar contrast for both themes.
   - Custom launcher icon and branded splash screen (tool/generate_icons.py).
   - CI and release workflows pin Flutter 3.50.1 for reproducible builds.
-  - Release signing from GitHub secrets when configured (docs/SIGNING.md), debug-key fallback with clear release notes.
+  - Added release signing configuration through GitHub secrets (docs/SIGNING.md).
   - Android INTERNET and POST_NOTIFICATIONS permissions ahead of Phase 2.
   - Golden tests for all four theme x locale combinations at phone width (19 tests total).
   - Docs: SIGNING.md, PHASE2_SETUP.md, RELEASES.md (private-repo Obtainium), SECURITY.md (visibility decision).

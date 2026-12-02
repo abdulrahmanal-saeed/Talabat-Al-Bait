@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY GOOGLE_SERVICES_JSON; do
-            if [ -z "${!key}" ]; then
+            if [ -z "${!key:-}" ]; then
               echo "::error::Required configuration $key is missing"
               exit 1
             fi
@@ -150,55 +150,24 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             release.keystore "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/key.properties
           printf '%s' "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
-          keytool -exportcert -keystore android/app/release.keystore -alias "$ANDROID_KEY_ALIAS" \
-            -storepass:env ANDROID_KEYSTORE_PASSWORD > "$RUNNER_TEMP/talabat-cert.der"
           echo "DART_DEFINES=--dart-define SUPABASE_URL=$SUPABASE_URL --dart-define SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY --dart-define FIREBASE_ENABLED=true" >> "$GITHUB_ENV"
       - name: Build permanently signed ARM64 APK
         run: flutter build apk --release --target-platform android-arm64 $DART_DEFINES
+      - name: Install APK verification tools
+        run: test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" || sdkmanager "build-tools;36.0.0"
       - name: Verify certificate and APK version
         shell: bash
         run: |
           set -euo pipefail
-          tools_dir=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           apk=build/app/outputs/flutter-apk/app-release.apk
-          "$tools_dir/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/apk-cert.txt"
-          expected=$(sha256sum "$RUNNER_TEMP/talabat-cert.der" | cut -d' ' -f1)
-          actual=$(grep -i 'SHA-256 digest' "$RUNNER_TEMP/apk-cert.txt" | head -1 | sed 's/.*: //' | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
-          if [ -z "$actual" ]; then
-            # Fallback: pull the signer certificate straight out of the
-            # APK's v1 signature block and hash its DER form.
-            sig=$(unzip -Z1 "$apk" | grep -E '^META-INF/.*\.(RSA|DSA|EC)$' | head -1 || true)
-            if [ -n "$sig" ]; then
-              unzip -p "$apk" "$sig" > "$RUNNER_TEMP/signer.p7"
-              openssl pkcs7 -inform DER -in "$RUNNER_TEMP/signer.p7" -print_certs -out "$RUNNER_TEMP/signer.pem"
-              actual=$(openssl x509 -in "$RUNNER_TEMP/signer.pem" -outform DER | sha256sum | cut -d' ' -f1)
-              echo "Extracted signer certificate from $sig via openssl."
-            fi
-          fi
-          if [ -z "$actual" ]; then
-            echo "::error::Could not extract the APK signer certificate digest (apksigner output above)."
-            exit 1
-          fi
-          if [ "$expected" != "$actual" ]; then
-            echo "::error::Signing certificate mismatch. Keystore cert SHA-256: $expected; APK signer SHA-256: $actual"
-            exit 1
-          fi
-          echo "Signing certificate verified: $actual"
-          "$tools_dir/aapt" dump badging "$apk" > "$RUNNER_TEMP/apk-badging.txt"
-          if ! grep -q "^package: name='com.abdulrahmanalsaeed.talabatalbeit' versionCode='5' versionName='1.2.0'" "$RUNNER_TEMP/apk-badging.txt"; then
-            echo "::error::APK version check failed. Badging first line:"
-            head -1 "$RUNNER_TEMP/apk-badging.txt"
-            exit 1
-          fi
-          echo "APK version verified: $(head -1 "$RUNNER_TEMP/apk-badging.txt" | cut -d"'" -f2,4,6)"
           mkdir -p acceptance
+          bash tool/verify_android_apk.sh "$apk" 1.2.0 5 | tee acceptance/BUILD.txt
+          printf 'Commit: %s\n' "$(git rev-parse HEAD)" | tee -a acceptance/BUILD.txt
           cp "$apk" acceptance/talabat-al-bait-v1.2.0-test.apk
-          (cd acceptance && sha256sum talabat-al-bait-v1.2.0-test.apk > SHA256SUMS.txt)
-          printf 'Version: 1.2.0 (5)\nCommit: %s\nSigning certificate SHA-256: %s\n' "$(git rev-parse HEAD)" "$actual" > acceptance/BUILD.txt
-          cat acceptance/BUILD.txt acceptance/SHA256SUMS.txt
+          (cd acceptance && sha256sum talabat-al-bait-v1.2.0-test.apk | tee SHA256SUMS.txt)
       - name: Remove temporary signing and backend files
         if: always()
-        run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json "$RUNNER_TEMP/talabat-cert.der"
+        run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
           name: talabat-v1.2.0-signed-acceptance

@@ -16,22 +16,21 @@ How installable Android builds are published and updated on phones.
 
 ## Signing
 
-- Target state (before Phase 2, owner decision 2026-12-02): every release is
-  signed with the owner-controlled release keystore, delivered to CI through
-  the GitHub secrets in docs/SIGNING.md. In-place updates work between
-  keystore-signed releases.
-- Until those secrets exist, the workflow falls back to the Android debug
-  key, which is generated fresh on each CI run: Android refuses to install
-  one debug-signed build over another, so uninstall the old build first. The
-  release notes of each build say which key signed it.
-- No keystore, password, or credential is ever committed to this repository.
+- Releases starting with v1.1.0 use the owner-controlled signing key.
+  Android accepts an in-place update when the package ID and signer match
+  the installed app and the new version code is higher.
+- The tag workflow requires all four signing secrets and verifies the APK
+  against the permanent certificate, application ID and `pubspec.yaml`
+  version before publishing. The tag must match the version name.
+- Follow [the signing setup](SIGNING.md) to supply secret values to CI.
+- Test v1.2.0 through the manual `CI` artifact on `main`. Obtain the owner's
+  [Phase 3 acceptance](PHASE3_ACCEPTANCE.md) before pushing its release tag.
 
 ## Updating on the phone (Obtainium)
 
 1. Install Obtainium: https://github.com/ImranR98/Obtainium
 2. Add app, source URL: https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait
-3. Each new `v*` release shows up as an update there (subject to the
-   debug-signing caveat above until the keystore exists).
+3. Each new permanently signed `v*` release shows up as an update there.
 
 ## If the repository ever becomes private
 
