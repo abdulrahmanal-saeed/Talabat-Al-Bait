@@ -25,6 +25,14 @@ if (keyPropertiesFile.exists()) {
 
 android {
     namespace = "com.abdulrahmanalsaeed.talabatalbeit"
+
+    lint {
+        // AGP 9.3.1 lint crashes analyzing firebase_core's javadoc
+        // (NoSuchMethodError in JavaDocParser, a lint-tooling bug, not a
+        // finding). Skip lint on library dependencies; the app module's
+        // own vital release checks still run.
+        checkDependencies = false
+    }
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
