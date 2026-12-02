@@ -1,4 +1,7 @@
 # Next Tasks
-1. Push Phase 1 and open PR; confirm CI green and debug APK artifact.
-2. Owner reviews Phase 1.
-3. Phase 2 plan: Supabase migrations (profiles, households, members, invitations), RLS + pgTAP, auth screens, household flows, FCM token registration, notification queue.
+1. Phase 3 on branch phase-3-shopping: products catalog (custom + frequent
+   suggestions), shopping lists, recurring items, Shopping Mode with an
+   active session, offline-first with outbox sync. Item entry needs only a
+   name (owner UX rule); everything else optional.
+2. PR + owner review gate, then Phase 4 (food ideas, recipes, votes,
+   planner).

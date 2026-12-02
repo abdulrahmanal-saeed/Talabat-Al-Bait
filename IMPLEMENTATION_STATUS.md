@@ -3,8 +3,9 @@
 |---|---|
 | 0 Planning | Approved with amendments |
 | 1 Foundation | Merged to main (PR #1, merge commit 41622f8, 2026-12-02) |
-| 2 Auth and Household | In progress on branch `phase-2-auth-household` (see below) |
-| 3 to 9 | Not started |
+| 2 Auth and Household | Complete: merged to main (PR #2, squash 53ec290, 2026-12-02); two-device acceptance test PASSED (owner, 2026-12-02 6:24 PM) |
+| 3 Products and Shopping | In progress on branch `phase-3-shopping` |
+| 4 to 9 | Not started |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
 
@@ -74,7 +75,10 @@ Everything below is EXECUTED-verified, not just written:
   crashes on firebase_core's javadoc (upstream tooling bug, documented
   in android/app/build.gradle.kts).
 
-Remaining before Phase 3 (owner gate, his words):
-- Two-device acceptance test on the Galaxy A16s (docs/PHASE2_ACCEPTANCE.md)
-  including the live push test (step 9 enqueue statement).
-- Then: review/merge PR #2 (activates the recovery cron on main).
+Phase 2 gate PASSED (2026-12-02 6:24 PM, owner's words: everything works,
+proceed): two-device acceptance test on the Galaxy A16s including the live
+push test. PR #2 squash-merged to main (53ec290); the 5-minute recovery
+cron (notification-worker.yml) is now active on the default branch.
+v1.1.1 (versionCode 4): startup architecture rework after the v1.1.0
+post-splash hang - first frame before any init, StartupController with
+timeout/retry/offline-choice, FCM after first frame; 39/39 Flutter tests.

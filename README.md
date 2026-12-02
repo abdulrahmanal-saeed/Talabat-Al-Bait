@@ -4,7 +4,7 @@ Private collaborative household app (groceries, meals, inventory, receipts, budg
 
 Stack: Flutter, Supabase (Postgres, Auth, Realtime, Storage), FCM, Drift, Riverpod, GoRouter. Android first. Arabic default (RTL), English secondary, AED, Asia/Dubai.
 
-Status: Phase 1 (foundation) in review. See IMPLEMENTATION_STATUS.md and AI_BRIDGE/.
+Status: Phase 2 merged (auth + household + notifications); Phase 3 (products and shopping) in progress. See IMPLEMENTATION_STATUS.md and AI_BRIDGE/.
 License: All Rights Reserved (see LICENSE). The repo is public by owner choice: never commit secrets or real household data.
 
 ## Develop
