@@ -161,9 +161,24 @@ jobs:
           set -euo pipefail
           tools_dir=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           apk=build/app/outputs/flutter-apk/app-release.apk
-          "$tools_dir/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-cert.txt"
+          "$tools_dir/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/apk-cert.txt"
           expected=$(sha256sum "$RUNNER_TEMP/talabat-cert.der" | cut -d' ' -f1)
-          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-cert.txt" | tr '[:upper:]' '[:lower:]')
+          actual=$(grep -i 'SHA-256 digest' "$RUNNER_TEMP/apk-cert.txt" | head -1 | sed 's/.*: //' | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+          if [ -z "$actual" ]; then
+            # Fallback: pull the signer certificate straight out of the
+            # APK's v1 signature block and hash its DER form.
+            sig=$(unzip -Z1 "$apk" | grep -E '^META-INF/.*\.(RSA|DSA|EC)$' | head -1 || true)
+            if [ -n "$sig" ]; then
+              unzip -p "$apk" "$sig" > "$RUNNER_TEMP/signer.p7"
+              openssl pkcs7 -inform DER -in "$RUNNER_TEMP/signer.p7" -print_certs -out "$RUNNER_TEMP/signer.pem"
+              actual=$(openssl x509 -in "$RUNNER_TEMP/signer.pem" -outform DER | sha256sum | cut -d' ' -f1)
+              echo "Extracted signer certificate from $sig via openssl."
+            fi
+          fi
+          if [ -z "$actual" ]; then
+            echo "::error::Could not extract the APK signer certificate digest (apksigner output above)."
+            exit 1
+          fi
           if [ "$expected" != "$actual" ]; then
             echo "::error::Signing certificate mismatch. Keystore cert SHA-256: $expected; APK signer SHA-256: $actual"
             exit 1
