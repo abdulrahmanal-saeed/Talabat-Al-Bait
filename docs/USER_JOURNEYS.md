@@ -1,0 +1,3 @@
+# User Journeys
+Central journey (22 steps): A creates household -> B joins by code -> B adds food idea -> synced -> they pick tomorrow's meal -> inventory check -> missing items to list -> A gets push -> A opens Shopping Mode -> B adds item, appears live -> A enters prices -> scans receipt -> reviews OCR -> finalizes session (one transaction) -> inventory updated after confirmation -> price history -> expense exactly once -> B gets completion push -> meal cooked -> deduction after confirmation -> month-end report to both.
+Others: join via link; offline shopping then sync; recurring item due with apps closed; budget threshold alert; low stock to list; account deletion with ownership transfer.

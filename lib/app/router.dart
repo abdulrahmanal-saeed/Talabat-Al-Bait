@@ -1,0 +1,50 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/budget/presentation/budget_page.dart';
+import '../features/food/presentation/food_page.dart';
+import '../features/home/presentation/home_page.dart';
+import '../features/market/presentation/market_page.dart';
+import '../features/our_home/presentation/our_home_page.dart';
+import '../features/settings/presentation/settings_page.dart';
+import 'shell.dart';
+
+final rootNavigatorKey = GlobalKey<NavigatorState>();
+
+GoRouter buildRouter({String initialLocation = '/home'}) => GoRouter(
+  navigatorKey: rootNavigatorKey,
+  initialLocation: initialLocation,
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => AppShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/market', builder: (_, _) => const MarketPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/food', builder: (_, _) => const FoodPage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/budget', builder: (_, _) => const BudgetPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/our-home', builder: (_, _) => const OurHomePage()),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/settings',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const SettingsPage(),
+    ),
+  ],
+);

@@ -1,0 +1,2 @@
+# Instructions for AI coding agents
+Read AI_BRIDGE/README.md first. Hard rules: no UI-only prototypes or dead buttons; no invented financial stats; no secrets in Git (repo is public); decimal-safe money, one spend per purchase; Arabic/RTL and offline in every feature; never bypass RLS or silently overwrite shared data; no paid dependencies without owner approval; never claim done or passing without running; document any removed roadmap feature; update status docs after each milestone; do not start Phase 2 without owner approval.
