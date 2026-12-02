@@ -27,7 +27,6 @@ final _selectedListIdProvider = StateProvider<String?>((ref) => null);
 class _MarketPageState extends ConsumerState<MarketPage> {
   final _quickAddController = TextEditingController();
   final _quickAddFocus = FocusNode();
-  bool _refreshRequested = false;
 
   @override
   void dispose() {
@@ -76,14 +75,14 @@ class _MarketPageState extends ConsumerState<MarketPage> {
 
   Future<void> _createList() async {
     final l = AppLocalizations.of(context);
-    final controller = TextEditingController();
+    var draftName = '';
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l.marketNewList),
         content: TextField(
-          controller: controller,
           autofocus: true,
+          onChanged: (value) => draftName = value,
           decoration: InputDecoration(hintText: l.marketListNameHint),
           onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
         ),
@@ -93,13 +92,12 @@ class _MarketPageState extends ConsumerState<MarketPage> {
             child: Text(l.marketCancel),
           ),
           FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
+            onPressed: () => Navigator.of(ctx).pop(draftName.trim()),
             child: Text(l.marketCreate),
           ),
         ],
       ),
     );
-    controller.dispose();
     if (!mounted || name == null || name.isEmpty) return;
     final hid = ref.read(householdIdProvider);
     if (hid == null) return;
@@ -214,21 +212,10 @@ class _MarketPageState extends ConsumerState<MarketPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final hid = ref.watch(householdIdProvider);
     // Keep the Realtime push and auto-sync alive while the tab is open.
     ref.watch(marketRealtimeProvider);
     ref.watch(marketAutoSyncProvider);
     final listsAsync = ref.watch(shoppingListsProvider);
-
-    // Pull server state once per page mount (no-op in local-only mode).
-    if (hid != null && !_refreshRequested) {
-      _refreshRequested = true;
-      final repo = ref.read(marketRepositoryProvider);
-      Future(() async {
-        await repo.flushOutbox();
-        await repo.refresh(hid);
-      });
-    }
 
     final lists = listsAsync.value ?? const <ShoppingList>[];
     final activeLists = lists.where((e) => !e.isArchived).toList();

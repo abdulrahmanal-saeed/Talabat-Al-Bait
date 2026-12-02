@@ -60,7 +60,9 @@ Local-first with an idempotent outbox:
   (SyncStatusBadge).
 - Realtime: postgres_changes subscriptions on the household's market tables
   trigger a debounced refresh; the channel lives only while the Market tab
-  is open.
+  is open; on subscription/reconnect and every 30 seconds a full
+  reconciliation is performed as a fallback for filtered DELETE events.
+  Instant cross-device deletion is not yet guaranteed.
 
 ## Deferred to future enhancements (owner decision, 2026-12-02)
 

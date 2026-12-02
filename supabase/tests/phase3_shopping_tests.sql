@@ -277,7 +277,7 @@ select is((select status::text from public.recurring_runs
 select tests.authenticate_as('carol');
 select ok(tests.throws_with_state(
   $$ select public.skip_recurring_occurrence(
-       (select v from ctx where k='rule_daily')::uuid, now()) $, '42501'),
+       (select v from ctx where k='rule_daily')::uuid, now()) $$, '42501'),
   'a non-member cannot skip');                                                  -- 26
 
 -- History reads.
@@ -594,19 +594,19 @@ select ok((select quantity = 4 and purchased_by =
   where id = (select v from ctx where k='item_yogurt')::uuid),
   'a different member can edit a purchased item without stealing its attribution');
 select ok(tests.throws_with_state(
-  $ insert into public.recurring_rules
+  $$ insert into public.recurring_rules
      (household_id, product_id, name, frequency, created_by)
      values ((select v from ctx where k='household_a')::uuid,
              (select v from ctx where k='product_b')::uuid, 'Cross house',
-             'daily', (select v from ctx where k='bob')::uuid) $, 'P0001'),
+             'daily', (select v from ctx where k='bob')::uuid) $$, 'P0001'),
   'a recurring rule cannot reference another household product');
 select ok(tests.throws_with_state(
-  $ insert into public.shopping_items
+  $$ insert into public.shopping_items
      (household_id, list_id, name, requested_by, purchased_by)
      values ((select v from ctx where k='household_a')::uuid,
              (select v from ctx where k='list_a')::uuid, 'Forged pending',
              (select v from ctx where k='bob')::uuid,
-             (select v from ctx where k='alice')::uuid) $, 'P0001'),
+             (select v from ctx where k='alice')::uuid) $$, 'P0001'),
   'a pending item cannot carry forged buyer attribution');
 
 select * from finish();

@@ -63,6 +63,7 @@ final activeSessionProvider = StreamProvider<ShoppingSession?>((ref) {
 final marketRealtimeProvider = Provider<void>((ref) {
   final hid = ref.watch(householdIdProvider);
   if (hid == null || !ref.watch(backendEnabledProvider)) return;
+  if (ref.watch(scopedDatabaseProvider).value == null) return;
   final client = ref.watch(supabaseClientProvider);
   final repo = ref.watch(marketRepositoryProvider);
 
@@ -98,8 +99,16 @@ final marketRealtimeProvider = Provider<void>((ref) {
   channel.subscribe((status, error) {
     if (status == RealtimeSubscribeStatus.subscribed) scheduleRefresh();
   });
+  // Supabase Postgres Changes cannot filter DELETE events by household.
+  // Reconcile periodically as a privacy-preserving fallback instead of
+  // subscribing to unfiltered deletes from all households.
+  final reconciliation = Timer.periodic(
+    const Duration(seconds: 30),
+    (_) => scheduleRefresh(),
+  );
 
   ref.onDispose(() {
+    reconciliation.cancel();
     debounce?.cancel();
     client.removeChannel(channel);
   });
@@ -111,8 +120,9 @@ final marketRealtimeProvider = Provider<void>((ref) {
 /// is the visible sync state. No-op while the backend is off.
 final marketAutoSyncProvider = Provider<void>((ref) {
   if (!ref.watch(backendEnabledProvider)) return;
-  final repo = ref.watch(marketRepositoryProvider);
   final hid = ref.watch(householdIdProvider);
+  if (hid == null || ref.watch(scopedDatabaseProvider).value == null) return;
+  final repo = ref.watch(marketRepositoryProvider);
 
   var failures = 0;
   var disposed = false;
@@ -127,7 +137,7 @@ final marketAutoSyncProvider = Provider<void>((ref) {
     try {
       await repo.flushOutbox();
       if (disposed) return;
-      if (hid != null) await repo.refresh(hid);
+      await repo.refresh(hid);
       if (disposed) return;
       final left = await repo.pendingOpsCount();
       if (left == 0) {

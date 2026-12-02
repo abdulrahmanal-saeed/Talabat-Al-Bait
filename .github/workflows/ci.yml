@@ -25,9 +25,15 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter gen-l10n
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - name: Verify Dart formatting and generated sources
+        id: format
+        run: |
+          dart format lib test
+          git diff --exit-code -- lib test
       - run: flutter analyze
+        if: ${{ !cancelled() && (success() || steps.format.conclusion == 'failure') }}
       - run: flutter test
+        if: ${{ !cancelled() && (success() || steps.format.conclusion == 'failure') }}
       # Inject public backend config only when the owner added the secrets.
       # Without them the app builds exactly like the Phase 1 offline build.
       - name: Resolve backend build config
