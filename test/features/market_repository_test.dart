@@ -61,14 +61,14 @@ class FakeMarketApi implements MarketApi {
 }
 
 ShoppingItem makeItem(String id, {String name = 'Bread'}) => ShoppingItem(
-      id: id,
-      householdId: 'h1',
-      listId: 'l1',
-      name: name,
-      requestedBy: 'u1',
-      createdAt: DateTime.utc(2026, 12, 1),
-      updatedAt: DateTime.utc(2026, 12, 1),
-    );
+  id: id,
+  householdId: 'h1',
+  listId: 'l1',
+  name: name,
+  requestedBy: 'u1',
+  createdAt: DateTime.utc(2026, 12, 1),
+  updatedAt: DateTime.utc(2026, 12, 1),
+);
 
 void main() {
   late AppDatabase db;
@@ -90,21 +90,23 @@ void main() {
     expect(await db.watchPendingCount().first, 0);
   });
 
-  test('offline add keeps the row locally and queues an idempotent op',
-      () async {
-    api.offline = true;
-    await repo.addItem(makeItem('i2'));
-    expect(api.inserted, isEmpty);
-    final items = await repo.watchItems('l1').first;
-    expect(items.single.id, 'i2');
-    expect(await db.watchPendingCount().first, 1);
+  test(
+    'offline add keeps the row locally and queues an idempotent op',
+    () async {
+      api.offline = true;
+      await repo.addItem(makeItem('i2'));
+      expect(api.inserted, isEmpty);
+      final items = await repo.watchItems('l1').first;
+      expect(items.single.id, 'i2');
+      expect(await db.watchPendingCount().first, 1);
 
-    // Coming back online replays the op with the same row id.
-    api.offline = false;
-    expect(await repo.flushOutbox(), 1);
-    expect(api.inserted.single.id, 'i2');
-    expect(await db.watchPendingCount().first, 0);
-  });
+      // Coming back online replays the op with the same row id.
+      api.offline = false;
+      expect(await repo.flushOutbox(), 1);
+      expect(api.inserted.single.id, 'i2');
+      expect(await db.watchPendingCount().first, 0);
+    },
+  );
 
   test('delete hides the item; restore resurrects it and cancels the pending '
       'delete', () async {
