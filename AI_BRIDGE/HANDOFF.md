@@ -32,3 +32,13 @@ The APK contained one Flutter application library for ARM64.
 See the [acceptance checklist](../docs/PHASE3_ACCEPTANCE.md), the
 [source audit](../docs/PHASE3_PLAN.md#source-audit-after-merge) and
 [next tasks](NEXT_TASKS.md) for device checks and corrective work.
+
+## Phase 4 development
+
+The owner confirmed the v1.2.0 update and shared shopping checklist steps
+on both phones, then directed the start of Phase 4. Develop on
+`phase-4-food`, based on [draft PR #12](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/12).
+The new candidate is `1.3.0+6`. Its forward migration
+`20261203130000_phase4_food.sql` is awaiting deployment approval.
+The development PR tracks its head, CI and artifact. The first live test
+follows the [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).

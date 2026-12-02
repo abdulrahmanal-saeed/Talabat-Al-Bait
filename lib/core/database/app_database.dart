@@ -168,6 +168,17 @@ class LocalShoppingSessions extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Server snapshots for Food. Pending commands remain in the shared outbox.
+class LocalFoodRecords extends Table {
+  TextColumn get householdId => text()();
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+  TextColumn get payload => text()();
+
+  @override
+  Set<Column> get primaryKey => {householdId, entity, recordId};
+}
+
 @DriftDatabase(
   tables: [
     Outbox,
@@ -178,13 +189,14 @@ class LocalShoppingSessions extends Table {
     LocalShoppingItems,
     LocalRecurringRules,
     LocalShoppingSessions,
+    LocalFoodRecords,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -197,6 +209,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(localRecurringRules);
         await m.createTable(localShoppingSessions);
       }
+      if (from < 3) await m.createTable(localFoodRecords);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

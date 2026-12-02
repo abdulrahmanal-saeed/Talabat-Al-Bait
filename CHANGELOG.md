@@ -1,5 +1,10 @@
 # Changelog
 ## Unreleased
+- Phase 4 adds shared food ideas, original starter and custom recipes,
+  favorites, voting, meal selection, weekly planning and cooking history.
+- Build a Market list from the weekly plan by combining ingredients with
+  compatible units. Food data uses a paged household change log and a
+  persistent outbox.
 - Phase 3 adds shared shopping lists, name-only quick add, product suggestions,
   recurring rules, Shopping Mode and an offline Market outbox.
 - Acceptance and tag workflows verify the Android application ID, APK version

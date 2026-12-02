@@ -16,6 +16,12 @@ class MarketRepository {
 
   final AppDatabase _db;
   final MarketApi? _api; // null when the backend is disabled (local-only)
+  static const _marketEntities = [
+    'shopping_item',
+    'shopping_list',
+    'recurring_rule',
+    'shopping_session',
+  ];
 
   // One operation at a time per scoped repository. A refresh cannot apply
   // a snapshot between a local write and its outbox insertion/ack.
@@ -270,9 +276,13 @@ class MarketRepository {
   /// be clobbered by server state nor removed by remote-delete
   /// reconciliation until its op replays (review round 2, points 5+9).
   Future<Map<String, Set<String>>> _dirtyIds() async {
-    final ops = await (_db.select(
-      _db.outbox,
-    )..where((t) => t.status.isIn(['pending', 'failed']))).get();
+    final ops =
+        await (_db.select(_db.outbox)..where(
+              (t) =>
+                  t.entity.isIn(_marketEntities) &
+                  t.status.isIn(['pending', 'failed']),
+            ))
+            .get();
     final dirty = <String, Set<String>>{};
     for (final op in ops) {
       final id = (jsonDecode(op.payload) as Map<String, dynamic>)['id'];
@@ -838,14 +848,18 @@ class MarketRepository {
   }
 
   /// Current number of queued outbox ops (pending or failed).
-  Future<int> pendingOpsCount() => _db.watchPendingCount().first;
+  Future<int> pendingOpsCount() async => (await _pendingInOrder()).length;
 
   /// Replays pending outbox ops oldest-first. Returns the number flushed.
   Future<int> flushOutbox() => _serialize(_flushOutboxUnlocked);
 
   Future<List<OutboxData>> _pendingInOrder() =>
       (_db.select(_db.outbox)
-            ..where((t) => t.status.isIn(['pending', 'failed']))
+            ..where(
+              (t) =>
+                  t.entity.isIn(_marketEntities) &
+                  t.status.isIn(['pending', 'failed']),
+            )
             ..orderBy([
               (_) => OrderingTerm.asc(const CustomExpression<int>('rowid')),
             ]))

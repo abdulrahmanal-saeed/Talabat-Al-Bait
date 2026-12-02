@@ -19,3 +19,8 @@ grant update (read_at) on public.notifications to authenticated;
 
 -- The Phase 3 item operation ledger is server-only.
 revoke all on public.market_item_operations from public, anon, authenticated;
+
+-- Food clients read only their household's change feed and write through RPC.
+revoke all on public.food_entries, public.food_preferences, public.food_meals,
+  public.food_changes, public.food_operations from public, anon, authenticated;
+grant select on public.food_changes to authenticated;

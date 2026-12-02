@@ -85,6 +85,267 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodTitle => 'What to eat?';
 
   @override
+  String get foodIdeas => 'Ideas';
+
+  @override
+  String get foodRecipes => 'Recipes';
+
+  @override
+  String get foodPlanner => 'Week plan';
+
+  @override
+  String get foodNewIdea => 'Add an idea';
+
+  @override
+  String get foodNewRecipe => 'New recipe';
+
+  @override
+  String get foodEdit => 'Edit';
+
+  @override
+  String get foodName => 'Meal name';
+
+  @override
+  String get foodRecipeName => 'Recipe name';
+
+  @override
+  String get foodCategory => 'Category';
+
+  @override
+  String get foodOptional => 'More details';
+
+  @override
+  String get foodIngredients => 'Ingredients';
+
+  @override
+  String get foodIngredientName => 'Ingredient name';
+
+  @override
+  String get foodAddIngredient => 'Add ingredient';
+
+  @override
+  String get foodRemoveIngredient => 'Remove ingredient';
+
+  @override
+  String get foodUnit => 'Unit';
+
+  @override
+  String get foodUnitPiece => 'Piece';
+
+  @override
+  String get foodUnitGram => 'g';
+
+  @override
+  String get foodUnitKilo => 'kg';
+
+  @override
+  String get foodUnitMilliliter => 'ml';
+
+  @override
+  String get foodUnitLiter => 'L';
+
+  @override
+  String get foodSteps => 'Preparation steps';
+
+  @override
+  String get foodServings => 'Servings';
+
+  @override
+  String get foodPrepMinutes => 'Prep (min)';
+
+  @override
+  String get foodCookMinutes => 'Cook (min)';
+
+  @override
+  String get foodSearch => 'Search names and categories';
+
+  @override
+  String get foodFavorites => 'Favorites';
+
+  @override
+  String get foodAllCategories => 'All categories';
+
+  @override
+  String get foodRandom => 'Pick a meal';
+
+  @override
+  String get foodNoIdeas => 'Add an idea by typing its name.';
+
+  @override
+  String get foodNoMatches => 'No meals match these filters.';
+
+  @override
+  String get foodNoRecipes => 'Create a recipe or save one from the starters.';
+
+  @override
+  String get foodStarterRice => 'Lemon and herb rice';
+
+  @override
+  String get foodStarterRiceSteps =>
+      'Rinse the rice. Warm the oil in a covered pan, stir in the rice and add the water. Simmer gently until tender. Rest for five minutes, then mix in the herbs and lemon juice.';
+
+  @override
+  String get foodStarterPasta => 'Tomato and chickpea pasta';
+
+  @override
+  String get foodStarterPastaSteps =>
+      'Cook the pasta and save a little cooking water. Soften chopped tomatoes in oil. Add the chickpeas and pasta, loosen with the reserved water and warm through.';
+
+  @override
+  String get foodStarterYogurt => 'Cucumber and mint yogurt';
+
+  @override
+  String get foodStarterYogurtSteps =>
+      'Dice the cucumber and pat it dry. Stir chopped mint and lemon juice into the yogurt, then fold in the cucumber. Chill before serving if you have time.';
+
+  @override
+  String get foodRice => 'Rice';
+
+  @override
+  String get foodOil => 'Olive oil';
+
+  @override
+  String get foodLemon => 'Lemon';
+
+  @override
+  String get foodParsley => 'Parsley';
+
+  @override
+  String get foodWater => 'Water';
+
+  @override
+  String get foodPasta => 'Pasta';
+
+  @override
+  String get foodTomato => 'Tomato';
+
+  @override
+  String get foodChickpeas => 'Cooked chickpeas';
+
+  @override
+  String get foodYogurt => 'Plain yogurt';
+
+  @override
+  String get foodCucumber => 'Cucumber';
+
+  @override
+  String get foodMint => 'Mint';
+
+  @override
+  String get foodVote => 'Vote';
+
+  @override
+  String foodVotes(int count) {
+    return 'Votes: $count';
+  }
+
+  @override
+  String get foodStarterRecipes => 'Starter recipes';
+
+  @override
+  String get foodSaveStarter => 'Save to recipes';
+
+  @override
+  String get foodPlannerEmpty => 'Choose a meal for any day.';
+
+  @override
+  String get foodNoMealsToPlan => 'Add an idea or recipe to start planning.';
+
+  @override
+  String get foodSchedule => 'Plan a meal';
+
+  @override
+  String get foodMeal => 'Meal';
+
+  @override
+  String get foodMealSlot => 'Meal slot';
+
+  @override
+  String get foodBreakfast => 'Breakfast';
+
+  @override
+  String get foodLunch => 'Lunch';
+
+  @override
+  String get foodDinner => 'Dinner';
+
+  @override
+  String get foodCustomSlot => 'Custom';
+
+  @override
+  String get foodSlotName => 'Slot name';
+
+  @override
+  String get foodPreviousWeek => 'Previous week';
+
+  @override
+  String get foodNextWeek => 'Next week';
+
+  @override
+  String get foodReuseWeek => 'Reuse last week';
+
+  @override
+  String get foodCooked => 'Cooked';
+
+  @override
+  String get foodMarkCooked => 'Mark cooked';
+
+  @override
+  String get foodRemoveMeal => 'Remove from plan';
+
+  @override
+  String get foodHistory => 'Meal history';
+
+  @override
+  String get foodHistoryEmpty => 'Cooked meals will appear here.';
+
+  @override
+  String get foodShoppingList => 'Make a shopping list';
+
+  @override
+  String get foodShoppingPreview => 'Ingredients for the week';
+
+  @override
+  String foodShoppingName(String date) {
+    return 'Meals • $date';
+  }
+
+  @override
+  String get foodShoppingSaved => 'The list is saved in Market.';
+
+  @override
+  String get foodShoppingNeedsIngredients =>
+      'Add ingredients to a meal in this week first.';
+
+  @override
+  String get foodShoppingQuantityLimit =>
+      'The total quantity for an ingredient is too large. Split the plan into smaller lists.';
+
+  @override
+  String get foodShoppingNeedsHousehold =>
+      'Join a household to create a shared shopping list.';
+
+  @override
+  String get foodPending => 'Waiting to sync';
+
+  @override
+  String get foodSyncFailed =>
+      'Food changes are saved on this phone. Tap Retry to sync again.';
+
+  @override
+  String get foodBadIngredient =>
+      'Enter a name and an amount from 0.01 to 9999.99.';
+
+  @override
+  String get foodBadNumbers =>
+      'Use 1–100 servings and times between 0 and 1440 minutes.';
+
+  @override
+  String foodListRange(String first, String last) {
+    return '$first – $last';
+  }
+
+  @override
   String get budgetTitle => 'Budget';
 
   @override
