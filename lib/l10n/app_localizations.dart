@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @marketCopyList.
   ///
   /// In ar, this message translates to:
-  /// **'نسخ القائمة'**
+  /// **'نسخ كنص'**
   String get marketCopyList;
 
   /// No description provided for @marketShareList.
@@ -761,7 +761,7 @@ abstract class AppLocalizations {
   /// No description provided for @marketReuseList.
   ///
   /// In ar, this message translates to:
-  /// **'إعادة استخدام القائمة'**
+  /// **'إعادة استخدام'**
   String get marketReuseList;
 
   /// No description provided for @marketArchiveList.
@@ -773,13 +773,13 @@ abstract class AppLocalizations {
   /// No description provided for @marketPreviousLists.
   ///
   /// In ar, this message translates to:
-  /// **'القوائم السابقة'**
+  /// **'قوائم سابقة'**
   String get marketPreviousLists;
 
   /// No description provided for @marketListCopied.
   ///
   /// In ar, this message translates to:
-  /// **'تم نسخ القائمة'**
+  /// **'القائمة اتنسخت'**
   String get marketListCopied;
 
   /// No description provided for @marketListNameHint.
@@ -1147,6 +1147,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مفيش نت. هنكمل الإنهاء أول ما يرجع.'**
   String get shoppingModeFinalizeFailed;
+
+  /// No description provided for @marketListReused.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعملت قائمة جديدة من \"{name}\"'**
+  String marketListReused(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -157,12 +157,12 @@
   "marketUrgent": "ضروري",
   "marketNewList": "قائمة جديدة",
   "marketListActions": "خيارات القائمة",
-  "marketCopyList": "نسخ القائمة",
+  "marketCopyList": "نسخ كنص",
   "marketShareList": "مشاركة القائمة",
-  "marketReuseList": "إعادة استخدام القائمة",
+  "marketReuseList": "إعادة استخدام",
   "marketArchiveList": "أرشفة القائمة",
-  "marketPreviousLists": "القوائم السابقة",
-  "marketListCopied": "تم نسخ القائمة",
+  "marketPreviousLists": "قوائم سابقة",
+  "marketListCopied": "القائمة اتنسخت",
   "marketListNameHint": "اسم القائمة",
   "marketCreate": "إنشاء",
   "marketCancel": "إلغاء",
@@ -275,5 +275,13 @@
     }
   },
   "shoppingModeNoSession": "ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.",
-  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع."
+  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع.",
+  "marketListReused": "اتعملت قائمة جديدة من \"{name}\"",
+  "@marketListReused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

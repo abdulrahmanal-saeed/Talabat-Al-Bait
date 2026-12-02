@@ -353,13 +353,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marketListActions => 'List actions';
 
   @override
-  String get marketCopyList => 'Copy list';
+  String get marketCopyList => 'Copy as text';
 
   @override
   String get marketShareList => 'Share list';
 
   @override
-  String get marketReuseList => 'Reuse list';
+  String get marketReuseList => 'Reuse';
 
   @override
   String get marketArchiveList => 'Archive list';
@@ -571,4 +571,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingModeFinalizeFailed =>
       'No connection. We will finish the trip as soon as it is back.';
+
+  @override
+  String marketListReused(String name) {
+    return 'New list created from \"$name\"';
+  }
 }

@@ -143,9 +143,9 @@
   "marketUrgent": "Urgent",
   "marketNewList": "New list",
   "marketListActions": "List actions",
-  "marketCopyList": "Copy list",
+  "marketCopyList": "Copy as text",
   "marketShareList": "Share list",
-  "marketReuseList": "Reuse list",
+  "marketReuseList": "Reuse",
   "marketArchiveList": "Archive list",
   "marketPreviousLists": "Previous lists",
   "marketListCopied": "List copied",
@@ -261,5 +261,13 @@
     }
   },
   "shoppingModeNoSession": "Start a shopping trip for a focused run: a simple screen, big checkboxes and a live total.",
-  "shoppingModeFinalizeFailed": "No connection. We will finish the trip as soon as it is back."
+  "shoppingModeFinalizeFailed": "No connection. We will finish the trip as soon as it is back.",
+  "marketListReused": "New list created from \"{name}\"",
+  "@marketListReused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

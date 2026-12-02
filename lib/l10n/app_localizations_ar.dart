@@ -352,22 +352,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get marketListActions => 'خيارات القائمة';
 
   @override
-  String get marketCopyList => 'نسخ القائمة';
+  String get marketCopyList => 'نسخ كنص';
 
   @override
   String get marketShareList => 'مشاركة القائمة';
 
   @override
-  String get marketReuseList => 'إعادة استخدام القائمة';
+  String get marketReuseList => 'إعادة استخدام';
 
   @override
   String get marketArchiveList => 'أرشفة القائمة';
 
   @override
-  String get marketPreviousLists => 'القوائم السابقة';
+  String get marketPreviousLists => 'قوائم سابقة';
 
   @override
-  String get marketListCopied => 'تم نسخ القائمة';
+  String get marketListCopied => 'القائمة اتنسخت';
 
   @override
   String get marketListNameHint => 'اسم القائمة';
@@ -569,4 +569,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingModeFinalizeFailed =>
       'مفيش نت. هنكمل الإنهاء أول ما يرجع.';
+
+  @override
+  String marketListReused(String name) {
+    return 'اتعملت قائمة جديدة من \"$name\"';
+  }
 }
