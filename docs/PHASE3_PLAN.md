@@ -31,10 +31,14 @@ products suggested; advanced features in secondary screens.
    update monthly budget, notify members. No double-counting with receipts.
    Offline sessions with later sync.
 
-## Verify-before-commit (ARCHITECTURE.md)
+## Deferred to future enhancements (owner decision, 2026-12-02)
 
-- Barcode scanning package (mobile_scanner?) and voice input (speech_to_text?)
-  viability, permissions, size cost. Report before adding.
+- Barcode scanning (mobile_scanner) and voice input (speech_to_text) are NOT
+  part of Phase 3. Viability was verified (mobile_scanner 7.5.0,
+  speech_to_text 7.5.0, both Android+iOS and actively maintained), but the
+  owner deferred both features with no phase commitment: no new packages,
+  no camera/microphone permissions. Priority is core function, stability,
+  offline sync, realtime updates, performance and UX.
 
 ## Backend (migration 20261203120000_phase3_shopping.sql)
 
