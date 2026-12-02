@@ -62,6 +62,7 @@ The other [Phase 4 cases](../docs/PHASE4_ACCEPTANCE.md) remain open.
 `phase-5-finances` is based on the Phase 4 draft. The `1.4.0+7` preview
 includes manual receipts and expenses, audited changes, and budgets.
 `20261203140000_phase5_finances.sql` adds the ledger and transaction
-functions. Production deployment and live tests await owner approval.
-The development PR records its exact build commit, CI and signing results.
+functions. The owner-approved finance migration committed in production.
+The first two-device expense sync check is pending. The development PR
+records the exact build commit, CI and signing results.
 See the [Phase 5 status](../docs/PHASE5_STATUS.md) for the remaining work.

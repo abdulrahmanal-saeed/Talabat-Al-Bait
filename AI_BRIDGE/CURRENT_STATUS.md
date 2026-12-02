@@ -35,5 +35,7 @@
   voting, per-account favorites, the filtered random picker and concurrent
   edits to distinct fields. The owner then directed work to Phase 5.
 - Phase 5 preview is on `phase-5-finances`. Manual receipts, expenses,
-  audited adjustments and limits use the new scoped ledger. See the
-  [Phase 5 status](../docs/PHASE5_STATUS.md) for open work and deployment.
+  audited adjustments and limits use the new scoped ledger. The signed
+  `1.4.0+7` preview was verified, and the owner-approved finance migration
+  committed on the existing Supabase project. The first two-device expense
+  sync check is pending. See [Phase 5 status](../docs/PHASE5_STATUS.md).

@@ -40,9 +40,27 @@ weekly planner, offline restart and notification checks remain open.
   existing notification queue still needs to be added and tested.
 - Photos, private receipt storage and OCR require a separate device spike.
   No OCR suggestions or images are submitted to the finance RPCs.
-- Apply `20261203140000_phase5_finances.sql` only after production
-  approval, then test the preview on both phones. Merging and publishing
-  call for separate approval.
+- Test the signed preview on both phones. Merging and publishing call for
+  separate approval.
+
+## Production deployment
+
+The owner approved `20261203140000_phase5_finances.sql`, and it committed
+in a single transaction on the existing Supabase production project.
+The dashboard returned `phase_5_migration_committed`. The project's CLI
+migration history table was absent before deployment. The SQL Editor
+applied the versioned file and the deployment is recorded here.
+
+The production read-only checks confirmed RLS on all seven finance tables,
+six private ledger tables, four guarded RPCs, and a household-scoped,
+read-only feed in Realtime. A synthetic nonmember was denied access to
+the monthly summary. Both unique expense-source indexes and the household
+purchase key were active. The receipt foreign key enforces new links.
+Its legacy scan is deferred by the migration, and the preflight found
+zero old receipt links.
+
+Use the [signed 1.4.0+7 preview](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46967134135/artifacts/15653433060)
+from `8448eb9881d79d0b6f0738d4b73d383d79afe523` for physical device testing.
 
 ## OCR research
 
@@ -59,7 +77,8 @@ quality of extracted merchant, date, VAT and final total, model size,
 latency, offline operation and camera or file access on the supported
 devices. Any selected extraction path must return suggestions for review.
 
-## First live check after approval
+## First live check
 
-Record one real AED expense from the Budget tab on the first phone.
+Update both phones in place to 1.4.0 and open Budget with the same home
+on both accounts. Record one real AED expense on the first phone.
 Confirm both phones show it once and agree on the month's confirmed total.
