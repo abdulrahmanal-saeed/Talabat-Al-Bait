@@ -12,8 +12,12 @@ import 'router.dart';
 import 'theme/app_theme.dart';
 
 class TalabatApp extends ConsumerStatefulWidget {
-  const TalabatApp({super.key, this.router});
+  const TalabatApp({super.key, this.router, this.startupError});
   final GoRouter? router;
+
+  /// Set by main() when Supabase.initialize failed or timed out. Shown as a
+  /// banner above the app, which keeps running in local (offline-first) mode.
+  final String? startupError;
 
   @override
   ConsumerState<TalabatApp> createState() => _TalabatAppState();
@@ -65,6 +69,35 @@ class _TalabatAppState extends ConsumerState<TalabatApp> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: s.themeMode,
+      builder: (context, child) {
+        final error = widget.startupError;
+        if (error == null) return child ?? const SizedBox.shrink();
+        final scheme = Theme.of(context).colorScheme;
+        return Column(
+          children: [
+            Material(
+              color: scheme.errorContainer,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.all(12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Server connection failed: $error',
+                          style: TextStyle(color: scheme.onErrorContainer),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Expanded(child: child ?? const SizedBox.shrink()),
+          ],
+        );
+      },
     );
   }
 }

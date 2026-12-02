@@ -3,8 +3,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../env/app_env.dart';
 
-/// Whether this build carries public backend credentials (--dart-define).
-/// When false the app must behave exactly like the Phase 1 build.
+/// Whether the backend is actually usable right now: the build carries
+/// credentials AND Supabase.initialize succeeded in main() (main overrides
+/// this with the real outcome). When false the app must behave exactly like
+/// the Phase 1 build.
 final backendEnabledProvider = Provider<bool>(
   (ref) => AppEnv.backendConfigured,
 );
@@ -18,7 +20,7 @@ final supabaseClientProvider = Provider<SupabaseClient>(
 /// Signed-in user id, null when signed out. Supabase emits the current
 /// session first (initialSession event).
 final authUserIdProvider = StreamProvider<String?>((ref) {
-  if (!AppEnv.backendConfigured) return Stream<String?>.value(null);
+  if (!ref.watch(backendEnabledProvider)) return Stream<String?>.value(null);
   final client = ref.watch(supabaseClientProvider);
   return client.auth.onAuthStateChange.map((e) => e.session?.user.id);
 });

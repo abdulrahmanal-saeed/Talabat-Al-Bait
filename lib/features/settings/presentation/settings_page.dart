@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/env/app_env.dart';
 import '../../../core/settings/digits.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../auth/data/auth_api.dart';
 import '../../../l10n/app_localizations.dart';
@@ -19,6 +19,7 @@ class SettingsPage extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final c = ref.read(settingsProvider.notifier);
     final t = Theme.of(context);
+    final backendEnabled = ref.watch(backendEnabledProvider);
 
     Widget section(String title, Widget child) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +86,7 @@ class SettingsPage extends ConsumerWidget {
               onSelectionChanged: (v) => c.setDigits(v.first),
             ),
           ),
-          if (AppEnv.backendConfigured)
+          if (backendEnabled)
             section(l.accountSection, const _AccountSection()),
           section(
             l.syncStatus,
@@ -93,7 +94,7 @@ class SettingsPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SyncStatusBadge(),
-                if (!AppEnv.backendConfigured) ...[
+                if (!backendEnabled) ...[
                   const SizedBox(height: 8),
                   Text(l.syncNotConnected, style: t.textTheme.bodySmall),
                 ],

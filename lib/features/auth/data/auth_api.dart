@@ -5,7 +5,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/scoped_database.dart';
-import '../../../core/env/app_env.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../household/data/household_providers.dart';
@@ -96,6 +95,6 @@ class SupabaseAuthApi implements AuthApi {
 
 /// Null when the build has no backend credentials.
 final authApiProvider = Provider<AuthApi?>((ref) {
-  if (!AppEnv.backendConfigured) return null;
+  if (!ref.watch(backendEnabledProvider)) return null;
   return SupabaseAuthApi(ref.watch(supabaseClientProvider), ref);
 });

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../env/app_env.dart';
 import '../supabase/supabase_providers.dart';
 import 'app_database.dart';
 
@@ -27,7 +26,7 @@ final activeHouseholdIdProvider = NotifierProvider<ActiveHouseholdId, String?>(
 
 /// Which local database file is active right now.
 final dbScopeProvider = Provider<String>((ref) {
-  if (!AppEnv.backendConfigured) return kDeviceLocalScope;
+  if (!ref.watch(backendEnabledProvider)) return kDeviceLocalScope;
   return dbScopeFor(
     userId: ref.watch(authUserIdProvider).value,
     householdId: ref.watch(activeHouseholdIdProvider),

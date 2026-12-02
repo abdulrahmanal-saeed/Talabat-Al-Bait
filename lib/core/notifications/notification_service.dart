@@ -34,16 +34,21 @@ class NotificationService {
       return;
     }
     await Firebase.initializeApp();
+    _log.info('fcm: firebase initialized');
     FirebaseMessaging.onBackgroundMessage(fcmBackgroundHandler);
     final messaging = FirebaseMessaging.instance;
     // Android 13+ runtime notification permission.
-    await messaging.requestPermission();
+    final permission = await messaging.requestPermission();
+    _log.info('fcm: permission ${permission.authorizationStatus.name}');
     messaging.onRegistered.listen((token) {
       _currentToken = token;
       onTokenAvailable?.call(token);
     });
-    // Registration is async; the token arrives on onRegistered.
+    // Registration is async; the token arrives on onRegistered. This awaits
+    // Play services and can hang on some devices, so main() runs it after
+    // the first frame with a timeout.
     await messaging.register();
+    _log.info('fcm: register() returned');
     FirebaseMessaging.onMessage.listen(
       (m) => _log.info('FCM foreground message ${m.messageId}'),
     );

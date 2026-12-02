@@ -1,13 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/env/app_env.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import 'household_api.dart';
 import 'supabase_household_api.dart';
 
 /// Null when the build has no backend credentials.
 final householdApiProvider = Provider<HouseholdApi?>((ref) {
-  if (!AppEnv.backendConfigured) return null;
+  if (!ref.watch(backendEnabledProvider)) return null;
   return SupabaseHouseholdApi(ref.watch(supabaseClientProvider));
 });
 
