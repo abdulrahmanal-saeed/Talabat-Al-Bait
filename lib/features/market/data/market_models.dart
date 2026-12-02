@@ -127,6 +127,8 @@ class ShoppingItem {
     DateTime? updatedAt,
     bool clearActualPrice = false,
     bool clearNotes = false,
+    bool clearPurchase = false,
+    bool clearUnit = false,
   }) {
     return ShoppingItem(
       id: id,
@@ -137,7 +139,7 @@ class ShoppingItem {
       name: name ?? this.name,
       category: category ?? this.category,
       quantity: quantity ?? this.quantity,
-      unit: unit ?? this.unit,
+      unit: clearUnit ? null : (unit ?? this.unit),
       brand: brand ?? this.brand,
       store: store ?? this.store,
       estimatedPrice: estimatedPrice ?? this.estimatedPrice,
@@ -147,8 +149,8 @@ class ShoppingItem {
       status: status ?? this.status,
       sortOrder: sortOrder,
       requestedBy: requestedBy,
-      purchasedBy: purchasedBy ?? this.purchasedBy,
-      purchasedAt: purchasedAt ?? this.purchasedAt,
+      purchasedBy: clearPurchase ? null : (purchasedBy ?? this.purchasedBy),
+      purchasedAt: clearPurchase ? null : (purchasedAt ?? this.purchasedAt),
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

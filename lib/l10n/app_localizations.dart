@@ -691,6 +691,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز'**
   String get offlineBanner;
+
+  /// No description provided for @marketQuickAddHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم الطلب...'**
+  String get marketQuickAddHint;
+
+  /// No description provided for @marketEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القائمة فاضية'**
+  String get marketEmptyTitle;
+
+  /// No description provided for @marketEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.'**
+  String get marketEmptyBody;
+
+  /// No description provided for @marketPurchasedSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشرى ({count})'**
+  String marketPurchasedSection(int count);
+
+  /// No description provided for @marketUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get marketUndo;
+
+  /// No description provided for @marketItemDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحذف \"{name}\"'**
+  String marketItemDeleted(String name);
+
+  /// No description provided for @marketUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضروري'**
+  String get marketUrgent;
+
+  /// No description provided for @marketNewList.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة جديدة'**
+  String get marketNewList;
+
+  /// No description provided for @marketListNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم القائمة'**
+  String get marketListNameHint;
+
+  /// No description provided for @marketCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء'**
+  String get marketCreate;
+
+  /// No description provided for @marketCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get marketCancel;
+
+  /// No description provided for @marketNoListsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.'**
+  String get marketNoListsBody;
+
+  /// No description provided for @marketAddFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.'**
+  String get marketAddFailed;
+
+  /// No description provided for @marketItemEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الطلب'**
+  String get marketItemEditTitle;
+
+  /// No description provided for @marketQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get marketQuantity;
+
+  /// No description provided for @marketUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get marketUnit;
+
+  /// No description provided for @marketNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get marketNotes;
+
+  /// No description provided for @marketEstimatedPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر التقريبي'**
+  String get marketEstimatedPrice;
+
+  /// No description provided for @marketSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get marketSave;
+
+  /// No description provided for @marketMarkBought.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشرى'**
+  String get marketMarkBought;
+
+  /// No description provided for @marketRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجّعه للقائمة'**
+  String get marketRestore;
+
+  /// No description provided for @marketCategoryOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get marketCategoryOther;
 }
 
 class _AppLocalizationsDelegate

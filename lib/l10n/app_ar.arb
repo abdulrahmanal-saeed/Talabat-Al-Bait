@@ -133,5 +133,41 @@
   "startupErrorTitle": "تعذّر الاتصال بالخادم",
   "startupRetry": "إعادة المحاولة",
   "startupContinueOffline": "المتابعة دون اتصال",
-  "offlineBanner": "وضع عدم الاتصال: بياناتك محلية على هذا الجهاز"
+  "offlineBanner": "وضع عدم الاتصال: بياناتك محلية على هذا الجهاز",
+  "marketQuickAddHint": "اكتب اسم الطلب...",
+  "marketEmptyTitle": "القائمة فاضية",
+  "marketEmptyBody": "اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.",
+  "marketPurchasedSection": "اتشرى ({count})",
+  "@marketPurchasedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketUndo": "تراجع",
+  "marketItemDeleted": "اتحذف \"{name}\"",
+  "@marketItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUrgent": "ضروري",
+  "marketNewList": "قائمة جديدة",
+  "marketListNameHint": "اسم القائمة",
+  "marketCreate": "إنشاء",
+  "marketCancel": "إلغاء",
+  "marketNoListsBody": "مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.",
+  "marketAddFailed": "الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.",
+  "marketItemEditTitle": "تعديل الطلب",
+  "marketQuantity": "الكمية",
+  "marketUnit": "الوحدة",
+  "marketNotes": "ملاحظات",
+  "marketEstimatedPrice": "السعر التقريبي",
+  "marketSave": "حفظ",
+  "marketMarkBought": "اتشرى",
+  "marketRestore": "رجّعه للقائمة",
+  "marketCategoryOther": "أخرى"
 }

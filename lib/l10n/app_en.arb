@@ -119,5 +119,41 @@
   "startupErrorTitle": "Couldn't reach the server",
   "startupRetry": "Retry",
   "startupContinueOffline": "Continue offline",
-  "offlineBanner": "Offline mode: your data stays on this device"
+  "offlineBanner": "Offline mode: your data stays on this device",
+  "marketQuickAddHint": "Type an item name...",
+  "marketEmptyTitle": "The list is empty",
+  "marketEmptyBody": "Type the first item in the add field above and it is saved instantly.",
+  "marketPurchasedSection": "Purchased ({count})",
+  "@marketPurchasedSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketUndo": "Undo",
+  "marketItemDeleted": "Deleted \"{name}\"",
+  "@marketItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUrgent": "Urgent",
+  "marketNewList": "New list",
+  "marketListNameHint": "List name",
+  "marketCreate": "Create",
+  "marketCancel": "Cancel",
+  "marketNoListsBody": "No lists yet. Create the first one and start adding items.",
+  "marketAddFailed": "The item was not saved. We will retry when the connection is back.",
+  "marketItemEditTitle": "Edit item",
+  "marketQuantity": "Quantity",
+  "marketUnit": "Unit",
+  "marketNotes": "Notes",
+  "marketEstimatedPrice": "Estimated price",
+  "marketSave": "Save",
+  "marketMarkBought": "Mark as purchased",
+  "marketRestore": "Restore to list",
+  "marketCategoryOther": "Other"
 }

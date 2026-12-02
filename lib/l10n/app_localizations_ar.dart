@@ -318,4 +318,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offlineBanner => 'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز';
+
+  @override
+  String get marketQuickAddHint => 'اكتب اسم الطلب...';
+
+  @override
+  String get marketEmptyTitle => 'القائمة فاضية';
+
+  @override
+  String get marketEmptyBody =>
+      'اكتب اسم أول طلب في خانة الإضافة فوق وهيتسجل فورًا.';
+
+  @override
+  String marketPurchasedSection(int count) {
+    return 'اتشرى ($count)';
+  }
+
+  @override
+  String get marketUndo => 'تراجع';
+
+  @override
+  String marketItemDeleted(String name) {
+    return 'اتحذف \"$name\"';
+  }
+
+  @override
+  String get marketUrgent => 'ضروري';
+
+  @override
+  String get marketNewList => 'قائمة جديدة';
+
+  @override
+  String get marketListNameHint => 'اسم القائمة';
+
+  @override
+  String get marketCreate => 'إنشاء';
+
+  @override
+  String get marketCancel => 'إلغاء';
+
+  @override
+  String get marketNoListsBody =>
+      'مفيش قوائم لسه. اعمل أول قائمة وابدأ اكتب طلباتكم.';
+
+  @override
+  String get marketAddFailed => 'الطلب ماتسجلش. هنحاول تاني أول ما النت يرجع.';
+
+  @override
+  String get marketItemEditTitle => 'تعديل الطلب';
+
+  @override
+  String get marketQuantity => 'الكمية';
+
+  @override
+  String get marketUnit => 'الوحدة';
+
+  @override
+  String get marketNotes => 'ملاحظات';
+
+  @override
+  String get marketEstimatedPrice => 'السعر التقريبي';
+
+  @override
+  String get marketSave => 'حفظ';
+
+  @override
+  String get marketMarkBought => 'اتشرى';
+
+  @override
+  String get marketRestore => 'رجّعه للقائمة';
+
+  @override
+  String get marketCategoryOther => 'أخرى';
 }

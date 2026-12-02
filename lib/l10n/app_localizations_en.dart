@@ -319,4 +319,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineBanner => 'Offline mode: your data stays on this device';
+
+  @override
+  String get marketQuickAddHint => 'Type an item name...';
+
+  @override
+  String get marketEmptyTitle => 'The list is empty';
+
+  @override
+  String get marketEmptyBody =>
+      'Type the first item in the add field above and it is saved instantly.';
+
+  @override
+  String marketPurchasedSection(int count) {
+    return 'Purchased ($count)';
+  }
+
+  @override
+  String get marketUndo => 'Undo';
+
+  @override
+  String marketItemDeleted(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get marketUrgent => 'Urgent';
+
+  @override
+  String get marketNewList => 'New list';
+
+  @override
+  String get marketListNameHint => 'List name';
+
+  @override
+  String get marketCreate => 'Create';
+
+  @override
+  String get marketCancel => 'Cancel';
+
+  @override
+  String get marketNoListsBody =>
+      'No lists yet. Create the first one and start adding items.';
+
+  @override
+  String get marketAddFailed =>
+      'The item was not saved. We will retry when the connection is back.';
+
+  @override
+  String get marketItemEditTitle => 'Edit item';
+
+  @override
+  String get marketQuantity => 'Quantity';
+
+  @override
+  String get marketUnit => 'Unit';
+
+  @override
+  String get marketNotes => 'Notes';
+
+  @override
+  String get marketEstimatedPrice => 'Estimated price';
+
+  @override
+  String get marketSave => 'Save';
+
+  @override
+  String get marketMarkBought => 'Mark as purchased';
+
+  @override
+  String get marketRestore => 'Restore to list';
+
+  @override
+  String get marketCategoryOther => 'Other';
 }
