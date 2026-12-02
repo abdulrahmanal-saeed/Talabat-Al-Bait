@@ -190,7 +190,7 @@ class SupabaseMarketApi implements MarketApi {
 
   @override
   Future<String> createList(ShoppingList list) => _guard(() async {
-    await _client.from('shopping_lists').insert({
+    await _client.from('shopping_lists').upsert({
       'id': list.id,
       'household_id': list.householdId,
       'name': list.name,
@@ -256,7 +256,7 @@ class SupabaseMarketApi implements MarketApi {
 
   @override
   Future<void> insertItem(ShoppingItem item) => _guard(() async {
-    await _client.from('shopping_items').insert(_itemToRow(item));
+    await _client.from('shopping_items').upsert(_itemToRow(item));
   });
 
   @override
@@ -346,7 +346,7 @@ class SupabaseMarketApi implements MarketApi {
 
   @override
   Future<String> startSession(ShoppingSession s) => _guard(() async {
-    await _client.from('shopping_sessions').insert({
+    await _client.from('shopping_sessions').upsert({
       'id': s.id,
       'household_id': s.householdId,
       'list_id': s.listId,

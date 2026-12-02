@@ -29,6 +29,25 @@ class MarketRepository {
     updatedAt: r.updatedAt,
   );
 
+  LocalProductsCompanion _productToLocal(Product p) => LocalProductsCompanion(
+    id: Value(p.id),
+    householdId: Value(p.householdId),
+    name: Value(p.name),
+    nameLower: Value(p.name.toLowerCase()),
+    category: Value(p.category),
+    defaultUnit: Value(p.defaultUnit),
+    brand: Value(p.brand),
+    store: Value(p.store),
+    estimatedPrice: Value(p.estimatedPrice),
+    lastPrice: Value(p.lastPrice),
+    barcode: Value(p.barcode),
+    imageUrl: Value(p.imageUrl),
+    timesPurchased: Value(p.timesPurchased),
+    createdBy: Value(p.createdBy),
+    createdAt: Value(p.createdAt),
+    updatedAt: Value(p.updatedAt),
+  );
+
   LocalShoppingListsCompanion _listToLocal(ShoppingList l) =>
       LocalShoppingListsCompanion(
         id: Value(l.id),
@@ -237,71 +256,170 @@ class MarketRepository {
 
   // --- refresh from server -----------------------------------------------------
 
+  /// Ids with a pending local write per outbox entity. A dirty row must not
+  /// be clobbered by server state nor removed by remote-delete
+  /// reconciliation until its op replays (review round 2, points 5+9).
+  Future<Map<String, Set<String>>> _dirtyIds() async {
+    final ops = await (_db.select(
+      _db.outbox,
+    )..where((t) => t.status.isIn(['pending', 'failed']))).get();
+    final dirty = <String, Set<String>>{};
+    for (final op in ops) {
+      final id = (jsonDecode(op.payload) as Map<String, dynamic>)['id'];
+      if (id is String) dirty.putIfAbsent(op.entity, () => <String>{}).add(id);
+    }
+    return dirty;
+  }
+
+  bool _isDirty(Map<String, Set<String>> dirty, String entity, String id) =>
+      dirty[entity]?.contains(id) ?? false;
+
+  /// Pulls server state and reconciles it with local Drift state.
+  ///
+  /// Conflict strategy (review round 2, point 9, documented in
+  /// docs/PHASE3_PLAN.md): server state wins for every row WITHOUT a pending
+  /// local op; a row with a pending op keeps its local version until the op
+  /// replays (local wins for that row, and the server accepts the write when
+  /// the op reaches it). Remote deletes propagate as local hard-deletes
+  /// except for dirty rows: a pending local delete tombstone survives the
+  /// refresh, and a dirty update/insert survives until replayed.
   Future<void> refresh(String householdId) async {
     final api = _api;
     if (api == null) return;
+    try {
+      await _refreshWith(api, householdId);
+    } on NetworkFailure {
+      // Dropped mid-pull: keep local state; the next refresh reconciles.
+    }
+  }
+
+  Future<void> _refreshWith(MarketApi api, String householdId) async {
+    final dirty = await _dirtyIds();
+
+    Future<void> reconcile<T>({
+      required String entity,
+      required List<String> remoteIds,
+      required List<T> localRows,
+      required String Function(T) idOf,
+      required Future<void> Function(String id) deleteLocal,
+    }) async {
+      final remote = remoteIds.toSet();
+      for (final row in localRows) {
+        final id = idOf(row);
+        if (!remote.contains(id) && !_isDirty(dirty, entity, id)) {
+          await deleteLocal(id);
+        }
+      }
+    }
+
     final lists = await api.fetchLists(householdId);
-    final products = await api.fetchProducts(householdId);
-    await _db.batch((b) {
+    await _db.transaction(() async {
       for (final l in lists) {
-        b.insert(
+        if (_isDirty(dirty, 'shopping_list', l.id)) continue;
+        await _db
+            .into(_db.localShoppingLists)
+            .insert(_listToLocal(l), mode: InsertMode.insertOrReplace);
+      }
+      await reconcile<LocalShoppingList>(
+        entity: 'shopping_list',
+        remoteIds: lists.map((l) => l.id).toList(),
+        localRows: await (_db.select(
           _db.localShoppingLists,
-          _listToLocal(l),
-          mode: InsertMode.insertOrReplace,
-        );
-      }
-      for (final p in products) {
-        b.insert(
-          _db.localProducts,
-          LocalProductsCompanion(
-            id: Value(p.id),
-            householdId: Value(p.householdId),
-            name: Value(p.name),
-            nameLower: Value(p.name.toLowerCase()),
-            category: Value(p.category),
-            defaultUnit: Value(p.defaultUnit),
-            brand: Value(p.brand),
-            store: Value(p.store),
-            estimatedPrice: Value(p.estimatedPrice),
-            lastPrice: Value(p.lastPrice),
-            barcode: Value(p.barcode),
-            imageUrl: Value(p.imageUrl),
-            timesPurchased: Value(p.timesPurchased),
-            createdBy: Value(p.createdBy),
-            createdAt: Value(p.createdAt),
-            updatedAt: Value(p.updatedAt),
-          ),
-          mode: InsertMode.insertOrReplace,
-        );
-      }
+        )..where((t) => t.householdId.equals(householdId))).get(),
+        idOf: (r) => r.id,
+        deleteLocal: (id) => (_db.delete(
+          _db.localShoppingLists,
+        )..where((t) => t.id.equals(id))).go(),
+      );
     });
+
+    final products = await api.fetchProducts(householdId);
+    await _db.transaction(() async {
+      for (final p in products) {
+        await _db
+            .into(_db.localProducts)
+            .insert(_productToLocal(p), mode: InsertMode.insertOrReplace);
+      }
+      await reconcile<LocalProduct>(
+        entity: 'product',
+        remoteIds: products.map((p) => p.id).toList(),
+        localRows: await (_db.select(
+          _db.localProducts,
+        )..where((t) => t.householdId.equals(householdId))).get(),
+        idOf: (r) => r.id,
+        deleteLocal: (id) =>
+            (_db.delete(_db.localProducts)..where((t) => t.id.equals(id))).go(),
+      );
+    });
+
     for (final l in lists) {
       final items = await api.fetchItems(householdId, l.id);
-      await _db.batch((b) {
+      await _db.transaction(() async {
         for (final i in items) {
-          b.insert(
-            _db.localShoppingItems,
-            _itemToLocal(i),
-            mode: InsertMode.insertOrReplace,
-          );
+          if (_isDirty(dirty, 'shopping_item', i.id)) continue;
+          await _db
+              .into(_db.localShoppingItems)
+              .insert(_itemToLocal(i), mode: InsertMode.insertOrReplace);
         }
+        await reconcile<LocalShoppingItem>(
+          entity: 'shopping_item',
+          remoteIds: items.map((i) => i.id).toList(),
+          localRows: await (_db.select(
+            _db.localShoppingItems,
+          )..where((t) => t.listId.equals(l.id))).get(),
+          idOf: (r) => r.id,
+          deleteLocal: (id) => (_db.delete(
+            _db.localShoppingItems,
+          )..where((t) => t.id.equals(id))).go(),
+        );
       });
     }
+
     final session = await api.fetchActiveSession(householdId);
-    if (session != null) {
-      await _db
-          .into(_db.localShoppingSessions)
-          .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace);
-    }
-    final rules = await api.fetchRecurringRules(householdId);
-    await _db.batch((b) {
-      for (final r in rules) {
-        b.insert(
-          _db.localRecurringRules,
-          _ruleToLocal(r),
-          mode: InsertMode.insertOrReplace,
-        );
+    await _db.transaction(() async {
+      if (session != null && !_isDirty(dirty, 'shopping_session', session.id)) {
+        await _db
+            .into(_db.localShoppingSessions)
+            .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace);
       }
+      // No active session remotely: any unfinished local session that is not
+      // dirty was closed elsewhere (another device finalized it).
+      if (session == null) {
+        final localOpen =
+            await (_db.select(_db.localShoppingSessions)..where(
+                  (t) =>
+                      t.householdId.equals(householdId) &
+                      t.status.isIn(['active', 'paused']),
+                ))
+                .get();
+        for (final row in localOpen) {
+          if (_isDirty(dirty, 'shopping_session', row.id)) continue;
+          await (_db.delete(
+            _db.localShoppingSessions,
+          )..where((t) => t.id.equals(row.id))).go();
+        }
+      }
+    });
+
+    final rules = await api.fetchRecurringRules(householdId);
+    await _db.transaction(() async {
+      for (final r in rules) {
+        if (_isDirty(dirty, 'recurring_rule', r.id)) continue;
+        await _db
+            .into(_db.localRecurringRules)
+            .insert(_ruleToLocal(r), mode: InsertMode.insertOrReplace);
+      }
+      await reconcile<LocalRecurringRule>(
+        entity: 'recurring_rule',
+        remoteIds: rules.map((r) => r.id).toList(),
+        localRows: await (_db.select(
+          _db.localRecurringRules,
+        )..where((t) => t.householdId.equals(householdId))).get(),
+        idOf: (r) => r.id,
+        deleteLocal: (id) => (_db.delete(
+          _db.localRecurringRules,
+        )..where((t) => t.id.equals(id))).go(),
+      );
     });
   }
 
@@ -364,14 +482,14 @@ class MarketRepository {
   }
 
   Future<void> startSession(ShoppingSession session) async {
-    await _db
-        .into(_db.localShoppingSessions)
-        .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace);
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'session-insert-${session.id}',
       entity: 'shopping_session',
       action: 'insert',
       payload: {'id': session.id},
+      localWrite: () => _db
+          .into(_db.localShoppingSessions)
+          .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace),
       remote: () => _api!.startSession(session),
     );
   }
@@ -395,49 +513,55 @@ class MarketRepository {
       createdAt: session.createdAt,
       updatedAt: DateTime.now().toUtc(),
     );
-    await (_db.update(
-      _db.localShoppingSessions,
-    )..where((t) => t.id.equals(session.id))).write(_sessionToLocal(updated));
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId:
           'session-status-${session.id}-${updated.updatedAt.microsecondsSinceEpoch}',
       entity: 'shopping_session',
       action: 'status',
       payload: {'id': session.id},
+      localWrite: () => (_db.update(
+        _db.localShoppingSessions,
+      )..where((t) => t.id.equals(session.id))).write(_sessionToLocal(updated)),
       remote: () => _api!.setSessionStatus(session.id, status),
     );
   }
 
-  /// Finalizes a session. Server RPC only (idempotent, receipt/inventory
-  /// hooks land in Phases 5-6); needs connectivity.
+  /// Finalizes a session. Works offline (review round 2, point 10): the
+  /// local session closes optimistically and a 'finalize' op queues; the
+  /// server RPC is idempotent (a completed session cannot reopen and a
+  /// repeated finalize is a no-op), so replay after a lost ack is safe.
   Future<void> finalizeSession(String sessionId) async {
-    final api = _api;
-    if (api == null) {
-      throw const NetworkFailure();
-    }
-    await api.finalizeSession(sessionId);
-    await (_db.update(
-      _db.localShoppingSessions,
-    )..where((t) => t.id.equals(sessionId))).write(
-      LocalShoppingSessionsCompanion(
-        status: const Value('completed'),
-        endedAt: Value(DateTime.now().toUtc()),
-        updatedAt: Value(DateTime.now().toUtc()),
-      ),
+    final now = DateTime.now().toUtc();
+    await _atomicWriteAndPush(
+      opId: 'session-finalize-$sessionId',
+      entity: 'shopping_session',
+      action: 'finalize',
+      payload: {'id': sessionId},
+      localWrite: () =>
+          (_db.update(
+            _db.localShoppingSessions,
+          )..where((t) => t.id.equals(sessionId))).write(
+            LocalShoppingSessionsCompanion(
+              status: const Value('completed'),
+              endedAt: Value(now),
+              updatedAt: Value(now),
+            ),
+          ),
+      remote: () => _api!.finalizeSession(sessionId),
     );
   }
 
   // --- recurring rules -----------------------------------------------------------
 
   Future<void> upsertRecurringRule(RecurringRule rule) async {
-    await _db
-        .into(_db.localRecurringRules)
-        .insert(_ruleToLocal(rule), mode: InsertMode.insertOrReplace);
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'rule-upsert-${rule.id}-${rule.updatedAt.microsecondsSinceEpoch}',
       entity: 'recurring_rule',
       action: 'upsert',
       payload: {'id': rule.id},
+      localWrite: () => _db
+          .into(_db.localRecurringRules)
+          .insert(_ruleToLocal(rule), mode: InsertMode.insertOrReplace),
       remote: () => _api!.upsertRecurringRule(rule),
     );
   }
@@ -471,14 +595,15 @@ class MarketRepository {
 
   /// Cancels a rule: hidden locally (active=false) and deactivated remotely.
   Future<void> cancelRecurringRule(String ruleId) async {
-    await (_db.update(_db.localRecurringRules)
-          ..where((t) => t.id.equals(ruleId)))
-        .write(const LocalRecurringRulesCompanion(active: Value(false)));
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'rule-cancel-$ruleId',
       entity: 'recurring_rule',
       action: 'cancel',
       payload: {'id': ruleId},
+      localWrite: () =>
+          (_db.update(_db.localRecurringRules)
+                ..where((t) => t.id.equals(ruleId)))
+              .write(const LocalRecurringRulesCompanion(active: Value(false))),
       remote: () => _api!.cancelRecurringRule(ruleId),
     );
   }
@@ -486,48 +611,56 @@ class MarketRepository {
   /// Skips the next occurrence. Server RPC (needs the scheduler's view of
   /// next_run_at); queued as an op when offline.
   Future<void> skipRecurringOccurrence(String ruleId) async {
-    await _pushOrQueue(
+    // No local row changes; the op alone is queued atomically.
+    await _atomicWriteAndPush(
       opId:
           'rule-skip-$ruleId-${DateTime.now().toUtc().microsecondsSinceEpoch}',
       entity: 'recurring_rule',
       action: 'rpc_skip',
       payload: {'id': ruleId},
+      localWrite: () async {},
       remote: () => _api!.skipRecurringOccurrence(ruleId),
     );
   }
 
   // --- writes --------------------------------------------------------------------
 
-  /// Runs [remote]; on a network failure records an idempotent outbox op so
-  /// the write survives offline. Other failures propagate.
-  Future<void> _pushOrQueue({
+  /// Review round 2, point 4: the local row write and its outbox entry are
+  /// ONE Drift transaction - they land together or not at all, so an
+  /// interrupted write can never leave a local change with no queued op.
+  /// The remote call runs after the transaction commits (never inside it);
+  /// on success the queued op is dequeued, on a network failure it stays
+  /// for flushOutbox. A crash between the remote call and the dequeue
+  /// replays the op, so every replay must be idempotent (API upserts).
+  Future<void> _atomicWriteAndPush({
     required String opId,
     required String entity,
     required String action,
     required Map<String, dynamic> payload,
+    required Future<void> Function() localWrite,
     required Future<void> Function() remote,
   }) async {
-    final api = _api;
-    if (api == null) {
+    await _db.transaction(() async {
+      await localWrite();
       await _enqueue(
         opId: opId,
         entity: entity,
         action: action,
         payload: payload,
       );
-      return;
-    }
+    });
+    final api = _api;
+    if (api == null) return;
     try {
       await remote();
+      await _dequeue(opId);
     } on NetworkFailure {
-      await _enqueue(
-        opId: opId,
-        entity: entity,
-        action: action,
-        payload: payload,
-      );
+      // The queued op survives; flushOutbox replays it later.
     }
   }
+
+  Future<void> _dequeue(String opId) =>
+      (_db.delete(_db.outbox)..where((t) => t.opId.equals(opId))).go();
 
   Future<void> _enqueue({
     required String opId,
@@ -542,77 +675,82 @@ class MarketRepository {
   );
 
   Future<void> createList(ShoppingList list) async {
-    await _db
-        .into(_db.localShoppingLists)
-        .insert(_listToLocal(list), mode: InsertMode.insertOrReplace);
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'list-insert-${list.id}',
       entity: 'shopping_list',
       action: 'insert',
       payload: {'id': list.id},
+      localWrite: () => _db
+          .into(_db.localShoppingLists)
+          .insert(_listToLocal(list), mode: InsertMode.insertOrReplace),
       remote: () => _api!.createList(list),
     );
   }
 
   Future<void> addItem(ShoppingItem item) async {
-    await _db
-        .into(_db.localShoppingItems)
-        .insert(_itemToLocal(item), mode: InsertMode.insertOrReplace);
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'item-insert-${item.id}',
       entity: 'shopping_item',
       action: 'insert',
       payload: {'id': item.id},
+      localWrite: () => _db
+          .into(_db.localShoppingItems)
+          .insert(_itemToLocal(item), mode: InsertMode.insertOrReplace),
       remote: () => _api!.insertItem(item),
     );
   }
 
   Future<void> updateItem(ShoppingItem item) async {
     final updated = item.copyWith(updatedAt: DateTime.now().toUtc());
-    await (_db.update(
-      _db.localShoppingItems,
-    )..where((t) => t.id.equals(updated.id))).write(_itemToLocal(updated));
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId:
           'item-update-${updated.id}-${updated.updatedAt.microsecondsSinceEpoch}',
       entity: 'shopping_item',
       action: 'update',
       payload: {'id': updated.id},
+      localWrite: () => (_db.update(
+        _db.localShoppingItems,
+      )..where((t) => t.id.equals(updated.id))).write(_itemToLocal(updated)),
       remote: () => _api!.updateItem(updated),
     );
   }
 
   /// Soft-delete locally (tombstone for undo), hard-delete remotely.
   Future<void> deleteItem(String itemId) async {
-    await (_db.update(_db.localShoppingItems)
-          ..where((t) => t.id.equals(itemId)))
-        .write(const LocalShoppingItemsCompanion(deleted: Value(true)));
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'item-delete-$itemId',
       entity: 'shopping_item',
       action: 'delete',
       payload: {'id': itemId},
+      localWrite: () =>
+          (_db.update(_db.localShoppingItems)
+                ..where((t) => t.id.equals(itemId)))
+              .write(const LocalShoppingItemsCompanion(deleted: Value(true))),
       remote: () => _api!.deleteItem(itemId),
     );
   }
 
   /// Undo of [deleteItem]: restores the local row and re-pushes the insert.
   Future<void> restoreItem(ShoppingItem item) async {
-    await (_db.update(_db.localShoppingItems)
-          ..where((t) => t.id.equals(item.id)))
-        .write(const LocalShoppingItemsCompanion(deleted: Value(false)));
-    // A pending delete for this row would resurrect it server-side; drop it.
-    await (_db.delete(
-      _db.outbox,
-    )..where((t) => t.opId.equals('item-delete-${item.id}'))).go();
-    await _pushOrQueue(
+    await _atomicWriteAndPush(
       opId: 'item-restore-${item.id}',
       entity: 'shopping_item',
       action: 'insert',
       payload: {'id': item.id},
+      localWrite: () async {
+        await (_db.update(_db.localShoppingItems)
+              ..where((t) => t.id.equals(item.id)))
+            .write(const LocalShoppingItemsCompanion(deleted: Value(false)));
+        // A pending delete for this row would resurrect it server-side
+        // after the restore; drop it inside the same transaction.
+        await _dequeue('item-delete-${item.id}');
+      },
       remote: () => _api!.insertItem(item),
     );
   }
+
+  /// Current number of queued outbox ops (pending or failed).
+  Future<int> pendingOpsCount() => _db.watchPendingCount().first;
 
   /// Replays pending outbox ops oldest-first. Returns the number flushed.
   Future<int> flushOutbox() async {
@@ -683,6 +821,8 @@ class MarketRepository {
           _db.localShoppingSessions,
         )..where((t) => t.id.equals(id))).getSingle();
         await api.startSession(_sessionFromLocal(row));
+      case ('shopping_session', 'finalize'):
+        await api.finalizeSession(id);
       case ('shopping_session', 'status'):
         final row = await (_db.select(
           _db.localShoppingSessions,

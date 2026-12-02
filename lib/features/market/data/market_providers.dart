@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -97,6 +100,50 @@ final marketRealtimeProvider = Provider<void>((ref) {
   ref.onDispose(() {
     debounce?.cancel();
     client.removeChannel(channel);
+  });
+});
+
+/// Auto-sync (review round 2, point 8): flushes the outbox and refreshes
+/// when the network comes back and when the app resumes, with exponential
+/// backoff while ops remain. The pending-op count the SyncStatusBadge shows
+/// is the visible sync state. No-op while the backend is off.
+final marketAutoSyncProvider = Provider<void>((ref) {
+  if (!ref.watch(backendEnabledProvider)) return;
+  final repo = ref.watch(marketRepositoryProvider);
+  final hid = ref.watch(householdIdProvider);
+
+  var failures = 0;
+  Timer? retry;
+
+  Future<void> attempt() async {
+    retry?.cancel();
+    retry = null;
+    await repo.flushOutbox();
+    if (hid != null) await repo.refresh(hid);
+    final left = await repo.pendingOpsCount();
+    if (left == 0) {
+      failures = 0;
+      return;
+    }
+    // Still queued (offline or failing): back off 10s, 20s, ... capped 5min.
+    failures++;
+    final secs = math.min(300, 10 * (1 << (failures - 1)));
+    retry = Timer(Duration(seconds: secs), attempt);
+  }
+
+  final sub = Connectivity().onConnectivityChanged.listen((results) {
+    if (results.any((r) => r != ConnectivityResult.none)) {
+      failures = 0;
+      attempt();
+    }
+  });
+  final lifecycle = AppLifecycleListener(onResume: attempt);
+  attempt();
+
+  ref.onDispose(() {
+    sub.cancel();
+    lifecycle.dispose();
+    retry?.cancel();
   });
 });
 
