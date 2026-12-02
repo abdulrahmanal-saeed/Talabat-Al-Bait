@@ -53,7 +53,7 @@ jobs:
           fi
           echo "DART_DEFINES=$DEFINES" >> "$GITHUB_ENV"
       - run: flutter build apk --debug $DART_DEFINES
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: talabat-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
@@ -174,7 +174,7 @@ jobs:
       - name: Remove temporary signing and backend files
         if: always()
         run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json "$RUNNER_TEMP/talabat-cert.der"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: talabat-v1.2.0-signed-acceptance
           path: acceptance/
