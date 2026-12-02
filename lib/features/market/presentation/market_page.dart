@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart' show StateProvider;
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/ids.dart';
@@ -158,6 +159,14 @@ class _MarketPageState extends ConsumerState<MarketPage> {
                 avatar: const Icon(Icons.add, size: 18),
                 label: Text(l.marketNewList),
                 onPressed: _createList,
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.repeat, size: 18),
+                  label: Text(l.recurringTitle),
+                  onPressed: () => context.push('/market/recurring'),
+                ),
               ),
             ],
           ),

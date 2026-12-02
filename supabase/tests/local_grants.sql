@@ -1,0 +1,18 @@
+-- Post-migration grants for the local/CI stack: Supabase's default
+-- privileges, mirrored. Applied AFTER the migrations so tables they create
+-- are covered. The revokes mirror what the migrations themselves do on a
+-- real project (they run before these grants locally).
+alter role service_role bypassrls;
+
+grant usage on schema public to anon, authenticated, service_role;
+grant usage on schema auth to anon, authenticated, service_role;
+grant usage on schema extensions to anon, authenticated, service_role;
+grant execute on all functions in schema extensions to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
+grant usage on all sequences in schema public to anon, authenticated, service_role;
+
+-- worker_config is service-only (migration 20261202110000).
+revoke all on public.worker_config from public, anon, authenticated;
+-- notifications: recipients update only read_at (migration 20261202090000).
+revoke update on public.notifications from authenticated;
+grant update (read_at) on public.notifications to authenticated;

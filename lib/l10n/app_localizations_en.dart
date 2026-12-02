@@ -392,4 +392,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get marketCategoryOther => 'Other';
+
+  @override
+  String get recurringTitle => 'Recurring items';
+
+  @override
+  String get recurringEmpty =>
+      'No recurring items yet. Add the first one from the button below.';
+
+  @override
+  String get recurringAdd => 'New recurring item';
+
+  @override
+  String get recurringNameHint => 'Product name';
+
+  @override
+  String get recurringFrequency => 'Frequency';
+
+  @override
+  String get freqDaily => 'Every day';
+
+  @override
+  String get freqInterval => 'Every number of days';
+
+  @override
+  String get freqWeekly => 'Every week';
+
+  @override
+  String get freqWeekdays => 'Specific weekdays';
+
+  @override
+  String get freqMonthly => 'Every month';
+
+  @override
+  String get freqSpecificDates => 'Specific dates';
+
+  @override
+  String get recurringIntervalDays => 'Every how many days?';
+
+  @override
+  String get recurringAutoAdd => 'Adds to the list automatically';
+
+  @override
+  String get recurringAutoAddOff => 'When off: you get a reminder to confirm';
+
+  @override
+  String recurringNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get recurringPaused => 'Paused';
+
+  @override
+  String get recurringPause => 'Pause';
+
+  @override
+  String get recurringResume => 'Resume';
+
+  @override
+  String get recurringSkip => 'Skip next';
+
+  @override
+  String get recurringCancelRule => 'Cancel recurrence';
+
+  @override
+  String get recurringEditTitle => 'Edit recurring item';
+
+  @override
+  String get recurringSpecificDatesHint => 'Dates like: 2026-12-05, 2026-12-20';
+
+  @override
+  String get weekdaySun => 'Sun';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
 }

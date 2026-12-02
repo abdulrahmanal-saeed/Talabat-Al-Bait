@@ -169,5 +169,41 @@
   "marketSave": "حفظ",
   "marketMarkBought": "اتشرى",
   "marketRestore": "رجّعه للقائمة",
-  "marketCategoryOther": "أخرى"
+  "marketCategoryOther": "أخرى",
+  "recurringTitle": "طلبات البيت المتكررة",
+  "recurringEmpty": "مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.",
+  "recurringAdd": "طلب متكرر جديد",
+  "recurringNameHint": "اسم المنتج",
+  "recurringFrequency": "التكرار",
+  "freqDaily": "كل يوم",
+  "freqInterval": "كل عدد من الأيام",
+  "freqWeekly": "كل أسبوع",
+  "freqWeekdays": "أيام معينة في الأسبوع",
+  "freqMonthly": "كل شهر",
+  "freqSpecificDates": "تواريخ معينة",
+  "recurringIntervalDays": "كل كام يوم؟",
+  "recurringAutoAdd": "يضاف للقائمة لوحده",
+  "recurringAutoAddOff": "لو مقفول: هيجيلك تذكير تأكد منه",
+  "recurringNext": "المرة الجاية: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPaused": "متوقف مؤقتًا",
+  "recurringPause": "وقف مؤقت",
+  "recurringResume": "شغّل تاني",
+  "recurringSkip": "عدّي المرة الجاية",
+  "recurringCancelRule": "إلغاء التكرار",
+  "recurringEditTitle": "تعديل الطلب المتكرر",
+  "recurringSpecificDatesHint": "تواريخ مثل: 2026-12-05, 2026-12-20",
+  "weekdaySun": "أحد",
+  "weekdayMon": "اثنين",
+  "weekdayTue": "ثلاثاء",
+  "weekdayWed": "أربعاء",
+  "weekdayThu": "خميس",
+  "weekdayFri": "جمعة",
+  "weekdaySat": "سبت"
 }

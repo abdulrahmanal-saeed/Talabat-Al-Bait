@@ -52,6 +52,43 @@ jobs:
           name: talabat-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
+  db-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres 14 with pgTAP
+        run: |
+          docker run -d --name pg \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=talabat_test \
+            postgres:14
+          for i in $(seq 1 30); do
+            docker exec pg pg_isready -U postgres && break || sleep 1
+          done
+          docker exec pg sh -c "apt-get update -qq && apt-get install -y -qq postgresql-14-pgtap"
+      - name: Apply Supabase mock, migrations and grants
+        run: |
+          psql() { docker exec -i pg psql -U postgres -d talabat_test -v ON_ERROR_STOP=1 -q "$@"; }
+          psql -f - < supabase/tests/local_mock.sql
+          psql -f - < supabase/migrations/20261202090000_phase2_identity.sql
+          psql -f - < supabase/migrations/20261202100000_phase2_notification_worker.sql
+          # pg_net is unavailable outside Supabase; net.http_post is mocked.
+          grep -v 'create extension if not exists pg_net' \
+            supabase/migrations/20261202110000_phase2_worker_trigger.sql > /tmp/m3_local.sql
+          psql -f - < /tmp/m3_local.sql
+          psql -f - < supabase/migrations/20261203120000_phase3_shopping.sql
+          psql -f - < supabase/tests/local_grants.sql
+      - name: Run pgTAP suites
+        run: |
+          psql() { docker exec -i pg psql -U postgres -d talabat_test "$@"; }
+          psql -f - < supabase/tests/phase2_identity_tests.sql > phase2.out 2>&1 || true
+          psql -f - < supabase/tests/phase3_shopping_tests.sql > phase3.out 2>&1 || true
+          if grep -qE 'not ok|Looks like you failed' phase2.out phase3.out; then
+            echo '::error::pgTAP failures'
+            grep -B1 -A3 'not ok' phase2.out phase3.out || true
+            exit 1
+          fi
+          echo 'phase2 assertions:' $(grep -cE '^\s*ok [0-9]+' phase2.out)
+          echo 'phase3 assertions:' $(grep -cE '^\s*ok [0-9]+' phase3.out)
   secrets-scan:
     runs-on: ubuntu-latest
     steps:

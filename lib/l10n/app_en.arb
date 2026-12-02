@@ -155,5 +155,41 @@
   "marketSave": "Save",
   "marketMarkBought": "Mark as purchased",
   "marketRestore": "Restore to list",
-  "marketCategoryOther": "Other"
+  "marketCategoryOther": "Other",
+  "recurringTitle": "Recurring items",
+  "recurringEmpty": "No recurring items yet. Add the first one from the button below.",
+  "recurringAdd": "New recurring item",
+  "recurringNameHint": "Product name",
+  "recurringFrequency": "Frequency",
+  "freqDaily": "Every day",
+  "freqInterval": "Every number of days",
+  "freqWeekly": "Every week",
+  "freqWeekdays": "Specific weekdays",
+  "freqMonthly": "Every month",
+  "freqSpecificDates": "Specific dates",
+  "recurringIntervalDays": "Every how many days?",
+  "recurringAutoAdd": "Adds to the list automatically",
+  "recurringAutoAddOff": "When off: you get a reminder to confirm",
+  "recurringNext": "Next: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPaused": "Paused",
+  "recurringPause": "Pause",
+  "recurringResume": "Resume",
+  "recurringSkip": "Skip next",
+  "recurringCancelRule": "Cancel recurrence",
+  "recurringEditTitle": "Edit recurring item",
+  "recurringSpecificDatesHint": "Dates like: 2026-12-05, 2026-12-20",
+  "weekdaySun": "Sun",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat"
 }

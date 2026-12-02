@@ -390,4 +390,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get marketCategoryOther => 'أخرى';
+
+  @override
+  String get recurringTitle => 'طلبات البيت المتكررة';
+
+  @override
+  String get recurringEmpty =>
+      'مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.';
+
+  @override
+  String get recurringAdd => 'طلب متكرر جديد';
+
+  @override
+  String get recurringNameHint => 'اسم المنتج';
+
+  @override
+  String get recurringFrequency => 'التكرار';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqInterval => 'كل عدد من الأيام';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqWeekdays => 'أيام معينة في الأسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqSpecificDates => 'تواريخ معينة';
+
+  @override
+  String get recurringIntervalDays => 'كل كام يوم؟';
+
+  @override
+  String get recurringAutoAdd => 'يضاف للقائمة لوحده';
+
+  @override
+  String get recurringAutoAddOff => 'لو مقفول: هيجيلك تذكير تأكد منه';
+
+  @override
+  String recurringNext(String date) {
+    return 'المرة الجاية: $date';
+  }
+
+  @override
+  String get recurringPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get recurringPause => 'وقف مؤقت';
+
+  @override
+  String get recurringResume => 'شغّل تاني';
+
+  @override
+  String get recurringSkip => 'عدّي المرة الجاية';
+
+  @override
+  String get recurringCancelRule => 'إلغاء التكرار';
+
+  @override
+  String get recurringEditTitle => 'تعديل الطلب المتكرر';
+
+  @override
+  String get recurringSpecificDatesHint => 'تواريخ مثل: 2026-12-05, 2026-12-20';
+
+  @override
+  String get weekdaySun => 'أحد';
+
+  @override
+  String get weekdayMon => 'اثنين';
+
+  @override
+  String get weekdayTue => 'ثلاثاء';
+
+  @override
+  String get weekdayWed => 'أربعاء';
+
+  @override
+  String get weekdayThu => 'خميس';
+
+  @override
+  String get weekdayFri => 'جمعة';
+
+  @override
+  String get weekdaySat => 'سبت';
 }

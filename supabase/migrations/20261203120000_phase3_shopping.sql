@@ -94,8 +94,12 @@ create table public.shopping_items (
   unique (household_id, id),
   foreign key (household_id, list_id)
     references public.shopping_lists (household_id, id) on delete cascade,
-  foreign key (household_id, product_id)
-    references public.products (household_id, id) on delete set null
+  -- Single-column SET NULL: a composite `on delete set null` would null
+  -- household_id too, which is both NOT NULL and wrong. products.id is a
+  -- globally unique uuid, so the composite is not needed for integrity;
+  -- household scoping is enforced by RLS.
+  foreign key (product_id)
+    references public.products (id) on delete set null
 );
 create index shopping_items_list_pending
   on public.shopping_items (list_id, status, sort_order);
@@ -115,6 +119,10 @@ create table public.recurring_rules (
   interval_days int check (interval_days is null or interval_days > 0),
   weekdays int[] check (weekdays is null or weekdays <@ '{0,1,2,3,4,5,6}'::int[]),
   specific_dates date[],
+  -- Anchor day for monthly rules: captured from the first next_run_at so
+  -- month-end rules (e.g. the 31st) clamp to the last day of short months
+  -- without drifting (Jan 31 -> Feb 28 -> Mar 31, not Mar 28).
+  month_day smallint check (month_day is null or month_day between 1 and 31),
   next_run_at timestamptz,
   -- auto_add: the scheduler puts the item on the list directly; otherwise
   -- members get a reminder notification to confirm (spec: both modes).
@@ -126,8 +134,8 @@ create table public.recurring_rules (
   updated_at timestamptz not null default now(),
   primary key (id),
   unique (household_id, id),
-  foreign key (household_id, product_id)
-    references public.products (household_id, id) on delete set null,
+  foreign key (product_id)
+    references public.products (id) on delete set null,
   check (
     case frequency
       when 'interval' then interval_days is not null
@@ -153,14 +161,14 @@ create table public.recurring_runs (
   unique (rule_id, scheduled_for),
   foreign key (household_id, rule_id)
     references public.recurring_rules (household_id, id) on delete cascade,
-  foreign key (household_id, item_id)
-    references public.shopping_items (household_id, id) on delete set null
+  foreign key (item_id)
+    references public.shopping_items (id) on delete set null
 );
 
 alter table public.shopping_items
   add constraint shopping_items_recurring_rule_fkey
-  foreign key (household_id, recurring_rule_id)
-  references public.recurring_rules (household_id, id) on delete set null;
+  foreign key (recurring_rule_id)
+  references public.recurring_rules (id) on delete set null;
 
 create table public.shopping_sessions (
   household_id uuid not null references public.households (id) on delete cascade,
@@ -178,12 +186,13 @@ create table public.shopping_sessions (
   updated_at timestamptz not null default now(),
   primary key (id),
   unique (household_id, id),
-  foreign key (household_id, list_id)
-    references public.shopping_lists (household_id, id) on delete set null
+  foreign key (list_id)
+    references public.shopping_lists (id) on delete set null
 );
--- One active shopping session per household.
+-- One unfinished shopping session per household: paused still holds the
+-- slot, only completed frees it.
 create unique index shopping_sessions_one_active
-  on public.shopping_sessions (household_id) where status = 'active';
+  on public.shopping_sessions (household_id) where status in ('active', 'paused');
 
 -- ---------------------------------------------------------------------------
 -- Next-occurrence computation. p_from is the occurrence just processed (not
@@ -195,7 +204,9 @@ create or replace function public.compute_next_occurrence(
   p_interval_days int,
   p_weekdays int[],
   p_specific_dates date[],
-  p_from timestamptz
+  p_from timestamptz,
+  p_timezone text default 'UTC',
+  p_month_day smallint default null
 )
 returns timestamptz
 language plpgsql
@@ -203,49 +214,69 @@ immutable
 set search_path = ''
 as $$
 declare
-  v_time time := p_from::time;
+  v_local timestamp := p_from at time zone p_timezone;
+  v_time time := (p_from at time zone p_timezone)::time;
   v_date date;
+  v_month_start date;
+  v_day int;
 begin
   case p_frequency
     when 'daily' then
-      return (p_from::date + 1 + v_time)::timestamptz;
+      return ((v_local::date + 1 + v_time) at time zone p_timezone);
     when 'interval' then
       return p_from + make_interval(days => greatest(coalesce(p_interval_days, 1), 1));
     when 'weekly' then
       return p_from + interval '7 days';
     when 'weekdays' then
-      select min(p_from::date + i) into v_date
+      select min(v_local::date + i) into v_date
       from generate_series(1, 8) as i
-      where extract(isodow from (p_from::date + i))::int % 7 = any (p_weekdays);
-      return (v_date + v_time)::timestamptz;
+      where extract(isodow from (v_local::date + i))::int % 7 = any (p_weekdays);
+      return case when v_date is null then null
+                  else ((v_date + v_time) at time zone p_timezone) end;
     when 'monthly' then
-      return p_from + interval '1 month';
+      -- Next calendar month in the household's clock, day clamped to the
+      -- month's length (Jan 31 -> Feb 28). The anchor day survives in
+      -- month_day, so the following month restores the 31st.
+      v_month_start := (date_trunc('month', v_local::date)::date + interval '1 month')::date;
+      v_day := least(
+        coalesce(p_month_day, extract(day from v_local)::int),
+        extract(day from (v_month_start + interval '1 month - 1 day'))::int
+      );
+      return ((v_month_start + (v_day - 1) + v_time) at time zone p_timezone);
     when 'specific_dates' then
       select min(d) into v_date
       from unnest(p_specific_dates) as d
-      where d > p_from::date;
+      where d > v_local::date;
       return case when v_date is null then null
-                  else (v_date + v_time)::timestamptz end;
+                  else ((v_date + v_time) at time zone p_timezone) end;
     else
       return null;
   end case;
 end;
 $$;
 
--- Convenience row wrapper.
+-- Convenience row wrapper. Reads the household timezone so local-wall-clock
+-- schedules (daily 8am, Friday, the 1st of the month) mean the household's
+-- clock, not UTC.
 create or replace function public.compute_next_occurrence(
   p_rule public.recurring_rules,
   p_from timestamptz
 )
 returns timestamptz
-language sql
-immutable
+language plpgsql
+stable
 set search_path = ''
 as $$
-  select public.compute_next_occurrence(
+declare
+  v_tz text;
+begin
+  select coalesce(h.timezone, 'UTC') into v_tz
+  from public.households h where h.id = p_rule.household_id;
+  return public.compute_next_occurrence(
     p_rule.frequency, p_rule.interval_days, p_rule.weekdays,
-    p_rule.specific_dates, p_from
+    p_rule.specific_dates, p_from, coalesce(v_tz, 'UTC'), p_rule.month_day
   );
+end;
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -278,6 +309,20 @@ begin
     limit p_batch
     for update skip locked
   loop
+    if r.auto_add then
+      -- The household's active list (oldest non-archived), if any. With no
+      -- active list the occurrence must NOT be recorded as done: leave the
+      -- rule due so the item appears once a list exists.
+      select l.id into v_list
+      from public.shopping_lists l
+      where l.household_id = r.household_id and not l.is_archived
+      order by l.created_at
+      limit 1;
+      if v_list is null then
+        continue;
+      end if;
+    end if;
+
     insert into public.recurring_runs (household_id, rule_id, scheduled_for)
     values (r.household_id, r.id, r.next_run_at)
     on conflict (rule_id, scheduled_for) do nothing
@@ -285,25 +330,17 @@ begin
 
     if v_run is not null then
       if r.auto_add then
-        -- The household's active list (oldest non-archived), if any.
-        select l.id into v_list
-        from public.shopping_lists l
-        where l.household_id = r.household_id and not l.is_archived
-        order by l.created_at
-        limit 1;
-        if v_list is not null then
-          insert into public.shopping_items (
-            household_id, list_id, product_id, recurring_rule_id, name,
-            category, quantity, unit, brand, store, estimated_price,
-            requested_by
-          ) values (
-            r.household_id, v_list, r.product_id, r.id, r.name, r.category,
-            r.quantity, r.unit, r.brand, r.store, r.estimated_cost,
-            r.created_by
-          )
-          returning id into v_item;
-          update public.recurring_runs set item_id = v_item where id = v_run;
-        end if;
+        insert into public.shopping_items (
+          household_id, list_id, product_id, recurring_rule_id, name,
+          category, quantity, unit, brand, store, estimated_price,
+          requested_by
+        ) values (
+          r.household_id, v_list, r.product_id, r.id, r.name, r.category,
+          r.quantity, r.unit, r.brand, r.store, r.estimated_cost,
+          r.created_by
+        )
+        returning id into v_item;
+        update public.recurring_runs set item_id = v_item where id = v_run;
       else
         -- Confirmation mode: remind every member who has not muted it.
         perform public.enqueue_notification(
@@ -344,7 +381,10 @@ as $$
 declare
   r public.recurring_rules;
 begin
-  select * into r from public.recurring_rules where id = p_rule;
+  -- FOR UPDATE: skip races the scheduler for the same row; the lock makes
+  -- one of them win instead of both advancing the schedule.
+  select * into r from public.recurring_rules where id = p_rule
+  for update;
   if r.id is null or not public.is_household_member(r.household_id) then
     raise exception 'recurring rule not found' using errcode = '42501';
   end if;
@@ -380,7 +420,10 @@ as $$
 declare
   s public.shopping_sessions;
 begin
-  select * into s from public.shopping_sessions where id = p_session;
+  -- FOR UPDATE: a concurrent finalize waits for the first one instead of
+  -- racing it.
+  select * into s from public.shopping_sessions where id = p_session
+  for update;
   if s.id is null or not public.is_household_member(s.household_id) then
     raise exception 'shopping session not found' using errcode = '42501';
   end if;
@@ -443,50 +486,217 @@ alter table public.recurring_rules enable row level security;
 alter table public.recurring_runs enable row level security;
 alter table public.shopping_sessions enable row level security;
 
-create policy products_all on public.products
-  for all to authenticated
-  using (public.is_household_member(household_id))
+-- Separate policies per action. Reads and edits are household-wide: any
+-- member buys, edits or deletes items any other member added. Attribution
+-- is fixed at insert (self) and protected afterwards by the immutability
+-- triggers below, never by blocking other members' edits.
+create policy products_select on public.products
+  for select to authenticated
+  using (public.is_household_member(household_id));
+create policy products_insert on public.products
+  for insert to authenticated
   with check (
     household_id = public.current_user_household_id()
     and created_by = auth.uid()
   );
-
-create policy shopping_lists_all on public.shopping_lists
-  for all to authenticated
+create policy products_update on public.products
+  for update to authenticated
   using (public.is_household_member(household_id))
+  with check (household_id = public.current_user_household_id());
+create policy products_delete on public.products
+  for delete to authenticated
+  using (public.is_household_member(household_id));
+
+create policy shopping_lists_select on public.shopping_lists
+  for select to authenticated
+  using (public.is_household_member(household_id));
+create policy shopping_lists_insert on public.shopping_lists
+  for insert to authenticated
   with check (
     household_id = public.current_user_household_id()
     and created_by = auth.uid()
   );
-
-create policy shopping_items_all on public.shopping_items
-  for all to authenticated
+create policy shopping_lists_update on public.shopping_lists
+  for update to authenticated
   using (public.is_household_member(household_id))
+  with check (household_id = public.current_user_household_id());
+create policy shopping_lists_delete on public.shopping_lists
+  for delete to authenticated
+  using (public.is_household_member(household_id));
+
+create policy shopping_items_select on public.shopping_items
+  for select to authenticated
+  using (public.is_household_member(household_id));
+create policy shopping_items_insert on public.shopping_items
+  for insert to authenticated
   with check (
     household_id = public.current_user_household_id()
     and requested_by = auth.uid()
   );
-
-create policy recurring_rules_all on public.recurring_rules
-  for all to authenticated
+create policy shopping_items_update on public.shopping_items
+  for update to authenticated
   using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    -- purchased_by may only ever be the caller (or cleared), never forged.
+    and (purchased_by is null or purchased_by = auth.uid())
+  );
+create policy shopping_items_delete on public.shopping_items
+  for delete to authenticated
+  using (public.is_household_member(household_id));
+
+create policy recurring_rules_select on public.recurring_rules
+  for select to authenticated
+  using (public.is_household_member(household_id));
+create policy recurring_rules_insert on public.recurring_rules
+  for insert to authenticated
   with check (
     household_id = public.current_user_household_id()
     and created_by = auth.uid()
   );
+create policy recurring_rules_update on public.recurring_rules
+  for update to authenticated
+  using (public.is_household_member(household_id))
+  with check (household_id = public.current_user_household_id());
+create policy recurring_rules_delete on public.recurring_rules
+  for delete to authenticated
+  using (public.is_household_member(household_id));
 
 -- History is read-only for members; written by the scheduler/skip RPC.
 create policy recurring_runs_select on public.recurring_runs
   for select to authenticated
   using (public.is_household_member(household_id));
 
-create policy shopping_sessions_all on public.shopping_sessions
-  for all to authenticated
-  using (public.is_household_member(household_id))
+-- Clients create and manage only unfinished sessions. The completed state
+-- is terminal: it is reached only through finalize_shopping_session
+-- (security definer, bypasses RLS) and no client policy can touch a
+-- completed row, so a finished trip can never be reopened.
+create policy shopping_sessions_select on public.shopping_sessions
+  for select to authenticated
+  using (public.is_household_member(household_id));
+create policy shopping_sessions_insert on public.shopping_sessions
+  for insert to authenticated
   with check (
     household_id = public.current_user_household_id()
     and started_by = auth.uid()
   );
+create policy shopping_sessions_update on public.shopping_sessions
+  for update to authenticated
+  using (
+    public.is_household_member(household_id)
+    and status in ('active', 'paused')
+  )
+  with check (
+    household_id = public.current_user_household_id()
+    and status in ('active', 'paused')
+  );
+-- No client delete policy: sessions are history once created.
+
+-- ---------------------------------------------------------------------------
+-- Immutable fields. Attribution and ownership columns are set at insert and
+-- never change; the RLS policies above deliberately allow cross-member
+-- edits, so this trigger is the enforcement layer.
+-- ---------------------------------------------------------------------------
+create or replace function public.block_shopping_field_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.id is distinct from old.id then
+    raise exception 'id is immutable';
+  end if;
+  if new.household_id is distinct from old.household_id then
+    raise exception 'household_id is immutable';
+  end if;
+  if new.created_by is distinct from old.created_by then
+    raise exception 'created_by is immutable';
+  end if;
+  return new;
+end;
+$$;
+
+-- shopping_items attributes with requested_by instead of created_by.
+create or replace function public.block_shopping_items_field_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.id is distinct from old.id then
+    raise exception 'id is immutable';
+  end if;
+  if new.household_id is distinct from old.household_id then
+    raise exception 'household_id is immutable';
+  end if;
+  if new.requested_by is distinct from old.requested_by then
+    raise exception 'requested_by is immutable';
+  end if;
+  return new;
+end;
+$$;
+
+-- shopping_sessions attributes with started_by instead of created_by.
+create or replace function public.block_shopping_sessions_field_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.id is distinct from old.id then
+    raise exception 'id is immutable';
+  end if;
+  if new.household_id is distinct from old.household_id then
+    raise exception 'household_id is immutable';
+  end if;
+  if new.started_by is distinct from old.started_by then
+    raise exception 'started_by is immutable';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger products_no_field_change
+  before update on public.products
+  for each row execute function public.block_shopping_field_change();
+create trigger shopping_lists_no_field_change
+  before update on public.shopping_lists
+  for each row execute function public.block_shopping_field_change();
+create trigger shopping_items_no_field_change
+  before update on public.shopping_items
+  for each row execute function public.block_shopping_items_field_change();
+create trigger recurring_rules_no_field_change
+  before update on public.recurring_rules
+  for each row execute function public.block_shopping_field_change();
+create trigger shopping_sessions_no_field_change
+  before update on public.shopping_sessions
+  for each row execute function public.block_shopping_sessions_field_change();
+
+-- Capture the monthly anchor day from the first next_run_at (in the
+-- household's clock) when the app did not send one.
+create or replace function public.recurring_rules_set_month_day()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_tz text;
+begin
+  if new.frequency = 'monthly' and new.month_day is null
+     and new.next_run_at is not null then
+    select coalesce(h.timezone, 'UTC') into v_tz
+    from public.households h where h.id = new.household_id;
+    new.month_day := extract(
+      day from (new.next_run_at at time zone coalesce(v_tz, 'UTC'))
+    )::smallint;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger recurring_rules_set_month_day
+  before insert on public.recurring_rules
+  for each row execute function public.recurring_rules_set_month_day();
 
 -- ---------------------------------------------------------------------------
 -- Grants
@@ -498,3 +708,32 @@ revoke all on function public.finalize_shopping_session(uuid, uuid) from public,
 grant execute on function public.process_recurring_due(int) to service_role;
 grant execute on function public.skip_recurring_occurrence(uuid) to authenticated;
 grant execute on function public.finalize_shopping_session(uuid, uuid) to authenticated;
+
+-- Explicit table grants for the Data API (RLS still governs rows).
+grant select, insert, update, delete on public.products to authenticated;
+grant select, insert, update, delete on public.shopping_lists to authenticated;
+grant select, insert, update, delete on public.shopping_items to authenticated;
+grant select, insert, update, delete on public.recurring_rules to authenticated;
+grant select on public.recurring_runs to authenticated;
+grant select, insert, update on public.shopping_sessions to authenticated;
+
+-- Realtime: list/item/session changes push to the other member's app. The
+-- publication exists on Supabase projects but not on the local test stack,
+-- so guard by existence.
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    begin
+      alter publication supabase_realtime add table public.shopping_lists;
+    exception when duplicate_object then null;
+    end;
+    begin
+      alter publication supabase_realtime add table public.shopping_items;
+    exception when duplicate_object then null;
+    end;
+    begin
+      alter publication supabase_realtime add table public.shopping_sessions;
+    exception when duplicate_object then null;
+    end;
+  end if;
+end $$;

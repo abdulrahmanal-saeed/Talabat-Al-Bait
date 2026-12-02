@@ -823,6 +823,180 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أخرى'**
   String get marketCategoryOther;
+
+  /// No description provided for @recurringTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات البيت المتكررة'**
+  String get recurringTitle;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش طلبات متكررة لسه. ضيف أول واحد من الزرار تحت.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب متكرر جديد'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنتج'**
+  String get recurringNameHint;
+
+  /// No description provided for @recurringFrequency.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار'**
+  String get recurringFrequency;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get freqDaily;
+
+  /// No description provided for @freqInterval.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عدد من الأيام'**
+  String get freqInterval;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل أسبوع'**
+  String get freqWeekly;
+
+  /// No description provided for @freqWeekdays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام معينة في الأسبوع'**
+  String get freqWeekdays;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل شهر'**
+  String get freqMonthly;
+
+  /// No description provided for @freqSpecificDates.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ معينة'**
+  String get freqSpecificDates;
+
+  /// No description provided for @recurringIntervalDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل كام يوم؟'**
+  String get recurringIntervalDays;
+
+  /// No description provided for @recurringAutoAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'يضاف للقائمة لوحده'**
+  String get recurringAutoAdd;
+
+  /// No description provided for @recurringAutoAddOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو مقفول: هيجيلك تذكير تأكد منه'**
+  String get recurringAutoAddOff;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرة الجاية: {date}'**
+  String recurringNext(String date);
+
+  /// No description provided for @recurringPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتًا'**
+  String get recurringPaused;
+
+  /// No description provided for @recurringPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف مؤقت'**
+  String get recurringPause;
+
+  /// No description provided for @recurringResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل تاني'**
+  String get recurringResume;
+
+  /// No description provided for @recurringSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّي المرة الجاية'**
+  String get recurringSkip;
+
+  /// No description provided for @recurringCancelRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التكرار'**
+  String get recurringCancelRule;
+
+  /// No description provided for @recurringEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الطلب المتكرر'**
+  String get recurringEditTitle;
+
+  /// No description provided for @recurringSpecificDatesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ مثل: 2026-12-05, 2026-12-20'**
+  String get recurringSpecificDatesHint;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحد'**
+  String get weekdaySun;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In ar, this message translates to:
+  /// **'اثنين'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاثاء'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أربعاء'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In ar, this message translates to:
+  /// **'خميس'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمعة'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبت'**
+  String get weekdaySat;
 }
 
 class _AppLocalizationsDelegate

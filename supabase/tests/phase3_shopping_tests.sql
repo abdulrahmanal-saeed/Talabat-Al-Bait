@@ -81,7 +81,7 @@ exception
 end;
 $$;
 
-select plan(30);
+select plan(48);
 
 create temp table ctx (k text primary key, v text) on commit drop;
 grant select, insert, update, delete on ctx to anon, authenticated, service_role;
@@ -311,6 +311,167 @@ select public.finalize_shopping_session(
 select is((select status::text from public.shopping_sessions
   where id = (select v from ctx where k='session_a')::uuid), 'completed',
   'finalize completes the session and is idempotent');                          -- 30
+
+-- E. Owner review hardening (PR #11 review, 12 points) ----------------------
+
+-- (1) Cross-member purchase: bob buys an item alice added; attribution
+-- (requested_by) stays alice's.
+select tests.authenticate_as('alice');
+with t as (
+  insert into public.shopping_items (household_id, list_id, name, requested_by)
+  values ((select v from ctx where k='household_a')::uuid,
+          (select v from ctx where k='list_a')::uuid, 'Rice',
+          (select v from ctx where k='alice')::uuid)
+  returning id
+)
+insert into ctx select 'item_rice', id::text from t;
+select tests.authenticate_as('bob');
+update public.shopping_items
+set status = 'purchased',
+    purchased_by = (select v from ctx where k='bob')::uuid,
+    purchased_at = now(),
+    actual_price = 42.5
+where id = (select v from ctx where k='item_rice')::uuid;
+select is((select status::text from public.shopping_items
+  where id = (select v from ctx where k='item_rice')::uuid), 'purchased',
+  'a member can purchase an item another member added');                     -- 31
+select is((select requested_by::text from public.shopping_items
+  where id = (select v from ctx where k='item_rice')::uuid),
+  (select v from ctx where k='alice'),
+  'the purchase keeps the original requester');                             -- 32
+
+-- (2) purchased_by can never be forged as someone else.
+select ok(tests.throws_with_state(
+  $$ update public.shopping_items
+     set purchased_by = (select v from ctx where k='alice')::uuid
+     where id = (select v from ctx where k='item_rice')::uuid $$, '42501'),
+  'purchased_by cannot be forged as another member');                        -- 33
+
+-- (2) Immutability triggers: requested_by, created_by, household_id.
+select ok(tests.throws_with_state(
+  $$ update public.shopping_items
+     set requested_by = (select v from ctx where k='bob')::uuid
+     where id = (select v from ctx where k='item_rice')::uuid $$, 'P0001'),
+  'requested_by is immutable');                                              -- 34
+select ok(tests.throws_with_state(
+  $$ update public.shopping_items
+     set household_id = (select v from ctx where k='household_b')::uuid
+     where id = (select v from ctx where k='item_rice')::uuid $$, 'P0001'),
+  'household_id is immutable');                                              -- 35
+select ok(tests.throws_with_state(
+  $$ update public.shopping_lists
+     set created_by = (select v from ctx where k='bob')::uuid
+     where id = (select v from ctx where k='list_a')::uuid $$, 'P0001'),
+  'created_by is immutable');                                                -- 36
+
+-- (7) A completed session is terminal: the client update policy never
+-- matches it, so the row simply does not change.
+select tests.authenticate_as('alice');
+update public.shopping_sessions
+set status = 'active'
+where id = (select v from ctx where k='session_a')::uuid;
+select is((select status::text from public.shopping_sessions
+  where id = (select v from ctx where k='session_a')::uuid), 'completed',
+  'a completed session cannot be reopened');                                -- 37
+
+-- (6) Paused still holds the one-unfinished-session slot.
+select tests.authenticate_as('bob');
+with t as (
+  insert into public.shopping_sessions (household_id, store, started_by)
+  values ((select v from ctx where k='household_a')::uuid, 'Lulu',
+          (select v from ctx where k='bob')::uuid)
+  returning id
+)
+insert into ctx select 'session_b', id::text from t;
+update public.shopping_sessions
+set status = 'paused'
+where id = (select v from ctx where k='session_b')::uuid;
+select ok(tests.throws_with_state(
+  $$ update public.shopping_sessions
+     set started_by = (select v from ctx where k='alice')::uuid
+     where id = (select v from ctx where k='session_b')::uuid $$, 'P0001'),
+  'started_by is immutable');                                                -- 36b
+select ok(tests.throws_with_state(
+  $$ insert into public.shopping_sessions (household_id, started_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='bob')::uuid) $$, '23505'),
+  'a paused session still blocks a second active one');                      -- 38
+
+-- (3) Deleting a product nulls the reference, not household_id.
+select tests.as_service_role();
+insert into ctx values ('product_to_delete',
+  (select id::text from public.products
+   where household_id = (select v from ctx where k='household_a')::uuid
+   limit 1));
+update public.shopping_items
+set product_id = (select v from ctx where k='product_to_delete')::uuid
+where id = (select v from ctx where k='item_rice')::uuid;
+delete from public.products
+where id = (select v from ctx where k='product_to_delete')::uuid;
+select ok((select product_id is null
+  and household_id = (select v from ctx where k='household_a')::uuid
+  from public.shopping_items
+  where id = (select v from ctx where k='item_rice')::uuid),
+  'product delete nulls product_id only');                                  -- 39
+
+-- (8) Month-end: Jan 31 clamps to Feb 28 without crashing or skipping.
+select is(
+  public.compute_next_occurrence(
+    'monthly', null, null, null,
+    '2026-01-31 10:00:00+00'::timestamptz, 'UTC', 31::smallint
+  ),
+  '2026-02-28 10:00:00+00'::timestamptz,
+  'monthly from Jan 31 lands on Feb 28');                                   -- 40
+-- ...and the anchor day restores the 31st the month after.
+select is(
+  public.compute_next_occurrence(
+    'monthly', null, null, null,
+    '2026-02-28 10:00:00+00'::timestamptz, 'UTC', 31::smallint
+  ),
+  '2026-03-31 10:00:00+00'::timestamptz,
+  'the monthly anchor restores the 31st after a short month');              -- 41
+
+-- (8) Household timezone: daily at 22:30 UTC is 02:30 the next day in
+-- Dubai, so the next occurrence is the following Dubai day, not the UTC one.
+select is(
+  public.compute_next_occurrence(
+    'daily', null, null, null,
+    '2026-12-01 22:30:00+00'::timestamptz, 'Asia/Dubai', null
+  ),
+  '2026-12-02 22:30:00+00'::timestamptz,
+  'daily recurrence follows the household timezone');                       -- 42
+
+-- (4) auto_add with no active list: nothing is recorded, the rule stays
+-- due, and the item appears once a list exists.
+select tests.authenticate_as('carol');
+with t as (
+  insert into public.recurring_rules
+    (household_id, name, frequency, next_run_at, auto_add, created_by)
+  values ((select v from ctx where k='household_b')::uuid, 'Oil',
+          'daily', now() - interval '1 minute', true,
+          (select v from ctx where k='carol')::uuid)
+  returning id
+)
+insert into ctx select 'rule_nolist', id::text from t;
+select tests.as_service_role();
+select is(public.process_recurring_due(), 0,
+  'a rule with no active list is not processed');                            -- 43
+select is((select count(*) from public.recurring_runs
+  where rule_id = (select v from ctx where k='rule_nolist')::uuid)::int, 0,
+  'no run is recorded without a list');                                     -- 44
+select ok((select next_run_at <= now() from public.recurring_rules
+  where id = (select v from ctx where k='rule_nolist')::uuid),
+  'the rule stays due until a list exists');                                -- 45
+select tests.authenticate_as('carol');
+insert into public.shopping_lists (household_id, name, created_by)
+values ((select v from ctx where k='household_b')::uuid, 'Weekly',
+        (select v from ctx where k='carol')::uuid);
+select tests.as_service_role();
+select is(public.process_recurring_due(), 1,
+  'the due rule is processed once a list exists');                           -- 46
+select is((select count(*) from public.shopping_items
+  where recurring_rule_id = (select v from ctx where k='rule_nolist')::uuid)::int,
+  1, 'the item appears on the new list');                                    -- 47
 
 select * from finish();
 rollback;
