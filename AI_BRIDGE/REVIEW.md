@@ -40,3 +40,9 @@
   without client grants, authenticated read-only access to the household
   feed, restricted command execution and the feed in Supabase Realtime.
   The next evidence comes from both Galaxy A16 phones.
+- The owner confirmed Phase 4 idea sync, voting, favorites, filtered random
+  selection and independent field edits on both phones, then requested Phase 5.
+- Phase 5 reviews immutable financial amounts, link conflicts, cross-household
+  isolation, idempotent operations, exact monthly totals and concurrent
+  settlement on the existing database test harness. Receipt images and
+  checkout integration are still tracked in [Phase 5 status](../docs/PHASE5_STATUS.md).

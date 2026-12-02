@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+- Phase 5 preview adds a household ledger, manual receipts and expenses,
+  audited adjustments, exact monthly budget totals and Android backup rules.
 - Phase 4 adds shared food ideas, original starter and custom recipes,
   favorites, voting, meal selection, weekly planning and cooking history.
 - Build a Market list from the weekly plan by combining ingredients with

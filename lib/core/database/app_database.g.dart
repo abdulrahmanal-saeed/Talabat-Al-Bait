@@ -5980,6 +5980,376 @@ class LocalFoodRecordsCompanion extends UpdateCompanion<LocalFoodRecord> {
   }
 }
 
+class $LocalFinanceRecordsTable extends LocalFinanceRecords
+    with TableInfo<$LocalFinanceRecordsTable, LocalFinanceRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalFinanceRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minorMeta = const VerificationMeta('minor');
+  @override
+  late final GeneratedColumn<int> minor = GeneratedColumn<int>(
+    'minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    householdId,
+    entity,
+    recordId,
+    minor,
+    details,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_finance_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalFinanceRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_householdIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('minor')) {
+      context.handle(
+        _minorMeta,
+        minor.isAcceptableOrUnknown(data['minor']!, _minorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minorMeta);
+    }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_detailsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {householdId, entity, recordId};
+  @override
+  LocalFinanceRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalFinanceRecord(
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      minor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minor'],
+      )!,
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalFinanceRecordsTable createAlias(String alias) {
+    return $LocalFinanceRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalFinanceRecord extends DataClass
+    implements Insertable<LocalFinanceRecord> {
+  final String householdId;
+  final String entity;
+  final String recordId;
+  final int minor;
+  final String details;
+  const LocalFinanceRecord({
+    required this.householdId,
+    required this.entity,
+    required this.recordId,
+    required this.minor,
+    required this.details,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['household_id'] = Variable<String>(householdId);
+    map['entity'] = Variable<String>(entity);
+    map['record_id'] = Variable<String>(recordId);
+    map['minor'] = Variable<int>(minor);
+    map['details'] = Variable<String>(details);
+    return map;
+  }
+
+  LocalFinanceRecordsCompanion toCompanion(bool nullToAbsent) {
+    return LocalFinanceRecordsCompanion(
+      householdId: Value(householdId),
+      entity: Value(entity),
+      recordId: Value(recordId),
+      minor: Value(minor),
+      details: Value(details),
+    );
+  }
+
+  factory LocalFinanceRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalFinanceRecord(
+      householdId: serializer.fromJson<String>(json['householdId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      minor: serializer.fromJson<int>(json['minor']),
+      details: serializer.fromJson<String>(json['details']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'householdId': serializer.toJson<String>(householdId),
+      'entity': serializer.toJson<String>(entity),
+      'recordId': serializer.toJson<String>(recordId),
+      'minor': serializer.toJson<int>(minor),
+      'details': serializer.toJson<String>(details),
+    };
+  }
+
+  LocalFinanceRecord copyWith({
+    String? householdId,
+    String? entity,
+    String? recordId,
+    int? minor,
+    String? details,
+  }) => LocalFinanceRecord(
+    householdId: householdId ?? this.householdId,
+    entity: entity ?? this.entity,
+    recordId: recordId ?? this.recordId,
+    minor: minor ?? this.minor,
+    details: details ?? this.details,
+  );
+  LocalFinanceRecord copyWithCompanion(LocalFinanceRecordsCompanion data) {
+    return LocalFinanceRecord(
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      minor: data.minor.present ? data.minor.value : this.minor,
+      details: data.details.present ? data.details.value : this.details,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalFinanceRecord(')
+          ..write('householdId: $householdId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('minor: $minor, ')
+          ..write('details: $details')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(householdId, entity, recordId, minor, details);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalFinanceRecord &&
+          other.householdId == this.householdId &&
+          other.entity == this.entity &&
+          other.recordId == this.recordId &&
+          other.minor == this.minor &&
+          other.details == this.details);
+}
+
+class LocalFinanceRecordsCompanion extends UpdateCompanion<LocalFinanceRecord> {
+  final Value<String> householdId;
+  final Value<String> entity;
+  final Value<String> recordId;
+  final Value<int> minor;
+  final Value<String> details;
+  final Value<int> rowid;
+  const LocalFinanceRecordsCompanion({
+    this.householdId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.minor = const Value.absent(),
+    this.details = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalFinanceRecordsCompanion.insert({
+    required String householdId,
+    required String entity,
+    required String recordId,
+    required int minor,
+    required String details,
+    this.rowid = const Value.absent(),
+  }) : householdId = Value(householdId),
+       entity = Value(entity),
+       recordId = Value(recordId),
+       minor = Value(minor),
+       details = Value(details);
+  static Insertable<LocalFinanceRecord> custom({
+    Expression<String>? householdId,
+    Expression<String>? entity,
+    Expression<String>? recordId,
+    Expression<int>? minor,
+    Expression<String>? details,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (householdId != null) 'household_id': householdId,
+      if (entity != null) 'entity': entity,
+      if (recordId != null) 'record_id': recordId,
+      if (minor != null) 'minor': minor,
+      if (details != null) 'details': details,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalFinanceRecordsCompanion copyWith({
+    Value<String>? householdId,
+    Value<String>? entity,
+    Value<String>? recordId,
+    Value<int>? minor,
+    Value<String>? details,
+    Value<int>? rowid,
+  }) {
+    return LocalFinanceRecordsCompanion(
+      householdId: householdId ?? this.householdId,
+      entity: entity ?? this.entity,
+      recordId: recordId ?? this.recordId,
+      minor: minor ?? this.minor,
+      details: details ?? this.details,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (minor.present) {
+      map['minor'] = Variable<int>(minor.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalFinanceRecordsCompanion(')
+          ..write('householdId: $householdId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('minor: $minor, ')
+          ..write('details: $details, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5998,6 +6368,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LocalFoodRecordsTable localFoodRecords = $LocalFoodRecordsTable(
     this,
   );
+  late final $LocalFinanceRecordsTable localFinanceRecords =
+      $LocalFinanceRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6012,6 +6384,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localRecurringRules,
     localShoppingSessions,
     localFoodRecords,
+    localFinanceRecords,
   ];
 }
 
@@ -9029,6 +9402,235 @@ typedef $$LocalFoodRecordsTableProcessedTableManager =
       LocalFoodRecord,
       PrefetchHooks Function()
     >;
+typedef $$LocalFinanceRecordsTableCreateCompanionBuilder =
+    LocalFinanceRecordsCompanion Function({
+      required String householdId,
+      required String entity,
+      required String recordId,
+      required int minor,
+      required String details,
+      Value<int> rowid,
+    });
+typedef $$LocalFinanceRecordsTableUpdateCompanionBuilder =
+    LocalFinanceRecordsCompanion Function({
+      Value<String> householdId,
+      Value<String> entity,
+      Value<String> recordId,
+      Value<int> minor,
+      Value<String> details,
+      Value<int> rowid,
+    });
+
+class $$LocalFinanceRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalFinanceRecordsTable> {
+  $$LocalFinanceRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minor => $composableBuilder(
+    column: $table.minor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalFinanceRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalFinanceRecordsTable> {
+  $$LocalFinanceRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minor => $composableBuilder(
+    column: $table.minor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalFinanceRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalFinanceRecordsTable> {
+  $$LocalFinanceRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<int> get minor =>
+      $composableBuilder(column: $table.minor, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+}
+
+class $$LocalFinanceRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalFinanceRecordsTable,
+          LocalFinanceRecord,
+          $$LocalFinanceRecordsTableFilterComposer,
+          $$LocalFinanceRecordsTableOrderingComposer,
+          $$LocalFinanceRecordsTableAnnotationComposer,
+          $$LocalFinanceRecordsTableCreateCompanionBuilder,
+          $$LocalFinanceRecordsTableUpdateCompanionBuilder,
+          (
+            LocalFinanceRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalFinanceRecordsTable,
+              LocalFinanceRecord
+            >,
+          ),
+          LocalFinanceRecord,
+          PrefetchHooks Function()
+        > {
+  $$LocalFinanceRecordsTableTableManager(
+    _$AppDatabase db,
+    $LocalFinanceRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalFinanceRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalFinanceRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$LocalFinanceRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> householdId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int> minor = const Value.absent(),
+                Value<String> details = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalFinanceRecordsCompanion(
+                householdId: householdId,
+                entity: entity,
+                recordId: recordId,
+                minor: minor,
+                details: details,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String householdId,
+                required String entity,
+                required String recordId,
+                required int minor,
+                required String details,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalFinanceRecordsCompanion.insert(
+                householdId: householdId,
+                entity: entity,
+                recordId: recordId,
+                minor: minor,
+                details: details,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalFinanceRecordsTable, LocalFinanceRecord>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalFinanceRecordsTable,
+                    LocalFinanceRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalFinanceRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalFinanceRecordsTable,
+      LocalFinanceRecord,
+      $$LocalFinanceRecordsTableFilterComposer,
+      $$LocalFinanceRecordsTableOrderingComposer,
+      $$LocalFinanceRecordsTableAnnotationComposer,
+      $$LocalFinanceRecordsTableCreateCompanionBuilder,
+      $$LocalFinanceRecordsTableUpdateCompanionBuilder,
+      (
+        LocalFinanceRecord,
+        BaseReferences<
+          _$AppDatabase,
+          $LocalFinanceRecordsTable,
+          LocalFinanceRecord
+        >,
+      ),
+      LocalFinanceRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9051,4 +9653,6 @@ class $AppDatabaseManager {
       $$LocalShoppingSessionsTableTableManager(_db, _db.localShoppingSessions);
   $$LocalFoodRecordsTableTableManager get localFoodRecords =>
       $$LocalFoodRecordsTableTableManager(_db, _db.localFoodRecords);
+  $$LocalFinanceRecordsTableTableManager get localFinanceRecords =>
+      $$LocalFinanceRecordsTableTableManager(_db, _db.localFinanceRecords);
 }

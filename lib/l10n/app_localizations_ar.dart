@@ -25,6 +25,108 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabBudget => 'الميزانية';
 
   @override
+  String get budgetAddExpense => 'أضف مصروف';
+
+  @override
+  String get budgetMonthlySpend => 'المصروف المؤكَّد';
+
+  @override
+  String get budgetLimit => 'حد الميزانية الشهري';
+
+  @override
+  String get budgetSetLimit => 'حدد الميزانية';
+
+  @override
+  String get budgetTotalCategory => 'ميزانية البيت';
+
+  @override
+  String get budgetRemaining => 'المتبقي';
+
+  @override
+  String get budgetOver => 'تجاوزت الميزانية';
+
+  @override
+  String get budgetNear => 'اتصرف ٨٠٪ من الميزانية';
+
+  @override
+  String get budgetEmpty => 'مفيش مصروفات مؤكَّدة الشهر ده.';
+
+  @override
+  String get budgetLabel => 'وصف المصروف';
+
+  @override
+  String get budgetAmount => 'المبلغ';
+
+  @override
+  String get budgetCurrency => 'رمز العملة';
+
+  @override
+  String get budgetCategory => 'التصنيف (اختياري)';
+
+  @override
+  String get budgetDate => 'تاريخ الشراء';
+
+  @override
+  String get budgetReceiptToggle => 'سجّل فاتورة';
+
+  @override
+  String get budgetReceipt => 'الفاتورة';
+
+  @override
+  String get budgetStore => 'المحل (اختياري)';
+
+  @override
+  String get budgetLine => 'أضف بند للفاتورة';
+
+  @override
+  String get budgetLineName => 'اسم البند';
+
+  @override
+  String get budgetRemoveLine => 'احذف بند الفاتورة';
+
+  @override
+  String get budgetLineAmount => 'إجمالي البند (اختياري)';
+
+  @override
+  String get budgetInvalid => 'راجع الوصف والمبلغ ورمز العملة من ٣ حروف.';
+
+  @override
+  String get budgetInvalidAdjustment => 'اكتب مبلغ صحيح وسبب التعديل.';
+
+  @override
+  String get budgetPending => 'في انتظار تأكيد المزامنة';
+
+  @override
+  String get budgetAttention => 'فيه تغييرات محفوظة ومحتاجة مراجعة.';
+
+  @override
+  String get budgetAdjust => 'سجّل تعديل';
+
+  @override
+  String get budgetRefund => 'استرداد كامل';
+
+  @override
+  String get budgetPartial => 'استرداد جزئي';
+
+  @override
+  String get budgetReturn => 'إرجاع';
+
+  @override
+  String get budgetCorrection => 'تصحيح (+/−)';
+
+  @override
+  String get budgetReason => 'السبب';
+
+  @override
+  String get budgetAdjustmentHistory => 'التعديلات';
+
+  @override
+  String get budgetPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get budgetNextMonth => 'الشهر التالي';
+
+  @override
   String get tabOurHome => 'بيتنا';
 
   @override

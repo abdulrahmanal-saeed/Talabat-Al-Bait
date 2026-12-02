@@ -25,6 +25,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabBudget => 'Budget';
 
   @override
+  String get budgetAddExpense => 'Add expense';
+
+  @override
+  String get budgetMonthlySpend => 'Confirmed spending';
+
+  @override
+  String get budgetLimit => 'Monthly limit';
+
+  @override
+  String get budgetSetLimit => 'Set budget';
+
+  @override
+  String get budgetTotalCategory => 'Household budget';
+
+  @override
+  String get budgetRemaining => 'Remaining';
+
+  @override
+  String get budgetOver => 'Over budget';
+
+  @override
+  String get budgetNear => '80% of the budget used';
+
+  @override
+  String get budgetEmpty => 'No confirmed expenses this month.';
+
+  @override
+  String get budgetLabel => 'Description';
+
+  @override
+  String get budgetAmount => 'Amount';
+
+  @override
+  String get budgetCurrency => 'Currency code';
+
+  @override
+  String get budgetCategory => 'Category (optional)';
+
+  @override
+  String get budgetDate => 'Purchase date';
+
+  @override
+  String get budgetReceiptToggle => 'Record a receipt';
+
+  @override
+  String get budgetReceipt => 'Receipt';
+
+  @override
+  String get budgetStore => 'Store (optional)';
+
+  @override
+  String get budgetLine => 'Add receipt item';
+
+  @override
+  String get budgetLineName => 'Item name';
+
+  @override
+  String get budgetRemoveLine => 'Remove receipt item';
+
+  @override
+  String get budgetLineAmount => 'Line total (optional)';
+
+  @override
+  String get budgetInvalid =>
+      'Check the description, amount and three-letter currency code.';
+
+  @override
+  String get budgetInvalidAdjustment => 'Enter a valid amount and a reason.';
+
+  @override
+  String get budgetPending => 'Waiting for confirmation';
+
+  @override
+  String get budgetAttention => 'There are saved changes that need attention.';
+
+  @override
+  String get budgetAdjust => 'Record adjustment';
+
+  @override
+  String get budgetRefund => 'Full refund';
+
+  @override
+  String get budgetPartial => 'Partial refund';
+
+  @override
+  String get budgetReturn => 'Return';
+
+  @override
+  String get budgetCorrection => 'Correction (+/−)';
+
+  @override
+  String get budgetReason => 'Reason';
+
+  @override
+  String get budgetAdjustmentHistory => 'Adjustments';
+
+  @override
+  String get budgetPreviousMonth => 'Previous month';
+
+  @override
+  String get budgetNextMonth => 'Next month';
+
+  @override
   String get tabOurHome => 'Our Home';
 
   @override
