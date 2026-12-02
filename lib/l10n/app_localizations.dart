@@ -242,6 +242,498 @@ abstract class AppLocalizations {
   /// **'هناكل إيه؟'**
   String get foodTitle;
 
+  /// No description provided for @foodIdeas.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار'**
+  String get foodIdeas;
+
+  /// No description provided for @foodRecipes.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصفات'**
+  String get foodRecipes;
+
+  /// No description provided for @foodPlanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الأسبوع'**
+  String get foodPlanner;
+
+  /// No description provided for @foodNewIdea.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف فكرة'**
+  String get foodNewIdea;
+
+  /// No description provided for @foodNewRecipe.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصفة جديدة'**
+  String get foodNewRecipe;
+
+  /// No description provided for @foodEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get foodEdit;
+
+  /// No description provided for @foodName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الأكلة'**
+  String get foodName;
+
+  /// No description provided for @foodRecipeName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الوصفة'**
+  String get foodRecipeName;
+
+  /// No description provided for @foodCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get foodCategory;
+
+  /// No description provided for @foodOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل إضافية'**
+  String get foodOptional;
+
+  /// No description provided for @foodIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكونات'**
+  String get foodIngredients;
+
+  /// No description provided for @foodIngredientName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المكوّن'**
+  String get foodIngredientName;
+
+  /// No description provided for @foodAddIngredient.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مكوّن'**
+  String get foodAddIngredient;
+
+  /// No description provided for @foodRemoveIngredient.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف المكوّن'**
+  String get foodRemoveIngredient;
+
+  /// No description provided for @foodUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get foodUnit;
+
+  /// No description provided for @foodUnitPiece.
+  ///
+  /// In ar, this message translates to:
+  /// **'حبة'**
+  String get foodUnitPiece;
+
+  /// No description provided for @foodUnitGram.
+  ///
+  /// In ar, this message translates to:
+  /// **'غ'**
+  String get foodUnitGram;
+
+  /// No description provided for @foodUnitKilo.
+  ///
+  /// In ar, this message translates to:
+  /// **'كغ'**
+  String get foodUnitKilo;
+
+  /// No description provided for @foodUnitMilliliter.
+  ///
+  /// In ar, this message translates to:
+  /// **'مل'**
+  String get foodUnitMilliliter;
+
+  /// No description provided for @foodUnitLiter.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتر'**
+  String get foodUnitLiter;
+
+  /// No description provided for @foodSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات التحضير'**
+  String get foodSteps;
+
+  /// No description provided for @foodServings.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الحصص'**
+  String get foodServings;
+
+  /// No description provided for @foodPrepMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحضير (دقيقة)'**
+  String get foodPrepMinutes;
+
+  /// No description provided for @foodCookMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطهي (دقيقة)'**
+  String get foodCookMinutes;
+
+  /// No description provided for @foodSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم أو التصنيف'**
+  String get foodSearch;
+
+  /// No description provided for @foodFavorites.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get foodFavorites;
+
+  /// No description provided for @foodAllCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل التصنيفات'**
+  String get foodAllCategories;
+
+  /// No description provided for @foodRandom.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختارلي أكلة'**
+  String get foodRandom;
+
+  /// No description provided for @foodNoIdeas.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم الأكلة عشان تضيف أول فكرة.'**
+  String get foodNoIdeas;
+
+  /// No description provided for @foodNoMatches.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش أكلات مطابقة للفلاتر.'**
+  String get foodNoMatches;
+
+  /// No description provided for @foodNoRecipes.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل وصفة أو احفظ واحدة من الوصفات الجاهزة.'**
+  String get foodNoRecipes;
+
+  /// No description provided for @foodStarterRice.
+  ///
+  /// In ar, this message translates to:
+  /// **'رز بالليمون والأعشاب'**
+  String get foodStarterRice;
+
+  /// No description provided for @foodStarterRiceSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'اغسل الرز. سخّن الزيت في حلة بغطا وقلّب الرز، بعدين ضيف المية. سيبه على نار هادية لحد ما يستوي. ريّحه خمس دقايق وبعدين قلّبه مع الأعشاب وعصير الليمون.'**
+  String get foodStarterRiceSteps;
+
+  /// No description provided for @foodStarterPasta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكرونة بالطماطم والحمص'**
+  String get foodStarterPasta;
+
+  /// No description provided for @foodStarterPastaSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسلق المكرونة وسيب شوية من مية السلق. شوّح الطماطم المقطعة في الزيت لحد ما تطرى. ضيف الحمص والمكرونة وشوية من مية السلق وسخّنهم مع بعض.'**
+  String get foodStarterPastaSteps;
+
+  /// No description provided for @foodStarterYogurt.
+  ///
+  /// In ar, this message translates to:
+  /// **'زبادي بالخيار والنعناع'**
+  String get foodStarterYogurt;
+
+  /// No description provided for @foodStarterYogurtSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطّع الخيار مكعبات ونشّفه. قلّب النعناع المفروم وعصير الليمون مع الزبادي وبعدين ضيف الخيار. برّده قبل التقديم لو عندك وقت.'**
+  String get foodStarterYogurtSteps;
+
+  /// No description provided for @foodRice.
+  ///
+  /// In ar, this message translates to:
+  /// **'رز'**
+  String get foodRice;
+
+  /// No description provided for @foodOil.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيت زيتون'**
+  String get foodOil;
+
+  /// No description provided for @foodLemon.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليمون'**
+  String get foodLemon;
+
+  /// No description provided for @foodParsley.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقدونس'**
+  String get foodParsley;
+
+  /// No description provided for @foodWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'مية'**
+  String get foodWater;
+
+  /// No description provided for @foodPasta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكرونة'**
+  String get foodPasta;
+
+  /// No description provided for @foodTomato.
+  ///
+  /// In ar, this message translates to:
+  /// **'طماطم'**
+  String get foodTomato;
+
+  /// No description provided for @foodChickpeas.
+  ///
+  /// In ar, this message translates to:
+  /// **'حمص مسلوق'**
+  String get foodChickpeas;
+
+  /// No description provided for @foodYogurt.
+  ///
+  /// In ar, this message translates to:
+  /// **'زبادي سادة'**
+  String get foodYogurt;
+
+  /// No description provided for @foodCucumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيار'**
+  String get foodCucumber;
+
+  /// No description provided for @foodMint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعناع'**
+  String get foodMint;
+
+  /// No description provided for @foodVote.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّت'**
+  String get foodVote;
+
+  /// No description provided for @foodVotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصوات: {count}'**
+  String foodVotes(int count);
+
+  /// No description provided for @foodStarterRecipes.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصفات جاهزة'**
+  String get foodStarterRecipes;
+
+  /// No description provided for @foodSaveStarter.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ في وصفاتي'**
+  String get foodSaveStarter;
+
+  /// No description provided for @foodPlannerEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار أكلة لأي يوم.'**
+  String get foodPlannerEmpty;
+
+  /// No description provided for @foodNoMealsToPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف فكرة أو وصفة عشان تبدأ تخطط.'**
+  String get foodNoMealsToPlan;
+
+  /// No description provided for @foodSchedule.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط وجبة'**
+  String get foodSchedule;
+
+  /// No description provided for @foodMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكلة'**
+  String get foodMeal;
+
+  /// No description provided for @foodMealSlot.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الوجبة'**
+  String get foodMealSlot;
+
+  /// No description provided for @foodBreakfast.
+  ///
+  /// In ar, this message translates to:
+  /// **'فطار'**
+  String get foodBreakfast;
+
+  /// No description provided for @foodLunch.
+  ///
+  /// In ar, this message translates to:
+  /// **'غدا'**
+  String get foodLunch;
+
+  /// No description provided for @foodDinner.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشا'**
+  String get foodDinner;
+
+  /// No description provided for @foodCustomSlot.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت مخصص'**
+  String get foodCustomSlot;
+
+  /// No description provided for @foodSlotName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الوقت'**
+  String get foodSlotName;
+
+  /// No description provided for @foodPreviousWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع السابق'**
+  String get foodPreviousWeek;
+
+  /// No description provided for @foodNextWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع التالي'**
+  String get foodNextWeek;
+
+  /// No description provided for @foodReuseWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'كرّر الأسبوع اللي فات'**
+  String get foodReuseWeek;
+
+  /// No description provided for @foodCooked.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتطبخت'**
+  String get foodCooked;
+
+  /// No description provided for @foodMarkCooked.
+  ///
+  /// In ar, this message translates to:
+  /// **'علّم إنها اتطبخت'**
+  String get foodMarkCooked;
+
+  /// No description provided for @foodRemoveMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف من الخطة'**
+  String get foodRemoveMeal;
+
+  /// No description provided for @foodHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الأكلات'**
+  String get foodHistory;
+
+  /// No description provided for @foodHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكلات اللي اتطبخت هتظهر هنا.'**
+  String get foodHistoryEmpty;
+
+  /// No description provided for @foodShoppingList.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل قائمة سوق'**
+  String get foodShoppingList;
+
+  /// No description provided for @foodShoppingPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكونات الأسبوع'**
+  String get foodShoppingPreview;
+
+  /// No description provided for @foodShoppingName.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبات • {date}'**
+  String foodShoppingName(String date);
+
+  /// No description provided for @foodShoppingSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'القائمة اتحفظت في السوق.'**
+  String get foodShoppingSaved;
+
+  /// No description provided for @foodShoppingNeedsIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مكونات لوجبة في الأسبوع ده الأول.'**
+  String get foodShoppingNeedsIngredients;
+
+  /// No description provided for @foodShoppingQuantityLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي كمية أحد المكونات كبير جدًا. قسّم الخطة على قوائم أصغر.'**
+  String get foodShoppingQuantityLimit;
+
+  /// No description provided for @foodShoppingNeedsHousehold.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم لبيت عشان تعمل قائمة سوق مشتركة.'**
+  String get foodShoppingNeedsHousehold;
+
+  /// No description provided for @foodPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في انتظار المزامنة'**
+  String get foodPending;
+
+  /// No description provided for @foodSyncFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغييرات الأكل محفوظة على الموبايل. اضغط إعادة المحاولة للمزامنة.'**
+  String get foodSyncFailed;
+
+  /// No description provided for @foodBadIngredient.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الاسم والكمية من ٠٫٠١ لحد ٩٩٩٩٫٩٩.'**
+  String get foodBadIngredient;
+
+  /// No description provided for @foodBadNumbers.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب من ١ إلى ١٠٠ حصة، والوقت من ٠ إلى ١٤٤٠ دقيقة.'**
+  String get foodBadNumbers;
+
+  /// No description provided for @foodListRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'{first} – {last}'**
+  String foodListRange(String first, String last);
+
   /// No description provided for @budgetTitle.
   ///
   /// In ar, this message translates to:

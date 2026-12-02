@@ -7,6 +7,9 @@ import 'package:talabatalbeit/app/app.dart';
 import 'package:talabatalbeit/core/database/app_database.dart';
 import 'package:talabatalbeit/core/settings/settings_controller.dart';
 import 'package:talabatalbeit/core/sync/sync_providers.dart';
+import 'package:talabatalbeit/features/food/data/food_providers.dart';
+import 'package:talabatalbeit/features/food/data/food_repository.dart';
+import 'package:talabatalbeit/features/food/domain/food_models.dart';
 
 Future<Widget> _app({Map<String, Object> prefs = const {}}) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -18,6 +21,12 @@ Future<Widget> _app({Map<String, Object> prefs = const {}}) async {
       sharedPreferencesProvider.overrideWithValue(p),
       appDatabaseProvider.overrideWithValue(db),
       pendingOpsCountProvider.overrideWith((ref) => Stream.value(0)),
+      foodRepositoryProvider.overrideWithValue(
+        FoodRepository(db, null, 'device_local', 'device_local'),
+      ),
+      foodSnapshotProvider.overrideWith(
+        (ref) => Stream.value(const FoodSnapshot()),
+      ),
     ],
     child: const TalabatApp(),
   );

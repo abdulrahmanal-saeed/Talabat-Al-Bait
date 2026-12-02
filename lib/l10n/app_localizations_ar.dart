@@ -85,6 +85,266 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodTitle => 'هناكل إيه؟';
 
   @override
+  String get foodIdeas => 'أفكار';
+
+  @override
+  String get foodRecipes => 'وصفات';
+
+  @override
+  String get foodPlanner => 'خطة الأسبوع';
+
+  @override
+  String get foodNewIdea => 'أضف فكرة';
+
+  @override
+  String get foodNewRecipe => 'وصفة جديدة';
+
+  @override
+  String get foodEdit => 'تعديل';
+
+  @override
+  String get foodName => 'اسم الأكلة';
+
+  @override
+  String get foodRecipeName => 'اسم الوصفة';
+
+  @override
+  String get foodCategory => 'التصنيف';
+
+  @override
+  String get foodOptional => 'تفاصيل إضافية';
+
+  @override
+  String get foodIngredients => 'المكونات';
+
+  @override
+  String get foodIngredientName => 'اسم المكوّن';
+
+  @override
+  String get foodAddIngredient => 'أضف مكوّن';
+
+  @override
+  String get foodRemoveIngredient => 'احذف المكوّن';
+
+  @override
+  String get foodUnit => 'الوحدة';
+
+  @override
+  String get foodUnitPiece => 'حبة';
+
+  @override
+  String get foodUnitGram => 'غ';
+
+  @override
+  String get foodUnitKilo => 'كغ';
+
+  @override
+  String get foodUnitMilliliter => 'مل';
+
+  @override
+  String get foodUnitLiter => 'لتر';
+
+  @override
+  String get foodSteps => 'خطوات التحضير';
+
+  @override
+  String get foodServings => 'عدد الحصص';
+
+  @override
+  String get foodPrepMinutes => 'التحضير (دقيقة)';
+
+  @override
+  String get foodCookMinutes => 'الطهي (دقيقة)';
+
+  @override
+  String get foodSearch => 'ابحث بالاسم أو التصنيف';
+
+  @override
+  String get foodFavorites => 'المفضلة';
+
+  @override
+  String get foodAllCategories => 'كل التصنيفات';
+
+  @override
+  String get foodRandom => 'اختارلي أكلة';
+
+  @override
+  String get foodNoIdeas => 'اكتب اسم الأكلة عشان تضيف أول فكرة.';
+
+  @override
+  String get foodNoMatches => 'مفيش أكلات مطابقة للفلاتر.';
+
+  @override
+  String get foodNoRecipes => 'اعمل وصفة أو احفظ واحدة من الوصفات الجاهزة.';
+
+  @override
+  String get foodStarterRice => 'رز بالليمون والأعشاب';
+
+  @override
+  String get foodStarterRiceSteps =>
+      'اغسل الرز. سخّن الزيت في حلة بغطا وقلّب الرز، بعدين ضيف المية. سيبه على نار هادية لحد ما يستوي. ريّحه خمس دقايق وبعدين قلّبه مع الأعشاب وعصير الليمون.';
+
+  @override
+  String get foodStarterPasta => 'مكرونة بالطماطم والحمص';
+
+  @override
+  String get foodStarterPastaSteps =>
+      'اسلق المكرونة وسيب شوية من مية السلق. شوّح الطماطم المقطعة في الزيت لحد ما تطرى. ضيف الحمص والمكرونة وشوية من مية السلق وسخّنهم مع بعض.';
+
+  @override
+  String get foodStarterYogurt => 'زبادي بالخيار والنعناع';
+
+  @override
+  String get foodStarterYogurtSteps =>
+      'قطّع الخيار مكعبات ونشّفه. قلّب النعناع المفروم وعصير الليمون مع الزبادي وبعدين ضيف الخيار. برّده قبل التقديم لو عندك وقت.';
+
+  @override
+  String get foodRice => 'رز';
+
+  @override
+  String get foodOil => 'زيت زيتون';
+
+  @override
+  String get foodLemon => 'ليمون';
+
+  @override
+  String get foodParsley => 'بقدونس';
+
+  @override
+  String get foodWater => 'مية';
+
+  @override
+  String get foodPasta => 'مكرونة';
+
+  @override
+  String get foodTomato => 'طماطم';
+
+  @override
+  String get foodChickpeas => 'حمص مسلوق';
+
+  @override
+  String get foodYogurt => 'زبادي سادة';
+
+  @override
+  String get foodCucumber => 'خيار';
+
+  @override
+  String get foodMint => 'نعناع';
+
+  @override
+  String get foodVote => 'صوّت';
+
+  @override
+  String foodVotes(int count) {
+    return 'الأصوات: $count';
+  }
+
+  @override
+  String get foodStarterRecipes => 'وصفات جاهزة';
+
+  @override
+  String get foodSaveStarter => 'احفظ في وصفاتي';
+
+  @override
+  String get foodPlannerEmpty => 'اختار أكلة لأي يوم.';
+
+  @override
+  String get foodNoMealsToPlan => 'أضف فكرة أو وصفة عشان تبدأ تخطط.';
+
+  @override
+  String get foodSchedule => 'خطط وجبة';
+
+  @override
+  String get foodMeal => 'الأكلة';
+
+  @override
+  String get foodMealSlot => 'وقت الوجبة';
+
+  @override
+  String get foodBreakfast => 'فطار';
+
+  @override
+  String get foodLunch => 'غدا';
+
+  @override
+  String get foodDinner => 'عشا';
+
+  @override
+  String get foodCustomSlot => 'وقت مخصص';
+
+  @override
+  String get foodSlotName => 'اسم الوقت';
+
+  @override
+  String get foodPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get foodNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get foodReuseWeek => 'كرّر الأسبوع اللي فات';
+
+  @override
+  String get foodCooked => 'اتطبخت';
+
+  @override
+  String get foodMarkCooked => 'علّم إنها اتطبخت';
+
+  @override
+  String get foodRemoveMeal => 'احذف من الخطة';
+
+  @override
+  String get foodHistory => 'سجل الأكلات';
+
+  @override
+  String get foodHistoryEmpty => 'الأكلات اللي اتطبخت هتظهر هنا.';
+
+  @override
+  String get foodShoppingList => 'اعمل قائمة سوق';
+
+  @override
+  String get foodShoppingPreview => 'مكونات الأسبوع';
+
+  @override
+  String foodShoppingName(String date) {
+    return 'وجبات • $date';
+  }
+
+  @override
+  String get foodShoppingSaved => 'القائمة اتحفظت في السوق.';
+
+  @override
+  String get foodShoppingNeedsIngredients =>
+      'أضف مكونات لوجبة في الأسبوع ده الأول.';
+
+  @override
+  String get foodShoppingQuantityLimit =>
+      'إجمالي كمية أحد المكونات كبير جدًا. قسّم الخطة على قوائم أصغر.';
+
+  @override
+  String get foodShoppingNeedsHousehold =>
+      'انضم لبيت عشان تعمل قائمة سوق مشتركة.';
+
+  @override
+  String get foodPending => 'في انتظار المزامنة';
+
+  @override
+  String get foodSyncFailed =>
+      'تغييرات الأكل محفوظة على الموبايل. اضغط إعادة المحاولة للمزامنة.';
+
+  @override
+  String get foodBadIngredient => 'اكتب الاسم والكمية من ٠٫٠١ لحد ٩٩٩٩٫٩٩.';
+
+  @override
+  String get foodBadNumbers =>
+      'اكتب من ١ إلى ١٠٠ حصة، والوقت من ٠ إلى ١٤٤٠ دقيقة.';
+
+  @override
+  String foodListRange(String first, String last) {
+    return '$first – $last';
+  }
+
+  @override
   String get budgetTitle => 'الميزانية';
 
   @override

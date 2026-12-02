@@ -83,11 +83,12 @@ jobs:
             supabase/migrations/20261202110000_phase2_worker_trigger.sql > /tmp/m3_local.sql
           psql -f - < /tmp/m3_local.sql
           psql -f - < supabase/migrations/20261203120000_phase3_shopping.sql
+          psql -f - < supabase/migrations/20261203130000_phase4_food.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
           psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
-          for suite in phase2_identity phase3_shopping; do
+          for suite in phase2_identity phase3_shopping phase4_food; do
             psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
               cat "$suite.out"
               exit 1
@@ -109,10 +110,10 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
 
-  phase3-signed-test:
-    # Build only an explicitly requested acceptance artifact from main.
-    # Never publish a release or tag before the device acceptance test.
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+  signed-acceptance:
+    # Repository-owner dispatches can build a candidate from main or the
+    # Phase 4 acceptance branch. This workflow does not publish releases.
+    if: github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/phase-4-food')
     needs: [edge-function, flutter, db-tests, secrets-scan]
     runs-on: ubuntu-latest
     steps:
@@ -156,21 +157,29 @@ jobs:
       - name: Install APK verification tools
         run: test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" || sdkmanager "build-tools;36.0.0"
       - name: Verify certificate and APK version
+        id: verify
         shell: bash
         run: |
           set -euo pipefail
+          read -r version build_number <<< "$(sed -nE 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)[[:space:]]*$/\1 \2/p' pubspec.yaml)"
+          if [[ -z "$build_number" ]]; then
+            echo '::error::pubspec.yaml must specify the APK version and build number'
+            exit 1
+          fi
           apk=build/app/outputs/flutter-apk/app-release.apk
+          name="talabat-al-bait-v$version-test.apk"
           mkdir -p acceptance
-          bash tool/verify_android_apk.sh "$apk" 1.2.0 5 | tee acceptance/BUILD.txt
+          bash tool/verify_android_apk.sh "$apk" "$version" "$build_number" | tee acceptance/BUILD.txt
           printf 'Commit: %s\n' "$(git rev-parse HEAD)" | tee -a acceptance/BUILD.txt
-          cp "$apk" acceptance/talabat-al-bait-v1.2.0-test.apk
-          (cd acceptance && sha256sum talabat-al-bait-v1.2.0-test.apk | tee SHA256SUMS.txt)
+          cp "$apk" "acceptance/$name"
+          (cd acceptance && sha256sum "$name" | tee SHA256SUMS.txt)
+          printf 'artifact=talabat-v%s-signed-acceptance\n' "$version" >> "$GITHUB_OUTPUT"
       - name: Remove temporary signing and backend files
         if: always()
         run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
-          name: talabat-v1.2.0-signed-acceptance
+          name: ${{ steps.verify.outputs.artifact }}
           path: acceptance/
           if-no-files-found: error
           retention-days: 14
