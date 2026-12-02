@@ -23,7 +23,7 @@ class MarketRepository {
 
   Future<T> _serialize<T>(Future<T> Function() action) {
     final next = _tail.then((_) => action());
-    _tail = next.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    _tail = next.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return next;
   }
 
@@ -712,39 +712,37 @@ class MarketRepository {
       entity: 'shopping_list',
       action: 'archive',
       payload: {'id': id, 'archived': archived},
-      localWrite: () => (_db.update(_db.localShoppingLists)
-            ..where((t) => t.id.equals(id)))
-          .write(LocalShoppingListsCompanion(isArchived: Value(archived))),
+      localWrite: () =>
+          (_db.update(_db.localShoppingLists)..where((t) => t.id.equals(id)))
+              .write(LocalShoppingListsCompanion(isArchived: Value(archived))),
       remote: () => _api!.setListArchived(id, archived),
     );
   }
 
   /// Copy a list and its new pending items in one local transaction.
   /// The list's insert precedes every child insert in the durable outbox.
-  Future<void> reuseList(
-    ShoppingList list,
-    List<ShoppingItem> items,
-  ) => _serialize(() async {
-    await _db.transaction(() async {
-      await _db.into(_db.localShoppingLists).insert(_listToLocal(list));
-      await _enqueue(
-        opId: 'list-insert-${list.id}',
-        entity: 'shopping_list',
-        action: 'insert',
-        payload: {'id': list.id},
-      );
-      for (final item in items) {
-        await _db.into(_db.localShoppingItems).insert(_itemToLocal(item));
-        await _enqueue(
-          opId: 'item-insert-${item.id}',
-          entity: 'shopping_item',
-          action: 'insert',
-          payload: {'id': item.id},
-        );
-      }
-    });
-    await _flushOutboxUnlocked();
-  });
+  Future<void> reuseList(ShoppingList list, List<ShoppingItem> items) =>
+      _serialize(() async {
+        await _db.transaction(() async {
+          await _db.into(_db.localShoppingLists).insert(_listToLocal(list));
+          await _enqueue(
+            opId: 'list-insert-${list.id}',
+            entity: 'shopping_list',
+            action: 'insert',
+            payload: {'id': list.id},
+          );
+          for (final item in items) {
+            await _db.into(_db.localShoppingItems).insert(_itemToLocal(item));
+            await _enqueue(
+              opId: 'item-insert-${item.id}',
+              entity: 'shopping_item',
+              action: 'insert',
+              payload: {'id': item.id},
+            );
+          }
+        });
+        await _flushOutboxUnlocked();
+      });
 
   Future<void> addItem(ShoppingItem item) async {
     await _atomicWriteAndPush(

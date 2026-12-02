@@ -39,7 +39,8 @@ class _MarketPageState extends ConsumerState<MarketPage> {
 
   Future<void> _addItem(String name, {Product? fromProduct}) async {
     final hid = ref.read(householdIdProvider);
-    final lists = ref.read(shoppingListsProvider).value ?? const <ShoppingList>[];
+    final lists =
+        ref.read(shoppingListsProvider).value ?? const <ShoppingList>[];
     final activeLists = lists.where((l) => !l.isArchived).toList();
     final selected = ref.read(_selectedListIdProvider);
     final listId = activeLists.any((l) => l.id == selected)
@@ -301,9 +302,18 @@ class _MarketPageState extends ConsumerState<MarketPage> {
                   },
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'copy', child: Text(l.marketCopyList)),
-                    PopupMenuItem(value: 'share', child: Text(l.marketShareList)),
-                    PopupMenuItem(value: 'reuse', child: Text(l.marketReuseList)),
-                    PopupMenuItem(value: 'archive', child: Text(l.marketArchiveList)),
+                    PopupMenuItem(
+                      value: 'share',
+                      child: Text(l.marketShareList),
+                    ),
+                    PopupMenuItem(
+                      value: 'reuse',
+                      child: Text(l.marketReuseList),
+                    ),
+                    PopupMenuItem(
+                      value: 'archive',
+                      child: Text(l.marketArchiveList),
+                    ),
                   ],
                 ),
             ],

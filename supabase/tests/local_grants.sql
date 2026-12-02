@@ -16,3 +16,6 @@ revoke all on public.worker_config from public, anon, authenticated;
 -- notifications: recipients update only read_at (migration 20261202090000).
 revoke update on public.notifications from authenticated;
 grant update (read_at) on public.notifications to authenticated;
+
+-- The Phase 3 item operation ledger is server-only.
+revoke all on public.market_item_operations from public, anon, authenticated;

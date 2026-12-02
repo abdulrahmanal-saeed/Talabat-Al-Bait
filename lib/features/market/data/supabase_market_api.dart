@@ -256,10 +256,9 @@ class SupabaseMarketApi implements MarketApi {
 
   @override
   Future<void> insertItem(ShoppingItem item) => _guard(() async {
-    await _client.from('shopping_items').upsert(
-      _itemToRow(item),
-      ignoreDuplicates: true,
-    );
+    await _client
+        .from('shopping_items')
+        .upsert(_itemToRow(item), ignoreDuplicates: true);
   });
 
   @override
@@ -342,18 +341,16 @@ class SupabaseMarketApi implements MarketApi {
   });
 
   @override
-  Future<void> skipRecurringOccurrence(
-    String ruleId,
-    DateTime scheduledFor,
-  ) => _guard(() async {
-    await _client.rpc(
-      'skip_recurring_occurrence',
-      params: {
-        'p_rule': ruleId,
-        'p_scheduled_for': scheduledFor.toUtc().toIso8601String(),
-      },
-    );
-  });
+  Future<void> skipRecurringOccurrence(String ruleId, DateTime scheduledFor) =>
+      _guard(() async {
+        await _client.rpc(
+          'skip_recurring_occurrence',
+          params: {
+            'p_rule': ruleId,
+            'p_scheduled_for': scheduledFor.toUtc().toIso8601String(),
+          },
+        );
+      });
 
   @override
   Future<ShoppingSession?> fetchActiveSession(String householdId) =>
