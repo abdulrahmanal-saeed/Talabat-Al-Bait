@@ -997,6 +997,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سبت'**
   String get weekdaySat;
+
+  /// No description provided for @shoppingModeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع التسوق'**
+  String get shoppingModeTitle;
+
+  /// No description provided for @shoppingModeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ جولة تسوق'**
+  String get shoppingModeStart;
+
+  /// No description provided for @shoppingModeStoreHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم السوبرماركت (اختياري)'**
+  String get shoppingModeStoreHint;
+
+  /// No description provided for @shoppingModeBudgetHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الجولة (اختياري)'**
+  String get shoppingModeBudgetHint;
+
+  /// No description provided for @shoppingModeStartCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get shoppingModeStartCta;
+
+  /// No description provided for @shoppingModeProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String shoppingModeProgress(int done, int total);
+
+  /// No description provided for @shoppingModeEstimated.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقريبي: {amount}'**
+  String shoppingModeEstimated(String amount);
+
+  /// No description provided for @shoppingModeActual.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفعلي: {amount}'**
+  String shoppingModeActual(String amount);
+
+  /// No description provided for @shoppingModeRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي: {amount}'**
+  String shoppingModeRemaining(String amount);
+
+  /// No description provided for @shoppingModeOverBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّيت الميزانية!'**
+  String get shoppingModeOverBudget;
+
+  /// No description provided for @shoppingModePause.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف مؤقت'**
+  String get shoppingModePause;
+
+  /// No description provided for @shoppingModeResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل'**
+  String get shoppingModeResume;
+
+  /// No description provided for @shoppingModeFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الجولة'**
+  String get shoppingModeFinish;
+
+  /// No description provided for @shoppingModeActualPriceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر الفعلي'**
+  String get shoppingModeActualPriceTitle;
+
+  /// No description provided for @shoppingModeRemaining2.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه ({count})'**
+  String shoppingModeRemaining2(int count);
+
+  /// No description provided for @shoppingModeDoneSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'في العربية ({count})'**
+  String shoppingModeDoneSection(int count);
+
+  /// No description provided for @shoppingModeNoSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.'**
+  String get shoppingModeNoSession;
+
+  /// No description provided for @shoppingModeFinalizeFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش نت. هنكمل الإنهاء أول ما يرجع.'**
+  String get shoppingModeFinalizeFailed;
 }
 
 class _AppLocalizationsDelegate

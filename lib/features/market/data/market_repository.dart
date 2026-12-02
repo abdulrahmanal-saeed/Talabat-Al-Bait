@@ -287,6 +287,12 @@ class MarketRepository {
         }
       });
     }
+    final session = await api.fetchActiveSession(householdId);
+    if (session != null) {
+      await _db
+          .into(_db.localShoppingSessions)
+          .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace);
+    }
     final rules = await api.fetchRecurringRules(householdId);
     await _db.batch((b) {
       for (final r in rules) {
@@ -297,6 +303,128 @@ class MarketRepository {
         );
       }
     });
+  }
+
+  // --- shopping sessions (Shopping Mode) ------------------------------------------
+
+  ShoppingSession _sessionFromLocal(LocalShoppingSession r) => ShoppingSession(
+    id: r.id,
+    householdId: r.householdId,
+    listId: r.listId,
+    store: r.store,
+    tripBudget: r.tripBudget,
+    status: switch (r.status) {
+      'paused' => ShoppingSessionStatus.paused,
+      'completed' => ShoppingSessionStatus.completed,
+      _ => ShoppingSessionStatus.active,
+    },
+    actualTotal: r.actualTotal,
+    receiptId: r.receiptId,
+    startedBy: r.startedBy,
+    startedAt: r.startedAt,
+    endedAt: r.endedAt,
+    createdAt: r.createdAt,
+    updatedAt: r.updatedAt,
+  );
+
+  LocalShoppingSessionsCompanion _sessionToLocal(ShoppingSession s) =>
+      LocalShoppingSessionsCompanion(
+        id: Value(s.id),
+        householdId: Value(s.householdId),
+        listId: Value(s.listId),
+        store: Value(s.store),
+        tripBudget: Value(s.tripBudget),
+        status: Value(switch (s.status) {
+          ShoppingSessionStatus.active => 'active',
+          ShoppingSessionStatus.paused => 'paused',
+          ShoppingSessionStatus.completed => 'completed',
+        }),
+        actualTotal: Value(s.actualTotal),
+        receiptId: Value(s.receiptId),
+        startedBy: Value(s.startedBy),
+        startedAt: Value(s.startedAt),
+        endedAt: Value(s.endedAt),
+        createdAt: Value(s.createdAt),
+        updatedAt: Value(s.updatedAt),
+      );
+
+  /// The household's unfinished (active or paused) session, if any.
+  Stream<ShoppingSession?> watchActiveSession(String householdId) {
+    final q = _db.select(_db.localShoppingSessions)
+      ..where(
+        (t) =>
+            t.householdId.equals(householdId) &
+            t.status.isIn(['active', 'paused']),
+      )
+      ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+      ..limit(1);
+    return q.watchSingleOrNull().map(
+      (r) => r == null ? null : _sessionFromLocal(r),
+    );
+  }
+
+  Future<void> startSession(ShoppingSession session) async {
+    await _db
+        .into(_db.localShoppingSessions)
+        .insert(_sessionToLocal(session), mode: InsertMode.insertOrReplace);
+    await _pushOrQueue(
+      opId: 'session-insert-${session.id}',
+      entity: 'shopping_session',
+      action: 'insert',
+      payload: {'id': session.id},
+      remote: () => _api!.startSession(session),
+    );
+  }
+
+  Future<void> setSessionStatus(
+    ShoppingSession session,
+    ShoppingSessionStatus status,
+  ) async {
+    final updated = ShoppingSession(
+      id: session.id,
+      householdId: session.householdId,
+      listId: session.listId,
+      store: session.store,
+      tripBudget: session.tripBudget,
+      status: status,
+      actualTotal: session.actualTotal,
+      receiptId: session.receiptId,
+      startedBy: session.startedBy,
+      startedAt: session.startedAt,
+      endedAt: session.endedAt,
+      createdAt: session.createdAt,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    await (_db.update(
+      _db.localShoppingSessions,
+    )..where((t) => t.id.equals(session.id))).write(_sessionToLocal(updated));
+    await _pushOrQueue(
+      opId:
+          'session-status-${session.id}-${updated.updatedAt.microsecondsSinceEpoch}',
+      entity: 'shopping_session',
+      action: 'status',
+      payload: {'id': session.id},
+      remote: () => _api!.setSessionStatus(session.id, status),
+    );
+  }
+
+  /// Finalizes a session. Server RPC only (idempotent, receipt/inventory
+  /// hooks land in Phases 5-6); needs connectivity.
+  Future<void> finalizeSession(String sessionId) async {
+    final api = _api;
+    if (api == null) {
+      throw const NetworkFailure();
+    }
+    await api.finalizeSession(sessionId);
+    await (_db.update(
+      _db.localShoppingSessions,
+    )..where((t) => t.id.equals(sessionId))).write(
+      LocalShoppingSessionsCompanion(
+        status: const Value('completed'),
+        endedAt: Value(DateTime.now().toUtc()),
+        updatedAt: Value(DateTime.now().toUtc()),
+      ),
+    );
   }
 
   // --- recurring rules -----------------------------------------------------------
@@ -550,6 +678,16 @@ class MarketRepository {
         await api.cancelRecurringRule(id);
       case ('recurring_rule', 'rpc_skip'):
         await api.skipRecurringOccurrence(id);
+      case ('shopping_session', 'insert'):
+        final row = await (_db.select(
+          _db.localShoppingSessions,
+        )..where((t) => t.id.equals(id))).getSingle();
+        await api.startSession(_sessionFromLocal(row));
+      case ('shopping_session', 'status'):
+        final row = await (_db.select(
+          _db.localShoppingSessions,
+        )..where((t) => t.id.equals(id))).getSingle();
+        await api.setSessionStatus(id, _sessionFromLocal(row).status);
       default:
         throw StateError('unknown outbox op ${op.entity}/${op.action}');
     }

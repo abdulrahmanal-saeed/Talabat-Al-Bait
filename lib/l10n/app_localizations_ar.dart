@@ -480,4 +480,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weekdaySat => 'سبت';
+
+  @override
+  String get shoppingModeTitle => 'وضع التسوق';
+
+  @override
+  String get shoppingModeStart => 'ابدأ جولة تسوق';
+
+  @override
+  String get shoppingModeStoreHint => 'اسم السوبرماركت (اختياري)';
+
+  @override
+  String get shoppingModeBudgetHint => 'ميزانية الجولة (اختياري)';
+
+  @override
+  String get shoppingModeStartCta => 'ابدأ';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String shoppingModeEstimated(String amount) {
+    return 'التقريبي: $amount';
+  }
+
+  @override
+  String shoppingModeActual(String amount) {
+    return 'الفعلي: $amount';
+  }
+
+  @override
+  String shoppingModeRemaining(String amount) {
+    return 'المتبقي: $amount';
+  }
+
+  @override
+  String get shoppingModeOverBudget => 'عدّيت الميزانية!';
+
+  @override
+  String get shoppingModePause => 'وقف مؤقت';
+
+  @override
+  String get shoppingModeResume => 'كمّل';
+
+  @override
+  String get shoppingModeFinish => 'إنهاء الجولة';
+
+  @override
+  String get shoppingModeActualPriceTitle => 'السعر الفعلي';
+
+  @override
+  String shoppingModeRemaining2(int count) {
+    return 'لسه ($count)';
+  }
+
+  @override
+  String shoppingModeDoneSection(int count) {
+    return 'في العربية ($count)';
+  }
+
+  @override
+  String get shoppingModeNoSession =>
+      'ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.';
+
+  @override
+  String get shoppingModeFinalizeFailed =>
+      'مفيش نت. هنكمل الإنهاء أول ما يرجع.';
 }

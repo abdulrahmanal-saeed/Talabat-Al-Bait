@@ -168,6 +168,14 @@ class _MarketPageState extends ConsumerState<MarketPage> {
                   onPressed: () => context.push('/market/recurring'),
                 ),
               ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.shopping_cart_outlined, size: 18),
+                  label: Text(l.shoppingModeTitle),
+                  onPressed: () => context.push('/market/shopping-mode'),
+                ),
+              ),
             ],
           ),
         ),

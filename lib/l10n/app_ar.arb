@@ -205,5 +205,68 @@
   "weekdayWed": "أربعاء",
   "weekdayThu": "خميس",
   "weekdayFri": "جمعة",
-  "weekdaySat": "سبت"
+  "weekdaySat": "سبت",
+  "shoppingModeTitle": "وضع التسوق",
+  "shoppingModeStart": "ابدأ جولة تسوق",
+  "shoppingModeStoreHint": "اسم السوبرماركت (اختياري)",
+  "shoppingModeBudgetHint": "ميزانية الجولة (اختياري)",
+  "shoppingModeStartCta": "ابدأ",
+  "shoppingModeProgress": "{done} من {total}",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeEstimated": "التقريبي: {amount}",
+  "@shoppingModeEstimated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeActual": "الفعلي: {amount}",
+  "@shoppingModeActual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeRemaining": "المتبقي: {amount}",
+  "@shoppingModeRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingModeOverBudget": "عدّيت الميزانية!",
+  "shoppingModePause": "وقف مؤقت",
+  "shoppingModeResume": "كمّل",
+  "shoppingModeFinish": "إنهاء الجولة",
+  "shoppingModeActualPriceTitle": "السعر الفعلي",
+  "shoppingModeRemaining2": "لسه ({count})",
+  "@shoppingModeRemaining2": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeDoneSection": "في العربية ({count})",
+  "@shoppingModeDoneSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeNoSession": "ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.",
+  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع."
 }

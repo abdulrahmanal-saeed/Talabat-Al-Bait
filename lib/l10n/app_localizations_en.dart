@@ -482,4 +482,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdaySat => 'Sat';
+
+  @override
+  String get shoppingModeTitle => 'Shopping Mode';
+
+  @override
+  String get shoppingModeStart => 'Start a shopping trip';
+
+  @override
+  String get shoppingModeStoreHint => 'Supermarket name (optional)';
+
+  @override
+  String get shoppingModeBudgetHint => 'Trip budget (optional)';
+
+  @override
+  String get shoppingModeStartCta => 'Start';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String shoppingModeEstimated(String amount) {
+    return 'Estimated: $amount';
+  }
+
+  @override
+  String shoppingModeActual(String amount) {
+    return 'Actual: $amount';
+  }
+
+  @override
+  String shoppingModeRemaining(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String get shoppingModeOverBudget => 'Over budget!';
+
+  @override
+  String get shoppingModePause => 'Pause';
+
+  @override
+  String get shoppingModeResume => 'Resume';
+
+  @override
+  String get shoppingModeFinish => 'Finish trip';
+
+  @override
+  String get shoppingModeActualPriceTitle => 'Actual price';
+
+  @override
+  String shoppingModeRemaining2(int count) {
+    return 'Remaining ($count)';
+  }
+
+  @override
+  String shoppingModeDoneSection(int count) {
+    return 'In the cart ($count)';
+  }
+
+  @override
+  String get shoppingModeNoSession =>
+      'Start a shopping trip for a focused run: a simple screen, big checkboxes and a live total.';
+
+  @override
+  String get shoppingModeFinalizeFailed =>
+      'No connection. We will finish the trip as soon as it is back.';
 }
