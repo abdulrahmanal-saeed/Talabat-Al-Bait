@@ -1,0 +1,500 @@
+-- Phase 3: products catalog, shopping lists + items, recurring shopping
+-- engine, shopping sessions. Design: docs/PHASE3_PLAN.md (spec sections
+-- 7-9). Same conventions as Phase 2: UUID PKs, household_id on every
+-- private table with UNIQUE (household_id, id), UTC timestamps, RLS on
+-- every table, privileged functions SECURITY DEFINER with empty
+-- search_path, server-only functions granted to service_role only.
+--
+-- Receipts, expenses, budget and inventory integration at session finalize
+-- land with Phases 5-6 (their tables do not exist yet); shopping_sessions
+-- carries a nullable receipt_id placeholder so no migration rewrite is
+-- needed later.
+
+-- ---------------------------------------------------------------------------
+-- Types
+-- ---------------------------------------------------------------------------
+create type public.shopping_priority as enum ('normal', 'urgent');
+create type public.shopping_item_status as enum ('pending', 'purchased');
+create type public.session_status as enum ('active', 'paused', 'completed');
+create type public.recurring_frequency as enum (
+  'daily', 'interval', 'weekly', 'weekdays', 'monthly', 'specific_dates'
+);
+create type public.recurring_run_status as enum ('done', 'skipped');
+
+-- ---------------------------------------------------------------------------
+-- Tables
+-- ---------------------------------------------------------------------------
+
+-- Household product catalog: powers quick-add suggestions, duplicate
+-- detection and (later) price history.
+create table public.products (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 120),
+  category text,
+  default_unit text,
+  brand text,
+  store text,
+  estimated_price numeric(10, 2) check (estimated_price is null or estimated_price >= 0),
+  barcode text,
+  image_url text,
+  times_purchased int not null default 0,
+  last_price numeric(10, 2) check (last_price is null or last_price >= 0),
+  created_by uuid not null references auth.users (id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id)
+);
+-- One product per name per household (case-insensitive, surrounding
+-- whitespace ignored): duplicate detection enforced at the database
+-- level, not just in the UI. The app trims names before insert; the
+-- index keeps direct SQL writes honest too.
+create unique index products_household_lower_name
+  on public.products (household_id, lower(btrim(name)));
+
+create table public.shopping_lists (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 80),
+  is_archived boolean not null default false,
+  created_by uuid not null references auth.users (id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id)
+);
+
+create table public.shopping_items (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  list_id uuid not null,
+  product_id uuid,
+  recurring_rule_id uuid,
+  -- Free-text name always present (owner UX rule: only a name is required);
+  -- product_id links to the catalog when known.
+  name text not null check (char_length(name) between 1 and 120),
+  category text,
+  quantity numeric(10, 2) not null default 1 check (quantity > 0),
+  unit text,
+  brand text,
+  store text,
+  estimated_price numeric(10, 2) check (estimated_price is null or estimated_price >= 0),
+  actual_price numeric(10, 2) check (actual_price is null or actual_price >= 0),
+  notes text,
+  priority public.shopping_priority not null default 'normal',
+  status public.shopping_item_status not null default 'pending',
+  sort_order int not null default 0,
+  requested_by uuid not null references auth.users (id),
+  purchased_by uuid references auth.users (id),
+  purchased_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id),
+  foreign key (household_id, list_id)
+    references public.shopping_lists (household_id, id) on delete cascade,
+  foreign key (household_id, product_id)
+    references public.products (household_id, id) on delete set null
+);
+create index shopping_items_list_pending
+  on public.shopping_items (list_id, status, sort_order);
+
+create table public.recurring_rules (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  product_id uuid,
+  name text not null check (char_length(name) between 1 and 120),
+  category text,
+  quantity numeric(10, 2) not null default 1 check (quantity > 0),
+  unit text,
+  brand text,
+  store text,
+  estimated_cost numeric(10, 2) check (estimated_cost is null or estimated_cost >= 0),
+  frequency public.recurring_frequency not null,
+  interval_days int check (interval_days is null or interval_days > 0),
+  weekdays int[] check (weekdays is null or weekdays <@ '{0,1,2,3,4,5,6}'::int[]),
+  specific_dates date[],
+  next_run_at timestamptz,
+  -- auto_add: the scheduler puts the item on the list directly; otherwise
+  -- members get a reminder notification to confirm (spec: both modes).
+  auto_add boolean not null default false,
+  paused boolean not null default false,
+  active boolean not null default true,
+  created_by uuid not null references auth.users (id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id),
+  foreign key (household_id, product_id)
+    references public.products (household_id, id) on delete set null,
+  check (
+    case frequency
+      when 'interval' then interval_days is not null
+      when 'weekdays' then weekdays is not null and array_length(weekdays, 1) >= 1
+      when 'specific_dates' then specific_dates is not null and array_length(specific_dates, 1) >= 1
+      else true
+    end
+  )
+);
+
+create table public.recurring_runs (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  rule_id uuid not null,
+  item_id uuid,
+  scheduled_for timestamptz not null,
+  status public.recurring_run_status not null default 'done',
+  processed_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id),
+  -- The dedupe guarantee: one run per rule per scheduled occurrence, so a
+  -- retried or duplicated scheduler execution can never double-add.
+  unique (rule_id, scheduled_for),
+  foreign key (household_id, rule_id)
+    references public.recurring_rules (household_id, id) on delete cascade,
+  foreign key (household_id, item_id)
+    references public.shopping_items (household_id, id) on delete set null
+);
+
+alter table public.shopping_items
+  add constraint shopping_items_recurring_rule_fkey
+  foreign key (household_id, recurring_rule_id)
+  references public.recurring_rules (household_id, id) on delete set null;
+
+create table public.shopping_sessions (
+  household_id uuid not null references public.households (id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  list_id uuid,
+  store text,
+  trip_budget numeric(10, 2) check (trip_budget is null or trip_budget >= 0),
+  status public.session_status not null default 'active',
+  actual_total numeric(10, 2) not null default 0 check (actual_total >= 0),
+  receipt_id uuid, -- Phase 5 table; placeholder column by design
+  started_by uuid not null references auth.users (id),
+  started_at timestamptz not null default now(),
+  ended_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (id),
+  unique (household_id, id),
+  foreign key (household_id, list_id)
+    references public.shopping_lists (household_id, id) on delete set null
+);
+-- One active shopping session per household.
+create unique index shopping_sessions_one_active
+  on public.shopping_sessions (household_id) where status = 'active';
+
+-- ---------------------------------------------------------------------------
+-- Next-occurrence computation. p_from is the occurrence just processed (not
+-- now()) so schedules never drift; the time-of-day of the previous
+-- occurrence is preserved.
+-- ---------------------------------------------------------------------------
+create or replace function public.compute_next_occurrence(
+  p_frequency public.recurring_frequency,
+  p_interval_days int,
+  p_weekdays int[],
+  p_specific_dates date[],
+  p_from timestamptz
+)
+returns timestamptz
+language plpgsql
+immutable
+set search_path = ''
+as $$
+declare
+  v_time time := p_from::time;
+  v_date date;
+begin
+  case p_frequency
+    when 'daily' then
+      return (p_from::date + 1 + v_time)::timestamptz;
+    when 'interval' then
+      return p_from + make_interval(days => greatest(coalesce(p_interval_days, 1), 1));
+    when 'weekly' then
+      return p_from + interval '7 days';
+    when 'weekdays' then
+      select min(p_from::date + i) into v_date
+      from generate_series(1, 8) as i
+      where extract(isodow from (p_from::date + i))::int % 7 = any (p_weekdays);
+      return (v_date + v_time)::timestamptz;
+    when 'monthly' then
+      return p_from + interval '1 month';
+    when 'specific_dates' then
+      select min(d) into v_date
+      from unnest(p_specific_dates) as d
+      where d > p_from::date;
+      return case when v_date is null then null
+                  else (v_date + v_time)::timestamptz end;
+    else
+      return null;
+  end case;
+end;
+$$;
+
+-- Convenience row wrapper.
+create or replace function public.compute_next_occurrence(
+  p_rule public.recurring_rules,
+  p_from timestamptz
+)
+returns timestamptz
+language sql
+immutable
+set search_path = ''
+as $$
+  select public.compute_next_occurrence(
+    p_rule.frequency, p_rule.interval_days, p_rule.weekdays,
+    p_rule.specific_dates, p_from
+  );
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Recurring scheduler (spec: reliable backend scheduler, works with both
+-- apps closed). Called by the GitHub Actions worker as service_role on the
+-- existing 5-minute cron. Claim with FOR UPDATE SKIP LOCKED; one run row
+-- per (rule, occurrence) makes every execution idempotent.
+-- ---------------------------------------------------------------------------
+create or replace function public.process_recurring_due(p_batch int default 50)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  r record;
+  v_run uuid;
+  v_item uuid;
+  v_list uuid;
+  v_count int := 0;
+begin
+  for r in
+    select rr.*
+    from public.recurring_rules rr
+    where rr.active
+      and not rr.paused
+      and rr.next_run_at is not null
+      and rr.next_run_at <= now()
+    order by rr.next_run_at
+    limit p_batch
+    for update skip locked
+  loop
+    insert into public.recurring_runs (household_id, rule_id, scheduled_for)
+    values (r.household_id, r.id, r.next_run_at)
+    on conflict (rule_id, scheduled_for) do nothing
+    returning id into v_run;
+
+    if v_run is not null then
+      if r.auto_add then
+        -- The household's active list (oldest non-archived), if any.
+        select l.id into v_list
+        from public.shopping_lists l
+        where l.household_id = r.household_id and not l.is_archived
+        order by l.created_at
+        limit 1;
+        if v_list is not null then
+          insert into public.shopping_items (
+            household_id, list_id, product_id, recurring_rule_id, name,
+            category, quantity, unit, brand, store, estimated_price,
+            requested_by
+          ) values (
+            r.household_id, v_list, r.product_id, r.id, r.name, r.category,
+            r.quantity, r.unit, r.brand, r.store, r.estimated_cost,
+            r.created_by
+          )
+          returning id into v_item;
+          update public.recurring_runs set item_id = v_item where id = v_run;
+        end if;
+      else
+        -- Confirmation mode: remind every member who has not muted it.
+        perform public.enqueue_notification(
+          r.household_id, m.user_id, 'recurring_reminder',
+          'تذكير طلب متكرر',
+          'حان وقت شراء: ' || r.name,
+          jsonb_build_object('rule_id', r.id),
+          'recurring:' || r.id::text || ':' || r.next_run_at::text
+        )
+        from public.household_members m
+        left join public.notification_preferences p
+          on p.household_id = m.household_id and p.user_id = m.user_id
+        where m.household_id = r.household_id
+          and not ('recurring_reminder' = any (coalesce(p.muted_types, '{}')));
+      end if;
+      v_count := v_count + 1;
+    end if;
+
+    -- Always advance, even when the run row already existed (dedupe hit):
+    -- a retried execution must not leave the rule due forever.
+    update public.recurring_rules rr
+    set next_run_at = public.compute_next_occurrence(rr, r.next_run_at),
+        updated_at = now()
+    where rr.id = r.id;
+  end loop;
+  return v_count;
+end;
+$$;
+
+-- Member skips the current occurrence: recorded in history, schedule moves
+-- on. Membership checked explicitly.
+create or replace function public.skip_recurring_occurrence(p_rule uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  r public.recurring_rules;
+begin
+  select * into r from public.recurring_rules where id = p_rule;
+  if r.id is null or not public.is_household_member(r.household_id) then
+    raise exception 'recurring rule not found' using errcode = '42501';
+  end if;
+  if r.next_run_at is null then
+    return;
+  end if;
+  insert into public.recurring_runs
+    (household_id, rule_id, scheduled_for, status)
+  values (r.household_id, r.id, r.next_run_at, 'skipped')
+  on conflict (rule_id, scheduled_for)
+  do update set status = 'skipped';
+  update public.recurring_rules rr
+  set next_run_at = public.compute_next_occurrence(rr, r.next_run_at),
+      updated_at = now()
+  where rr.id = r.id;
+end;
+$$;
+
+-- Shopping Mode: finalize a session. Items are already marked purchased by
+-- the app during shopping; this closes the session. Expense/receipt/
+-- inventory/budget effects land with Phases 5-6 (receipt_id placeholder
+-- above). Double-counting guard: only an active/paused session can be
+-- finalized, exactly once.
+create or replace function public.finalize_shopping_session(
+  p_session uuid,
+  p_receipt_id uuid default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  s public.shopping_sessions;
+begin
+  select * into s from public.shopping_sessions where id = p_session;
+  if s.id is null or not public.is_household_member(s.household_id) then
+    raise exception 'shopping session not found' using errcode = '42501';
+  end if;
+  if s.status = 'completed' then
+    return; -- idempotent: a repeated finalize never double-records
+  end if;
+  update public.shopping_sessions
+  set status = 'completed',
+      ended_at = now(),
+      receipt_id = coalesce(p_receipt_id, receipt_id),
+      updated_at = now()
+  where id = p_session;
+end;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Member notification on item add (spec: notify other members per their
+-- preferences). SECURITY DEFINER so it can call the service-only enqueue.
+-- ---------------------------------------------------------------------------
+create or replace function public.notify_item_added()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_name text;
+begin
+  select p.display_name into v_name
+  from public.profiles p where p.id = NEW.requested_by;
+  perform public.enqueue_notification(
+    NEW.household_id, m.user_id, 'shopping_item_added',
+    'طلب جديد في السوق',
+    coalesce(nullif(v_name, ''), 'حد') || ' ضاف: ' || NEW.name,
+    jsonb_build_object('item_id', NEW.id, 'list_id', NEW.list_id),
+    'item:' || NEW.id::text
+  )
+  from public.household_members m
+  left join public.notification_preferences p
+    on p.household_id = m.household_id and p.user_id = m.user_id
+  where m.household_id = NEW.household_id
+    and m.user_id <> NEW.requested_by
+    and not ('shopping_item_added' = any (coalesce(p.muted_types, '{}')));
+  return NEW;
+end;
+$$;
+
+create trigger shopping_items_notify_added
+  after insert on public.shopping_items
+  for each row execute function public.notify_item_added();
+
+-- ---------------------------------------------------------------------------
+-- Row Level Security: household members only; writers must belong to the
+-- household they write into and attribute rows to themselves.
+-- ---------------------------------------------------------------------------
+alter table public.products enable row level security;
+alter table public.shopping_lists enable row level security;
+alter table public.shopping_items enable row level security;
+alter table public.recurring_rules enable row level security;
+alter table public.recurring_runs enable row level security;
+alter table public.shopping_sessions enable row level security;
+
+create policy products_all on public.products
+  for all to authenticated
+  using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    and created_by = auth.uid()
+  );
+
+create policy shopping_lists_all on public.shopping_lists
+  for all to authenticated
+  using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    and created_by = auth.uid()
+  );
+
+create policy shopping_items_all on public.shopping_items
+  for all to authenticated
+  using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    and requested_by = auth.uid()
+  );
+
+create policy recurring_rules_all on public.recurring_rules
+  for all to authenticated
+  using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    and created_by = auth.uid()
+  );
+
+-- History is read-only for members; written by the scheduler/skip RPC.
+create policy recurring_runs_select on public.recurring_runs
+  for select to authenticated
+  using (public.is_household_member(household_id));
+
+create policy shopping_sessions_all on public.shopping_sessions
+  for all to authenticated
+  using (public.is_household_member(household_id))
+  with check (
+    household_id = public.current_user_household_id()
+    and started_by = auth.uid()
+  );
+
+-- ---------------------------------------------------------------------------
+-- Grants
+-- ---------------------------------------------------------------------------
+revoke all on function public.process_recurring_due(int) from public, anon, authenticated;
+revoke all on function public.skip_recurring_occurrence(uuid) from public, anon;
+revoke all on function public.finalize_shopping_session(uuid, uuid) from public, anon;
+
+grant execute on function public.process_recurring_due(int) to service_role;
+grant execute on function public.skip_recurring_occurrence(uuid) to authenticated;
+grant execute on function public.finalize_shopping_session(uuid, uuid) to authenticated;
