@@ -53,5 +53,15 @@ household SELECT policy, the command RPC grants and the Realtime feed.
 All seven Phase 3 RLS flags were still present. The pinned migration
 SHA-256 is `275ab3f91a3ab388009d7bbcf2791fda11959e9c761091c356aa7dc3575a7d5e`.
 
-The next physical check is name-only idea creation and arrival exactly
-once on the other phone. Follow the [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).
+The owner confirmed name-only idea sync, per-account favorites, voting,
+filtered random selection and independent field edits on both phones.
+The other [Phase 4 cases](../docs/PHASE4_ACCEPTANCE.md) remain open.
+
+## Phase 5 development
+
+`phase-5-finances` is based on the Phase 4 draft. The `1.4.0+7` preview
+includes manual receipts and expenses, audited changes, and budgets.
+`20261203140000_phase5_finances.sql` adds the ledger and transaction
+functions. Production deployment and live tests await owner approval.
+The development PR records its exact build commit, CI and signing results.
+See the [Phase 5 status](../docs/PHASE5_STATUS.md) for the remaining work.

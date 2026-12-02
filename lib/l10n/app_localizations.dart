@@ -128,6 +128,210 @@ abstract class AppLocalizations {
   /// **'الميزانية'**
   String get tabBudget;
 
+  /// No description provided for @budgetAddExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مصروف'**
+  String get budgetAddExpense;
+
+  /// No description provided for @budgetMonthlySpend.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروف المؤكَّد'**
+  String get budgetMonthlySpend;
+
+  /// No description provided for @budgetLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'حد الميزانية الشهري'**
+  String get budgetLimit;
+
+  /// No description provided for @budgetSetLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد الميزانية'**
+  String get budgetSetLimit;
+
+  /// No description provided for @budgetTotalCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية البيت'**
+  String get budgetTotalCategory;
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي'**
+  String get budgetRemaining;
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت الميزانية'**
+  String get budgetOver;
+
+  /// No description provided for @budgetNear.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصرف ٨٠٪ من الميزانية'**
+  String get budgetNear;
+
+  /// No description provided for @budgetEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مصروفات مؤكَّدة الشهر ده.'**
+  String get budgetEmpty;
+
+  /// No description provided for @budgetLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف المصروف'**
+  String get budgetLabel;
+
+  /// No description provided for @budgetAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ'**
+  String get budgetAmount;
+
+  /// No description provided for @budgetCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز العملة'**
+  String get budgetCurrency;
+
+  /// No description provided for @budgetCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف (اختياري)'**
+  String get budgetCategory;
+
+  /// No description provided for @budgetDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الشراء'**
+  String get budgetDate;
+
+  /// No description provided for @budgetReceiptToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل فاتورة'**
+  String get budgetReceiptToggle;
+
+  /// No description provided for @budgetReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفاتورة'**
+  String get budgetReceipt;
+
+  /// No description provided for @budgetStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحل (اختياري)'**
+  String get budgetStore;
+
+  /// No description provided for @budgetLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف بند للفاتورة'**
+  String get budgetLine;
+
+  /// No description provided for @budgetLineName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم البند'**
+  String get budgetLineName;
+
+  /// No description provided for @budgetRemoveLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف بند الفاتورة'**
+  String get budgetRemoveLine;
+
+  /// No description provided for @budgetLineAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي البند (اختياري)'**
+  String get budgetLineAmount;
+
+  /// No description provided for @budgetInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الوصف والمبلغ ورمز العملة من ٣ حروف.'**
+  String get budgetInvalid;
+
+  /// No description provided for @budgetInvalidAdjustment.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مبلغ صحيح وسبب التعديل.'**
+  String get budgetInvalidAdjustment;
+
+  /// No description provided for @budgetPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في انتظار تأكيد المزامنة'**
+  String get budgetPending;
+
+  /// No description provided for @budgetAttention.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه تغييرات محفوظة ومحتاجة مراجعة.'**
+  String get budgetAttention;
+
+  /// No description provided for @budgetAdjust.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل تعديل'**
+  String get budgetAdjust;
+
+  /// No description provided for @budgetRefund.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد كامل'**
+  String get budgetRefund;
+
+  /// No description provided for @budgetPartial.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد جزئي'**
+  String get budgetPartial;
+
+  /// No description provided for @budgetReturn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرجاع'**
+  String get budgetReturn;
+
+  /// No description provided for @budgetCorrection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح (+/−)'**
+  String get budgetCorrection;
+
+  /// No description provided for @budgetReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب'**
+  String get budgetReason;
+
+  /// No description provided for @budgetAdjustmentHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعديلات'**
+  String get budgetAdjustmentHistory;
+
+  /// No description provided for @budgetPreviousMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر السابق'**
+  String get budgetPreviousMonth;
+
+  /// No description provided for @budgetNextMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر التالي'**
+  String get budgetNextMonth;
+
   /// No description provided for @tabOurHome.
   ///
   /// In ar, this message translates to:

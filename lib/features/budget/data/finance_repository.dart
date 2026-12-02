@@ -1,0 +1,243 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+
+import '../../../core/database/app_database.dart';
+import '../../../core/errors/app_failure.dart';
+import '../../../core/ids.dart';
+import '../../../core/money/money.dart';
+import '../domain/finance_records.dart';
+import 'finance_api.dart';
+
+class FinanceRepository {
+  FinanceRepository(this._db, this._api, this.household, this.actor);
+
+  final AppDatabase _db;
+  final FinanceApi? _api;
+  final String household;
+  final String actor;
+  bool _disposed = false;
+  Future<bool>? _working;
+
+  void dispose() => _disposed = true;
+
+  Stream<FinanceSnapshot> watch() => _db
+      .customSelect(
+        '''
+    select entity, record_id, minor, details, '' as status
+    from local_finance_records where household_id = ?
+    union all
+    select entity, op_id, 0, payload, status from outbox where entity = 'finance'
+    ''',
+        variables: [Variable.withString(household)],
+        readsFrom: {_db.localFinanceRecords, _db.outbox},
+      )
+      .watch()
+      .map((rows) {
+        final records = <FinanceRecord>[];
+        final drafts = <FinanceJson>[];
+        var pending = 0;
+        var attention = false;
+        for (final row in rows) {
+          final type = row.read<String>('entity');
+          final body = jsonDecode(row.read<String>('details')) as FinanceJson;
+          if (type == 'finance') {
+            if (!_owns(body)) continue;
+            pending++;
+            attention |= row.read<String>('status') == 'needs_attention';
+            final parameters = body['parameters'] as FinanceJson;
+            if (parameters['p_purchase'] case final FinanceJson purchase) {
+              drafts.add({
+                ...purchase,
+                'purchase_key': parameters['p_purchase_key'],
+              });
+            }
+          } else {
+            records.add(
+              FinanceRecord(
+                FinanceEntity.values.byName(type),
+                row.read<String>('record_id'),
+                row.read<int>('minor'),
+                body,
+              ),
+            );
+          }
+        }
+        final confirmedKeys = {
+          for (final record in records)
+            if (record.entity == FinanceEntity.expense)
+              record.details['purchase_key'],
+        };
+        return FinanceSnapshot(
+          records: records,
+          pendingPurchases: drafts
+              .where((draft) => !confirmedKeys.contains(draft['purchase_key']))
+              .toList(),
+          pending: pending,
+          needsAttention: attention,
+        );
+      });
+
+  bool _owns(FinanceJson payload) =>
+      payload['household'] == household && payload['actor'] == actor;
+
+  Future<void> addPurchase({
+    required Money amount,
+    required DateTime date,
+    required String label,
+    String? category,
+    FinanceJson? receipt,
+    String? sessionId,
+    bool finalizeSession = false,
+  }) => _enqueue('reconcile_purchase', {
+    'p_purchase_key': sessionId ?? newId(),
+    'p_purchase': {
+      'amount': amount.toDecimalString(),
+      'currency': amount.currency,
+      'purchased_on': financeDate(date),
+      'label': label,
+      'category': category,
+    },
+    if (receipt != null) 'p_receipt': {'id': newId(), ...receipt},
+    'p_shopping_session_id': ?sessionId,
+    if (finalizeSession) 'p_finalize_session': true,
+  });
+
+  Future<void> adjust(
+    String expenseId,
+    String kind,
+    Money amount,
+    String reason,
+  ) => _enqueue('record_expense_adjustment', {
+    'p_expense': expenseId,
+    'p_kind': kind,
+    'p_amount': amount.toDecimalString(),
+    'p_reason': reason,
+  });
+
+  Future<void> setLimit(DateTime month, Money limit, String? category) =>
+      _enqueue('set_finance_budget', {
+        'p_month': financeDate(month),
+        'p_currency': limit.currency,
+        'p_limit': limit.toDecimalString(),
+        'p_category': category,
+      });
+
+  Future<void> _enqueue(String function, FinanceJson parameters) async {
+    if (_disposed) throw const StorageFailure();
+    await _db.enqueue(
+      opId: newId(),
+      entity: 'finance',
+      action: function,
+      payload: jsonEncode({
+        'household': household,
+        'actor': actor,
+        'parameters': parameters,
+      }),
+    );
+  }
+
+  Future<bool> sync({bool retryRejected = false}) async {
+    final api = _api;
+    if (_disposed || api == null) return false;
+    if (_working case final active?) return active;
+    final work = _sync(api, retryRejected);
+    _working = work;
+    try {
+      return await work;
+    } finally {
+      _working = null;
+    }
+  }
+
+  Future<bool> _sync(FinanceApi api, bool retryRejected) async {
+    try {
+      final pending = await _db
+          .customSelect(
+            "select op_id, action, payload, status from outbox where entity = 'finance' order by rowid",
+            readsFrom: {_db.outbox},
+          )
+          .get();
+      final acknowledged = <String>[];
+      var healthy = true;
+      for (final row in pending) {
+        if (_disposed) return false;
+        final data = jsonDecode(row.read<String>('payload')) as FinanceJson;
+        if (!_owns(data)) continue;
+        final operation = row.read<String>('op_id');
+        if (!retryRejected && row.read<String>('status') == 'needs_attention') {
+          healthy = false;
+          break;
+        }
+        try {
+          await api.submit(row.read<String>('action'), {
+            'p_household': household,
+            'p_operation': operation,
+            ...data['parameters'] as FinanceJson,
+          });
+          acknowledged.add(operation);
+        } on BackendFailure catch (error) {
+          if (_disposed) return false;
+          await (_db.update(
+            _db.outbox,
+          )..where((r) => r.opId.equals(operation))).write(
+            OutboxCompanion(
+              status: const Value('needs_attention'),
+              lastError: Value(error.code),
+            ),
+          );
+          healthy = false;
+          break;
+        }
+      }
+      if (!await _pull(api)) return false;
+      if (acknowledged.isNotEmpty && !_disposed) {
+        await (_db.delete(
+          _db.outbox,
+        )..where((r) => r.opId.isIn(acknowledged))).go();
+      }
+      return healthy;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _pull(FinanceApi api) async {
+    final key = 'finance:$household';
+    final saved = await (_db.select(
+      _db.syncCursors,
+    )..where((r) => r.entity.equals(key))).getSingleOrNull();
+    var cursor = int.tryParse(saved?.cursor ?? '') ?? 0;
+    while (!_disposed) {
+      final page = await api.changes(household, cursor);
+      if (_disposed) return false;
+      if (page.isEmpty) return true;
+      await _db.transaction(() async {
+        for (final change in page) {
+          if (change.id <= cursor) {
+            throw StateError('Finance event IDs must be ordered');
+          }
+          final row = change.record;
+          await _db
+              .into(_db.localFinanceRecords)
+              .insertOnConflictUpdate(
+                LocalFinanceRecordsCompanion.insert(
+                  householdId: household,
+                  entity: row.entity.name,
+                  recordId: row.id,
+                  minor: row.amountMinor,
+                  details: jsonEncode(row.details),
+                ),
+              );
+          cursor = change.id;
+        }
+        await _db
+            .into(_db.syncCursors)
+            .insertOnConflictUpdate(
+              SyncCursorsCompanion.insert(entity: key, cursor: '$cursor'),
+            );
+      });
+    }
+    return false;
+  }
+}
