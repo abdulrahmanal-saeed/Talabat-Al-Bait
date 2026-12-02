@@ -39,6 +39,12 @@ final shoppingItemsProvider = StreamProvider.family<List<ShoppingItem>, String>(
   },
 );
 
+final recurringRulesProvider = StreamProvider<List<RecurringRule>>((ref) {
+  final hid = ref.watch(householdIdProvider);
+  if (hid == null) return Stream.value(const <RecurringRule>[]);
+  return ref.watch(marketRepositoryProvider).watchRecurringRules(hid);
+});
+
 final productsProvider = StreamProvider<List<Product>>((ref) {
   final hid = ref.watch(householdIdProvider);
   if (hid == null) return Stream.value(const <Product>[]);

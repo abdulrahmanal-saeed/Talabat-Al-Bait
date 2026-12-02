@@ -149,6 +149,92 @@ class MarketRepository {
     );
   }
 
+  RecurringRule _ruleFromLocal(LocalRecurringRule r) => RecurringRule(
+    id: r.id,
+    householdId: r.householdId,
+    productId: r.productId,
+    name: r.name,
+    quantity: r.quantity,
+    unit: r.unit,
+    brand: r.brand,
+    store: r.store,
+    estimatedCost: r.estimatedCost,
+    frequency: switch (r.frequency) {
+      'interval' => RecurringFrequency.interval,
+      'weekly' => RecurringFrequency.weekly,
+      'weekdays' => RecurringFrequency.weekdays,
+      'monthly' => RecurringFrequency.monthly,
+      'specific_dates' => RecurringFrequency.specificDates,
+      _ => RecurringFrequency.daily,
+    },
+    intervalDays: r.intervalDays,
+    weekdays: r.weekdaysJson == null
+        ? null
+        : (jsonDecode(r.weekdaysJson!) as List).cast<int>(),
+    specificDates: r.specificDatesJson == null
+        ? null
+        : (jsonDecode(r.specificDatesJson!) as List)
+              .map((d) => DateTime.parse(d as String))
+              .toList(),
+    nextRunAt: r.nextRunAt,
+    autoAdd: r.autoAdd,
+    paused: r.paused,
+    active: r.active,
+    createdBy: r.createdBy,
+    createdAt: r.createdAt,
+    updatedAt: r.updatedAt,
+  );
+
+  LocalRecurringRulesCompanion _ruleToLocal(RecurringRule r) =>
+      LocalRecurringRulesCompanion(
+        id: Value(r.id),
+        householdId: Value(r.householdId),
+        productId: Value(r.productId),
+        name: Value(r.name),
+        quantity: Value(r.quantity),
+        unit: Value(r.unit),
+        brand: Value(r.brand),
+        store: Value(r.store),
+        estimatedCost: Value(r.estimatedCost),
+        frequency: Value(switch (r.frequency) {
+          RecurringFrequency.daily => 'daily',
+          RecurringFrequency.interval => 'interval',
+          RecurringFrequency.weekly => 'weekly',
+          RecurringFrequency.weekdays => 'weekdays',
+          RecurringFrequency.monthly => 'monthly',
+          RecurringFrequency.specificDates => 'specific_dates',
+        }),
+        intervalDays: Value(r.intervalDays),
+        weekdaysJson: Value(r.weekdays == null ? null : jsonEncode(r.weekdays)),
+        specificDatesJson: Value(
+          r.specificDates == null
+              ? null
+              : jsonEncode([
+                  for (final d in r.specificDates!)
+                    d.toIso8601String().substring(0, 10),
+                ]),
+        ),
+        nextRunAt: Value(r.nextRunAt),
+        autoAdd: Value(r.autoAdd),
+        paused: Value(r.paused),
+        active: Value(r.active),
+        createdBy: Value(r.createdBy),
+        createdAt: Value(r.createdAt),
+        updatedAt: Value(r.updatedAt),
+      );
+
+  Stream<List<RecurringRule>> watchRecurringRules(String householdId) {
+    final q = _db.select(_db.localRecurringRules)
+      ..where(
+        (t) =>
+            t.householdId.equals(householdId) &
+            t.deleted.equals(false) &
+            t.active.equals(true),
+      )
+      ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]);
+    return q.watch().map((rows) => [for (final r in rows) _ruleFromLocal(r)]);
+  }
+
   // --- refresh from server -----------------------------------------------------
 
   Future<void> refresh(String householdId) async {
@@ -201,6 +287,85 @@ class MarketRepository {
         }
       });
     }
+    final rules = await api.fetchRecurringRules(householdId);
+    await _db.batch((b) {
+      for (final r in rules) {
+        b.insert(
+          _db.localRecurringRules,
+          _ruleToLocal(r),
+          mode: InsertMode.insertOrReplace,
+        );
+      }
+    });
+  }
+
+  // --- recurring rules -----------------------------------------------------------
+
+  Future<void> upsertRecurringRule(RecurringRule rule) async {
+    await _db
+        .into(_db.localRecurringRules)
+        .insert(_ruleToLocal(rule), mode: InsertMode.insertOrReplace);
+    await _pushOrQueue(
+      opId: 'rule-upsert-${rule.id}-${rule.updatedAt.microsecondsSinceEpoch}',
+      entity: 'recurring_rule',
+      action: 'upsert',
+      payload: {'id': rule.id},
+      remote: () => _api!.upsertRecurringRule(rule),
+    );
+  }
+
+  Future<void> setRecurringPaused(RecurringRule rule, bool paused) =>
+      upsertRecurringRule(
+        RecurringRule(
+          id: rule.id,
+          householdId: rule.householdId,
+          productId: rule.productId,
+          name: rule.name,
+          category: rule.category,
+          quantity: rule.quantity,
+          unit: rule.unit,
+          brand: rule.brand,
+          store: rule.store,
+          estimatedCost: rule.estimatedCost,
+          frequency: rule.frequency,
+          intervalDays: rule.intervalDays,
+          weekdays: rule.weekdays,
+          specificDates: rule.specificDates,
+          nextRunAt: rule.nextRunAt,
+          autoAdd: rule.autoAdd,
+          paused: paused,
+          active: rule.active,
+          createdBy: rule.createdBy,
+          createdAt: rule.createdAt,
+          updatedAt: DateTime.now().toUtc(),
+        ),
+      );
+
+  /// Cancels a rule: hidden locally (active=false) and deactivated remotely.
+  Future<void> cancelRecurringRule(String ruleId) async {
+    await (_db.update(_db.localRecurringRules)
+          ..where((t) => t.id.equals(ruleId)))
+        .write(const LocalRecurringRulesCompanion(active: Value(false)));
+    await _pushOrQueue(
+      opId: 'rule-cancel-$ruleId',
+      entity: 'recurring_rule',
+      action: 'cancel',
+      payload: {'id': ruleId},
+      remote: () => _api!.cancelRecurringRule(ruleId),
+    );
+  }
+
+  /// Skips the next occurrence. Server RPC (needs the scheduler's view of
+  /// next_run_at); queued as an op when offline.
+  Future<void> skipRecurringOccurrence(String ruleId) async {
+    await _pushOrQueue(
+      opId:
+          'rule-skip-$ruleId-${DateTime.now().toUtc().microsecondsSinceEpoch}',
+      entity: 'recurring_rule',
+      action: 'rpc_skip',
+      payload: {'id': ruleId},
+      remote: () => _api!.skipRecurringOccurrence(ruleId),
+    );
   }
 
   // --- writes --------------------------------------------------------------------
@@ -376,6 +541,15 @@ class MarketRepository {
           _db.localShoppingLists,
         )..where((t) => t.id.equals(id))).getSingle();
         await api.createList(_listFromLocal(row));
+      case ('recurring_rule', 'upsert'):
+        final row = await (_db.select(
+          _db.localRecurringRules,
+        )..where((t) => t.id.equals(id))).getSingle();
+        await api.upsertRecurringRule(_ruleFromLocal(row));
+      case ('recurring_rule', 'cancel'):
+        await api.cancelRecurringRule(id);
+      case ('recurring_rule', 'rpc_skip'):
+        await api.skipRecurringOccurrence(id);
       default:
         throw StateError('unknown outbox op ${op.entity}/${op.action}');
     }
