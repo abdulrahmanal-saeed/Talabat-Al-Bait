@@ -163,9 +163,18 @@ jobs:
           "$tools_dir/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-cert.txt"
           expected=$(sha256sum "$RUNNER_TEMP/talabat-cert.der" | cut -d' ' -f1)
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-cert.txt" | tr '[:upper:]' '[:lower:]')
-          test "$expected" = "$actual"
+          if [ "$expected" != "$actual" ]; then
+            echo "::error::Signing certificate mismatch. Keystore cert SHA-256: $expected; APK signer SHA-256: $actual"
+            exit 1
+          fi
+          echo "Signing certificate verified: $actual"
           "$tools_dir/aapt" dump badging "$apk" > "$RUNNER_TEMP/apk-badging.txt"
-          grep -q "^package: name='com.abdulrahmanalsaeed.talabatalbeit' versionCode='5' versionName='1.2.0'" "$RUNNER_TEMP/apk-badging.txt"
+          if ! grep -q "^package: name='com.abdulrahmanalsaeed.talabatalbeit' versionCode='5' versionName='1.2.0'" "$RUNNER_TEMP/apk-badging.txt"; then
+            echo "::error::APK version check failed. Badging first line:"
+            head -1 "$RUNNER_TEMP/apk-badging.txt"
+            exit 1
+          fi
+          echo "APK version verified: $(head -1 "$RUNNER_TEMP/apk-badging.txt" | cut -d"'" -f2,4,6)"
           mkdir -p acceptance
           cp "$apk" acceptance/talabat-al-bait-v1.2.0-test.apk
           (cd acceptance && sha256sum talabat-al-bait-v1.2.0-test.apk > SHA256SUMS.txt)
