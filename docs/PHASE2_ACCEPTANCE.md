@@ -7,7 +7,7 @@ before any backend/plugin init, Supabase init has a timeout with a visible
 error/retry screen, FCM init runs after the first frame, so the v1.1.0
 post-splash hang cannot recur. If the server is unreachable the app shows
 the exact failing stage on screen - screenshot that instead of logcat.)
-(verify SHA-256 e053343fe3e25346de1b5eed6afd58b0836d404f6a23ab19da53361f665fc57b
+(verify SHA-256 c20e0304994280ec0fc22541982e8629bfff13ba8288b4dac78e32cfd8e1baf6
 after download), two test email addresses, the Supabase SQL editor open.
 
 ## A. Install and accounts

@@ -4,13 +4,13 @@
 | 0 Planning | Approved with amendments |
 | 1 Foundation | Merged to main (PR #1, merge commit 41622f8, 2026-12-02) |
 | 2 Auth and Household | Complete: merged to main (PR #2, squash 53ec290, 2026-12-02); two-device acceptance test PASSED (owner, 2026-12-02 6:24 PM) |
-| 3 Products and Shopping | In progress on branch `phase-3-shopping` |
+| 3 Products and Shopping | Merged in PR #11 (`e0c8c6c`). Signed candidate and two-device owner acceptance tracked below. |
 | 4 to 9 | Not started |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
 
 ## Phase 1 verification record
-- Code: branch `phase-1-foundation`, head commit `89a116d`, PR #1 (open, awaiting owner review and merge).
+- Code: Phase 1 merged in PR #1. The pre-merge verification checkpoint was `89a116d`.
 - CI: green on the head commit - `flutter` job (pub get with enforced lockfile, gen-l10n, build_runner, format check, analyze, 15 tests, debug APK build) and `secrets-scan` (gitleaks).
 - Release: `v1.0.0` on GitHub Releases with `talabat-al-bait-v1.0.0.apk` attached directly (release build, arm64, debug-signed), built by the release workflow; see docs/RELEASES.md.
 - Device acceptance (2026-12-02, owner's Samsung Galaxy A16): APK installed and launched successfully; all five tabs (الرئيسية، السوق، الأكل، الميزانية، بيتنا) render correctly in Arabic RTL dark theme with the coming-soon placeholders. Evidence: docs/screenshots/v1.0.0/.
@@ -82,3 +82,27 @@ cron (notification-worker.yml) is now active on the default branch.
 v1.1.1 (versionCode 4): startup architecture rework after the v1.1.0
 post-splash hang - first frame before any init, StartupController with
 timeout/retry/offline-choice, FCM after first frame; 39/39 Flutter tests.
+
+## Phase 3
+
+- Shared shopping lists, catalog suggestions, recurring rules, shopping
+  sessions, and Market sync merged in [PR #11](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/11).
+- The owner reported applying `20261203120000_phase3_shopping.sql` and
+  deploying the matching notification worker. The [worker run](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46924541112)
+  confirmed an authenticated scheduler invocation with zero due rules.
+  A read-only production metadata query verified seven expected tables,
+  seven enabled RLS flags and four RPCs. The dashboard shows email
+  confirmation disabled.
+- The [manual CI run](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46943301015)
+  passed the permanently signed acceptance build. The [ARM64 APK artifact](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46943301015/artifacts/15642875113)
+  was downloaded and independently verified at version `1.2.0+5`.
+  [Draft PR #12](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/12)
+  adds fail-closed signing checks for future builds.
+- On `main` at `d0393c2`, Flutter passed 57 tests, PostgreSQL pgTAP
+  passed all 115 assertions (48 Phase 2, 67 Phase 3) and Deno passed
+  eight tests. Formatting, static analysis, Gitleaks and the debug APK
+  build passed.
+- Cross-member undo and outbox recovery are outstanding. See the
+  [Phase 3 source audit](docs/PHASE3_PLAN.md#source-audit-after-merge) and
+  [two-device acceptance checklist](docs/PHASE3_ACCEPTANCE.md).
+  The latest public release is v1.1.1.
