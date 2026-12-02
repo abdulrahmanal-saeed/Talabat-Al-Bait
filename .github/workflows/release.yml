@@ -1,5 +1,10 @@
-# Release infrastructure. Disabled until the owner sets repo variable RELEASE_ENABLED=true
-# and adds signing secrets (Phase 9). No secret is stored in Git.
+# Release pipeline: pushing a vX.Y.Z tag builds the Android APK and publishes a
+# GitHub Release with the APK attached directly (Obtainium-compatible, one APK
+# asset per release, stable naming).
+# Signed with the Android debug key until the production keystore exists
+# (Phase 9, see DEPLOYMENT.md). Each CI run generates a fresh debug key, so
+# Android will not update one test build over another: uninstall first.
+# No secret is stored in Git.
 name: Release
 on:
   push:
@@ -9,19 +14,28 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    if: ${{ vars.RELEASE_ENABLED == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
+      - run: flutter --version
       - run: flutter pub get --enforce-lockfile
       - run: flutter gen-l10n
       - run: dart run build_runner build --delete-conflicting-outputs
-      - name: Decode keystore
-        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.jks
-        env: { ANDROID_KEYSTORE_BASE64: "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" }
-      - run: flutter build apk --release
-      - uses: softprops/action-gh-release@v2
-        with: { files: build/app/outputs/flutter-apk/app-release.apk }
+      - run: flutter build apk --release --target-platform android-arm64
+      - name: Stage APK under its release name
+        run: cp build/app/outputs/flutter-apk/app-release.apk "talabat-al-bait-${{ github.ref_name }}.apk"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          printf '%s\n' \
+            "Phase 1 foundation test build, signed with the Android debug key (not for public distribution). Built for arm64 devices (Galaxy A16 and most modern phones)." \
+            "" \
+            "Install: download the APK asset below on the phone, allow installing from unknown sources, open it. Android will not update a previous test build over this one (the debug key changes between builds), so uninstall older test builds first." \
+            "Auto-updates: add this repo to Obtainium (https://github.com/ImranR98/Obtainium) and every new release appears as an update." \
+            > notes.md
+          gh release create "$TAG" "talabat-al-bait-$TAG.apk" --title "Talabat Al Beit $TAG" --notes-file notes.md
