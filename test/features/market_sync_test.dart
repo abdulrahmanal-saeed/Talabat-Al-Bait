@@ -252,6 +252,16 @@ void main() {
     expect(apiA.insertItemCalls, 1);
   });
 
+  test('reusing a list queues its parent before its copied items', () async {
+    apiA.offline = true;
+    await repoA.reuseList(makeList('l1'), [makeItem('copied')]);
+    expect(await dbA.watchPendingCount().first, 2);
+    apiA.offline = false;
+    expect(await repoA.flushOutbox(), 2);
+    expect(server.lists.containsKey('l1'), isTrue);
+    expect(server.items['copied']!.listId, 'l1');
+  });
+
   test('refresh does not clobber unsynced local edits', () async {
     await repoA.createList(makeList('l1'));
     await repoA.addItem(makeItem('i3', name: 'Rice'));

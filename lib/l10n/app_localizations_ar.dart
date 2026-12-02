@@ -349,6 +349,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get marketNewList => 'قائمة جديدة';
 
   @override
+  String get marketListActions => 'خيارات القائمة';
+
+  @override
+  String get marketCopyList => 'نسخ القائمة';
+
+  @override
+  String get marketShareList => 'مشاركة القائمة';
+
+  @override
+  String get marketReuseList => 'إعادة استخدام القائمة';
+
+  @override
+  String get marketArchiveList => 'أرشفة القائمة';
+
+  @override
+  String get marketPreviousLists => 'القوائم السابقة';
+
+  @override
+  String get marketListCopied => 'تم نسخ القائمة';
+
+  @override
   String get marketListNameHint => 'اسم القائمة';
 
   @override

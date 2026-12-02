@@ -126,8 +126,8 @@ class _RuleTile extends ConsumerWidget {
                 if (!rule.paused)
                   TextButton(
                     onPressed: rule.nextRunAt == null
-                         ? null
-                         : () => repo.skipRecurringOccurrence(rule),
+                        ? null
+                        : () => repo.skipRecurringOccurrence(rule),
                     child: Text(l.recurringSkip),
                   ),
                 TextButton(

@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart' show StateProvider;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/ids.dart';
 import '../../../core/supabase/supabase_providers.dart';
@@ -44,7 +46,7 @@ class _MarketPageState extends ConsumerState<MarketPage> {
     final listId = activeLists.any((l) => l.id == selected)
         ? selected
         : (activeLists.isEmpty ? null : activeLists.first.id);
-    final trimmed = name.trim();
+    final trimmed = (fromProduct?.name ?? name).trim();
     if (hid == null || listId == null || trimmed.isEmpty) return;
     final now = DateTime.now().toUtc();
     await ref
@@ -67,7 +69,7 @@ class _MarketPageState extends ConsumerState<MarketPage> {
             updatedAt: now,
           ),
         );
-    _quickAddController.clear();
+    if (mounted) _quickAddController.clear();
     // Offline writes land in the outbox; the global sync badge shows the
     // pending count, so no per-add snackbar here.
   }
@@ -97,7 +99,8 @@ class _MarketPageState extends ConsumerState<MarketPage> {
         ],
       ),
     );
-    if (name == null || name.isEmpty) return;
+    controller.dispose();
+    if (!mounted || name == null || name.isEmpty) return;
     final hid = ref.read(householdIdProvider);
     if (hid == null) return;
     final id = newId();
@@ -114,7 +117,98 @@ class _MarketPageState extends ConsumerState<MarketPage> {
             updatedAt: now,
           ),
         );
-    ref.read(_selectedListIdProvider.notifier).state = id;
+    if (mounted) ref.read(_selectedListIdProvider.notifier).state = id;
+  }
+
+  Future<String> _listText(ShoppingList list) async {
+    final items = await ref
+        .read(marketRepositoryProvider)
+        .watchItems(list.id)
+        .first;
+    return [
+      list.name,
+      for (final item in items)
+        '${item.status == ShoppingItemStatus.purchased ? "[x]" : "[ ]"} '
+            '${item.name} × ${item.quantity}'
+            '${item.unit == null ? "" : " ${item.unit}"}',
+    ].join('\n');
+  }
+
+  Future<void> _copyList(ShoppingList list) async {
+    final text = await _listText(list);
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).marketListCopied)),
+    );
+  }
+
+  Future<void> _shareList(ShoppingList list) async {
+    final text = await _listText(list);
+    if (!mounted) return;
+    await SharePlus.instance.share(ShareParams(text: text));
+  }
+
+  Future<void> _reuseList(ShoppingList source) async {
+    final hid = ref.read(householdIdProvider);
+    final user = ref.read(authUserIdProvider).value;
+    if (hid == null || user == null || source.householdId != hid) return;
+    final repo = ref.read(marketRepositoryProvider);
+    final items = await repo.watchItems(source.id).first;
+    if (!mounted || ref.read(householdIdProvider) != hid) return;
+    final now = DateTime.now().toUtc();
+    final list = ShoppingList(
+      id: newId(),
+      householdId: hid,
+      name: source.name,
+      createdBy: user,
+      createdAt: now,
+      updatedAt: now,
+    );
+    await repo.reuseList(list, [
+      for (final item in items)
+        ShoppingItem(
+          id: newId(),
+          householdId: hid,
+          listId: list.id,
+          productId: item.productId,
+          name: item.name,
+          category: item.category,
+          quantity: item.quantity,
+          unit: item.unit,
+          brand: item.brand,
+          store: item.store,
+          estimatedPrice: item.estimatedPrice,
+          notes: item.notes,
+          priority: item.priority,
+          sortOrder: item.sortOrder,
+          requestedBy: user,
+          createdAt: now,
+          updatedAt: now,
+        ),
+    ]);
+    if (mounted) {
+      ref.read(_selectedListIdProvider.notifier).state = list.id;
+    }
+  }
+
+  Future<void> _previousLists(List<ShoppingList> lists) async {
+    final l = AppLocalizations.of(context);
+    final source = await showDialog<ShoppingList>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l.marketPreviousLists),
+        children: [
+          for (final list in lists)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(ctx).pop(list),
+              child: Text(list.name),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || source == null) return;
+    await _reuseList(source);
   }
 
   @override
@@ -142,6 +236,11 @@ class _MarketPageState extends ConsumerState<MarketPage> {
     final effectiveListId = activeLists.any((e) => e.id == selectedId)
         ? selectedId
         : (activeLists.isEmpty ? null : activeLists.first.id);
+
+    final selectedList = effectiveListId == null
+        ? null
+        : activeLists.firstWhere((list) => list.id == effectiveListId);
+    final archived = lists.where((list) => list.isArchived).toList();
 
     return Column(
       children: [
@@ -187,6 +286,41 @@ class _MarketPageState extends ConsumerState<MarketPage> {
             ],
           ),
         ),
+        if (selectedList != null || archived.isNotEmpty)
+          Row(
+            children: [
+              if (archived.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () => _previousLists(archived),
+                  icon: const Icon(Icons.history),
+                  label: Text(l.marketPreviousLists),
+                ),
+              const Spacer(),
+              if (selectedList != null)
+                PopupMenuButton<String>(
+                  tooltip: l.marketListActions,
+                  onSelected: (action) async {
+                    final repo = ref.read(marketRepositoryProvider);
+                    switch (action) {
+                      case 'copy':
+                        await _copyList(selectedList);
+                      case 'share':
+                        await _shareList(selectedList);
+                      case 'reuse':
+                        await _reuseList(selectedList);
+                      case 'archive':
+                        await repo.archiveList(selectedList.id, true);
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: 'copy', child: Text(l.marketCopyList)),
+                    PopupMenuItem(value: 'share', child: Text(l.marketShareList)),
+                    PopupMenuItem(value: 'reuse', child: Text(l.marketReuseList)),
+                    PopupMenuItem(value: 'archive', child: Text(l.marketArchiveList)),
+                  ],
+                ),
+            ],
+          ),
         if (effectiveListId != null) ...[
           _QuickAddField(
             controller: _quickAddController,

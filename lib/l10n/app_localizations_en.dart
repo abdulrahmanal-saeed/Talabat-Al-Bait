@@ -350,6 +350,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marketNewList => 'New list';
 
   @override
+  String get marketListActions => 'List actions';
+
+  @override
+  String get marketCopyList => 'Copy list';
+
+  @override
+  String get marketShareList => 'Share list';
+
+  @override
+  String get marketReuseList => 'Reuse list';
+
+  @override
+  String get marketArchiveList => 'Archive list';
+
+  @override
+  String get marketPreviousLists => 'Previous lists';
+
+  @override
+  String get marketListCopied => 'List copied';
+
+  @override
   String get marketListNameHint => 'List name';
 
   @override

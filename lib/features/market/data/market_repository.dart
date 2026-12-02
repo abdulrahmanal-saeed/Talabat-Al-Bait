@@ -665,6 +665,11 @@ class MarketRepository {
     });
     final api = _api;
     if (api == null) return;
+    final queued = await _pendingInOrder();
+    if (queued.length != 1 || queued.single.opId != opId) {
+      await _flushOutboxUnlocked();
+      return;
+    }
     try {
       await remote();
       await _dequeue(opId);
@@ -700,6 +705,46 @@ class MarketRepository {
       remote: () => _api!.createList(list),
     );
   }
+
+  Future<void> archiveList(String id, bool archived) async {
+    await _atomicWriteAndPush(
+      opId: 'list-archive-$id-${DateTime.now().microsecondsSinceEpoch}',
+      entity: 'shopping_list',
+      action: 'archive',
+      payload: {'id': id, 'archived': archived},
+      localWrite: () => (_db.update(_db.localShoppingLists)
+            ..where((t) => t.id.equals(id)))
+          .write(LocalShoppingListsCompanion(isArchived: Value(archived))),
+      remote: () => _api!.setListArchived(id, archived),
+    );
+  }
+
+  /// Copy a list and its new pending items in one local transaction.
+  /// The list's insert precedes every child insert in the durable outbox.
+  Future<void> reuseList(
+    ShoppingList list,
+    List<ShoppingItem> items,
+  ) => _serialize(() async {
+    await _db.transaction(() async {
+      await _db.into(_db.localShoppingLists).insert(_listToLocal(list));
+      await _enqueue(
+        opId: 'list-insert-${list.id}',
+        entity: 'shopping_list',
+        action: 'insert',
+        payload: {'id': list.id},
+      );
+      for (final item in items) {
+        await _db.into(_db.localShoppingItems).insert(_itemToLocal(item));
+        await _enqueue(
+          opId: 'item-insert-${item.id}',
+          entity: 'shopping_item',
+          action: 'insert',
+          payload: {'id': item.id},
+        );
+      }
+    });
+    await _flushOutboxUnlocked();
+  });
 
   Future<void> addItem(ShoppingItem item) async {
     await _atomicWriteAndPush(
@@ -769,14 +814,18 @@ class MarketRepository {
   /// Replays pending outbox ops oldest-first. Returns the number flushed.
   Future<int> flushOutbox() => _serialize(_flushOutboxUnlocked);
 
+  Future<List<OutboxData>> _pendingInOrder() =>
+      (_db.select(_db.outbox)
+            ..where((t) => t.status.isIn(['pending', 'failed']))
+            ..orderBy([
+              (_) => OrderingTerm.asc(const CustomExpression<int>('rowid')),
+            ]))
+          .get();
+
   Future<int> _flushOutboxUnlocked() async {
     final api = _api;
     if (api == null) return 0;
-    final ops =
-        await (_db.select(_db.outbox)
-              ..where((t) => t.status.isIn(['pending', 'failed']))
-              ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
-            .get();
+    final ops = await _pendingInOrder();
     var flushed = 0;
     for (final op in ops) {
       try {
@@ -797,6 +846,7 @@ class MarketRepository {
             lastError: Value(e.toString()),
           ),
         );
+        break; // do not overtake a failed dependency
       }
     }
     return flushed;
@@ -823,6 +873,8 @@ class MarketRepository {
           _db.localShoppingLists,
         )..where((t) => t.id.equals(id))).getSingle();
         await api.createList(_listFromLocal(row));
+      case ('shopping_list', 'archive'):
+        await api.setListArchived(id, payload['archived'] as bool);
       case ('recurring_rule', 'upsert'):
         final row = await (_db.select(
           _db.localRecurringRules,

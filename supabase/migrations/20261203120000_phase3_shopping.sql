@@ -881,3 +881,19 @@ $$;
 create trigger recurring_runs_refs_same_household
   before insert or update on public.recurring_runs
   for each row execute function public.validate_recurring_run_refs();
+
+-- Occurrence identities use whole seconds to match Drift DateTime storage.
+create or replace function public.normalize_recurring_occurrence()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.next_run_at := date_trunc('second', new.next_run_at);
+  return new;
+end;
+$$;
+
+create trigger recurring_rules_normalize_occurrence
+  before insert or update on public.recurring_rules
+  for each row execute function public.normalize_recurring_occurrence();

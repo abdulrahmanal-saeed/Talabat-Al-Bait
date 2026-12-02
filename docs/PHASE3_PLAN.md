@@ -38,7 +38,13 @@ Local-first with an idempotent outbox:
 - Atomicity: every local write and its outbox entry land in ONE Drift
   transaction; the remote call runs after commit, and the op is dequeued on
   success. A crash between the remote call and the dequeue replays the op,
-  so all API writes are idempotent upserts keyed by client-generated UUIDs.
+  so creation retries use insert-once UUIDs and recurring skips retain the
+  scheduled occurrence. Updates are still row-level local-wins; a full
+  server operation ledger and cross-client conflict/version tests remain
+  required before claiming exactly-once updates.
+- Repository refresh, local writes and outbox flushes are serialized per
+  scope. The outbox is replayed in SQLite insertion order; newer operations
+  do not overtake an unresolved failed dependency.
 - Conflict resolution: server state wins for every row WITHOUT a pending
   local op; a row with a pending op keeps its local version until the op
   replays (local wins for that row). Delete tombstones behave the same: a
@@ -106,3 +112,16 @@ isolation between two households, RPC guards, recurring dedupe).
 dart format, flutter analyze, all Flutter tests run, pgTAP run locally,
 gitleaks, CI green, then signed test APK (v1.2.0+5) + owner review PR gate.
 No merge before his acceptance. No production changes without asking.
+
+## Review / acceptance status
+
+- Barcode and voice input remain deferred.
+- SQL tests added for occurrence replay, buyer attribution and cross-household
+  references; CI must pass the entire declared TAP plan (SQL errors fail CI).
+- Two-repository tests use a scriptable in-memory backend, not live Supabase.
+- Validate the actual signed release on two phones: create a list, add from both
+  accounts, buy another member's item, share/copy/reuse a list, archive it,
+  reconnect after offline changes, and skip exactly one scheduled occurrence.
+- Verify Realtime delivery (including remote deletes), scheduler, notification
+  worker deployment, and production RLS on the actual Supabase stack before
+  acceptance. No production changes or merge until owner approval.

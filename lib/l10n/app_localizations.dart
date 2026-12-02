@@ -740,6 +740,48 @@ abstract class AppLocalizations {
   /// **'قائمة جديدة'**
   String get marketNewList;
 
+  /// No description provided for @marketListActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات القائمة'**
+  String get marketListActions;
+
+  /// No description provided for @marketCopyList.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ القائمة'**
+  String get marketCopyList;
+
+  /// No description provided for @marketShareList.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة القائمة'**
+  String get marketShareList;
+
+  /// No description provided for @marketReuseList.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة استخدام القائمة'**
+  String get marketReuseList;
+
+  /// No description provided for @marketArchiveList.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة القائمة'**
+  String get marketArchiveList;
+
+  /// No description provided for @marketPreviousLists.
+  ///
+  /// In ar, this message translates to:
+  /// **'القوائم السابقة'**
+  String get marketPreviousLists;
+
+  /// No description provided for @marketListCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ القائمة'**
+  String get marketListCopied;
+
   /// No description provided for @marketListNameHint.
   ///
   /// In ar, this message translates to:

@@ -79,16 +79,21 @@ jobs:
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
-          psql() { docker exec -i pg psql -U postgres -d talabat_test "$@"; }
-          psql -f - < supabase/tests/phase2_identity_tests.sql > phase2.out 2>&1 || true
-          psql -f - < supabase/tests/phase3_shopping_tests.sql > phase3.out 2>&1 || true
-          if grep -qE 'not ok|Looks like you failed' phase2.out phase3.out; then
-            echo '::error::pgTAP failures'
-            grep -B1 -A3 'not ok' phase2.out phase3.out || true
-            exit 1
-          fi
-          echo 'phase2 assertions:' $(grep -cE '^\s*ok [0-9]+' phase2.out)
-          echo 'phase3 assertions:' $(grep -cE '^\s*ok [0-9]+' phase3.out)
+          psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
+          for suite in phase2_identity phase3_shopping; do
+            psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
+              cat "$suite.out"
+              exit 1
+            }
+            cat "$suite.out"
+            planned=$(sed -nE 's/^1\.\.([0-9]+)$/\1/p' "$suite.out")
+            passed=$(grep -cE '^ok [0-9]+' "$suite.out" || true)
+            if [ -z "$planned" ] || [ "$passed" -ne "$planned" ] || grep -qE '^not ok|Looks like you (failed|planned)' "$suite.out"; then
+              echo "::error::$suite: pgTAP plan mismatch or failed assertions"
+              exit 1
+            fi
+            echo "$suite assertions: $passed/$planned"
+          done
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
