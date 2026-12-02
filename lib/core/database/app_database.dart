@@ -45,16 +45,159 @@ class LocalScope extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [Outbox, SyncCursors, LocalScope])
+/// Local mirror of the household product catalog (Phase 3).
+/// Rows created offline carry a client-generated uuid that the server
+/// insert reuses, so outbox replay is idempotent.
+class LocalProducts extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdId => text()();
+  TextColumn get name => text()();
+  TextColumn get nameLower => text()();
+  TextColumn get category => text().nullable()();
+  TextColumn get defaultUnit => text().nullable()();
+  TextColumn get brand => text().nullable()();
+  TextColumn get store => text().nullable()();
+  RealColumn get estimatedPrice => real().nullable()();
+  RealColumn get lastPrice => real().nullable()();
+  TextColumn get barcode => text().nullable()();
+  TextColumn get imageUrl => text().nullable()();
+  IntColumn get timesPurchased => integer().withDefault(const Constant(0))();
+  TextColumn get createdBy => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local mirror of shopping lists.
+class LocalShoppingLists extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdId => text()();
+  TextColumn get name => text()();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  TextColumn get createdBy => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local mirror of shopping items.
+class LocalShoppingItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdId => text()();
+  TextColumn get listId => text()();
+  TextColumn get productId => text().nullable()();
+  TextColumn get name => text()();
+  RealColumn get quantity => real().withDefault(const Constant(1))();
+  TextColumn get unit => text().nullable()();
+  TextColumn get category => text().nullable()();
+  TextColumn get brand => text().nullable()();
+  TextColumn get store => text().nullable()();
+  RealColumn get estimatedPrice => real().nullable()();
+  RealColumn get actualPrice => real().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get priority =>
+      text().withDefault(const Constant('normal'))(); // normal | urgent
+  TextColumn get status =>
+      text().withDefault(const Constant('pending'))(); // pending | purchased
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  TextColumn get requestedBy => text()();
+  TextColumn get purchasedBy => text().nullable()();
+  DateTimeColumn get purchasedAt => dateTime().nullable()();
+  TextColumn get recurringRuleId => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local mirror of recurring shopping rules. The server worker owns
+/// execution; the app only manages configuration.
+class LocalRecurringRules extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdId => text()();
+  TextColumn get productId => text().nullable()();
+  TextColumn get name => text()();
+  RealColumn get quantity => real().withDefault(const Constant(1))();
+  TextColumn get unit => text().nullable()();
+  TextColumn get brand => text().nullable()();
+  TextColumn get store => text().nullable()();
+  RealColumn get estimatedCost => real().nullable()();
+  TextColumn get frequency =>
+      text()(); // daily|interval|weekly|weekdays|monthly|specific_dates
+  IntColumn get intervalDays => integer().nullable()();
+  TextColumn get weekdaysJson => text().nullable()(); // JSON int[]
+  TextColumn get specificDatesJson => text().nullable()(); // JSON date[]
+  DateTimeColumn get nextRunAt => dateTime().nullable()();
+  BoolColumn get autoAdd => boolean().withDefault(const Constant(false))();
+  BoolColumn get paused => boolean().withDefault(const Constant(false))();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+  TextColumn get createdBy => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local mirror of shopping sessions (Shopping Mode).
+class LocalShoppingSessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdId => text()();
+  TextColumn get listId => text().nullable()();
+  TextColumn get store => text().nullable()();
+  RealColumn get tripBudget => real().nullable()();
+  TextColumn get status => text()(); // active | paused | completed
+  RealColumn get actualTotal => real().withDefault(const Constant(0))();
+  TextColumn get receiptId => text().nullable()();
+  TextColumn get startedBy => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [
+    Outbox,
+    SyncCursors,
+    LocalScope,
+    LocalProducts,
+    LocalShoppingLists,
+    LocalShoppingItems,
+    LocalRecurringRules,
+    LocalShoppingSessions,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(localProducts);
+        await m.createTable(localShoppingLists);
+        await m.createTable(localShoppingItems);
+        await m.createTable(localRecurringRules);
+        await m.createTable(localShoppingSessions);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
