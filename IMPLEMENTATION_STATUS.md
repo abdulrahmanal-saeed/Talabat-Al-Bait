@@ -43,6 +43,6 @@ Implemented and verified locally (format clean, flutter analyze clean, 28 tests 
 - 45 l10n keys added (ar + en).
 
 Not yet done / pending owner (docs/PHASE2_SETUP.md):
-- Owner creates the dedicated Supabase + Firebase projects, applies the migrations, runs pgTAP, adds the 3 GitHub secrets. The app then needs a release built with the secrets for the live acceptance criteria (two accounts, two devices, push foreground/background/closed).
+- Supabase project created by the owner (2026-12-02); project URL + sb_publishable_ key verified live and added as GitHub secrets SUPABASE_URL/SUPABASE_ANON_KEY by the assistant. Still pending: owner applies the migrations (supabase/README.md), runs pgTAP, creates the Firebase project and adds GOOGLE_SERVICES_JSON. The app then needs a release built with the secrets for the live acceptance criteria (two accounts, two devices, push foreground/background/closed).
 - Edge Function push worker: the queue + claim/complete RPCs are in place; the worker itself lands once the Firebase service account exists.
 

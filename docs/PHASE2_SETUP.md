@@ -6,16 +6,21 @@ implementation starts only after this checklist and the owner's go-ahead.
 
 ## Projects (dedicated to this app)
 
-- [ ] New Supabase project, used by Talabat Al Beit only. Region: the closest
-      available to the UAE. Save the project URL and the anon public key. The
-      service-role key stays server-side forever: never in the app, never in
-      Git, never in chat.
+- [x] New Supabase project, used by Talabat Al Beit only (created by the
+      owner 2026-12-02). Project URL and publishable key delivered via the
+      vault. New projects issue the key as `sb_publishable_...`; the app and
+      CI accept both that and the legacy anon JWT (verified live against
+      /auth/v1/settings on 2026-12-02). The service-role key stays
+      server-side forever: never in the app, never in Git, never in chat.
 - [ ] New Firebase project, used by Talabat Al Beit only.
 
 ## Supabase Auth
 
 - [ ] Enable the email/password provider (phone OTP later if wanted).
-- [ ] Decide email confirmation policy and password rules.
+- [ ] Decide email confirmation policy and password rules. Current state:
+      email confirmation is ON (Supabase default). Test accounts must be
+      confirmed via the email link, or toggle 'Confirm email' off under
+      Authentication > Sign In / Providers while testing.
 - [ ] Add the app's deep-link redirect for auth callbacks
       (`talabatalbeit://auth/callback`) to the allowed redirect URLs.
 
@@ -30,9 +35,10 @@ implementation starts only after this checklist and the owner's go-ahead.
 
 ## Secrets and environment
 
-- [ ] GitHub secrets for CI/release: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
-      `GOOGLE_SERVICES_JSON`. Injected at build time via `--dart-define`
-      and generated files; no `.env` in Git.
+- [~] GitHub secrets for CI/release: `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+      added by the assistant via the API (2026-12-02). Remaining:
+      `GOOGLE_SERVICES_JSON` (base64 of the Firebase file). Injected at build
+      time via `--dart-define` and generated files; no `.env` in Git.
 - [ ] `.env` and `google-services.json` stay gitignored; gitleaks keeps
       scanning every PR.
 
