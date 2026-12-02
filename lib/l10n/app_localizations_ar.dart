@@ -160,4 +160,162 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get close => 'إغلاق';
+
+  @override
+  String get authSignInTitle => 'تسجيل الدخول';
+
+  @override
+  String get authEmail => 'البريد الإلكتروني';
+
+  @override
+  String get authPassword => 'كلمة السر';
+
+  @override
+  String get authDisplayName => 'اسمك';
+
+  @override
+  String get authSignInCta => 'دخول';
+
+  @override
+  String get authSignUpCta => 'إنشاء حساب';
+
+  @override
+  String get authSwitchToSignUp => 'أول مرة هنا؟ اعمل حساب جديد';
+
+  @override
+  String get authSwitchToSignIn => 'عندك حساب بالفعل؟ سجّل دخولك';
+
+  @override
+  String get authCheckEmail =>
+      'بعّتنا لك لينك تأكيد على بريدك. افتحه وبعدين سجّل دخولك.';
+
+  @override
+  String get homeSignInTitle => 'سجّل دخولك';
+
+  @override
+  String get homeSignInBody =>
+      'عشان تنشئ بيتكم أو تنضم لبيت العيلة، سجّل دخولك الأول.';
+
+  @override
+  String get homeSignInCta => 'تسجيل الدخول';
+
+  @override
+  String get householdCreateTitle => 'إنشاء بيت جديد';
+
+  @override
+  String get householdNameLabel => 'اسم البيت';
+
+  @override
+  String get householdCreateCta => 'إنشاء';
+
+  @override
+  String get householdJoinTitle => 'الانضمام لبيت';
+
+  @override
+  String get householdInviteCodeLabel => 'كود الدعوة';
+
+  @override
+  String get householdJoinCta => 'انضمام';
+
+  @override
+  String get householdManageCta => 'إدارة البيت';
+
+  @override
+  String get householdMembersTitle => 'أفراد البيت';
+
+  @override
+  String get householdInvitationsTitle => 'الدعوات';
+
+  @override
+  String get inviteCreateCta => 'دعوة جديدة';
+
+  @override
+  String inviteCodeReady(String code) {
+    return 'كود الدعوة: $code\n\nالكود بيظهر مرة واحدة بس. ابعته للي عايز ينضم.';
+  }
+
+  @override
+  String get inviteShareCta => 'مشاركة';
+
+  @override
+  String inviteShareText(String code) {
+    return 'تعالى على بيتنا في طلبات البيت! كود الدعوة: $code';
+  }
+
+  @override
+  String get inviteRevokeCta => 'إلغاء الدعوة';
+
+  @override
+  String inviteValidUntil(String date) {
+    return 'صالحة لحد $date';
+  }
+
+  @override
+  String get inviteNoneActive => 'مفيش دعوات شغالة دلوقتي';
+
+  @override
+  String get roleOwner => 'المالك';
+
+  @override
+  String get roleAdmin => 'مشرف';
+
+  @override
+  String get roleMember => 'عضو';
+
+  @override
+  String get memberMakeAdminCta => 'تعيين مشرف';
+
+  @override
+  String get memberMakeMemberCta => 'إلغاء الإشراف';
+
+  @override
+  String get memberRemoveCta => 'إزالة من البيت';
+
+  @override
+  String get accountSection => 'الحساب';
+
+  @override
+  String get signOutCta => 'تسجيل الخروج';
+
+  @override
+  String get dialogClose => 'تم';
+
+  @override
+  String get errorNetwork => 'مفيش اتصال بالإنترنت';
+
+  @override
+  String get errorInvalidCredentials => 'البريد أو كلمة السر غلط';
+
+  @override
+  String get errorEmailInUse => 'البريد ده مسجل بالفعل';
+
+  @override
+  String get errorInvalidCode => 'الكود غلط أو منتهي';
+
+  @override
+  String get errorRateLimited => 'محاولات كتيرة. استنى شوية وجرب تاني';
+
+  @override
+  String get errorAlreadyInHousehold => 'أنت بالفعل في بيت';
+
+  @override
+  String get errorForbidden => 'مش مسموح بكده';
+
+  @override
+  String get errorOwnerMustRemoveMembers => 'المالك لازم يزيل الأفراد الأول';
+
+  @override
+  String get startupConnecting => 'جارٍ الاتصال بالخادم…';
+
+  @override
+  String get startupErrorTitle => 'تعذّر الاتصال بالخادم';
+
+  @override
+  String get startupRetry => 'إعادة المحاولة';
+
+  @override
+  String get startupContinueOffline => 'المتابعة دون اتصال';
+
+  @override
+  String get offlineBanner => 'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز';
 }

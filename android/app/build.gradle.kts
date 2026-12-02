@@ -4,6 +4,14 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Firebase: applied only when CI wrote google-services.json (never
+    // committed; see docs/PHASE2_SETUP.md). Without it the app builds and
+    // runs with FCM disabled (AppEnv.firebaseEnabled stays false).
+    id("com.google.gms.google-services") version "4.4.3" apply false
+}
+
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 // Release signing: when android/key.properties exists (created by the release
@@ -17,6 +25,16 @@ if (keyPropertiesFile.exists()) {
 
 android {
     namespace = "com.abdulrahmanalsaeed.talabatalbeit"
+
+    lint {
+        // AGP 9.3.1's lint crashes in :firebase_core:lintVitalAnalyzeRelease
+        // (NoSuchMethodError in JavaDocParser - an upstream lint tooling bug
+        // in a library we cannot patch, not a finding in our code). Release
+        // builds therefore skip the lint gate; code analysis coverage comes
+        // from `flutter analyze` and the test suite in CI. Revisit when AGP
+        // is upgraded past the fix.
+        checkReleaseBuilds = false
+    }
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

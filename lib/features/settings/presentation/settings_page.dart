@@ -2,9 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/env/app_env.dart';
 import '../../../core/settings/digits.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/settings/settings_controller.dart';
+import '../../auth/data/auth_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/sync_status_badge.dart';
@@ -18,6 +19,7 @@ class SettingsPage extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final c = ref.read(settingsProvider.notifier);
     final t = Theme.of(context);
+    final backendEnabled = ref.watch(backendEnabledProvider);
 
     Widget section(String title, Widget child) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,13 +86,15 @@ class SettingsPage extends ConsumerWidget {
               onSelectionChanged: (v) => c.setDigits(v.first),
             ),
           ),
+          if (backendEnabled)
+            section(l.accountSection, const _AccountSection()),
           section(
             l.syncStatus,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SyncStatusBadge(),
-                if (!AppEnv.backendConfigured) ...[
+                if (!backendEnabled) ...[
                   const SizedBox(height: 8),
                   Text(l.syncNotConnected, style: t.textTheme.bodySmall),
                 ],
@@ -106,6 +110,33 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 24),
         ],
       ),
+    );
+  }
+}
+
+/// Account section shown only in builds with backend credentials.
+class _AccountSection extends ConsumerWidget {
+  const _AccountSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final api = ref.watch(authApiProvider);
+    final email = api?.currentUserEmail;
+    if (api == null || email == null) {
+      return Text(l.syncNotConnected);
+    }
+    return Row(
+      children: [
+        Expanded(child: Text(email)),
+        TextButton(
+          onPressed: () async {
+            await api.signOut();
+            if (context.mounted) context.pop();
+          },
+          child: Text(l.signOutCta),
+        ),
+      ],
     );
   }
 }

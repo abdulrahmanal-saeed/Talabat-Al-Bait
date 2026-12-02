@@ -1,0 +1,33 @@
+name: notification-worker
+
+# Recovery path: calls the send-notifications Edge Function every 5 minutes
+# so queued push jobs are delivered even if the event-driven wake (pg_net
+# trigger on notification_queue, migration 20261202110000) missed. Free tier
+# only: GitHub scheduled workflows on a public repo and Supabase Edge
+# Function invocations cost nothing. The workflow authenticates with the
+# dedicated WORKER_SECRET - the Supabase service-role key never leaves
+# Supabase. Until the two secrets below exist the run is a green no-op.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Invoke the send-notifications Edge Function
+        env:
+          FUNCTION_URL: ${{ secrets.NOTIFICATION_FUNCTION_URL }}
+          WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
+        run: |
+          if [ -z "$FUNCTION_URL" ] || [ -z "$WORKER_SECRET" ]; then
+            echo "Worker secrets not set yet; skipping (expected until the Edge Function is deployed)."
+            exit 0
+          fi
+          curl -sf -X POST "$FUNCTION_URL" \
+            -H "Authorization: Bearer $WORKER_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{}'

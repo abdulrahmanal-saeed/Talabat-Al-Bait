@@ -1,28 +1,22 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import 'app/app.dart';
-import 'core/database/app_database.dart';
+import 'app/startup_gate.dart';
 import 'core/logging/app_logger.dart';
-import 'core/settings/settings_controller.dart';
-import 'core/sync/sync_providers.dart';
 
-Future<void> main() async {
+/// The first frame renders before any backend or plugin initialization, so a
+/// hung or failed stage can never freeze the app on the splash again (the
+/// v1.1.0 bug). StartupGate drives each stage with timeouts, per-stage
+/// logging, a visible error and retry; offline mode is the user's choice.
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final log = AppLogger();
   FlutterError.onError = (d) => log.error('flutter error', d.exception);
-
-  final prefs = await SharedPreferences.getInstance();
-  final db = await openScopedDatabase(kDeviceLocalScope);
-
-  runApp(
-    ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        appDatabaseProvider.overrideWithValue(db),
-      ],
-      child: const TalabatApp(),
-    ),
-  );
+  ui.PlatformDispatcher.instance.onError = (error, stack) {
+    log.error('uncaught error', error);
+    return true;
+  };
+  runApp(const ProviderScope(child: StartupGate()));
 }

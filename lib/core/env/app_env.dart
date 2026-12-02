@@ -6,7 +6,12 @@ class AppEnv {
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
-  /// Phase 1 has no backend: the app must run when these are empty.
+  /// CI sets this only when the google-services.json secret exists, because
+  /// Firebase.initializeApp needs the config baked at build time.
+  static const firebaseEnabled = bool.fromEnvironment('FIREBASE_ENABLED');
+
+  /// The app must run fully when these are empty (offline-first, Phase 1
+  /// behaviour): no auth screens, no network calls, everything local.
   static bool get backendConfigured =>
       supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 }

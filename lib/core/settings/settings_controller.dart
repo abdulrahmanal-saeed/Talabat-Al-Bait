@@ -2,11 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../startup/startup_controller.dart';
 import 'digits.dart';
 
-final sharedPreferencesProvider = Provider<SharedPreferences>(
-  (ref) => throw UnimplementedError('Override in main/tests'),
-);
+/// The preferences loaded during startup. Tests may override directly.
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  final s = ref.watch(startupProvider);
+  if (s is StartupReady) return s.prefs;
+  throw StateError('preferences available after startup');
+});
 
 class AppSettings {
   const AppSettings({

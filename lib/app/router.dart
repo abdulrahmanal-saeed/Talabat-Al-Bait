@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/auth/presentation/sign_in_page.dart';
 import '../features/budget/presentation/budget_page.dart';
 import '../features/food/presentation/food_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/household/presentation/household_page.dart';
 import '../features/market/presentation/market_page.dart';
 import '../features/our_home/presentation/our_home_page.dart';
 import '../features/settings/presentation/settings_page.dart';
@@ -45,6 +47,16 @@ GoRouter buildRouter({String initialLocation = '/home'}) => GoRouter(
       path: '/settings',
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, _) => const SettingsPage(),
+    ),
+    GoRoute(
+      path: '/auth',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const SignInPage(),
+    ),
+    GoRoute(
+      path: '/household',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const HouseholdPage(),
     ),
   ],
 );

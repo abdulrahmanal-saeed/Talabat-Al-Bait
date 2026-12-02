@@ -2,8 +2,9 @@
 | Phase | Status |
 |---|---|
 | 0 Planning | Approved with amendments |
-| 1 Foundation | Done and verified on device (see below) |
-| 2 to 9 | Not started (Phase 2 needs owner review first) |
+| 1 Foundation | Merged to main (PR #1, merge commit 41622f8, 2026-12-02) |
+| 2 Auth and Household | In progress on branch `phase-2-auth-household` (see below) |
+| 3 to 9 | Not started |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
 
@@ -29,6 +30,51 @@ Owner corrections and where each landed:
 9. Repository visibility decision documented in SECURITY.md (public by owner choice, 2026-12-02).
 10. Obtainium against a private repo documented in docs/RELEASES.md.
 
-Signing strategy change: permanent owner-controlled keystore before Phase 2, via GitHub secrets - docs/SIGNING.md; the release workflow signs with it automatically once the secrets exist.
+Signing: PERMANENT since v1.1.0 (2026-12-02) - the owner added the four signing secrets, release.yml signs with his keystore automatically, and the v1.1.0 APK was verified with apksigner (APK Signature Scheme v2, certificate SHA-256 8b46001d5083135b895224e4fd3416dfb9e674b60942400261eb0738aa296fed, SHA-1 91431a20fef7507a127402dc5c11e8f5c733bad8). Installs upgrade in place from now on.
 
-Phase 2 external-service checklist: docs/PHASE2_SETUP.md. Phase 2 implementation not started.
+## Phase 2 (acceptance testing, 2026-12-02)
+
+Owner approval: "كمل" (2026-12-02). Branch: `phase-2-auth-household`, PR #2
+(merge held by the owner until the two-device acceptance test passes -
+docs/PHASE2_ACCEPTANCE.md).
+
+Everything below is EXECUTED-verified, not just written:
+- Production schema live: all three migrations applied by the owner
+  (20261202090000 identity, 20261202100000 worker RPCs,
+  20261202110000 wake trigger + worker_config). Verified live via the
+  publishable key: 9 tables + worker_config (401 for anon), server-only
+  RPCs exist and refuse anon (42501).
+- Migration hardened through two owner/ChatGPT review rounds (9 + 6
+  findings): single-use invitation accept with FOR UPDATE locking,
+  rate limiting that survives failed attempts (invalid codes RETURN an
+  error row instead of raising), one-household unique index, device-token
+  reassignment without tripping immutability, read_at-only notification
+  updates via column privileges, explicit authenticated revokes on
+  server-only RPCs, dedupe across BOTH history and queue, pgcrypto
+  schema-qualified.
+- pgTAP suite: 48/48 assertions passing on a local Postgres 14 + pgTAP
+  stack with an auth-schema mock (supabase/tests/). pg_net is mocked
+  locally (Supabase-hosted extension); noted in the test header.
+- send-notifications Edge Function deployed by the owner: dedicated
+  WORKER_SECRET auth (his 403 unauthorized test + {"claimed":0}
+  authorized test both passed), FCM v1 with WebCrypto OAuth, prefs/quiet
+  hours, invalid-token cleanup, partial-failure recording. Event-driven
+  wake via pg_net trigger on notification_queue; the 5-minute
+  notification-worker.yml cron is recovery-only and activates on the
+  default branch at PR #2 merge. 7/7 Deno tests; edge-function CI job
+  runs them on every push.
+- App: Supabase init behind --dart-define (build without secrets behaves
+  exactly like Phase 1, golden tests prove it); email auth; household
+  create/join gate; members/roles/invitations UI; account section;
+  scoped Drift swap per userId_householdId (wiped on sign-out); FCM
+  token registration (firebase_messaging 17). 28/28 Flutter tests,
+  flutter analyze clean, gitleaks clean on every push.
+- v1.1.0 (versionCode 3): first release-signed, backend-connected APK.
+  Release lint gate skipped (checkReleaseBuilds=false) - AGP 9.3.1 lint
+  crashes on firebase_core's javadoc (upstream tooling bug, documented
+  in android/app/build.gradle.kts).
+
+Remaining before Phase 3 (owner gate, his words):
+- Two-device acceptance test on the Galaxy A16s (docs/PHASE2_ACCEPTANCE.md)
+  including the live push test (step 9 enqueue statement).
+- Then: review/merge PR #2 (activates the recovery cron on main).

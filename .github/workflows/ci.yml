@@ -6,6 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
+  edge-function:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      - name: Deno tests (send-notifications worker)
+        run: deno test --allow-all --quiet supabase/functions/send-notifications/
   flutter:
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +28,25 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug
+      # Inject public backend config only when the owner added the secrets.
+      # Without them the app builds exactly like the Phase 1 offline build.
+      - name: Resolve backend build config
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          DEFINES=""
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            DEFINES="--dart-define SUPABASE_URL=$SUPABASE_URL --dart-define SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+          fi
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
+            DEFINES="$DEFINES --dart-define FIREBASE_ENABLED=true"
+          fi
+          echo "DART_DEFINES=$DEFINES" >> "$GITHUB_ENV"
+      - run: flutter build apk --debug $DART_DEFINES
       - uses: actions/upload-artifact@v4
         with:
           name: talabat-debug-apk
