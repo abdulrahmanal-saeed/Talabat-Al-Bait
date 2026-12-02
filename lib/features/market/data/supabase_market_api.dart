@@ -195,7 +195,7 @@ class SupabaseMarketApi implements MarketApi {
       'household_id': list.householdId,
       'name': list.name,
       'created_by': list.createdBy,
-    });
+    }, ignoreDuplicates: true);
     return list.id;
   });
 
@@ -256,7 +256,10 @@ class SupabaseMarketApi implements MarketApi {
 
   @override
   Future<void> insertItem(ShoppingItem item) => _guard(() async {
-    await _client.from('shopping_items').upsert(_itemToRow(item));
+    await _client.from('shopping_items').upsert(
+      _itemToRow(item),
+      ignoreDuplicates: true,
+    );
   });
 
   @override
@@ -328,8 +331,17 @@ class SupabaseMarketApi implements MarketApi {
   });
 
   @override
-  Future<void> skipRecurringOccurrence(String ruleId) => _guard(() async {
-    await _client.rpc('skip_recurring_occurrence', params: {'p_rule': ruleId});
+  Future<void> skipRecurringOccurrence(
+    String ruleId,
+    DateTime scheduledFor,
+  ) => _guard(() async {
+    await _client.rpc(
+      'skip_recurring_occurrence',
+      params: {
+        'p_rule': ruleId,
+        'p_scheduled_for': scheduledFor.toUtc().toIso8601String(),
+      },
+    );
   });
 
   @override
@@ -353,7 +365,7 @@ class SupabaseMarketApi implements MarketApi {
       'store': s.store,
       'trip_budget': s.tripBudget,
       'started_by': s.startedBy,
-    });
+    }, ignoreDuplicates: true);
     return s.id;
   });
 

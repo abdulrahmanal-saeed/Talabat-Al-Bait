@@ -95,7 +95,9 @@ final marketRealtimeProvider = Provider<void>((ref) {
       callback: (_) => scheduleRefresh(),
     );
   }
-  channel.subscribe();
+  channel.subscribe((status, error) {
+    if (status == RealtimeSubscribeStatus.subscribed) scheduleRefresh();
+  });
 
   ref.onDispose(() {
     debounce?.cancel();
@@ -113,20 +115,32 @@ final marketAutoSyncProvider = Provider<void>((ref) {
   final hid = ref.watch(householdIdProvider);
 
   var failures = 0;
+  var disposed = false;
+  var running = false;
   Timer? retry;
 
   Future<void> attempt() async {
+    if (disposed || running) return;
+    running = true;
     retry?.cancel();
     retry = null;
-    await repo.flushOutbox();
-    if (hid != null) await repo.refresh(hid);
-    final left = await repo.pendingOpsCount();
-    if (left == 0) {
-      failures = 0;
-      return;
+    try {
+      await repo.flushOutbox();
+      if (disposed) return;
+      if (hid != null) await repo.refresh(hid);
+      if (disposed) return;
+      final left = await repo.pendingOpsCount();
+      if (left == 0) {
+        failures = 0;
+        return;
+      }
+    } catch (_) {
+      // Scope may have changed or a transient backend error occurred.
+    } finally {
+      running = false;
     }
-    // Still queued (offline or failing): back off 10s, 20s, ... capped 5min.
-    failures++;
+    if (disposed) return;
+    failures = math.min(failures + 1, 6);
     final secs = math.min(300, 10 * (1 << (failures - 1)));
     retry = Timer(Duration(seconds: secs), attempt);
   }
@@ -141,6 +155,7 @@ final marketAutoSyncProvider = Provider<void>((ref) {
   attempt();
 
   ref.onDispose(() {
+    disposed = true;
     sub.cancel();
     lifecycle.dispose();
     retry?.cancel();

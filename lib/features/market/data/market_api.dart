@@ -25,7 +25,7 @@ abstract class MarketApi {
   Future<void> upsertRecurringRule(RecurringRule rule);
   Future<void> setRecurringPaused(String ruleId, bool paused);
   Future<void> cancelRecurringRule(String ruleId);
-  Future<void> skipRecurringOccurrence(String ruleId);
+  Future<void> skipRecurringOccurrence(String ruleId, DateTime scheduledFor);
 
   // Sessions -----------------------------------------------------------------
   Future<ShoppingSession?> fetchActiveSession(String householdId);

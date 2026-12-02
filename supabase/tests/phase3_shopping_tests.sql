@@ -81,7 +81,7 @@ exception
 end;
 $$;
 
-select plan(56);
+select plan(61);
 
 create temp table ctx (k text primary key, v text) on commit drop;
 grant select, insert, update, delete on ctx to anon, authenticated, service_role;
@@ -267,7 +267,9 @@ select ok(public.compute_next_occurrence('specific_dates', null, null,
 -- Skip (member RPC).
 select tests.authenticate_as('bob');
 select public.skip_recurring_occurrence(
-  (select v from ctx where k='rule_daily')::uuid);
+  (select v from ctx where k='rule_daily')::uuid,
+  (select next_run_at from public.recurring_rules
+    where id = (select v from ctx where k='rule_daily')::uuid));
 select is((select status::text from public.recurring_runs
   where rule_id = (select v from ctx where k='rule_daily')::uuid
   order by scheduled_for desc limit 1), 'skipped',
@@ -275,7 +277,7 @@ select is((select status::text from public.recurring_runs
 select tests.authenticate_as('carol');
 select ok(tests.throws_with_state(
   $$ select public.skip_recurring_occurrence(
-       (select v from ctx where k='rule_daily')::uuid) $$, '42501'),
+       (select v from ctx where k='rule_daily')::uuid, now()) $, '42501'),
   'a non-member cannot skip');                                                  -- 26
 
 -- History reads.
@@ -556,14 +558,56 @@ select is((select purchased_by::text from public.shopping_items
 -- (7) Skip records the specific scheduled occurrence; re-skipping or a
 -- duplicated scheduler pass never creates a second run.
 select tests.authenticate_as('carol');
+insert into ctx values ('skip_target', (
+  select next_run_at::text from public.recurring_rules
+  where id = (select v from ctx where k='rule_b')::uuid));
 select public.skip_recurring_occurrence(
-  (select v from ctx where k='rule_b')::uuid);
+  (select v from ctx where k='rule_b')::uuid,
+  (select v from ctx where k='skip_target')::timestamptz);
 select is((select count(*) from public.recurring_runs
   where rule_id = (select v from ctx where k='rule_b')::uuid)::int, 1,
   'skip records one run for the occurrence');                               -- 55
 select is((select status::text from public.recurring_runs
   where rule_id = (select v from ctx where k='rule_b')::uuid), 'skipped',
   'the skipped occurrence is marked skipped');                              -- 56
+
+-- Replaying the exact same skip after a lost acknowledgement is a no-op.
+insert into ctx values ('after_skip', (
+  select next_run_at::text from public.recurring_rules
+  where id = (select v from ctx where k='rule_b')::uuid));
+select public.skip_recurring_occurrence(
+  (select v from ctx where k='rule_b')::uuid,
+  (select v from ctx where k='skip_target')::timestamptz);
+select is((select count(*) from public.recurring_runs
+  where rule_id = (select v from ctx where k='rule_b')::uuid)::int, 1,
+  'replayed skip does not create a second run');
+select is((select next_run_at::text from public.recurring_rules
+  where id = (select v from ctx where k='rule_b')::uuid),
+  (select v from ctx where k='after_skip'),
+  'replayed skip does not advance the next occurrence');
+
+select tests.authenticate_as('bob');
+update public.shopping_items set quantity = 4
+  where id = (select v from ctx where k='item_yogurt')::uuid;
+select ok((select quantity = 4 and purchased_by =
+  (select v from ctx where k='alice')::uuid from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'a different member can edit a purchased item without stealing its attribution');
+select ok(tests.throws_with_state(
+  $ insert into public.recurring_rules
+     (household_id, product_id, name, frequency, created_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='product_b')::uuid, 'Cross house',
+             'daily', (select v from ctx where k='bob')::uuid) $, 'P0001'),
+  'a recurring rule cannot reference another household product');
+select ok(tests.throws_with_state(
+  $ insert into public.shopping_items
+     (household_id, list_id, name, requested_by, purchased_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='list_a')::uuid, 'Forged pending',
+             (select v from ctx where k='bob')::uuid,
+             (select v from ctx where k='alice')::uuid) $, 'P0001'),
+  'a pending item cannot carry forged buyer attribution');
 
 select * from finish();
 rollback;

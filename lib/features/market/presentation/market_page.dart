@@ -38,7 +38,12 @@ class _MarketPageState extends ConsumerState<MarketPage> {
 
   Future<void> _addItem(String name, {Product? fromProduct}) async {
     final hid = ref.read(householdIdProvider);
-    final listId = ref.read(_selectedListIdProvider);
+    final lists = ref.read(shoppingListsProvider).value ?? const <ShoppingList>[];
+    final activeLists = lists.where((l) => !l.isArchived).toList();
+    final selected = ref.read(_selectedListIdProvider);
+    final listId = activeLists.any((l) => l.id == selected)
+        ? selected
+        : (activeLists.isEmpty ? null : activeLists.first.id);
     final trimmed = name.trim();
     if (hid == null || listId == null || trimmed.isEmpty) return;
     final now = DateTime.now().toUtc();

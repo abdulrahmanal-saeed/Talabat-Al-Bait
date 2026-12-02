@@ -372,7 +372,7 @@ $$;
 
 -- Member skips the current occurrence: recorded in history, schedule moves
 -- on. Membership checked explicitly.
-create or replace function public.skip_recurring_occurrence(p_rule uuid)
+create or replace function public.skip_recurring_occurrence(p_rule uuid, p_scheduled_for timestamptz)
 returns void
 language plpgsql
 security definer
@@ -388,14 +388,13 @@ begin
   if r.id is null or not public.is_household_member(r.household_id) then
     raise exception 'recurring rule not found' using errcode = '42501';
   end if;
-  if r.next_run_at is null then
-    return;
+  if p_scheduled_for is null or r.next_run_at is distinct from p_scheduled_for then
+    return; -- stale/replayed request: never skip a different occurrence
   end if;
   insert into public.recurring_runs
     (household_id, rule_id, scheduled_for, status)
   values (r.household_id, r.id, r.next_run_at, 'skipped')
-  on conflict (rule_id, scheduled_for)
-  do update set status = 'skipped';
+  on conflict (rule_id, scheduled_for) do nothing;
   update public.recurring_rules rr
   set next_run_at = public.compute_next_occurrence(rr, r.next_run_at),
       updated_at = now()
@@ -536,11 +535,7 @@ create policy shopping_items_insert on public.shopping_items
 create policy shopping_items_update on public.shopping_items
   for update to authenticated
   using (public.is_household_member(household_id))
-  with check (
-    household_id = public.current_user_household_id()
-    -- purchased_by may only ever be the caller (or cleared), never forged.
-    and (purchased_by is null or purchased_by = auth.uid())
-  );
+  with check (household_id = public.current_user_household_id());
 create policy shopping_items_delete on public.shopping_items
   for delete to authenticated
   using (public.is_household_member(household_id));
@@ -579,6 +574,9 @@ create policy shopping_sessions_insert on public.shopping_sessions
   with check (
     household_id = public.current_user_household_id()
     and started_by = auth.uid()
+    and status in ('active', 'paused')
+    and ended_at is null
+    and receipt_id is null
   );
 create policy shopping_sessions_update on public.shopping_sessions
   for update to authenticated
@@ -702,11 +700,11 @@ create trigger recurring_rules_set_month_day
 -- Grants
 -- ---------------------------------------------------------------------------
 revoke all on function public.process_recurring_due(int) from public, anon, authenticated;
-revoke all on function public.skip_recurring_occurrence(uuid) from public, anon;
+revoke all on function public.skip_recurring_occurrence(uuid, timestamptz) from public, anon;
 revoke all on function public.finalize_shopping_session(uuid, uuid) from public, anon;
 
 grant execute on function public.process_recurring_due(int) to service_role;
-grant execute on function public.skip_recurring_occurrence(uuid) to authenticated;
+grant execute on function public.skip_recurring_occurrence(uuid, timestamptz) to authenticated;
 grant execute on function public.finalize_shopping_session(uuid, uuid) to authenticated;
 
 -- Explicit table grants for the Data API (RLS still governs rows).
@@ -733,6 +731,14 @@ begin
     end;
     begin
       alter publication supabase_realtime add table public.shopping_sessions;
+    exception when duplicate_object then null;
+    end;
+    begin
+      alter publication supabase_realtime add table public.products;
+    exception when duplicate_object then null;
+    end;
+    begin
+      alter publication supabase_realtime add table public.recurring_rules;
     exception when duplicate_object then null;
     end;
   end if;
@@ -807,7 +813,11 @@ language plpgsql
 set search_path = ''
 as $$
 begin
-  if new.status = 'purchased' then
+  if new.status = 'pending' then
+    if new.purchased_by is not null or new.purchased_at is not null then
+      raise exception 'pending item cannot carry buyer attribution';
+    end if;
+  else
     if new.purchased_by is null then
       raise exception 'purchased item requires purchased_by';
     end if;
@@ -815,10 +825,12 @@ begin
       if new.purchased_by is distinct from auth.uid() then
         raise exception 'purchased_by must be the caller';
       end if;
-    elsif new.purchased_by is distinct from old.purchased_by then
-      if new.purchased_by is distinct from auth.uid() then
-        raise exception 'purchased_by must be the caller';
+    elsif old.status = 'purchased' then
+      if new.purchased_by is distinct from old.purchased_by then
+        raise exception 'original buyer is immutable until purchase is undone';
       end if;
+    elsif new.purchased_by is distinct from auth.uid() then
+      raise exception 'purchased_by must be the caller';
     end if;
   end if;
   return new;
@@ -828,3 +840,44 @@ $$;
 create trigger shopping_items_buyer_check
   before insert or update on public.shopping_items
   for each row execute function public.enforce_shopping_item_buyer();
+
+-- Complete the household integrity checks for nullable references.
+create or replace function public.validate_recurring_rule_refs()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.product_id is not null and not exists (
+    select 1 from public.products p
+    where p.id = new.product_id and p.household_id = new.household_id
+  ) then
+    raise exception 'product belongs to another household';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger recurring_rules_refs_same_household
+  before insert or update on public.recurring_rules
+  for each row execute function public.validate_recurring_rule_refs();
+
+create or replace function public.validate_recurring_run_refs()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.item_id is not null and not exists (
+    select 1 from public.shopping_items i
+    where i.id = new.item_id and i.household_id = new.household_id
+  ) then
+    raise exception 'shopping item belongs to another household';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger recurring_runs_refs_same_household
+  before insert or update on public.recurring_runs
+  for each row execute function public.validate_recurring_run_refs();

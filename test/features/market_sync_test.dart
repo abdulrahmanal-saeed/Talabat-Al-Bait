@@ -43,7 +43,7 @@ class StatefulMarketApi implements MarketApi {
   Future<void> insertItem(ShoppingItem item) async {
     _guard();
     insertItemCalls++;
-    server.items[item.id] = item; // upsert semantics, keyed by client id
+    server.items.putIfAbsent(item.id, () => item); // insert-once semantics
     _maybeLoseAck();
   }
 
@@ -64,7 +64,7 @@ class StatefulMarketApi implements MarketApi {
   Future<String> createList(ShoppingList list) async {
     _guard();
     createListCalls++;
-    server.lists[list.id] = list;
+    server.lists.putIfAbsent(list.id, () => list);
     _maybeLoseAck();
     return list.id;
   }
@@ -110,7 +110,7 @@ class StatefulMarketApi implements MarketApi {
   @override
   Future<String> startSession(ShoppingSession session) async {
     _guard();
-    server.sessions[session.id] = session;
+    server.sessions.putIfAbsent(session.id, () => session);
     return session.id;
   }
 
@@ -225,6 +225,31 @@ void main() {
     expect(server.items.keys, ['i2']); // upsert: replay is a no-op
     expect(apiA.insertItemCalls, 2); // called twice, applied once logically
     expect(await dbA.watchPendingCount().first, 0);
+  });
+
+  test('lost insert ack cannot overwrite a later remote edit', () async {
+    await repoA.createList(makeList('l1'));
+    apiA.loseAcks = true;
+    await repoA.addItem(makeItem('ack-edit'));
+    await apiB.updateItem(makeItem('ack-edit', name: 'New remote name'));
+    apiA.loseAcks = false;
+    await repoA.flushOutbox();
+    await repoA.refresh('h1');
+    expect(server.items['ack-edit']!.name, 'New remote name');
+    expect((await repoA.watchItems('l1').first).single.name, 'New remote name');
+  });
+
+  test('concurrent flushes replay a queued operation only once', () async {
+    await repoA.createList(makeList('l1'));
+    apiA.offline = true;
+    await repoA.addItem(makeItem('concurrent'));
+    apiA.offline = false;
+    final results = await Future.wait([
+      repoA.flushOutbox(),
+      repoA.flushOutbox(),
+    ]);
+    expect(results.reduce((a, b) => a + b), 1);
+    expect(apiA.insertItemCalls, 1);
   });
 
   test('refresh does not clobber unsynced local edits', () async {

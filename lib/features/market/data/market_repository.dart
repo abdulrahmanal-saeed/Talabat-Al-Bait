@@ -17,6 +17,16 @@ class MarketRepository {
   final AppDatabase _db;
   final MarketApi? _api; // null when the backend is disabled (local-only)
 
+  // One operation at a time per scoped repository. A refresh cannot apply
+  // a snapshot between a local write and its outbox insertion/ack.
+  Future<void> _tail = Future<void>.value();
+
+  Future<T> _serialize<T>(Future<T> Function() action) {
+    final next = _tail.then((_) => action());
+    _tail = next.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return next;
+  }
+
   // --- mapping -------------------------------------------------------------
 
   ShoppingList _listFromLocal(LocalShoppingList r) => ShoppingList(
@@ -283,7 +293,10 @@ class MarketRepository {
   /// the op reaches it). Remote deletes propagate as local hard-deletes
   /// except for dirty rows: a pending local delete tombstone survives the
   /// refresh, and a dirty update/insert survives until replayed.
-  Future<void> refresh(String householdId) async {
+  Future<void> refresh(String householdId) =>
+      _serialize(() => _refreshUnlocked(householdId));
+
+  Future<void> _refreshUnlocked(String householdId) async {
     final api = _api;
     if (api == null) return;
     try {
@@ -518,7 +531,7 @@ class MarketRepository {
           'session-status-${session.id}-${updated.updatedAt.microsecondsSinceEpoch}',
       entity: 'shopping_session',
       action: 'status',
-      payload: {'id': session.id},
+      payload: {'id': session.id, 'status': status.name},
       localWrite: () => (_db.update(
         _db.localShoppingSessions,
       )..where((t) => t.id.equals(session.id))).write(_sessionToLocal(updated)),
@@ -610,16 +623,17 @@ class MarketRepository {
 
   /// Skips the next occurrence. Server RPC (needs the scheduler's view of
   /// next_run_at); queued as an op when offline.
-  Future<void> skipRecurringOccurrence(String ruleId) async {
-    // No local row changes; the op alone is queued atomically.
+  Future<void> skipRecurringOccurrence(RecurringRule rule) async {
+    final scheduledFor = rule.nextRunAt?.toUtc();
+    if (scheduledFor == null) return;
+    final occurrence = scheduledFor.toIso8601String();
     await _atomicWriteAndPush(
-      opId:
-          'rule-skip-$ruleId-${DateTime.now().toUtc().microsecondsSinceEpoch}',
+      opId: 'rule-skip-${rule.id}-$occurrence',
       entity: 'recurring_rule',
       action: 'rpc_skip',
-      payload: {'id': ruleId},
+      payload: {'id': rule.id, 'scheduled_for': occurrence},
       localWrite: () async {},
-      remote: () => _api!.skipRecurringOccurrence(ruleId),
+      remote: () => _api!.skipRecurringOccurrence(rule.id, scheduledFor),
     );
   }
 
@@ -639,7 +653,7 @@ class MarketRepository {
     required Map<String, dynamic> payload,
     required Future<void> Function() localWrite,
     required Future<void> Function() remote,
-  }) async {
+  }) => _serialize(() async {
     await _db.transaction(() async {
       await localWrite();
       await _enqueue(
@@ -657,7 +671,7 @@ class MarketRepository {
     } on NetworkFailure {
       // The queued op survives; flushOutbox replays it later.
     }
-  }
+  });
 
   Future<void> _dequeue(String opId) =>
       (_db.delete(_db.outbox)..where((t) => t.opId.equals(opId))).go();
@@ -753,7 +767,9 @@ class MarketRepository {
   Future<int> pendingOpsCount() => _db.watchPendingCount().first;
 
   /// Replays pending outbox ops oldest-first. Returns the number flushed.
-  Future<int> flushOutbox() async {
+  Future<int> flushOutbox() => _serialize(_flushOutboxUnlocked);
+
+  Future<int> _flushOutboxUnlocked() async {
     final api = _api;
     if (api == null) return 0;
     final ops =
@@ -815,7 +831,11 @@ class MarketRepository {
       case ('recurring_rule', 'cancel'):
         await api.cancelRecurringRule(id);
       case ('recurring_rule', 'rpc_skip'):
-        await api.skipRecurringOccurrence(id);
+        final occurrence = payload['scheduled_for'] as String?;
+        if (occurrence == null) {
+          throw StateError('skip operation missing scheduled occurrence');
+        }
+        await api.skipRecurringOccurrence(id, DateTime.parse(occurrence));
       case ('shopping_session', 'insert'):
         final row = await (_db.select(
           _db.localShoppingSessions,
@@ -824,10 +844,14 @@ class MarketRepository {
       case ('shopping_session', 'finalize'):
         await api.finalizeSession(id);
       case ('shopping_session', 'status'):
-        final row = await (_db.select(
-          _db.localShoppingSessions,
-        )..where((t) => t.id.equals(id))).getSingle();
-        await api.setSessionStatus(id, _sessionFromLocal(row).status);
+        final status = payload['status'] as String?;
+        if (status == null) {
+          throw StateError('session status operation missing status');
+        }
+        await api.setSessionStatus(
+          id,
+          ShoppingSessionStatus.values.byName(status),
+        );
       default:
         throw StateError('unknown outbox op ${op.entity}/${op.action}');
     }
