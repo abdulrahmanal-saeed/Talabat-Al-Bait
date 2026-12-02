@@ -43,8 +43,9 @@ implementation starts only after this checklist and the owner's go-ahead.
       `GOOGLE_SERVICES_JSON` and the four signing secrets (owner).
       Injected at build time via `--dart-define` and generated files; no
       `.env` in Git. Still to add for the push worker:
-      `NOTIFICATION_FUNCTION_URL` and `SUPABASE_SERVICE_ROLE_KEY` (after
-      the Edge Function is deployed, see supabase/README.md).
+      `NOTIFICATION_FUNCTION_URL` and `WORKER_SECRET` (a dedicated secret
+      the owner generates; the service-role key never goes to GitHub).
+      See supabase/README.md.
 - [x] `.env` and `google-services.json` stay gitignored; gitleaks keeps
       scanning every PR.
 

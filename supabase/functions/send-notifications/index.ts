@@ -5,44 +5,89 @@
 // Invalid tokens are deleted; outcomes go back through
 // complete_notification_job / defer_notification_job. In-app history
 // (notifications) was already written by enqueue_notification and is the
-// fallback channel.
+// fallback channel, so no notification is ever silently lost.
 //
-// Invocation: scheduled caller must send `Authorization: Bearer
-// <service-role-key>`; anything else is rejected. SUPABASE_URL and
-// SUPABASE_SERVICE_ROLE_KEY are injected by the Edge runtime; the only manual
-// secret is FIREBASE_SERVICE_ACCOUNT (service account JSON, one line).
+// Invocation: the caller must send `Authorization: Bearer <WORKER_SECRET>` -
+// a dedicated secret shared by the pg_net trigger (worker_config table) and
+// the GitHub Actions recovery cron. The powerful service-role key never
+// leaves Supabase: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are injected
+// by the Edge runtime, and the only manual secrets are FIREBASE_SERVICE_ACCOUNT
+// (service account JSON, one line) and WORKER_SECRET.
 
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const SA = JSON.parse(Deno.env.get('FIREBASE_SERVICE_ACCOUNT') ?? '{}');
+export interface Env {
+  SUPABASE_URL: string;
+  SUPABASE_SERVICE_ROLE_KEY: string;
+  FIREBASE_SERVICE_ACCOUNT: string;
+  WORKER_SECRET: string;
+}
 
-// ---------- Supabase helpers (service role) ----------
+type FetchFn = (input: string, init?: RequestInit) => Promise<Response>;
 
-async function rpc(name: string, params: Record<string, unknown>) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+interface ServiceAccount {
+  client_email: string;
+  private_key: string;
+  project_id: string;
+}
+
+function loadEnv(): Env {
+  const env = {
+    SUPABASE_URL: Deno.env.get('SUPABASE_URL'),
+    SUPABASE_SERVICE_ROLE_KEY: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),
+    FIREBASE_SERVICE_ACCOUNT: Deno.env.get('FIREBASE_SERVICE_ACCOUNT'),
+    WORKER_SECRET: Deno.env.get('WORKER_SECRET'),
+  };
+  for (const [k, v] of Object.entries(env)) {
+    if (!v) throw new Error(`missing env ${k}`);
+  }
+  return env as Env;
+}
+
+// ---------- Supabase helpers (service role, inside Supabase only) ----------
+
+/** PostgREST returns 204 / an empty body for void RPCs; never blind-parse. */
+async function rpc(
+  f: FetchFn,
+  env: Env,
+  name: string,
+  params: Record<string, unknown>,
+  // deno-lint-ignore no-explicit-any
+): Promise<any> {
+  const res = await f(`${env.SUPABASE_URL}/rest/v1/rpc/${name}`, {
     method: 'POST',
     headers: {
-      apikey: SERVICE_KEY,
-      authorization: `Bearer ${SERVICE_KEY}`,
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
       'content-type': 'application/json',
     },
     body: JSON.stringify(params),
   });
-  if (!res.ok) throw new Error(`rpc ${name}: ${res.status} ${await res.text()}`);
-  return res.json();
+  if (!res.ok) {
+    throw new Error(`rpc ${name}: ${res.status} ${await res.text()}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
-async function rest(path: string, init?: RequestInit) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+async function rest(
+  f: FetchFn,
+  env: Env,
+  path: string,
+  init?: RequestInit,
+  // deno-lint-ignore no-explicit-any
+): Promise<any> {
+  const res = await f(`${env.SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers: {
-      apikey: SERVICE_KEY,
-      authorization: `Bearer ${SERVICE_KEY}`,
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
       ...(init?.headers ?? {}),
     },
   });
-  if (!res.ok) throw new Error(`rest ${path}: ${res.status} ${await res.text()}`);
-  return res.status === 204 ? null : res.json();
+  if (!res.ok) {
+    throw new Error(`rest ${path}: ${res.status} ${await res.text()}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 // ---------- FCM HTTP v1 auth (service account -> OAuth2 access token) ----------
@@ -56,19 +101,19 @@ function b64url(data: Uint8Array | string): string {
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function fcmAccessToken(): Promise<string> {
+async function fcmAccessToken(f: FetchFn, sa: ServiceAccount): Promise<string> {
   if (cachedToken && cachedToken.exp > Date.now() + 60_000) return cachedToken.token;
   const now = Math.floor(Date.now() / 1000);
   const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${
     b64url(JSON.stringify({
-      iss: SA.client_email,
+      iss: sa.client_email,
       scope: 'https://www.googleapis.com/auth/firebase.messaging',
       aud: 'https://oauth2.googleapis.com/token',
       iat: now,
       exp: now + 3600,
     }))
   }`;
-  const pem = (SA.private_key as string).replace(/-----[^-]+-----|\s/g, '');
+  const pem = sa.private_key.replace(/-----[^-]+-----|\s/g, '');
   const key = await crypto.subtle.importKey(
     'pkcs8',
     Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)),
@@ -82,7 +127,7 @@ async function fcmAccessToken(): Promise<string> {
     new TextEncoder().encode(unsigned),
   );
   const jwt = `${unsigned}.${b64url(new Uint8Array(sig))}`;
-  const res = await fetch('https://oauth2.googleapis.com/token', {
+  const res = await f('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
@@ -91,6 +136,11 @@ async function fcmAccessToken(): Promise<string> {
   const body = await res.json();
   cachedToken = { token: body.access_token, exp: Date.now() + body.expires_in * 1000 };
   return cachedToken.token;
+}
+
+/** Test hook: clear the cached OAuth token between test cases. */
+export function resetTokenCache() {
+  cachedToken = null;
 }
 
 // ---------- quiet hours in the household timezone ----------
@@ -117,7 +167,7 @@ function parseHms(s: string): [number, number] {
 }
 
 /** Returns the UTC instant the quiet window ends, or null if not in it. */
-function quietUntil(quietStart: string, quietEnd: string, tz: string): number | null {
+export function quietUntil(quietStart: string, quietEnd: string, tz: string): number | null {
   const now = Date.now();
   const p = zoneParts(now, tz);
   const [sh, sm] = parseHms(quietStart);
@@ -135,7 +185,7 @@ function quietUntil(quietStart: string, quietEnd: string, tz: string): number | 
 
 // ---------- job processing ----------
 
-interface Job {
+export interface Job {
   id: string;
   household_id: string;
   user_id: string;
@@ -145,31 +195,33 @@ interface Job {
   data: Record<string, unknown>;
 }
 
-async function processJob(job: Job): Promise<string> {
+export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: Job): Promise<string> {
   // 1. Recipient must still be an active member.
   const membership = await rest(
+    f, env,
     `household_members?household_id=eq.${job.household_id}&user_id=eq.${job.user_id}&select=role`,
   );
   if (!Array.isArray(membership) || membership.length === 0) {
-    await rpc('complete_notification_job', { p_id: job.id, p_success: true });
+    await rpc(f, env, 'complete_notification_job', { p_id: job.id, p_success: true });
     return 'not-a-member: dropped';
   }
 
   // 2. Preferences: muted types, then quiet hours.
   const prefs = await rest(
+    f, env,
     `notification_preferences?household_id=eq.${job.household_id}&user_id=eq.${job.user_id}&select=muted_types,quiet_start,quiet_end`,
   );
   const pref = Array.isArray(prefs) ? prefs[0] : null;
   if (pref?.muted_types?.includes(job.type)) {
-    await rpc('complete_notification_job', { p_id: job.id, p_success: true });
+    await rpc(f, env, 'complete_notification_job', { p_id: job.id, p_success: true });
     return 'muted: dropped';
   }
   if (pref?.quiet_start && pref?.quiet_end) {
-    const household = await rest(`households?id=eq.${job.household_id}&select=timezone`);
+    const household = await rest(f, env, `households?id=eq.${job.household_id}&select=timezone`);
     const tz = household?.[0]?.timezone ?? 'Asia/Dubai';
     const until = quietUntil(pref.quiet_start, pref.quiet_end, tz);
     if (until !== null) {
-      await rpc('defer_notification_job', {
+      await rpc(f, env, 'defer_notification_job', {
         p_id: job.id,
         p_until: new Date(until).toISOString(),
       });
@@ -179,20 +231,25 @@ async function processJob(job: Job): Promise<string> {
 
   // 3. Device tokens; without any, history alone carries the notification.
   const tokens = await rest(
+    f, env,
     `device_tokens?household_id=eq.${job.household_id}&user_id=eq.${job.user_id}&select=id,token`,
   );
   if (!Array.isArray(tokens) || tokens.length === 0) {
-    await rpc('complete_notification_job', { p_id: job.id, p_success: true });
+    await rpc(f, env, 'complete_notification_job', { p_id: job.id, p_success: true });
     return 'no-tokens: history only';
   }
 
-  // 4. Send to every device; invalid tokens are deleted.
-  const accessToken = await fcmAccessToken();
+  // 4. Send to every device independently. Invalid tokens are deleted.
+  //    Partial failure is NOT silent: the job completes (at least one device
+  //    received it and history exists) with the failure detail recorded in
+  //    last_error. If EVERY device failed with a retryable error the job
+  //    fails and backs off for a retry.
+  const accessToken = await fcmAccessToken(f, sa);
   let sent = 0;
-  let lastError: string | null = null;
+  const failures: string[] = [];
   for (const t of tokens) {
-    const res = await fetch(
-      `https://fcm.googleapis.com/v1/projects/${SA.project_id}/messages:send`,
+    const res = await f(
+      `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
       {
         method: 'POST',
         headers: {
@@ -217,17 +274,36 @@ async function processJob(job: Job): Promise<string> {
     }
     const errText = await res.text();
     if (res.status === 404 || errText.includes('UNREGISTERED')) {
-      await rest(`device_tokens?id=eq.${t.id}`, { method: 'DELETE' });
+      await rest(f, env, `device_tokens?id=eq.${t.id}`, { method: 'DELETE' });
+      failures.push(`token ${t.id}: unregistered, deleted`);
       continue;
     }
-    lastError = `fcm ${res.status}: ${errText.slice(0, 200)}`;
+    failures.push(`token ${t.id}: fcm ${res.status} ${errText.slice(0, 120)}`);
   }
 
-  if (sent > 0 || lastError === null) {
-    await rpc('complete_notification_job', { p_id: job.id, p_success: true });
-    return `sent:${sent}`;
+  if (sent > 0) {
+    // Delivered somewhere; record any per-device failure for visibility.
+    const note = failures.length
+      ? `partial: delivered ${sent}/${tokens.length}; ${failures.join(' | ')}`.slice(0, 400)
+      : null;
+    await rpc(f, env, 'complete_notification_job', {
+      p_id: job.id,
+      p_success: true,
+      p_error: note,
+    });
+    return `sent:${sent}/${tokens.length}${note ? ' (partial, recorded)' : ''}`;
   }
-  await rpc('complete_notification_job', {
+  if (failures.every((x) => x.endsWith('deleted'))) {
+    // Every device token was dead; history is the channel now.
+    await rpc(f, env, 'complete_notification_job', {
+      p_id: job.id,
+      p_success: true,
+      p_error: `all ${failures.length} tokens unregistered and deleted`.slice(0, 400),
+    });
+    return 'all-tokens-dead: history only';
+  }
+  const lastError = failures.join(' | ').slice(0, 400);
+  await rpc(f, env, 'complete_notification_job', {
     p_id: job.id,
     p_success: false,
     p_error: lastError,
@@ -235,27 +311,38 @@ async function processJob(job: Job): Promise<string> {
   return `failed: ${lastError}`;
 }
 
-Deno.serve(async (req) => {
-  if (req.headers.get('authorization') !== `Bearer ${SERVICE_KEY}`) {
-    return new Response('forbidden', { status: 403 });
-  }
-  try {
-    const jobs: Job[] = await rpc('claim_notification_batch', { p_batch: 20 });
-    const results = [];
-    for (const job of jobs) {
-      try {
-        results.push(await processJob(job));
-      } catch (e) {
-        await rpc('complete_notification_job', {
-          p_id: job.id,
-          p_success: false,
-          p_error: String(e).slice(0, 200),
-        });
-        results.push(`error: ${e}`);
-      }
+// ---------- request handler ----------
+
+export function createHandler(f: FetchFn, env: Env) {
+  const sa: ServiceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+  return async (req: Request): Promise<Response> => {
+    if (req.headers.get('authorization') !== `Bearer ${env.WORKER_SECRET}`) {
+      return new Response('forbidden', { status: 403 });
     }
-    return Response.json({ claimed: jobs.length, results });
-  } catch (e) {
-    return Response.json({ error: String(e) }, { status: 500 });
-  }
-});
+    try {
+      const jobs: Job[] = (await rpc(f, env, 'claim_notification_batch', { p_batch: 20 })) ?? [];
+      const results = [];
+      for (const job of jobs) {
+        try {
+          results.push(await processJob(f, env, sa, job));
+        } catch (e) {
+          await rpc(f, env, 'complete_notification_job', {
+            p_id: job.id,
+            p_success: false,
+            p_error: String(e).slice(0, 200),
+          });
+          results.push(`error: ${e}`);
+        }
+      }
+      return Response.json({ claimed: jobs.length, results });
+    } catch (e) {
+      return Response.json({ error: String(e) }, { status: 500 });
+    }
+  };
+}
+
+if (import.meta.main) {
+  const env = loadEnv();
+  const handler = createHandler((input, init) => fetch(input, init), env);
+  Deno.serve(handler);
+}

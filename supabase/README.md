@@ -50,17 +50,49 @@ filters by membership, notification preferences and quiet hours, sends
 via FCM v1 (OAuth2 from a Firebase service account, WebCrypto only, no
 npm deps), deletes invalid tokens, and completes or defers each job.
 
-Deploy (owner, after the Firebase service account JSON exists):
+## Deploy send-notifications (owner, dashboard only)
 
-```sh
-supabase functions deploy send-notifications
-supabase secrets set FIREBASE_SERVICE_ACCOUNT='<service-account-json>'
+1. Generate a dedicated worker secret on your phone (Termux:
+   `openssl rand -hex 32`) or in a password manager. It is shared by the
+   Edge Function, the pg_net wake trigger and the GitHub recovery cron;
+   the powerful service-role key never leaves Supabase.
+2. Apply migration `20261202110000_phase2_worker_trigger.sql` in the SQL
+   editor (creates `worker_config`, the wake trigger, and the updated
+   `complete_notification_job`). If it errors on pg_net, enable the
+   pg_net extension under Database > Extensions first and re-run.
+3. In the same SQL editor, point the trigger at the function (replace the
+   project ref and paste your worker secret):
+
+   ```sql
+   insert into public.worker_config (key, value) values
+     ('function_url', 'https://<project-ref>.supabase.co/functions/v1/send-notifications'),
+     ('worker_secret', '<your generated worker secret>')
+   on conflict (key) do update set value = excluded.value;
+   ```
+
+4. Edge Functions > send-notifications > Deploy: paste
+   `functions/send-notifications/index.ts` and deploy. Under Edge Function
+   Secrets set `WORKER_SECRET` to the same value
+   (`FIREBASE_SERVICE_ACCOUNT` is already set).
+5. GitHub repo secrets: `NOTIFICATION_FUNCTION_URL` (same URL as above)
+   and `WORKER_SECRET` (same value). The 5-minute cron in
+   `.github/workflows/notification-worker.yml` is the recovery path; the
+   trigger delivers instantly on each queued job.
+
+## Verify the production schema (owner, SQL editor)
+
+Expect `9` and `3`:
+
+```sql
+select
+  (select count(*) from pg_tables where schemaname = 'public'
+   and tablename in ('profiles','households','household_members',
+     'household_invitations','invitation_attempts','device_tokens',
+     'notifications','notification_queue','notification_preferences'))
+  as tables_of_9,
+  (select count(*) from pg_proc p
+   join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and p.proname in
+     ('claim_notification_batch','complete_notification_job',
+      'defer_notification_job')) as worker_rpcs_of_3;
 ```
-
-The service account needs only the `Firebase Cloud Messaging API Admin`
-role on the app's Firebase project. Then add GitHub secrets
-`NOTIFICATION_FUNCTION_URL`
-(`https://<project-ref>.supabase.co/functions/v1/send-notifications`) and
-`SUPABASE_SERVICE_ROLE_KEY` so `.github/workflows/notification-worker.yml`
-can invoke it every 5 minutes (until then that workflow is a green no-op).
-The function rejects callers that do not present the service-role key.

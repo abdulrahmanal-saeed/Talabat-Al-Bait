@@ -102,7 +102,7 @@ begin
 end;
 $$;
 
-select plan(45);
+select plan(48);
 
 create temp table ctx (k text primary key, v text) on commit drop;
 grant select, insert, update, delete on ctx to anon, authenticated, service_role;
@@ -303,6 +303,29 @@ select ok(tests.throws_with_state(
 select lives_ok(
   $$ update public.notifications set read_at = now() where dedupe_key = 'dk-1' $$,
   'the recipient can set read_at');
+
+-- E2. Migration 3: worker trigger config + informational notes ---------------
+select tests.as_service_role();
+select public.complete_notification_job(
+  (select id from public.notification_queue where dedupe_key = 'dk-1'),
+  true, 'partial: delivered 1/2');
+select is(
+  (select last_error from public.notification_queue where dedupe_key = 'dk-1'),
+  'partial: delivered 1/2',
+  'a successful completion can still record a partial-delivery note');
+insert into public.worker_config (key, value) values
+  ('function_url', 'https://example.invalid/fn'),
+  ('worker_secret', 's3cret');
+select lives_ok($$
+  insert into public.notification_queue
+    (household_id, user_id, notification_id, dedupe_key, type, title)
+  values ((select v from ctx where k='household_a')::uuid,
+          (select v from ctx where k='bob')::uuid, null, 'dk-2', 't', 't')
+$$, 'a queue insert fires the worker wake trigger (pg_net mocked locally)');
+select tests.authenticate_as('bob');
+select ok(tests.throws_with_state(
+  $$ select count(*) from public.worker_config $$, '42501'),
+  'clients have no table privilege on worker_config');
 
 -- F. Negative RLS ------------------------------------------------------------
 select tests.authenticate_as('carol');
