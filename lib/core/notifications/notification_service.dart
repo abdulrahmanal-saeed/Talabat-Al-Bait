@@ -56,5 +56,5 @@ class NotificationService {
 }
 
 final notificationServiceProvider = Provider<NotificationService>(
-  (ref) => throw UnimplementedError('Override in main'),
+  (ref) => NotificationService(AppLogger()),
 );

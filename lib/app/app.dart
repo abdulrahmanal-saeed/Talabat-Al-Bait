@@ -12,12 +12,13 @@ import 'router.dart';
 import 'theme/app_theme.dart';
 
 class TalabatApp extends ConsumerStatefulWidget {
-  const TalabatApp({super.key, this.router, this.startupError});
+  const TalabatApp({super.key, this.router, this.offlineBanner = false});
   final GoRouter? router;
 
-  /// Set by main() when Supabase.initialize failed or timed out. Shown as a
-  /// banner above the app, which keeps running in local (offline-first) mode.
-  final String? startupError;
+  /// True when the build has backend credentials but the user chose to
+  /// continue offline on the startup error screen. Shows a banner above the
+  /// app, which keeps running in local (offline-first) mode.
+  final bool offlineBanner;
 
   @override
   ConsumerState<TalabatApp> createState() => _TalabatAppState();
@@ -70,13 +71,13 @@ class _TalabatAppState extends ConsumerState<TalabatApp> {
       darkTheme: AppTheme.dark(),
       themeMode: s.themeMode,
       builder: (context, child) {
-        final error = widget.startupError;
-        if (error == null) return child ?? const SizedBox.shrink();
+        if (!widget.offlineBanner) return child ?? const SizedBox.shrink();
+        final l = AppLocalizations.of(context);
         final scheme = Theme.of(context).colorScheme;
         return Column(
           children: [
             Material(
-              color: scheme.errorContainer,
+              color: scheme.tertiaryContainer,
               child: SafeArea(
                 bottom: false,
                 child: Padding(
@@ -85,8 +86,8 @@ class _TalabatAppState extends ConsumerState<TalabatApp> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Server connection failed: $error',
-                          style: TextStyle(color: scheme.onErrorContainer),
+                          l.offlineBanner,
+                          style: TextStyle(color: scheme.onTertiaryContainer),
                         ),
                       ),
                     ],

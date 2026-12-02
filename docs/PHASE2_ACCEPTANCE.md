@@ -1,7 +1,12 @@
 # Phase 2 acceptance test - two Samsung Galaxy A16 devices
 
-Prerequisites: v1.1.0 APK from
-https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/releases/tag/v1.1.0
+Prerequisites: v1.1.1 APK from
+https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/releases/tag/v1.1.1
+(v1.1.1 replaces v1.1.0: startup architecture rework - first frame renders
+before any backend/plugin init, Supabase init has a timeout with a visible
+error/retry screen, FCM init runs after the first frame, so the v1.1.0
+post-splash hang cannot recur. If the server is unreachable the app shows
+the exact failing stage on screen - screenshot that instead of logcat.)
 (verify SHA-256 e053343fe3e25346de1b5eed6afd58b0836d404f6a23ab19da53361f665fc57b
 after download), two test email addresses, the Supabase SQL editor open.
 

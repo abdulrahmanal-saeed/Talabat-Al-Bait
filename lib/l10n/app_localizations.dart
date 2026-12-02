@@ -661,6 +661,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المالك لازم يزيل الأفراد الأول'**
   String get errorOwnerMustRemoveMembers;
+
+  /// No description provided for @startupConnecting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الاتصال بالخادم…'**
+  String get startupConnecting;
+
+  /// No description provided for @startupErrorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بالخادم'**
+  String get startupErrorTitle;
+
+  /// No description provided for @startupRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get startupRetry;
+
+  /// No description provided for @startupContinueOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة دون اتصال'**
+  String get startupContinueOffline;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز'**
+  String get offlineBanner;
 }
 
 class _AppLocalizationsDelegate

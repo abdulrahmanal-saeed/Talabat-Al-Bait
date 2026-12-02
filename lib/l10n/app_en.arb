@@ -114,5 +114,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "startupConnecting": "Connecting to the server…",
+  "startupErrorTitle": "Couldn't reach the server",
+  "startupRetry": "Retry",
+  "startupContinueOffline": "Continue offline",
+  "offlineBanner": "Offline mode: your data stays on this device"
 }

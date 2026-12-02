@@ -303,4 +303,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorOwnerMustRemoveMembers => 'المالك لازم يزيل الأفراد الأول';
+
+  @override
+  String get startupConnecting => 'جارٍ الاتصال بالخادم…';
+
+  @override
+  String get startupErrorTitle => 'تعذّر الاتصال بالخادم';
+
+  @override
+  String get startupRetry => 'إعادة المحاولة';
+
+  @override
+  String get startupContinueOffline => 'المتابعة دون اتصال';
+
+  @override
+  String get offlineBanner => 'وضع عدم الاتصال: بياناتك محلية على هذا الجهاز';
 }

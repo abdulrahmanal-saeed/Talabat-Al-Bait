@@ -304,4 +304,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorOwnerMustRemoveMembers =>
       'The owner must remove the members first';
+
+  @override
+  String get startupConnecting => 'Connecting to the server…';
+
+  @override
+  String get startupErrorTitle => 'Couldn\'t reach the server';
+
+  @override
+  String get startupRetry => 'Retry';
+
+  @override
+  String get startupContinueOffline => 'Continue offline';
+
+  @override
+  String get offlineBanner => 'Offline mode: your data stays on this device';
 }

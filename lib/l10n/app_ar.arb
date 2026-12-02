@@ -128,5 +128,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "startupConnecting": "جارٍ الاتصال بالخادم…",
+  "startupErrorTitle": "تعذّر الاتصال بالخادم",
+  "startupRetry": "إعادة المحاولة",
+  "startupContinueOffline": "المتابعة دون اتصال",
+  "offlineBanner": "وضع عدم الاتصال: بياناتك محلية على هذا الجهاز"
 }
