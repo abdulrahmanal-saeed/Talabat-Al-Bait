@@ -23,4 +23,11 @@
   acceptance cases.
 - Phase 4 work is on `phase-4-food`, based on the Phase 3 signing draft.
   It adds ideas, recipes, weekly planning, history and a deduplicated
-  ingredient list in Market. See the [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).
+  ingredient list in Market. [Draft PR #13](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/13)
+  tracks the verified [signed 1.3.0+6 APK](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46954034449/artifacts/15646242166).
+- The owner approved migration `20261203130000_phase4_food.sql`. It committed
+  on the existing production Supabase project. A separate metadata query
+  verified five Food tables with RLS, four private tables, the read-only
+  household feed, the guarded command RPC and the Realtime publication.
+  Two-device Phase 4 acceptance is underway. See the
+  [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).

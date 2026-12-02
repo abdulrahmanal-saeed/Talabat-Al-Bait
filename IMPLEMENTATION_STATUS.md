@@ -5,7 +5,7 @@
 | 1 Foundation | Merged to main (PR #1, merge commit 41622f8, 2026-12-02) |
 | 2 Auth and Household | Complete: merged to main (PR #2, squash 53ec290, 2026-12-02); two-device acceptance test PASSED (owner, 2026-12-02 6:24 PM) |
 | 3 Products and Shopping | Merged in PR #11 (`e0c8c6c`). Signed candidate and two-device owner acceptance tracked below. |
-| 4 Food | Owner-authorized development on `phase-4-food`; candidate and migration pending acceptance |
+| 4 Food | Signed candidate verified and production migration applied. Two-device acceptance underway. |
 | 5 to 9 | Pending |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
@@ -115,6 +115,8 @@ on both Galaxy A16s and directed the start of Phase 4. The phase branch
 implements shared ideas and recipes, per-member favorites and votes, random
 selection, weekly planning, cooking history and a grouped Market list.
 Drift schema v3 adds a Food replica fed by the ordered household change log.
-The [Phase 4 checklist](docs/PHASE4_ACCEPTANCE.md) covers the `1.3.0+6`
-candidate. Production deployment and two-device Phase 4 acceptance remain
-pending.
+The [Phase 4 checklist](docs/PHASE4_ACCEPTANCE.md) covers the verified,
+permanently signed `1.3.0+6` candidate. The approved migration committed
+on the existing production Supabase project. Separate metadata verification
+confirmed the Food tables, RLS, permissions and Realtime publication.
+Two-device Phase 4 acceptance is underway.

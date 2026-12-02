@@ -8,11 +8,12 @@ public-release approvals are still tracked separately.
 ## Candidate
 
 - Phase 4 version `1.3.0+6` upgrades the prior acceptance APK in place.
-  Use the permanently signed CI artifact and verify its build metadata.
+  Use the verified [permanently signed CI artifact](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46954034449/artifacts/15646242166).
 - The forward migration is
   [20261203130000_phase4_food.sql](../supabase/migrations/20261203130000_phase4_food.sql).
-  Live household tests depend on an approved deployment to the existing
-  Supabase project.
+  It committed on the existing production Supabase project after owner
+  approval. A separate catalog query verified RLS, the read-only household
+  feed, the command RPC permissions and the Realtime publication.
 - The primary flow uses Food ideas, recipes, a Monday–Sunday planner,
   and the existing Market. A copied week skips meals already scheduled for
   the same calendar day and slot. Ingredient amounts are stored as integer

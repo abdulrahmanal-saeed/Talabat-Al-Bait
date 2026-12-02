@@ -38,7 +38,20 @@ See the [acceptance checklist](../docs/PHASE3_ACCEPTANCE.md), the
 The owner confirmed the v1.2.0 update and shared shopping checklist steps
 on both phones, then directed the start of Phase 4. Develop on
 `phase-4-food`, based on [draft PR #12](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/12).
-The new candidate is `1.3.0+6`. Its forward migration
-`20261203130000_phase4_food.sql` is awaiting deployment approval.
-The development PR tracks its head, CI and artifact. The first live test
-follows the [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).
+The new candidate is `1.3.0+6`, built from
+`99e976f6f48f74ab121c59e1577c7da04df081dd`.
+[Draft PR #13](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/13)
+records the [passing signing workflow](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46954034449),
+64 Flutter tests, 137 pgTAP assertions, eight Deno tests, the debug build,
+and the verified [ARM64 APK](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46954034449/artifacts/15646242166).
+
+The owner approved `20261203130000_phase4_food.sql` for the current
+production project. The Supabase SQL Editor returned
+`phase_4_migration_committed`. A separate read-only catalog query verified
+five Food tables and RLS flags, four client-inaccessible tables, the
+household SELECT policy, the command RPC grants and the Realtime feed.
+All seven Phase 3 RLS flags were still present. The pinned migration
+SHA-256 is `275ab3f91a3ab388009d7bbcf2791fda11959e9c761091c356aa7dc3575a7d5e`.
+
+The next physical check is name-only idea creation and arrival exactly
+once on the other phone. Follow the [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).
