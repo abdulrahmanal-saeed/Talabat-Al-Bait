@@ -29,7 +29,7 @@ class MarketRepository {
 
   // --- mapping -------------------------------------------------------------
 
-  ShoppingList _listFromLocal(LocalShoppingList r) => ShoppingList(
+  ShoppingList listFromLocal(LocalShoppingList r) => ShoppingList(
     id: r.id,
     householdId: r.householdId,
     name: r.name,
@@ -69,7 +69,7 @@ class MarketRepository {
         updatedAt: Value(l.updatedAt),
       );
 
-  ShoppingItem _itemFromLocal(LocalShoppingItem r) => ShoppingItem(
+  ShoppingItem itemFromLocal(LocalShoppingItem r) => ShoppingItem(
     id: r.id,
     householdId: r.householdId,
     listId: r.listId,
@@ -154,7 +154,7 @@ class MarketRepository {
         (t) => t.householdId.equals(householdId) & t.deleted.equals(false),
       )
       ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]);
-    return q.watch().map((rows) => [for (final r in rows) _listFromLocal(r)]);
+    return q.watch().map((rows) => [for (final r in rows) listFromLocal(r)]);
   }
 
   Stream<List<ShoppingItem>> watchItems(String listId) {
@@ -164,7 +164,7 @@ class MarketRepository {
         (t) => OrderingTerm.asc(t.sortOrder),
         (t) => OrderingTerm.asc(t.createdAt),
       ]);
-    return q.watch().map((rows) => [for (final r in rows) _itemFromLocal(r)]);
+    return q.watch().map((rows) => [for (final r in rows) itemFromLocal(r)]);
   }
 
   Stream<List<Product>> watchProducts(String householdId) {
@@ -788,7 +788,7 @@ class MarketRepository {
         final before = await (_db.select(
           _db.localShoppingItems,
         )..where((t) => t.id.equals(updated.id))).getSingle();
-        final previous = _editableItemFields(_itemFromLocal(before));
+        final previous = _editableItemFields(itemFromLocal(before));
         final next = _editableItemFields(updated);
         for (final entry in next.entries) {
           if (previous[entry.key] != entry.value) {
@@ -889,7 +889,7 @@ class MarketRepository {
         final row = await (_db.select(
           _db.localShoppingItems,
         )..where((t) => t.id.equals(id))).getSingle();
-        await api.insertItem(_itemFromLocal(row));
+        await api.insertItem(itemFromLocal(row));
       case ('shopping_item', 'update'):
         final row = await (_db.select(
           _db.localShoppingItems,
@@ -899,7 +899,7 @@ class MarketRepository {
           throw StateError('item edit missing its original patch');
         }
         await api.updateItem(
-          _itemFromLocal(row),
+          itemFromLocal(row),
           operationId: op.opId,
           patch: patch,
         );
@@ -909,7 +909,7 @@ class MarketRepository {
         final row = await (_db.select(
           _db.localShoppingLists,
         )..where((t) => t.id.equals(id))).getSingle();
-        await api.createList(_listFromLocal(row));
+        await api.createList(listFromLocal(row));
       case ('shopping_list', 'archive'):
         await api.setListArchived(id, payload['archived'] as bool);
       case ('recurring_rule', 'upsert'):
