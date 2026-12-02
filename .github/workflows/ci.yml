@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -109,15 +110,15 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
 
   phase3-signed-test:
-    # Only build owner-authorized test artifacts from this same-repository
-    # branch. Do not publish a release or tag; Obtainium stays on v1.1.1.
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 11 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'phase-3-shopping'
+    # Build only an explicitly requested acceptance artifact from main.
+    # Never publish a release or tag before the device acceptance test.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: [edge-function, flutter, db-tests, secrets-scan]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
