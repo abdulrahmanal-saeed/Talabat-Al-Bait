@@ -897,3 +897,92 @@ $$;
 create trigger recurring_rules_normalize_occurrence
   before insert or update on public.recurring_rules
   for each row execute function public.normalize_recurring_occurrence();
+
+-- Deduplicate acknowledged or ambiguous item-edit retries on the server.
+-- The caller can only patch an item visible in their own household. The
+-- ledger is private, and the patch/ledger commit or roll back together.
+create table public.market_item_operations (
+  household_id uuid not null references public.households (id) on delete cascade,
+  actor_id uuid not null references auth.users (id) on delete cascade,
+  operation_id text not null check (char_length(operation_id) between 1 and 200),
+  applied_at timestamptz not null default now(),
+  primary key (household_id, actor_id, operation_id)
+);
+alter table public.market_item_operations enable row level security;
+revoke all on public.market_item_operations from public, anon, authenticated;
+
+create or replace function public.apply_shopping_item_patch(
+  p_item uuid,
+  p_operation_id text,
+  p_patch jsonb
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_actor uuid := auth.uid();
+  v_item public.shopping_items;
+  v_next public.shopping_items;
+  v_inserted int;
+begin
+  if v_actor is null then
+    raise exception 'not_authenticated' using errcode = '42501';
+  end if;
+  if p_operation_id is null or char_length(p_operation_id) not between 1 and 200
+     or p_patch is null or jsonb_typeof(p_patch) <> 'object'
+     or p_patch - array[
+       'name','category','quantity','unit','brand','store','estimated_price',
+       'actual_price','notes','priority','status','sort_order',
+       'purchased_by','purchased_at'
+     ]::text[] <> '{}'::jsonb then
+    raise exception 'invalid item patch' using errcode = '22023';
+  end if;
+
+  select i.* into v_item from public.shopping_items i
+  where i.id = p_item and public.is_household_member(i.household_id)
+  for update;
+  if not found then
+    return; -- remote deletion wins; do not reveal rows in other households
+  end if;
+
+  insert into public.market_item_operations (household_id, actor_id, operation_id)
+  values (v_item.household_id, v_actor, p_operation_id)
+  on conflict do nothing;
+  get diagnostics v_inserted = row_count;
+  if v_inserted = 0 then
+    return; -- acknowledgement may have been lost; never apply twice
+  end if;
+
+  v_next := jsonb_populate_record(v_item, p_patch);
+  if v_item.status = 'purchased' and p_patch->>'status' = 'purchased'
+     and v_next.purchased_by is distinct from v_item.purchased_by then
+    -- Two clients bought the same item concurrently. First purchase wins.
+    v_next.purchased_by := v_item.purchased_by;
+    v_next.purchased_at := v_item.purchased_at;
+    v_next.actual_price := v_item.actual_price;
+  end if;
+  update public.shopping_items
+  set name = v_next.name,
+      category = v_next.category,
+      quantity = v_next.quantity,
+      unit = v_next.unit,
+      brand = v_next.brand,
+      store = v_next.store,
+      estimated_price = v_next.estimated_price,
+      actual_price = v_next.actual_price,
+      notes = v_next.notes,
+      priority = v_next.priority,
+      status = v_next.status,
+      sort_order = v_next.sort_order,
+      purchased_by = v_next.purchased_by,
+      purchased_at = v_next.purchased_at,
+      updated_at = now()
+  where id = v_item.id;
+end;
+$$;
+revoke all on function public.apply_shopping_item_patch(uuid, text, jsonb)
+  from public, anon;
+grant execute on function public.apply_shopping_item_patch(uuid, text, jsonb)
+  to authenticated;

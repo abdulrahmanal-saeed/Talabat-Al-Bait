@@ -15,6 +15,7 @@ class ServerState {
   final lists = <String, ShoppingList>{};
   final sessions = <String, ShoppingSession>{};
   final rules = <String, RecurringRule>{};
+  final appliedItemEdits = <String>{};
 }
 
 class StatefulMarketApi implements MarketApi {
@@ -48,9 +49,39 @@ class StatefulMarketApi implements MarketApi {
   }
 
   @override
-  Future<void> updateItem(ShoppingItem item) async {
+  Future<void> updateItem(
+    ShoppingItem item, {
+    String? operationId,
+    Map<String, dynamic>? patch,
+  }) async {
     _guard();
-    server.items[item.id] = item;
+    if (operationId != null && !server.appliedItemEdits.add(operationId)) {
+      _maybeLoseAck();
+      return;
+    }
+    final before = server.items[item.id];
+    if (before != null && patch != null) {
+      server.items[item.id] = before.copyWith(
+        name: patch.containsKey('name') ? item.name : null,
+        quantity: patch.containsKey('quantity') ? item.quantity : null,
+        estimatedPrice: patch.containsKey('estimated_price')
+            ? item.estimatedPrice
+            : null,
+        actualPrice: patch.containsKey('actual_price') ? item.actualPrice : null,
+        notes: patch.containsKey('notes') ? item.notes : null,
+        status: patch.containsKey('status') ? item.status : null,
+        purchasedBy: patch.containsKey('purchased_by')
+            ? item.purchasedBy
+            : null,
+        purchasedAt: patch.containsKey('purchased_at')
+            ? item.purchasedAt
+            : null,
+        clearPurchase: patch.containsKey('purchased_by') &&
+            item.purchasedBy == null,
+      );
+    } else if (patch == null) {
+      server.items[item.id] = item;
+    }
     _maybeLoseAck();
   }
 
@@ -237,6 +268,20 @@ void main() {
     await repoA.refresh('h1');
     expect(server.items['ack-edit']!.name, 'New remote name');
     expect((await repoA.watchItems('l1').first).single.name, 'New remote name');
+  });
+
+  test('lost edit ack cannot undo a newer edit from device B', () async {
+    await repoA.createList(makeList('l1'));
+    await repoA.addItem(makeItem('edited'));
+    apiA.loseAcks = true;
+    await repoA.updateItem(makeItem('edited', name: 'First edit'));
+    await repoB.refresh('h1');
+    await repoB.updateItem(makeItem('edited', name: 'Later edit'));
+    apiA.loseAcks = false;
+    await repoA.flushOutbox();
+    await repoA.refresh('h1');
+    expect(server.items['edited']!.name, 'Later edit');
+    expect((await repoA.watchItems('l1').first).single.name, 'Later edit');
   });
 
   test('concurrent flushes replay a queued operation only once', () async {

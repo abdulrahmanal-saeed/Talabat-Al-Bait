@@ -759,18 +759,50 @@ class MarketRepository {
     );
   }
 
+  Map<String, dynamic> _editableItemFields(ShoppingItem i) => {
+    'name': i.name,
+    'category': i.category,
+    'quantity': i.quantity,
+    'unit': i.unit,
+    'brand': i.brand,
+    'store': i.store,
+    'estimated_price': i.estimatedPrice,
+    'actual_price': i.actualPrice,
+    'notes': i.notes,
+    'priority': i.priority.name,
+    'status': i.status.name,
+    'sort_order': i.sortOrder,
+    'purchased_by': i.purchasedBy,
+    'purchased_at': i.purchasedAt?.toUtc().toIso8601String(),
+  };
+
   Future<void> updateItem(ShoppingItem item) async {
     final updated = item.copyWith(updatedAt: DateTime.now().toUtc());
+    final opId =
+        'item-update-${updated.id}-${updated.updatedAt.microsecondsSinceEpoch}';
+    final patch = <String, dynamic>{};
     await _atomicWriteAndPush(
-      opId:
-          'item-update-${updated.id}-${updated.updatedAt.microsecondsSinceEpoch}',
+      opId: opId,
       entity: 'shopping_item',
       action: 'update',
-      payload: {'id': updated.id},
-      localWrite: () => (_db.update(
-        _db.localShoppingItems,
-      )..where((t) => t.id.equals(updated.id))).write(_itemToLocal(updated)),
-      remote: () => _api!.updateItem(updated),
+      payload: {'id': updated.id, 'patch': patch},
+      localWrite: () async {
+        final before = await (_db.select(
+          _db.localShoppingItems,
+        )..where((t) => t.id.equals(updated.id))).getSingle();
+        final previous = _editableItemFields(_itemFromLocal(before));
+        final next = _editableItemFields(updated);
+        for (final entry in next.entries) {
+          if (previous[entry.key] != entry.value) {
+            patch[entry.key] = entry.value;
+          }
+        }
+        await (_db.update(
+          _db.localShoppingItems,
+        )..where((t) => t.id.equals(updated.id))).write(_itemToLocal(updated));
+      },
+      remote: () =>
+          _api!.updateItem(updated, operationId: opId, patch: patch),
     );
   }
 
@@ -865,7 +897,15 @@ class MarketRepository {
         final row = await (_db.select(
           _db.localShoppingItems,
         )..where((t) => t.id.equals(id))).getSingle();
-        await api.updateItem(_itemFromLocal(row));
+        final patch = payload['patch'] as Map<String, dynamic>?;
+        if (patch == null) {
+          throw StateError('item edit missing its original patch');
+        }
+        await api.updateItem(
+          _itemFromLocal(row),
+          operationId: op.opId,
+          patch: patch,
+        );
       case ('shopping_item', 'delete'):
         await api.deleteItem(id);
       case ('shopping_list', 'insert'):

@@ -263,11 +263,22 @@ class SupabaseMarketApi implements MarketApi {
   });
 
   @override
-  Future<void> updateItem(ShoppingItem item) => _guard(() async {
-    await _client
-        .from('shopping_items')
-        .update(_itemToRow(item)..remove('requested_by'))
-        .eq('id', item.id);
+  Future<void> updateItem(
+    ShoppingItem item, {
+    String? operationId,
+    Map<String, dynamic>? patch,
+  }) => _guard(() async {
+    if (operationId == null || patch == null) {
+      throw ArgumentError('Item edits require a stable operation id and patch');
+    }
+    await _client.rpc(
+      'apply_shopping_item_patch',
+      params: {
+        'p_item': item.id,
+        'p_operation_id': operationId,
+        'p_patch': patch,
+      },
+    );
   });
 
   @override

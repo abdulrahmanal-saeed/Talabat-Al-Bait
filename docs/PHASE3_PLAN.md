@@ -39,9 +39,12 @@ Local-first with an idempotent outbox:
   transaction; the remote call runs after commit, and the op is dequeued on
   success. A crash between the remote call and the dequeue replays the op,
   so creation retries use insert-once UUIDs and recurring skips retain the
-  scheduled occurrence. Updates are still row-level local-wins; a full
-  server operation ledger and cross-client conflict/version tests remain
-  required before claiming exactly-once updates.
+  scheduled occurrence. Shopping-item edits send only changed fields
+  with a durable operation id; the private database ledger prevents a lost
+  ack from reapplying an older edit. Unrelated field edits are preserved,
+  and the first concurrent purchase keeps its original buyer.
+  Recurring-rule edits and other entities still require separate conflict
+  tests before claiming exactly-once semantics for all writes.
 - Repository refresh, local writes and outbox flushes are serialized per
   scope. The outbox is replayed in SQLite insertion order; newer operations
   do not overtake an unresolved failed dependency.

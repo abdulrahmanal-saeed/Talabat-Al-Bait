@@ -25,7 +25,11 @@ class FakeMarketApi implements MarketApi {
   }
 
   @override
-  Future<void> updateItem(ShoppingItem item) async {
+  Future<void> updateItem(
+    ShoppingItem item, {
+    String? operationId,
+    Map<String, dynamic>? patch,
+  }) async {
     _guard();
     updated.add(item);
   }

@@ -81,7 +81,7 @@ exception
 end;
 $$;
 
-select plan(61);
+select plan(67);
 
 create temp table ctx (k text primary key, v text) on commit drop;
 grant select, insert, update, delete on ctx to anon, authenticated, service_role;
@@ -608,6 +608,49 @@ select ok(tests.throws_with_state(
              (select v from ctx where k='bob')::uuid,
              (select v from ctx where k='alice')::uuid) $$, 'P0001'),
   'a pending item cannot carry forged buyer attribution');
+
+-- Idempotent item patches: a lost ack cannot overwrite a later edit.
+select tests.authenticate_as('bob');
+select public.apply_shopping_item_patch(
+  (select v from ctx where k='item_yogurt')::uuid,
+  'bob-edit-1', '{"name":"Greek yogurt"}');
+select is((select name from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'Greek yogurt', 'a member can patch another member''s purchased item');
+select tests.authenticate_as('alice');
+select public.apply_shopping_item_patch(
+  (select v from ctx where k='item_yogurt')::uuid,
+  'alice-edit-1', '{"name":"Fresh yogurt","quantity":6}');
+select tests.authenticate_as('bob');
+select public.apply_shopping_item_patch(
+  (select v from ctx where k='item_yogurt')::uuid,
+  'bob-edit-1', '{"name":"Greek yogurt"}');
+select is((select name from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'Fresh yogurt', 'retry after a lost ack preserves the later edit');
+select public.apply_shopping_item_patch(
+  (select v from ctx where k='item_yogurt')::uuid,
+  'bob-edit-2', '{"notes":"Fresh"}');
+select ok((select quantity = 6 and notes = 'Fresh'
+  from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'patching a different field preserves the other member''s quantity');
+select ok(tests.throws_with_state(
+  $$ select public.apply_shopping_item_patch(
+      (select v from ctx where k='item_yogurt')::uuid,
+      'bad-patch', '{"requested_by":"not-allowed"}') $$, '22023'),
+  'the patch RPC rejects changes to attribution and other protected fields');
+select tests.authenticate_as('carol');
+select public.apply_shopping_item_patch(
+  (select v from ctx where k='item_yogurt')::uuid,
+  'outside-edit', '{"name":"Hack"}');
+select tests.authenticate_as('alice');
+select is((select name from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'Fresh yogurt', 'outside-household patch cannot modify the item');
+select ok(not has_table_privilege('authenticated',
+  'public.market_item_operations','SELECT'),
+  'clients cannot read the private operation ledger');
 
 select * from finish();
 rollback;

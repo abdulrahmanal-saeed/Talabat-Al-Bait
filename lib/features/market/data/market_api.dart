@@ -17,7 +17,11 @@ abstract class MarketApi {
   // Items ------------------------------------------------------------------
   Future<List<ShoppingItem>> fetchItems(String householdId, String listId);
   Future<void> insertItem(ShoppingItem item);
-  Future<void> updateItem(ShoppingItem item);
+  Future<void> updateItem(
+    ShoppingItem item, {
+    String? operationId,
+    Map<String, dynamic>? patch,
+  });
   Future<void> deleteItem(String itemId);
 
   // Recurring rules ----------------------------------------------------------
