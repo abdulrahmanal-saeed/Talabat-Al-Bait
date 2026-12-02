@@ -4,6 +4,14 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Firebase: applied only when CI wrote google-services.json (never
+    // committed; see docs/PHASE2_SETUP.md). Without it the app builds and
+    // runs with FCM disabled (AppEnv.firebaseEnabled stays false).
+    id("com.google.gms.google-services") version "4.4.3" apply false
+}
+
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 // Release signing: when android/key.properties exists (created by the release

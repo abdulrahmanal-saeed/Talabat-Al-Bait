@@ -2,8 +2,9 @@
 | Phase | Status |
 |---|---|
 | 0 Planning | Approved with amendments |
-| 1 Foundation | Done and verified on device (see below) |
-| 2 to 9 | Not started (Phase 2 needs owner review first) |
+| 1 Foundation | Merged to main (PR #1, merge commit 41622f8, 2026-12-02) |
+| 2 Auth and Household | In progress on branch `phase-2-auth-household` (see below) |
+| 3 to 9 | Not started |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
 
@@ -29,6 +30,19 @@ Owner corrections and where each landed:
 9. Repository visibility decision documented in SECURITY.md (public by owner choice, 2026-12-02).
 10. Obtainium against a private repo documented in docs/RELEASES.md.
 
-Signing strategy change: permanent owner-controlled keystore before Phase 2, via GitHub secrets - docs/SIGNING.md; the release workflow signs with it automatically once the secrets exist.
+Signing: the owner deprioritized the permanent keystore (2026-12-02, "we'll just install each new APK, it's fine"); releases stay debug-signed and each APK is installed from scratch (uninstall first). docs/SIGNING.md stays accurate for when he wants it; the release workflow picks his key up automatically if the secrets ever appear.
 
-Phase 2 external-service checklist: docs/PHASE2_SETUP.md. Phase 2 implementation not started.
+## Phase 2 (in progress, 2026-12-02)
+
+Owner approval: "كمل" (2026-12-02). Branch: `phase-2-auth-household`.
+
+Implemented and verified locally (format clean, flutter analyze clean, 28 tests pass incl. 9 new):
+- supabase/migrations/20261202090000_phase2_identity.sql: profiles, households, household_members, household_invitations (sha256-hashed codes, expiry, revoke), device_tokens, notifications, notification_queue (SKIP LOCKED claim, backoff+jitter, dead-letter), notification_preferences, invitation_attempts (rate limiting); roles owner/admin/member with has_household_permission matrix; RLS on every table; ownership-immutability triggers; RPCs for create/accept/revoke invitation, member management, token registration, queue claim/complete. One household per user (owner decision).
+- supabase/tests/phase2_identity_tests.sql: pgTAP suite (32 assertions) covering the Phase 2 acceptance criteria (two accounts join one household; a third user denied on every table; role enforcement; rate limiting; queue contract). NOT yet executed: no Postgres server in the build environment. Run with `supabase test db` (supabase/README.md).
+- App: Supabase init behind --dart-define (SUPABASE_URL/SUPABASE_ANON_KEY; build without them behaves exactly like Phase 1, golden tests prove it); email sign-in/up screen; household create/join gate on the Home tab; household management page (members, roles, invitations with one-time code + share sheet); account section in settings (sign out); scoped Drift database swap on login/logout (one file per userId_householdId, wiped on sign-out); FCM token registration behind FIREBASE_ENABLED (firebase_messaging 17 register()/onRegistered); CI + release workflows inject SUPABASE_URL/SUPABASE_ANON_KEY/GOOGLE_SERVICES_JSON when the GitHub secrets exist.
+- 45 l10n keys added (ar + en).
+
+Not yet done / pending owner (docs/PHASE2_SETUP.md):
+- Owner creates the dedicated Supabase + Firebase projects, applies the migrations, runs pgTAP, adds the 3 GitHub secrets. The app then needs a release built with the secrets for the live acceptance criteria (two accounts, two devices, push foreground/background/closed).
+- Edge Function push worker: the queue + claim/complete RPCs are in place; the worker itself lands once the Firebase service account exists.
+

@@ -48,5 +48,71 @@
   "timezoneValue": "Asia/Dubai",
   "errorGeneric": "Something went wrong. Try again.",
   "retry": "Retry",
-  "close": "Close"
+  "close": "Close",
+  "authSignInTitle": "Sign in",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authDisplayName": "Your name",
+  "authSignInCta": "Sign in",
+  "authSignUpCta": "Create account",
+  "authSwitchToSignUp": "First time here? Create an account",
+  "authSwitchToSignIn": "Already have an account? Sign in",
+  "authCheckEmail": "We sent a confirmation link to your email. Open it, then sign in.",
+  "homeSignInTitle": "Sign in",
+  "homeSignInBody": "Sign in to create your household or join your family's.",
+  "homeSignInCta": "Sign in",
+  "householdCreateTitle": "Create a household",
+  "householdNameLabel": "Household name",
+  "householdCreateCta": "Create",
+  "householdJoinTitle": "Join a household",
+  "householdInviteCodeLabel": "Invitation code",
+  "householdJoinCta": "Join",
+  "householdManageCta": "Manage household",
+  "householdMembersTitle": "Household members",
+  "householdInvitationsTitle": "Invitations",
+  "inviteCreateCta": "New invitation",
+  "inviteCodeReady": "Invitation code: {code}\n\nThe code is shown only once. Send it to whoever is joining.",
+  "inviteShareCta": "Share",
+  "inviteShareText": "Join our household on Talabat Al Beit! Invitation code: {code}",
+  "inviteRevokeCta": "Revoke",
+  "inviteValidUntil": "Valid until {date}",
+  "inviteNoneActive": "No active invitations",
+  "roleOwner": "Owner",
+  "roleAdmin": "Admin",
+  "roleMember": "Member",
+  "memberMakeAdminCta": "Make admin",
+  "memberMakeMemberCta": "Remove admin",
+  "memberRemoveCta": "Remove from household",
+  "accountSection": "Account",
+  "signOutCta": "Sign out",
+  "dialogClose": "Done",
+  "errorNetwork": "No internet connection",
+  "errorInvalidCredentials": "Wrong email or password",
+  "errorEmailInUse": "This email is already registered",
+  "errorInvalidCode": "Wrong or expired code",
+  "errorRateLimited": "Too many attempts. Wait a bit and try again",
+  "errorAlreadyInHousehold": "You are already in a household",
+  "errorForbidden": "Not allowed",
+  "errorOwnerMustRemoveMembers": "The owner must remove the members first",
+  "@inviteCodeReady": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

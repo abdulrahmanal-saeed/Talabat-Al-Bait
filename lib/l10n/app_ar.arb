@@ -62,5 +62,71 @@
   "timezoneValue": "آسيا/دبي",
   "errorGeneric": "حصلت مشكلة. جرّب تاني.",
   "retry": "إعادة المحاولة",
-  "close": "إغلاق"
+  "close": "إغلاق",
+  "authSignInTitle": "تسجيل الدخول",
+  "authEmail": "البريد الإلكتروني",
+  "authPassword": "كلمة السر",
+  "authDisplayName": "اسمك",
+  "authSignInCta": "دخول",
+  "authSignUpCta": "إنشاء حساب",
+  "authSwitchToSignUp": "أول مرة هنا؟ اعمل حساب جديد",
+  "authSwitchToSignIn": "عندك حساب بالفعل؟ سجّل دخولك",
+  "authCheckEmail": "بعّتنا لك لينك تأكيد على بريدك. افتحه وبعدين سجّل دخولك.",
+  "homeSignInTitle": "سجّل دخولك",
+  "homeSignInBody": "عشان تنشئ بيتكم أو تنضم لبيت العيلة، سجّل دخولك الأول.",
+  "homeSignInCta": "تسجيل الدخول",
+  "householdCreateTitle": "إنشاء بيت جديد",
+  "householdNameLabel": "اسم البيت",
+  "householdCreateCta": "إنشاء",
+  "householdJoinTitle": "الانضمام لبيت",
+  "householdInviteCodeLabel": "كود الدعوة",
+  "householdJoinCta": "انضمام",
+  "householdManageCta": "إدارة البيت",
+  "householdMembersTitle": "أفراد البيت",
+  "householdInvitationsTitle": "الدعوات",
+  "inviteCreateCta": "دعوة جديدة",
+  "inviteCodeReady": "كود الدعوة: {code}\n\nالكود بيظهر مرة واحدة بس. ابعته للي عايز ينضم.",
+  "inviteShareCta": "مشاركة",
+  "inviteShareText": "تعالى على بيتنا في طلبات البيت! كود الدعوة: {code}",
+  "inviteRevokeCta": "إلغاء الدعوة",
+  "inviteValidUntil": "صالحة لحد {date}",
+  "inviteNoneActive": "مفيش دعوات شغالة دلوقتي",
+  "roleOwner": "المالك",
+  "roleAdmin": "مشرف",
+  "roleMember": "عضو",
+  "memberMakeAdminCta": "تعيين مشرف",
+  "memberMakeMemberCta": "إلغاء الإشراف",
+  "memberRemoveCta": "إزالة من البيت",
+  "accountSection": "الحساب",
+  "signOutCta": "تسجيل الخروج",
+  "dialogClose": "تم",
+  "errorNetwork": "مفيش اتصال بالإنترنت",
+  "errorInvalidCredentials": "البريد أو كلمة السر غلط",
+  "errorEmailInUse": "البريد ده مسجل بالفعل",
+  "errorInvalidCode": "الكود غلط أو منتهي",
+  "errorRateLimited": "محاولات كتيرة. استنى شوية وجرب تاني",
+  "errorAlreadyInHousehold": "أنت بالفعل في بيت",
+  "errorForbidden": "مش مسموح بكده",
+  "errorOwnerMustRemoveMembers": "المالك لازم يزيل الأفراد الأول",
+  "@inviteCodeReady": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

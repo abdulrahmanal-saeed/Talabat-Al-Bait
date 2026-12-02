@@ -160,4 +160,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get authSignInTitle => 'Sign in';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authDisplayName => 'Your name';
+
+  @override
+  String get authSignInCta => 'Sign in';
+
+  @override
+  String get authSignUpCta => 'Create account';
+
+  @override
+  String get authSwitchToSignUp => 'First time here? Create an account';
+
+  @override
+  String get authSwitchToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get authCheckEmail =>
+      'We sent a confirmation link to your email. Open it, then sign in.';
+
+  @override
+  String get homeSignInTitle => 'Sign in';
+
+  @override
+  String get homeSignInBody =>
+      'Sign in to create your household or join your family\'s.';
+
+  @override
+  String get homeSignInCta => 'Sign in';
+
+  @override
+  String get householdCreateTitle => 'Create a household';
+
+  @override
+  String get householdNameLabel => 'Household name';
+
+  @override
+  String get householdCreateCta => 'Create';
+
+  @override
+  String get householdJoinTitle => 'Join a household';
+
+  @override
+  String get householdInviteCodeLabel => 'Invitation code';
+
+  @override
+  String get householdJoinCta => 'Join';
+
+  @override
+  String get householdManageCta => 'Manage household';
+
+  @override
+  String get householdMembersTitle => 'Household members';
+
+  @override
+  String get householdInvitationsTitle => 'Invitations';
+
+  @override
+  String get inviteCreateCta => 'New invitation';
+
+  @override
+  String inviteCodeReady(String code) {
+    return 'Invitation code: $code\n\nThe code is shown only once. Send it to whoever is joining.';
+  }
+
+  @override
+  String get inviteShareCta => 'Share';
+
+  @override
+  String inviteShareText(String code) {
+    return 'Join our household on Talabat Al Beit! Invitation code: $code';
+  }
+
+  @override
+  String get inviteRevokeCta => 'Revoke';
+
+  @override
+  String inviteValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get inviteNoneActive => 'No active invitations';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleMember => 'Member';
+
+  @override
+  String get memberMakeAdminCta => 'Make admin';
+
+  @override
+  String get memberMakeMemberCta => 'Remove admin';
+
+  @override
+  String get memberRemoveCta => 'Remove from household';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get signOutCta => 'Sign out';
+
+  @override
+  String get dialogClose => 'Done';
+
+  @override
+  String get errorNetwork => 'No internet connection';
+
+  @override
+  String get errorInvalidCredentials => 'Wrong email or password';
+
+  @override
+  String get errorEmailInUse => 'This email is already registered';
+
+  @override
+  String get errorInvalidCode => 'Wrong or expired code';
+
+  @override
+  String get errorRateLimited => 'Too many attempts. Wait a bit and try again';
+
+  @override
+  String get errorAlreadyInHousehold => 'You are already in a household';
+
+  @override
+  String get errorForbidden => 'Not allowed';
+
+  @override
+  String get errorOwnerMustRemoveMembers =>
+      'The owner must remove the members first';
 }

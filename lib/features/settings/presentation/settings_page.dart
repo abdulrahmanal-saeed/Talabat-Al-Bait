@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/env/app_env.dart';
 import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
+import '../../auth/data/auth_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/sync_status_badge.dart';
@@ -84,6 +85,8 @@ class SettingsPage extends ConsumerWidget {
               onSelectionChanged: (v) => c.setDigits(v.first),
             ),
           ),
+          if (AppEnv.backendConfigured)
+            section(l.accountSection, const _AccountSection()),
           section(
             l.syncStatus,
             Column(
@@ -106,6 +109,33 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 24),
         ],
       ),
+    );
+  }
+}
+
+/// Account section shown only in builds with backend credentials.
+class _AccountSection extends ConsumerWidget {
+  const _AccountSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final api = ref.watch(authApiProvider);
+    final email = api?.currentUserEmail;
+    if (api == null || email == null) {
+      return Text(l.syncNotConnected);
+    }
+    return Row(
+      children: [
+        Expanded(child: Text(email)),
+        TextButton(
+          onPressed: () async {
+            await api.signOut();
+            if (context.mounted) context.pop();
+          },
+          child: Text(l.signOutCta),
+        ),
+      ],
     );
   }
 }

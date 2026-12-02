@@ -391,6 +391,276 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إغلاق'**
   String get close;
+
+  /// No description provided for @authSignInTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get authSignInTitle;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر'**
+  String get authPassword;
+
+  /// No description provided for @authDisplayName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك'**
+  String get authDisplayName;
+
+  /// No description provided for @authSignInCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get authSignInCta;
+
+  /// No description provided for @authSignUpCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get authSignUpCta;
+
+  /// No description provided for @authSwitchToSignUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول مرة هنا؟ اعمل حساب جديد'**
+  String get authSwitchToSignUp;
+
+  /// No description provided for @authSwitchToSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك حساب بالفعل؟ سجّل دخولك'**
+  String get authSwitchToSignIn;
+
+  /// No description provided for @authCheckEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعّتنا لك لينك تأكيد على بريدك. افتحه وبعدين سجّل دخولك.'**
+  String get authCheckEmail;
+
+  /// No description provided for @homeSignInTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك'**
+  String get homeSignInTitle;
+
+  /// No description provided for @homeSignInBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشان تنشئ بيتكم أو تنضم لبيت العيلة، سجّل دخولك الأول.'**
+  String get homeSignInBody;
+
+  /// No description provided for @homeSignInCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get homeSignInCta;
+
+  /// No description provided for @householdCreateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء بيت جديد'**
+  String get householdCreateTitle;
+
+  /// No description provided for @householdNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم البيت'**
+  String get householdNameLabel;
+
+  /// No description provided for @householdCreateCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء'**
+  String get householdCreateCta;
+
+  /// No description provided for @householdJoinTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانضمام لبيت'**
+  String get householdJoinTitle;
+
+  /// No description provided for @householdInviteCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الدعوة'**
+  String get householdInviteCodeLabel;
+
+  /// No description provided for @householdJoinCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضمام'**
+  String get householdJoinCta;
+
+  /// No description provided for @householdManageCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة البيت'**
+  String get householdManageCta;
+
+  /// No description provided for @householdMembersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفراد البيت'**
+  String get householdMembersTitle;
+
+  /// No description provided for @householdInvitationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعوات'**
+  String get householdInvitationsTitle;
+
+  /// No description provided for @inviteCreateCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة جديدة'**
+  String get inviteCreateCta;
+
+  /// No description provided for @inviteCodeReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الدعوة: {code}\n\nالكود بيظهر مرة واحدة بس. ابعته للي عايز ينضم.'**
+  String inviteCodeReady(String code);
+
+  /// No description provided for @inviteShareCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة'**
+  String get inviteShareCta;
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعالى على بيتنا في طلبات البيت! كود الدعوة: {code}'**
+  String inviteShareText(String code);
+
+  /// No description provided for @inviteRevokeCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الدعوة'**
+  String get inviteRevokeCta;
+
+  /// No description provided for @inviteValidUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'صالحة لحد {date}'**
+  String inviteValidUntil(String date);
+
+  /// No description provided for @inviteNoneActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش دعوات شغالة دلوقتي'**
+  String get inviteNoneActive;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'المالك'**
+  String get roleOwner;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف'**
+  String get roleAdmin;
+
+  /// No description provided for @roleMember.
+  ///
+  /// In ar, this message translates to:
+  /// **'عضو'**
+  String get roleMember;
+
+  /// No description provided for @memberMakeAdminCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين مشرف'**
+  String get memberMakeAdminCta;
+
+  /// No description provided for @memberMakeMemberCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الإشراف'**
+  String get memberMakeMemberCta;
+
+  /// No description provided for @memberRemoveCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة من البيت'**
+  String get memberRemoveCta;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get accountSection;
+
+  /// No description provided for @signOutCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOutCta;
+
+  /// No description provided for @dialogClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get dialogClose;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش اتصال بالإنترنت'**
+  String get errorNetwork;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد أو كلمة السر غلط'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد ده مسجل بالفعل'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorInvalidCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود غلط أو منتهي'**
+  String get errorInvalidCode;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتيرة. استنى شوية وجرب تاني'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorAlreadyInHousehold.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت بالفعل في بيت'**
+  String get errorAlreadyInHousehold;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش مسموح بكده'**
+  String get errorForbidden;
+
+  /// No description provided for @errorOwnerMustRemoveMembers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المالك لازم يزيل الأفراد الأول'**
+  String get errorOwnerMustRemoveMembers;
 }
 
 class _AppLocalizationsDelegate
