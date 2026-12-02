@@ -124,12 +124,20 @@ class SupabaseHouseholdApi implements HouseholdApi {
         ),
       );
 
+  /// accept_invitation returns one row: (household_id, null) on success or
+  /// (null, 'invalid_or_expired_code') for a bad code. Returning instead of
+  /// raising keeps the failed-attempt audit row committed (rate limiting).
   @override
-  Future<String> acceptInvitation(String code) => _guard(
-    () async =>
-        await _client.rpc('accept_invitation', params: {'p_code': code})
-            as String,
-  );
+  Future<String> acceptInvitation(String code) => _guard(() async {
+    final rows = await _client.rpc(
+      'accept_invitation',
+      params: {'p_code': code},
+    ) as List;
+    final row = rows.first as Map<String, dynamic>;
+    final error = row['error'] as String?;
+    if (error != null) throw BackendFailure(error);
+    return row['household_id'] as String;
+  });
 
   @override
   Future<void> removeMember(String householdId, String userId) => _guard(

@@ -1,0 +1,31 @@
+name: notification-worker
+
+# Calls the send-notifications Edge Function every 5 minutes so queued push
+# jobs are delivered. Free tier only: GitHub scheduled workflows on a public
+# repo and Supabase Edge Function invocations cost nothing. Until the two
+# secrets below exist the run is a green no-op, so this can land before the
+# function is deployed.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Invoke the send-notifications Edge Function
+        env:
+          FUNCTION_URL: ${{ secrets.NOTIFICATION_FUNCTION_URL }}
+          SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$FUNCTION_URL" ] || [ -z "$SERVICE_ROLE_KEY" ]; then
+            echo "Worker secrets not set yet; skipping (expected until the Edge Function is deployed)."
+            exit 0
+          fi
+          curl -sf -X POST "$FUNCTION_URL" \
+            -H "Authorization: Bearer $SERVICE_ROLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'

@@ -7,14 +7,16 @@
 --     UNIQUE (household_id, id) so children can use composite FKs later.
 --   * UTC timestamps (timestamptz, default now()).
 --   * RLS enabled on every table; no public tables.
+--   * One household per user, enforced by a unique index.
 --   * System tables (notification_queue, invitation_attempts) have no client
 --     write policies; access is RPC-only.
 --   * Privileged functions: SECURITY DEFINER, SET search_path = '',
---     schema-qualified names, membership/role checked first.
+--     schema-qualified names (pgcrypto lives in the extensions schema),
+--     membership/role checked first.
 --
--- Apply with `supabase db push` (see supabase/README.md).
+-- Apply with `supabase db push` or the SQL editor (see supabase/README.md).
 
-create extension if not exists pgcrypto;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ---------------------------------------------------------------------------
 -- Roles
@@ -49,6 +51,11 @@ create table public.household_members (
   joined_at timestamptz not null default now(),
   primary key (household_id, user_id)
 );
+
+-- One household per user (owner decision), enforced at the database level so
+-- concurrent RPC calls cannot bypass it.
+create unique index household_members_one_per_user
+  on public.household_members (user_id);
 
 create table public.household_invitations (
   household_id uuid not null references public.households (id) on delete cascade,
@@ -87,6 +94,8 @@ create table public.device_tokens (
 );
 
 -- In-app history. Written before any push attempt (fallback channel).
+-- dedupe_key makes enqueue_notification idempotent per recipient for BOTH
+-- the history row and the queue job.
 create table public.notifications (
   household_id uuid not null references public.households (id) on delete cascade,
   id uuid not null default gen_random_uuid(),
@@ -95,11 +104,16 @@ create table public.notifications (
   title text not null,
   body text not null default '',
   data jsonb not null default '{}'::jsonb,
+  dedupe_key text,
   created_at timestamptz not null default now(),
   read_at timestamptz,
   primary key (id),
   unique (household_id, id)
 );
+
+-- NULL dedupe_keys never conflict, so unkeyed events always record history.
+create unique index notifications_dedupe_per_recipient
+  on public.notifications (user_id, dedupe_key);
 
 -- Push delivery queue. System table: RPC only, no client write policies.
 -- Worker contract (docs/PHASE0_AMENDMENTS.md section 4): claim with
@@ -175,6 +189,10 @@ create trigger notification_queue_no_ownership_change
   before update on public.notification_queue
   for each row execute function public.block_ownership_change();
 
+-- Invitation fields that must never change after creation. accepted_at and
+-- accepted_by are NOT here: accept_invitation sets them exactly once, and
+-- client updates are impossible (no update policy), so this trigger is
+-- defense-in-depth for the creation-time fields only.
 create or replace function public.block_invitation_ownership_change()
 returns trigger
 language plpgsql
@@ -182,8 +200,7 @@ as $$
 begin
   if new.household_id is distinct from old.household_id
      or new.code_hash is distinct from old.code_hash
-     or new.created_by is distinct from old.created_by
-     or new.accepted_by is distinct from old.accepted_by then
+     or new.created_by is distinct from old.created_by then
     raise exception 'invitation ownership fields are immutable';
   end if;
   return new;
@@ -242,8 +259,7 @@ as $$
   select public.household_member_role(p_household) is not null
 $$;
 
--- A user belongs to at most one household (owner decision: single-household
--- invitations, docs/PHASE2_SETUP.md).
+-- A user belongs to at most one household (unique index above).
 create or replace function public.current_user_household_id()
 returns uuid
 language sql
@@ -360,7 +376,8 @@ create policy device_tokens_delete on public.device_tokens
   for delete to authenticated
   using (user_id = auth.uid());
 
--- notifications: recipient reads; recipient marks read. Written by RPC only.
+-- notifications: recipient reads; recipient may update ONLY read_at (column
+-- privilege below); written by RPC only.
 create policy notifications_select on public.notifications
   for select to authenticated
   using (user_id = auth.uid());
@@ -368,6 +385,9 @@ create policy notifications_update_read on public.notifications
   for update to authenticated
   using (user_id = auth.uid())
   with check (user_id = auth.uid());
+
+revoke update on public.notifications from authenticated;
+grant update (read_at) on public.notifications to authenticated;
 
 -- notification_queue: no client policies (system table).
 
@@ -433,7 +453,7 @@ set search_path = ''
 as $$
 declare
   v_alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  v_bytes bytea := gen_random_bytes(8);
+  v_bytes bytea := extensions.gen_random_bytes(8);
   v_code text := '';
   v_i int;
 begin
@@ -448,7 +468,7 @@ begin
     (household_id, code_hash, created_by, expires_at)
   values (
     p_household,
-    encode(digest(v_code, 'sha256'), 'hex'),
+    pg_catalog.encode(extensions.digest(v_code, 'sha256'), 'hex'),
     auth.uid(),
     now() + make_interval(hours => p_ttl_hours)
   );
@@ -456,15 +476,22 @@ begin
 end;
 $$;
 
--- Accept an invitation by code. Rate-limited: 20 failed attempts per hour.
+-- Accept an invitation by code. Returns one row: (household_id, null) on
+-- success or (null, 'invalid_or_expired_code') for a wrong/expired/revoked/
+-- already-used code. The invalid path RETURNS instead of raising so the
+-- failed-attempt row (rate limiting) is actually committed; genuine abuse
+-- controls (rate_limited, already_in_household) still raise.
+-- The invitation row is locked FOR UPDATE so two concurrent accepts of the
+-- same code cannot both succeed.
 create or replace function public.accept_invitation(p_code text)
-returns uuid
+returns table(household_id uuid, error text)
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  v_hash text := encode(digest(upper(btrim(p_code)), 'sha256'), 'hex');
+  v_hash text := pg_catalog.encode(
+    extensions.digest(upper(btrim(p_code)), 'sha256'), 'hex');
   v_inv public.household_invitations;
   v_recent_failures int;
 begin
@@ -481,21 +508,23 @@ begin
     raise exception 'rate_limited';
   end if;
 
+  if public.current_user_household_id() is not null then
+    raise exception 'already_in_household';
+  end if;
+
   select * into v_inv
   from public.household_invitations i
   where i.code_hash = v_hash
     and i.revoked_at is null
     and i.accepted_at is null
-    and i.expires_at > now();
+    and i.expires_at > now()
+  for update;
 
   if not found then
     insert into public.invitation_attempts (user_id, success)
     values (auth.uid(), false);
-    raise exception 'invalid_or_expired_code';
-  end if;
-
-  if public.current_user_household_id() is not null then
-    raise exception 'already_in_household';
+    return query select null::uuid, 'invalid_or_expired_code'::text;
+    return;
   end if;
 
   insert into public.household_members (household_id, user_id, role)
@@ -505,7 +534,7 @@ begin
   where i.id = v_inv.id;
   insert into public.invitation_attempts (user_id, success)
   values (auth.uid(), true);
-  return v_inv.household_id;
+  return query select v_inv.household_id, null::text;
 end;
 $$;
 
@@ -544,9 +573,6 @@ begin
   end if;
   if p_user = auth.uid() then
     raise exception 'use_leave_household';
-  end if;
-  if public.household_member_role(p_household) is null then
-    raise exception 'forbidden';
   end if;
   if (select m.role from public.household_members m
       where m.household_id = p_household and m.user_id = p_user) = 'owner' then
@@ -616,7 +642,10 @@ begin
 end;
 $$;
 
--- Upsert this device's FCM token for the signed-in user's household.
+-- Upsert this device's FCM token for the signed-in user's household. A token
+-- previously registered by another account (same device, account switch) is
+-- deleted first: the ON CONFLICT update then only touches last_seen_at and
+-- never trips the ownership-immutability trigger.
 create or replace function public.register_device_token(
   p_token text,
   p_platform text
@@ -635,13 +664,14 @@ begin
   if v_household is null then
     raise exception 'not_in_household';
   end if;
+  delete from public.device_tokens t
+  where t.token = p_token
+    and (t.user_id <> auth.uid() or t.household_id <> v_household);
   insert into public.device_tokens
     (household_id, user_id, platform, token, last_seen_at)
   values (v_household, auth.uid(), p_platform, p_token, now())
   on conflict (token) do update
-  set last_seen_at = now(),
-      user_id = excluded.user_id,
-      household_id = excluded.household_id;
+  set last_seen_at = now();
 end;
 $$;
 
@@ -661,7 +691,9 @@ end;
 $$;
 
 -- Enqueue a notification: in-app history row first (fallback channel), then
--- one queue job per recipient (dedupe_key unique per recipient).
+-- one queue job per recipient. Idempotent on dedupe_key for BOTH: a repeated
+-- call with the same dedupe_key adds neither a second history row nor a
+-- second queue job.
 create or replace function public.enqueue_notification(
   p_household uuid,
   p_user uuid,
@@ -680,9 +712,16 @@ declare
   v_notification uuid;
 begin
   insert into public.notifications
-    (household_id, user_id, type, title, body, data)
-  values (p_household, p_user, p_type, p_title, p_body, p_data)
+    (household_id, user_id, type, title, body, data, dedupe_key)
+  values (p_household, p_user, p_type, p_title, p_body, p_data, p_dedupe_key)
+  on conflict (user_id, dedupe_key) do nothing
   returning id into v_notification;
+  if v_notification is null then
+    select n.id into v_notification
+    from public.notifications n
+    where n.user_id = p_user and n.dedupe_key = p_dedupe_key;
+    return v_notification;
+  end if;
   insert into public.notification_queue
     (household_id, user_id, notification_id, dedupe_key,
      type, title, body, data)
@@ -760,7 +799,9 @@ $$;
 
 -- ---------------------------------------------------------------------------
 -- Grants. Tables stay behind RLS; privileged functions are granted only to
--- the roles that may call them.
+-- the roles that may call them. Server-only functions (enqueue + the two
+-- worker functions) are revoked from PUBLIC, anon AND authenticated
+-- explicitly; the Edge worker calls them as service_role.
 -- ---------------------------------------------------------------------------
 revoke all on function public.create_household(text, text, text) from public, anon;
 revoke all on function public.create_invitation(uuid, int) from public, anon;
@@ -771,7 +812,7 @@ revoke all on function public.set_member_role(uuid, uuid, public.household_role)
 revoke all on function public.leave_household() from public, anon;
 revoke all on function public.register_device_token(text, text) from public, anon;
 revoke all on function public.mark_notification_read(uuid) from public, anon;
-revoke all on function public.enqueue_notification(uuid, uuid, text, text, text, jsonb, text) from public, anon;
+revoke all on function public.enqueue_notification(uuid, uuid, text, text, text, jsonb, text) from public, anon, authenticated;
 revoke all on function public.claim_notification_batch(int) from public, anon, authenticated;
 revoke all on function public.complete_notification_job(uuid, boolean, text) from public, anon, authenticated;
 
@@ -784,8 +825,6 @@ grant execute on function public.set_member_role(uuid, uuid, public.household_ro
 grant execute on function public.leave_household() to authenticated;
 grant execute on function public.register_device_token(text, text) to authenticated;
 grant execute on function public.mark_notification_read(uuid) to authenticated;
--- enqueue_notification and the two worker functions run as the Edge worker
--- (service role); clients never call them.
 grant execute on function public.enqueue_notification(uuid, uuid, text, text, text, jsonb, text) to service_role;
 grant execute on function public.claim_notification_batch(int) to service_role;
 grant execute on function public.complete_notification_job(uuid, boolean, text) to service_role;
