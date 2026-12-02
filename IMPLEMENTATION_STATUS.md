@@ -30,19 +30,51 @@ Owner corrections and where each landed:
 9. Repository visibility decision documented in SECURITY.md (public by owner choice, 2026-12-02).
 10. Obtainium against a private repo documented in docs/RELEASES.md.
 
-Signing: the owner deprioritized the permanent keystore (2026-12-02, "we'll just install each new APK, it's fine"); releases stay debug-signed and each APK is installed from scratch (uninstall first). docs/SIGNING.md stays accurate for when he wants it; the release workflow picks his key up automatically if the secrets ever appear.
+Signing: PERMANENT since v1.1.0 (2026-12-02) - the owner added the four signing secrets, release.yml signs with his keystore automatically, and the v1.1.0 APK was verified with apksigner (APK Signature Scheme v2, certificate SHA-256 8b46001d5083135b895224e4fd3416dfb9e674b60942400261eb0738aa296fed, SHA-1 91431a20fef7507a127402dc5c11e8f5c733bad8). Installs upgrade in place from now on.
 
-## Phase 2 (in progress, 2026-12-02)
+## Phase 2 (acceptance testing, 2026-12-02)
 
-Owner approval: "كمل" (2026-12-02). Branch: `phase-2-auth-household`.
+Owner approval: "كمل" (2026-12-02). Branch: `phase-2-auth-household`, PR #2
+(merge held by the owner until the two-device acceptance test passes -
+docs/PHASE2_ACCEPTANCE.md).
 
-Implemented and verified locally (format clean, flutter analyze clean, 28 tests pass incl. 9 new):
-- supabase/migrations/20261202090000_phase2_identity.sql: profiles, households, household_members, household_invitations (sha256-hashed codes, expiry, revoke), device_tokens, notifications, notification_queue (SKIP LOCKED claim, backoff+jitter, dead-letter), notification_preferences, invitation_attempts (rate limiting); roles owner/admin/member with has_household_permission matrix; RLS on every table; ownership-immutability triggers; RPCs for create/accept/revoke invitation, member management, token registration, queue claim/complete. One household per user (owner decision).
-- supabase/tests/phase2_identity_tests.sql: pgTAP suite (32 assertions) covering the Phase 2 acceptance criteria (two accounts join one household; a third user denied on every table; role enforcement; rate limiting; queue contract). NOT yet executed: no Postgres server in the build environment. Run with `supabase test db` (supabase/README.md).
-- App: Supabase init behind --dart-define (SUPABASE_URL/SUPABASE_ANON_KEY; build without them behaves exactly like Phase 1, golden tests prove it); email sign-in/up screen; household create/join gate on the Home tab; household management page (members, roles, invitations with one-time code + share sheet); account section in settings (sign out); scoped Drift database swap on login/logout (one file per userId_householdId, wiped on sign-out); FCM token registration behind FIREBASE_ENABLED (firebase_messaging 17 register()/onRegistered); CI + release workflows inject SUPABASE_URL/SUPABASE_ANON_KEY/GOOGLE_SERVICES_JSON when the GitHub secrets exist.
-- 45 l10n keys added (ar + en).
+Everything below is EXECUTED-verified, not just written:
+- Production schema live: all three migrations applied by the owner
+  (20261202090000 identity, 20261202100000 worker RPCs,
+  20261202110000 wake trigger + worker_config). Verified live via the
+  publishable key: 9 tables + worker_config (401 for anon), server-only
+  RPCs exist and refuse anon (42501).
+- Migration hardened through two owner/ChatGPT review rounds (9 + 6
+  findings): single-use invitation accept with FOR UPDATE locking,
+  rate limiting that survives failed attempts (invalid codes RETURN an
+  error row instead of raising), one-household unique index, device-token
+  reassignment without tripping immutability, read_at-only notification
+  updates via column privileges, explicit authenticated revokes on
+  server-only RPCs, dedupe across BOTH history and queue, pgcrypto
+  schema-qualified.
+- pgTAP suite: 48/48 assertions passing on a local Postgres 14 + pgTAP
+  stack with an auth-schema mock (supabase/tests/). pg_net is mocked
+  locally (Supabase-hosted extension); noted in the test header.
+- send-notifications Edge Function deployed by the owner: dedicated
+  WORKER_SECRET auth (his 403 unauthorized test + {"claimed":0}
+  authorized test both passed), FCM v1 with WebCrypto OAuth, prefs/quiet
+  hours, invalid-token cleanup, partial-failure recording. Event-driven
+  wake via pg_net trigger on notification_queue; the 5-minute
+  notification-worker.yml cron is recovery-only and activates on the
+  default branch at PR #2 merge. 7/7 Deno tests; edge-function CI job
+  runs them on every push.
+- App: Supabase init behind --dart-define (build without secrets behaves
+  exactly like Phase 1, golden tests prove it); email auth; household
+  create/join gate; members/roles/invitations UI; account section;
+  scoped Drift swap per userId_householdId (wiped on sign-out); FCM
+  token registration (firebase_messaging 17). 28/28 Flutter tests,
+  flutter analyze clean, gitleaks clean on every push.
+- v1.1.0 (versionCode 3): first release-signed, backend-connected APK.
+  Release lint gate skipped (checkReleaseBuilds=false) - AGP 9.3.1 lint
+  crashes on firebase_core's javadoc (upstream tooling bug, documented
+  in android/app/build.gradle.kts).
 
-Not yet done / pending owner (docs/PHASE2_SETUP.md):
-- Supabase project created by the owner (2026-12-02); project URL + sb_publishable_ key verified live and added as GitHub secrets SUPABASE_URL/SUPABASE_ANON_KEY by the assistant. Still pending: owner applies the migrations (supabase/README.md), runs pgTAP, creates the Firebase project and adds GOOGLE_SERVICES_JSON. The app then needs a release built with the secrets for the live acceptance criteria (two accounts, two devices, push foreground/background/closed).
-- Edge Function push worker: the queue + claim/complete RPCs are in place; the worker itself lands once the Firebase service account exists.
-
+Remaining before Phase 3 (owner gate, his words):
+- Two-device acceptance test on the Galaxy A16s (docs/PHASE2_ACCEPTANCE.md)
+  including the live push test (step 9 enqueue statement).
+- Then: review/merge PR #2 (activates the recovery cron on main).
