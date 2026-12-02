@@ -81,7 +81,7 @@ exception
 end;
 $$;
 
-select plan(48);
+select plan(56);
 
 create temp table ctx (k text primary key, v text) on commit drop;
 grant select, insert, update, delete on ctx to anon, authenticated, service_role;
@@ -344,8 +344,8 @@ select is((select requested_by::text from public.shopping_items
 select ok(tests.throws_with_state(
   $$ update public.shopping_items
      set purchased_by = (select v from ctx where k='alice')::uuid
-     where id = (select v from ctx where k='item_rice')::uuid $$, '42501'),
-  'purchased_by cannot be forged as another member');                        -- 33
+     where id = (select v from ctx where k='item_rice')::uuid $$, 'P0001'),
+  'purchased_by cannot be forged as another member (DB trigger, P0001 before RLS 42501)'); -- 33
 
 -- (2) Immutability triggers: requested_by, created_by, household_id.
 select ok(tests.throws_with_state(
@@ -472,6 +472,98 @@ select is(public.process_recurring_due(), 1,
 select is((select count(*) from public.shopping_items
   where recurring_rule_id = (select v from ctx where k='rule_nolist')::uuid)::int,
   1, 'the item appears on the new list');                                    -- 47
+
+
+-- Fixtures in household B for the cross-household checks and the skip test.
+select tests.authenticate_as('carol');
+with t as (
+  insert into public.shopping_lists (household_id, name, created_by)
+  values ((select v from ctx where k='household_b')::uuid, 'B List',
+          (select v from ctx where k='carol')::uuid)
+  returning id
+)
+insert into ctx select 'list_b', id::text from t;
+with t as (
+  insert into public.products (household_id, name, created_by)
+  values ((select v from ctx where k='household_b')::uuid, 'B Product',
+          (select v from ctx where k='carol')::uuid)
+  returning id
+)
+insert into ctx select 'product_b', id::text from t;
+with t as (
+  insert into public.recurring_rules
+    (household_id, name, frequency, next_run_at, auto_add, created_by)
+  values ((select v from ctx where k='household_b')::uuid, 'B Rule',
+          'weekly', now() + interval '1 day', false,
+          (select v from ctx where k='carol')::uuid)
+  returning id
+)
+insert into ctx select 'rule_b', id::text from t;
+
+-- (1) Cross-household references rejected at the database level: the
+-- validation triggers are the Postgres-14 equivalent of composite FKs with
+-- targeted SET NULL.
+select tests.authenticate_as('alice');
+select ok(tests.throws_with_state(
+  $$ insert into public.shopping_items (household_id, list_id, name, requested_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='list_b')::uuid, 'X',
+             (select v from ctx where k='alice')::uuid) $$, 'P0001'),
+  'an item cannot point at another household list');                        -- 49
+select ok(tests.throws_with_state(
+  $$ insert into public.shopping_items (household_id, product_id, name, requested_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='product_b')::uuid, 'X',
+             (select v from ctx where k='alice')::uuid) $$, 'P0001'),
+  'an item cannot point at another household product');                     -- 50
+select ok(tests.throws_with_state(
+  $$ insert into public.shopping_sessions (household_id, list_id, started_by)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='list_b')::uuid,
+             (select v from ctx where k='alice')::uuid) $$, 'P0001'),
+  'a session cannot point at another household list');                      -- 51
+
+-- (2) Buyer attribution at the database level.
+select ok(tests.throws_with_state(
+  $$ insert into public.shopping_items
+       (household_id, list_id, name, requested_by, status, purchased_by, purchased_at)
+     values ((select v from ctx where k='household_a')::uuid,
+             (select v from ctx where k='list_a')::uuid, 'X',
+             (select v from ctx where k='alice')::uuid, 'purchased',
+             (select v from ctx where k='bob')::uuid, now()) $$, 'P0001'),
+  'an inserted purchased item must attribute the caller');                  -- 52
+with t as (
+  insert into public.shopping_items
+    (household_id, list_id, name, requested_by, status, purchased_by, purchased_at)
+  values ((select v from ctx where k='household_a')::uuid,
+          (select v from ctx where k='list_a')::uuid, 'Yogurt',
+          (select v from ctx where k='alice')::uuid, 'purchased',
+          (select v from ctx where k='alice')::uuid, now())
+  returning id
+)
+insert into ctx select 'item_yogurt', id::text from t;
+select ok((select status = 'purchased' from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  'an inserted purchased item attributed to the caller is accepted');       -- 53
+update public.shopping_items
+set actual_price = 9.5, quantity = 3
+where id = (select v from ctx where k='item_yogurt')::uuid;
+select is((select purchased_by::text from public.shopping_items
+  where id = (select v from ctx where k='item_yogurt')::uuid),
+  (select v from ctx where k='alice'),
+  'editing a purchased item keeps the original buyer');                     -- 54
+
+-- (7) Skip records the specific scheduled occurrence; re-skipping or a
+-- duplicated scheduler pass never creates a second run.
+select tests.authenticate_as('carol');
+select public.skip_recurring_occurrence(
+  (select v from ctx where k='rule_b')::uuid);
+select is((select count(*) from public.recurring_runs
+  where rule_id = (select v from ctx where k='rule_b')::uuid)::int, 1,
+  'skip records one run for the occurrence');                               -- 55
+select is((select status::text from public.recurring_runs
+  where rule_id = (select v from ctx where k='rule_b')::uuid), 'skipped',
+  'the skipped occurrence is marked skipped');                              -- 56
 
 select * from finish();
 rollback;

@@ -737,3 +737,94 @@ begin
     end;
   end if;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Review hardening (round 2): DB-level household integrity + buyer checks.
+-- Single-column FKs plus these validation triggers are the Postgres-14
+-- equivalent of composite FKs with targeted ON DELETE SET NULL (targeted
+-- SET NULL column lists need Postgres 15): a referenced list, product or
+-- recurring rule must belong to the row's own household, enforced by the
+-- database regardless of RLS.
+create or replace function public.validate_shopping_item_refs()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.list_id is not null and not exists (
+    select 1 from public.shopping_lists l
+    where l.id = new.list_id and l.household_id = new.household_id
+  ) then
+    raise exception 'shopping list belongs to another household';
+  end if;
+  if new.product_id is not null and not exists (
+    select 1 from public.products p
+    where p.id = new.product_id and p.household_id = new.household_id
+  ) then
+    raise exception 'product belongs to another household';
+  end if;
+  if new.recurring_rule_id is not null and not exists (
+    select 1 from public.recurring_rules r
+    where r.id = new.recurring_rule_id and r.household_id = new.household_id
+  ) then
+    raise exception 'recurring rule belongs to another household';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger shopping_items_refs_same_household
+  before insert or update on public.shopping_items
+  for each row execute function public.validate_shopping_item_refs();
+
+create or replace function public.validate_shopping_session_refs()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.list_id is not null and not exists (
+    select 1 from public.shopping_lists l
+    where l.id = new.list_id and l.household_id = new.household_id
+  ) then
+    raise exception 'shopping list belongs to another household';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger shopping_sessions_refs_same_household
+  before insert or update on public.shopping_sessions
+  for each row execute function public.validate_shopping_session_refs();
+
+-- Buyer attribution: marking an item purchased always attributes the
+-- caller (INSERT and UPDATE); an already-purchased item may be edited
+-- freely as long as purchased_by is untouched, so correcting a price or
+-- quantity never steals the original buyer's attribution.
+create or replace function public.enforce_shopping_item_buyer()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.status = 'purchased' then
+    if new.purchased_by is null then
+      raise exception 'purchased item requires purchased_by';
+    end if;
+    if tg_op = 'INSERT' then
+      if new.purchased_by is distinct from auth.uid() then
+        raise exception 'purchased_by must be the caller';
+      end if;
+    elsif new.purchased_by is distinct from old.purchased_by then
+      if new.purchased_by is distinct from auth.uid() then
+        raise exception 'purchased_by must be the caller';
+      end if;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger shopping_items_buyer_check
+  before insert or update on public.shopping_items
+  for each row execute function public.enforce_shopping_item_buyer();
