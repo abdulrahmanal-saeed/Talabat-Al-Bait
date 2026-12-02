@@ -116,6 +116,8 @@ class _MarketPageState extends ConsumerState<MarketPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final hid = ref.watch(householdIdProvider);
+    // Keep the Realtime push alive while the Market tab is open.
+    ref.watch(marketRealtimeProvider);
     final listsAsync = ref.watch(shoppingListsProvider);
 
     // Pull server state once per page mount (no-op in local-only mode).

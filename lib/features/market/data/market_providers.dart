@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/scoped_database.dart';
@@ -49,6 +52,52 @@ final activeSessionProvider = StreamProvider<ShoppingSession?>((ref) {
   final hid = ref.watch(householdIdProvider);
   if (hid == null) return const Stream.empty();
   return ref.watch(marketRepositoryProvider).watchActiveSession(hid);
+});
+
+/// Realtime push (Phase 3): while the Market feature is alive and the
+/// backend is reachable, subscribe to Postgres changes for this household's
+/// market tables and pull a debounced refresh into Drift on every event.
+final marketRealtimeProvider = Provider<void>((ref) {
+  final hid = ref.watch(householdIdProvider);
+  if (hid == null || !ref.watch(backendEnabledProvider)) return;
+  final client = ref.watch(supabaseClientProvider);
+  final repo = ref.watch(marketRepositoryProvider);
+
+  Timer? debounce;
+  void scheduleRefresh() {
+    debounce?.cancel();
+    debounce = Timer(const Duration(milliseconds: 800), () {
+      repo.refresh(hid).catchError((_) {});
+    });
+  }
+
+  const tables = [
+    'shopping_lists',
+    'shopping_items',
+    'shopping_sessions',
+    'products',
+    'recurring_rules',
+  ];
+  var channel = client.channel('market-$hid');
+  for (final table in tables) {
+    channel = channel.onPostgresChanges(
+      event: PostgresChangeEvent.all,
+      schema: 'public',
+      table: table,
+      filter: PostgresChangeFilter(
+        type: PostgresChangeFilterType.eq,
+        column: 'household_id',
+        value: hid,
+      ),
+      callback: (_) => scheduleRefresh(),
+    );
+  }
+  channel.subscribe();
+
+  ref.onDispose(() {
+    debounce?.cancel();
+    client.removeChannel(channel);
+  });
 });
 
 final productsProvider = StreamProvider<List<Product>>((ref) {
