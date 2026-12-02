@@ -57,26 +57,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get phase3 => 'Phase 3';
+  String get phase3 => 'Phase 3';
 
   @override
-  String get phase4 => 'Phase 4';
+  String get phase4 => 'Phase 4';
 
   @override
-  String get phase5 => 'Phase 5';
+  String get phase5 => 'Phase 5';
 
   @override
-  String get phase7 => 'Phase 7';
+  String get phase7 => 'Phase 7';
 
   @override
-  String get phase2 => 'Phase 2';
+  String get phase2 => 'Phase 2';
 
   @override
   String get homeEmptyTitle => 'Household dashboard';
 
   @override
   String get homeEmptyBody =>
-      'Your real household data will appear here after you create a household and sign in (Phase 2).';
+      'Your real household data will appear here after you create a household and sign in (Phase 2).';
 
   @override
   String get marketTitle => 'Shopping';

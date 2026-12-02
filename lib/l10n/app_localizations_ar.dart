@@ -57,26 +57,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get phase3 => 'المرحلة 3';
+  String get phase3 => 'المرحلة 3';
 
   @override
-  String get phase4 => 'المرحلة 4';
+  String get phase4 => 'المرحلة 4';
 
   @override
-  String get phase5 => 'المرحلة 5';
+  String get phase5 => 'المرحلة 5';
 
   @override
-  String get phase7 => 'المرحلة 7';
+  String get phase7 => 'المرحلة 7';
 
   @override
-  String get phase2 => 'المرحلة 2';
+  String get phase2 => 'المرحلة 2';
 
   @override
   String get homeEmptyTitle => 'لوحة البيت';
 
   @override
   String get homeEmptyBody =>
-      'هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).';
+      'هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).';
 
   @override
   String get marketTitle => 'طلبات السوق';

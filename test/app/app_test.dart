@@ -77,16 +77,19 @@ void main() {
     expect(prefs.getString('settings.theme'), 'dark');
   });
 
-  testWidgets('quick add lists modules as unavailable, not functional', (
-    tester,
-  ) async {
+  testWidgets('quick add is hidden while no module can use it', (tester) async {
     await tester.pumpWidget(await _app());
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(FloatingActionButton));
-    await tester.pumpAndSettle();
-    final tiles = tester.widgetList<ListTile>(find.byType(ListTile));
-    expect(tiles.length, 6);
-    expect(tiles.every((t) => !t.enabled), isTrue);
+    for (final label in ['السوق', 'الأكل', 'الميزانية', 'بيتنا']) {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text(label),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(FloatingActionButton), findsNothing);
+    }
   });
 
   testWidgets('saved English preference is restored', (tester) async {

@@ -7,6 +7,10 @@ class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
+  /// Tabs with a working quick-add action. Empty until a module ships
+  /// (Phase 2+); the FAB stays hidden while nothing can be added.
+  static const Set<int> _quickAddBranches = {};
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -29,11 +33,13 @@ class AppShell extends StatelessWidget {
         ],
       ),
       body: shell,
-      floatingActionButton: FloatingActionButton(
-        tooltip: l.quickAdd,
-        onPressed: () => _showQuickAdd(context),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: _quickAddBranches.contains(shell.currentIndex)
+          ? FloatingActionButton(
+              tooltip: l.quickAdd,
+              onPressed: () => _showQuickAdd(context),
+              child: const Icon(Icons.add),
+            )
+          : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
@@ -60,8 +66,8 @@ class AppShell extends StatelessWidget {
             label: l.tabBudget,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.house_outlined),
-            selectedIcon: const Icon(Icons.house),
+            icon: const Icon(Icons.family_restroom_outlined),
+            selectedIcon: const Icon(Icons.family_restroom),
             label: l.tabOurHome,
           ),
         ],

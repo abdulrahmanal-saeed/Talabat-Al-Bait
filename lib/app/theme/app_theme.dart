@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Approved palette (docs/DESIGN_SYSTEM.md).
@@ -7,6 +8,9 @@ class AppColors {
   static const secondary = Color(0xFF84A98C);
   static const darkGreen = Color(0xFF354F52);
   static const accent = Color(0xFFE9A66C);
+  // Darker accent for text on light surfaces: #E9A66C on white is 2.1:1
+  // (fails WCAG AA), this shade is 5.2:1. See docs/DESIGN_SYSTEM.md.
+  static const accentTextOnLight = Color(0xFFA15C1D);
   static const lightBg = Color(0xFFF7F8F2);
   static const darkBg = Color(0xFF121A18);
 }
@@ -21,7 +25,7 @@ class AppTheme {
     ).copyWith(
       primary: AppColors.darkGreen,
       secondary: AppColors.primary,
-      tertiary: AppColors.accent,
+      tertiary: AppColors.accentTextOnLight,
       surface: AppColors.lightBg,
     ),
   );
@@ -57,6 +61,22 @@ class AppTheme {
         backgroundColor: scheme.surface,
         elevation: 0,
         centerTitle: false,
+        // Explicit status/navigation bar contrast for both themes.
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: scheme.brightness == Brightness.light
+              ? Brightness.dark
+              : Brightness.light,
+          statusBarBrightness: scheme.brightness == Brightness.light
+              ? Brightness.light
+              : Brightness.dark,
+          systemNavigationBarColor: scheme.surface,
+          systemNavigationBarIconBrightness:
+              scheme.brightness == Brightness.light
+              ? Brightness.dark
+              : Brightness.light,
+          systemNavigationBarContrastEnforced: false,
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,

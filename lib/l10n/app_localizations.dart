@@ -191,31 +191,31 @@ abstract class AppLocalizations {
   /// No description provided for @phase3.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 3'**
+  /// **'المرحلة 3'**
   String get phase3;
 
   /// No description provided for @phase4.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 4'**
+  /// **'المرحلة 4'**
   String get phase4;
 
   /// No description provided for @phase5.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 5'**
+  /// **'المرحلة 5'**
   String get phase5;
 
   /// No description provided for @phase7.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 7'**
+  /// **'المرحلة 7'**
   String get phase7;
 
   /// No description provided for @phase2.
   ///
   /// In ar, this message translates to:
-  /// **'المرحلة 2'**
+  /// **'المرحلة 2'**
   String get phase2;
 
   /// No description provided for @homeEmptyTitle.
@@ -227,7 +227,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeEmptyBody.
   ///
   /// In ar, this message translates to:
-  /// **'هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).'**
+  /// **'هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).'**
   String get homeEmptyBody;
 
   /// No description provided for @marketTitle.

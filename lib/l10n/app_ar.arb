@@ -15,14 +15,20 @@
   "quickAddInventory": "منتج في المخزون",
   "comingSoonTitle": "قريبًا",
   "comingSoonBody": "الميزة دي لسه مش شغالة. هتتفعّل في {phase}.",
-  "@comingSoonBody": { "placeholders": { "phase": { "type": "String" } } },
-  "phase3": "المرحلة 3",
-  "phase4": "المرحلة 4",
-  "phase5": "المرحلة 5",
-  "phase7": "المرحلة 7",
-  "phase2": "المرحلة 2",
+  "@comingSoonBody": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "phase3": "المرحلة 3",
+  "phase4": "المرحلة 4",
+  "phase5": "المرحلة 5",
+  "phase7": "المرحلة 7",
+  "phase2": "المرحلة 2",
   "homeEmptyTitle": "لوحة البيت",
-  "homeEmptyBody": "هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).",
+  "homeEmptyBody": "هتظهر هنا بيانات بيتكم الحقيقية بعد إنشاء البيت وتسجيل الدخول (المرحلة 2).",
   "marketTitle": "طلبات السوق",
   "foodTitle": "هناكل إيه؟",
   "budgetTitle": "الميزانية",
@@ -40,7 +46,13 @@
   "digitsArabicIndic": "أرقام عربية (١ ٢ ٣)",
   "syncStatus": "حالة المزامنة",
   "syncPendingCount": "{count} عملية في الانتظار",
-  "@syncPendingCount": { "placeholders": { "count": { "type": "int" } } },
+  "@syncPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "syncAllSynced": "كله متزامن",
   "syncNotConnected": "غير متصل بالسيرفر (لسه مفيش حساب)",
   "version": "الإصدار",
