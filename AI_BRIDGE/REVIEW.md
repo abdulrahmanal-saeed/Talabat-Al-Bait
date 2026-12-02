@@ -13,7 +13,10 @@
   inputs, tag mismatch, invalid APK signature or unexpected package metadata.
 - `actionlint` passed for both workflows and `bash -n` passed for the shared
   verifier. The verifier accepted the published v1.1.1 APK and rejected a wrong
-  version, the debug-signed v1.0.0 APK, and a malformed file.
+  version, the debug-signed v1.0.0 APK, and a malformed file. It also accepted
+  the downloaded v1.2.0 candidate. A shell check confirmed the tag workflow
+  stops when each signing variable is missing or when the tag differs from
+  the version in `pubspec.yaml`.
 - Prioritize cross-member delete/undo, which re-inserts using original
   attribution and can fail at the insert policy after remote deletion.
   The [source audit](../docs/PHASE3_PLAN.md#source-audit-after-merge) documents

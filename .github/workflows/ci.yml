@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY GOOGLE_SERVICES_JSON; do
-            if [ -z "${!key}" ]; then
+            if [ -z "${!key:-}" ]; then
               echo "::error::Required configuration $key is missing"
               exit 1
             fi
