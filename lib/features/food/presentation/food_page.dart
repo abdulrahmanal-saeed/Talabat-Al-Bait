@@ -67,6 +67,33 @@ class _FoodPageState extends ConsumerState<FoodPage> {
     }
   }
 
+  Future<void> _discardRejected(FoodRepository repo, String id) async {
+    final l = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.foodDiscardRejected),
+        content: Text(l.foodDiscardRejectedBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l.marketCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l.foodDiscardRejected),
+          ),
+        ],
+      ),
+    );
+    if (!mounted ||
+        discard != true ||
+        ref.read(foodRepositoryProvider) != repo) {
+      return;
+    }
+    await _write(repo, () => repo.discardRejected(id));
+  }
+
   Future<void> _details(
     FoodRepository repo,
     FoodEntry entry, {
@@ -244,6 +271,11 @@ class _FoodPageState extends ConsumerState<FoodPage> {
               onPressed: () => unawaited(repo.sync(retryFailed: true)),
               icon: const Icon(Icons.refresh),
             ),
+          ),
+        if (current.rejectedOperation case final id?)
+          TextButton(
+            onPressed: () => _discardRejected(repo, id),
+            child: Text(l.foodDiscardRejected),
           ),
         Expanded(
           child: _tab == _FoodTab.planner

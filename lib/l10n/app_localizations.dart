@@ -710,6 +710,18 @@ abstract class AppLocalizations {
   /// **'في انتظار المزامنة'**
   String get foodPending;
 
+  /// No description provided for @foodDiscardRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التغيير المرفوض'**
+  String get foodDiscardRejected;
+
+  /// No description provided for @foodDiscardRejectedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخادم ما حفظش التغيير ده. تلغيه مع أي تغييرات في الأكل لسه ما اتزامنتش وبتعتمد عليه؟ باقي التغييرات هتكمل مزامنة.'**
+  String get foodDiscardRejectedBody;
+
   /// No description provided for @foodSyncFailed.
   ///
   /// In ar, this message translates to:

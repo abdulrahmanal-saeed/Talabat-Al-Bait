@@ -20,6 +20,7 @@ class _FoodServer implements FoodApi {
   bool loseAck = false;
   bool invalidPage = false;
   bool reject = false;
+  String? rejectEntry;
 
   @override
   Future<void> apply(
@@ -30,7 +31,9 @@ class _FoodServer implements FoodApi {
   ) async {
     if (offline) throw const NetworkFailure();
     requests.add(operation);
-    if (reject) throw const BackendFailure('invalid_food');
+    if (reject || data['id'] == rejectEntry) {
+      throw const BackendFailure('food_rejected_invalid');
+    }
     if (!applied.add(operation)) return;
     final id = data['id'] as String;
     final change = switch (action) {
@@ -172,6 +175,74 @@ void main() {
       expect(await repo.sync(retryFailed: true), isTrue);
       expect(server.requests.toSet(), hasLength(1));
       expect((await repo.watch().first).pending, 0);
+    },
+  );
+
+  test('discarding a rejected create removes its dependents and drains unrelated changes', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final server = _FoodServer()..rejectEntry = _idea.id;
+    final repo = FoodRepository(db, server, 'household', 'owner');
+    await repo.save(_idea);
+    await repo.schedule(_idea.id, DateTime(2026, 12, 14), 'lunch');
+    await repo.save(_recipe);
+    expect(await repo.sync(), isFalse);
+    final blocked = await repo.watch().first;
+    final rejected = blocked.rejectedOperation!;
+    expect(blocked.pending, 3);
+    final otherActor = FoodRepository(db, server, 'household', 'other');
+    await expectLater(
+      otherActor.discardRejected(rejected),
+      throwsA(isA<StorageFailure>()),
+    );
+    await repo.discardRejected(rejected);
+    final remaining = await repo.watch().first;
+    expect(remaining.entries.keys, [_recipe.id]);
+    expect(remaining.meals, isEmpty);
+    expect(remaining.pending, 1);
+    expect(await repo.sync(), isTrue);
+    expect(await repo.sync(), isTrue);
+    expect(server.applied, hasLength(1));
+    expect((await repo.watch().first).pending, 0);
+  });
+
+  test('discard is not allowed after an acknowledgement was lost', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final server = _FoodServer()..loseAck = true;
+    final repo = FoodRepository(db, server, 'household', 'owner');
+    await repo.save(_idea);
+    final id = (await db.select(db.outbox).getSingle()).opId;
+    expect(await repo.sync(), isFalse);
+    expect((await repo.watch().first).rejectedOperation, isNull);
+    await expectLater(repo.discardRejected(id), throwsA(isA<StorageFailure>()));
+    expect(await repo.sync(), isTrue);
+    expect(server.requests, [id, id]);
+    expect(server.applied, hasLength(1));
+  });
+
+  test(
+    'a rejected command becomes non-discardable when retry loses its ack',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final server = _FoodServer()..reject = true;
+      final repo = FoodRepository(db, server, 'household', 'owner');
+      await repo.save(_idea);
+      expect(await repo.sync(), isFalse);
+      final operation = (await repo.watch().first).rejectedOperation!;
+      server
+        ..reject = false
+        ..loseAck = true;
+      expect(await repo.sync(retryFailed: true), isFalse);
+      expect((await repo.watch().first).rejectedOperation, isNull);
+      await expectLater(
+        repo.discardRejected(operation),
+        throwsA(isA<StorageFailure>()),
+      );
+      expect(await repo.sync(), isTrue);
+      expect(server.requests, [operation, operation, operation]);
+      expect(server.applied, hasLength(1));
     },
   );
 

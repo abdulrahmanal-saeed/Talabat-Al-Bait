@@ -329,6 +329,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodPending => 'Waiting to sync';
 
   @override
+  String get foodDiscardRejected => 'Discard rejected change';
+
+  @override
+  String get foodDiscardRejectedBody =>
+      'The server did not save this change. Discard it and any unsynced Food changes that depend on it? Other changes will continue syncing.';
+
+  @override
   String get foodSyncFailed =>
       'Food changes are saved on this phone. Tap Retry to sync again.';
 

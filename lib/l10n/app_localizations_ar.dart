@@ -329,6 +329,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodPending => 'في انتظار المزامنة';
 
   @override
+  String get foodDiscardRejected => 'إلغاء التغيير المرفوض';
+
+  @override
+  String get foodDiscardRejectedBody =>
+      'الخادم ما حفظش التغيير ده. تلغيه مع أي تغييرات في الأكل لسه ما اتزامنتش وبتعتمد عليه؟ باقي التغييرات هتكمل مزامنة.';
+
+  @override
   String get foodSyncFailed =>
       'تغييرات الأكل محفوظة على الموبايل. اضغط إعادة المحاولة للمزامنة.';
 
