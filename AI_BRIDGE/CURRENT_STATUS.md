@@ -16,6 +16,18 @@
   was downloaded and independently verified as `1.2.0+5` with the permanent key.
   [Draft PR #12](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/12)
   carries signing hardening and the audit.
-- The [source audit](../docs/PHASE3_PLAN.md#source-audit-after-merge) documents
-  a cross-member undo defect, outbox blockage and the remaining scope gaps.
-  Phase 4 starts after Phase 3 acceptance.
+- The owner confirmed that both phones upgraded in place, opened, retained
+  login and household, and saw the shared test list. The owner directed
+  development to Phase 4. The [Phase 3 source audit](../docs/PHASE3_PLAN.md#source-audit-after-merge)
+  still tracks cross-member undo, queue blockage and the other unfinished
+  acceptance cases.
+- Phase 4 work is on `phase-4-food`, based on the Phase 3 signing draft.
+  It adds ideas, recipes, weekly planning, history and a deduplicated
+  ingredient list in Market. [Draft PR #13](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/13)
+  tracks the verified [signed 1.3.0+6 APK](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/46954034449/artifacts/15646242166).
+- The owner approved migration `20261203130000_phase4_food.sql`. It committed
+  on the existing production Supabase project. A separate metadata query
+  verified five Food tables with RLS, four private tables, the read-only
+  household feed, the guarded command RPC and the Realtime publication.
+  Two-device Phase 4 acceptance is underway. See the
+  [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).

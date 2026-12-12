@@ -5657,6 +5657,329 @@ class LocalShoppingSessionsCompanion
   }
 }
 
+class $LocalFoodRecordsTable extends LocalFoodRecords
+    with TableInfo<$LocalFoodRecordsTable, LocalFoodRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalFoodRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    householdId,
+    entity,
+    recordId,
+    payload,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_food_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalFoodRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_householdIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {householdId, entity, recordId};
+  @override
+  LocalFoodRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalFoodRecord(
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalFoodRecordsTable createAlias(String alias) {
+    return $LocalFoodRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalFoodRecord extends DataClass implements Insertable<LocalFoodRecord> {
+  final String householdId;
+  final String entity;
+  final String recordId;
+  final String payload;
+  const LocalFoodRecord({
+    required this.householdId,
+    required this.entity,
+    required this.recordId,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['household_id'] = Variable<String>(householdId);
+    map['entity'] = Variable<String>(entity);
+    map['record_id'] = Variable<String>(recordId);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  LocalFoodRecordsCompanion toCompanion(bool nullToAbsent) {
+    return LocalFoodRecordsCompanion(
+      householdId: Value(householdId),
+      entity: Value(entity),
+      recordId: Value(recordId),
+      payload: Value(payload),
+    );
+  }
+
+  factory LocalFoodRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalFoodRecord(
+      householdId: serializer.fromJson<String>(json['householdId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'householdId': serializer.toJson<String>(householdId),
+      'entity': serializer.toJson<String>(entity),
+      'recordId': serializer.toJson<String>(recordId),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  LocalFoodRecord copyWith({
+    String? householdId,
+    String? entity,
+    String? recordId,
+    String? payload,
+  }) => LocalFoodRecord(
+    householdId: householdId ?? this.householdId,
+    entity: entity ?? this.entity,
+    recordId: recordId ?? this.recordId,
+    payload: payload ?? this.payload,
+  );
+  LocalFoodRecord copyWithCompanion(LocalFoodRecordsCompanion data) {
+    return LocalFoodRecord(
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalFoodRecord(')
+          ..write('householdId: $householdId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(householdId, entity, recordId, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalFoodRecord &&
+          other.householdId == this.householdId &&
+          other.entity == this.entity &&
+          other.recordId == this.recordId &&
+          other.payload == this.payload);
+}
+
+class LocalFoodRecordsCompanion extends UpdateCompanion<LocalFoodRecord> {
+  final Value<String> householdId;
+  final Value<String> entity;
+  final Value<String> recordId;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const LocalFoodRecordsCompanion({
+    this.householdId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalFoodRecordsCompanion.insert({
+    required String householdId,
+    required String entity,
+    required String recordId,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : householdId = Value(householdId),
+       entity = Value(entity),
+       recordId = Value(recordId),
+       payload = Value(payload);
+  static Insertable<LocalFoodRecord> custom({
+    Expression<String>? householdId,
+    Expression<String>? entity,
+    Expression<String>? recordId,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (householdId != null) 'household_id': householdId,
+      if (entity != null) 'entity': entity,
+      if (recordId != null) 'record_id': recordId,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalFoodRecordsCompanion copyWith({
+    Value<String>? householdId,
+    Value<String>? entity,
+    Value<String>? recordId,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return LocalFoodRecordsCompanion(
+      householdId: householdId ?? this.householdId,
+      entity: entity ?? this.entity,
+      recordId: recordId ?? this.recordId,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalFoodRecordsCompanion(')
+          ..write('householdId: $householdId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5672,6 +5995,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $LocalRecurringRulesTable(this);
   late final $LocalShoppingSessionsTable localShoppingSessions =
       $LocalShoppingSessionsTable(this);
+  late final $LocalFoodRecordsTable localFoodRecords = $LocalFoodRecordsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5685,6 +6011,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localShoppingItems,
     localRecurringRules,
     localShoppingSessions,
+    localFoodRecords,
   ];
 }
 
@@ -8504,6 +8831,204 @@ typedef $$LocalShoppingSessionsTableProcessedTableManager =
       LocalShoppingSession,
       PrefetchHooks Function()
     >;
+typedef $$LocalFoodRecordsTableCreateCompanionBuilder =
+    LocalFoodRecordsCompanion Function({
+      required String householdId,
+      required String entity,
+      required String recordId,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$LocalFoodRecordsTableUpdateCompanionBuilder =
+    LocalFoodRecordsCompanion Function({
+      Value<String> householdId,
+      Value<String> entity,
+      Value<String> recordId,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$LocalFoodRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalFoodRecordsTable> {
+  $$LocalFoodRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalFoodRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalFoodRecordsTable> {
+  $$LocalFoodRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalFoodRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalFoodRecordsTable> {
+  $$LocalFoodRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$LocalFoodRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalFoodRecordsTable,
+          LocalFoodRecord,
+          $$LocalFoodRecordsTableFilterComposer,
+          $$LocalFoodRecordsTableOrderingComposer,
+          $$LocalFoodRecordsTableAnnotationComposer,
+          $$LocalFoodRecordsTableCreateCompanionBuilder,
+          $$LocalFoodRecordsTableUpdateCompanionBuilder,
+          (
+            LocalFoodRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalFoodRecordsTable,
+              LocalFoodRecord
+            >,
+          ),
+          LocalFoodRecord,
+          PrefetchHooks Function()
+        > {
+  $$LocalFoodRecordsTableTableManager(
+    _$AppDatabase db,
+    $LocalFoodRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalFoodRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalFoodRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalFoodRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> householdId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalFoodRecordsCompanion(
+                householdId: householdId,
+                entity: entity,
+                recordId: recordId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String householdId,
+                required String entity,
+                required String recordId,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalFoodRecordsCompanion.insert(
+                householdId: householdId,
+                entity: entity,
+                recordId: recordId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalFoodRecordsTable, LocalFoodRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalFoodRecordsTable,
+                    LocalFoodRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalFoodRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalFoodRecordsTable,
+      LocalFoodRecord,
+      $$LocalFoodRecordsTableFilterComposer,
+      $$LocalFoodRecordsTableOrderingComposer,
+      $$LocalFoodRecordsTableAnnotationComposer,
+      $$LocalFoodRecordsTableCreateCompanionBuilder,
+      $$LocalFoodRecordsTableUpdateCompanionBuilder,
+      (
+        LocalFoodRecord,
+        BaseReferences<_$AppDatabase, $LocalFoodRecordsTable, LocalFoodRecord>,
+      ),
+      LocalFoodRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8524,4 +9049,6 @@ class $AppDatabaseManager {
       $$LocalRecurringRulesTableTableManager(_db, _db.localRecurringRules);
   $$LocalShoppingSessionsTableTableManager get localShoppingSessions =>
       $$LocalShoppingSessionsTableTableManager(_db, _db.localShoppingSessions);
+  $$LocalFoodRecordsTableTableManager get localFoodRecords =>
+      $$LocalFoodRecordsTableTableManager(_db, _db.localFoodRecords);
 }

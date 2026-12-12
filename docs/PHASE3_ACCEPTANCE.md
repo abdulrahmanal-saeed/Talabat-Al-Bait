@@ -68,5 +68,8 @@
 
 ## Gate
 
-Record each device result and obtain owner acceptance before publishing
-v1.2.0 or starting Phase 4. Barcode scanning and voice input remain deferred.
+The owner confirmed in-place installation, startup, account and household
+retention and shared-list synchronization on both phones, then directed
+work to start on Phase 4. Track the remaining device cases and outstanding
+audit issues before any Phase 3 public release. Barcode scanning and voice
+input remain deferred.

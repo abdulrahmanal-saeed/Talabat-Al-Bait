@@ -26,3 +26,17 @@
   RLS flags and four expected RPCs. Email confirmation is disabled. The
   owner still needs to confirm the final setting and complete
   [device acceptance](../docs/PHASE3_ACCEPTANCE.md).
+- The owner reported in-place update and launch success on both phones,
+  including account and household retention, and confirmed shared-list
+  synchronization. He then directed the start of Phase 4.
+- Phase 4 adds pgTAP tests for tenant isolation, durable operation IDs,
+  preference ownership, scheduling deduplication, the change feed and
+  notification deduplication. Flutter tests cover the persisted outbox
+  across restart, page rollback, explicit retry, compatible unit merging,
+  Market list creation and name-only entry in both layout directions.
+- The approved Phase 4 migration was applied in one transaction from the
+  Supabase SQL Editor, using the exact file from the signed build commit.
+  A separate metadata read confirmed five RLS-enabled Food tables, four
+  without client grants, authenticated read-only access to the household
+  feed, restricted command execution and the feed in Supabase Realtime.
+  The next evidence comes from both Galaxy A16 phones.
