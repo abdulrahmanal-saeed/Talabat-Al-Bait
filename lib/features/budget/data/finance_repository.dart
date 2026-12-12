@@ -37,10 +37,10 @@ class FinanceRepository {
   Stream<FinanceSnapshot> watch() => _db
       .customSelect(
         '''
-    select entity, record_id, minor, details, '' as status, null as last_error
+    select entity, record_id, minor, details, '' as status, null as last_error, '' as action
     from local_finance_records where household_id = ?
     union all
-    select entity, op_id, 0, payload, status, last_error from outbox
+    select entity, op_id, 0, payload, status, last_error, action from outbox
     where entity = 'finance' and status in ('pending', 'needs_attention')
     ''',
         variables: [Variable.withString(household)],
@@ -54,6 +54,7 @@ class FinanceRepository {
         var pending = 0;
         var attention = false;
         String? rejectedOperation;
+        FinanceIssue? issue;
         for (final row in rows) {
           final type = row.read<String>('entity');
           final body = jsonDecode(row.read<String>('details')) as FinanceJson;
@@ -63,10 +64,17 @@ class FinanceRepository {
             final rejected = row.read<String>('status') == 'needs_attention';
             attention |= rejected;
             final reason = row.readNullable<String>('last_error');
-            if (rejected && reason?.startsWith('finance_rejected_') == true) {
-              rejectedOperation ??= row.read<String>('record_id');
-            }
             final parameters = body['parameters'] as FinanceJson;
+            if (rejected && reason?.startsWith('finance_rejected_') == true) {
+              final id = row.read<String>('record_id');
+              rejectedOperation ??= id;
+              issue ??= FinanceIssue(
+                id,
+                row.read<String>('action'),
+                reason!,
+                parameters,
+              );
+            }
             if ((
                   parameters['p_finalize_session'],
                   parameters['p_shopping_session_id'],
@@ -106,6 +114,7 @@ class FinanceRepository {
           pending: pending,
           needsAttention: attention,
           rejectedOperation: rejectedOperation,
+          issue: issue,
           checkouts: checkouts,
         );
       });
@@ -188,6 +197,30 @@ class FinanceRepository {
       'p_finalize_session': true,
     });
   });
+
+  Future<void> correctReceipt({
+    required String receiptId,
+    required int expectedRevision,
+    required String store,
+    required DateTime receiptDate,
+    required String reason,
+  }) async {
+    final why = reason.trim();
+    if (receiptId.isEmpty ||
+        expectedRevision < 0 ||
+        store.trim().length > 120 ||
+        why.isEmpty ||
+        why.length > 300) {
+      throw const ValidationFailure('invalid_receipt_metadata');
+    }
+    await _enqueue('correct_receipt_metadata', {
+      'p_receipt': receiptId,
+      'p_expected_revision': expectedRevision,
+      'p_store': store.trim(),
+      'p_receipt_date': financeDate(receiptDate),
+      'p_reason': why,
+    });
+  }
 
   Future<void> adjust(
     String expenseId,

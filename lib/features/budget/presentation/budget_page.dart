@@ -14,6 +14,7 @@ import '../data/finance_providers.dart';
 import '../data/finance_repository.dart';
 import '../domain/finance_records.dart';
 import 'finance_editor.dart';
+import 'receipt_metadata_editor.dart';
 
 class BudgetPage extends ConsumerStatefulWidget {
   const BudgetPage({super.key});
@@ -119,6 +120,123 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     }
   }
 
+  Future<void> _correctReceipt(
+    FinanceRepository repo,
+    FinanceRecord receipt,
+  ) async {
+    final draft = await editReceiptMetadata(context, receipt);
+    if (!mounted ||
+        draft == null ||
+        ref.read(financeRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await repo.correctReceipt(
+        receiptId: receipt.id,
+        expectedRevision: (receipt.details['metadata_revision'] as int?) ?? 0,
+        store: draft.$1,
+        receiptDate: draft.$2,
+        reason: draft.$3,
+      );
+      unawaited(repo.sync());
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).errorGeneric)),
+        );
+      }
+    }
+  }
+
+  Future<void> _reviewIssue(
+    FinanceRepository repo,
+    FinanceSnapshot snapshot,
+    FinanceIssue issue,
+    DigitStyle digits,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final parameters = issue.parameters;
+    final purchase = parameters['p_purchase'] as FinanceJson?;
+    final receipt = parameters['p_receipt'];
+    final receiptId = receipt is FinanceJson ? receipt['id'] : receipt;
+    final existingReceipt = snapshot.records
+        .where((r) => r.entity == FinanceEntity.receipt && r.id == receiptId)
+        .firstOrNull;
+    final expenseMatches = snapshot.records.where(
+      (r) =>
+          r.entity == FinanceEntity.expense &&
+          ((parameters['p_purchase_key'] != null &&
+                  r.details['purchase_key'] == parameters['p_purchase_key']) ||
+              (receiptId != null && r.details['receipt_id'] == receiptId) ||
+              (parameters['p_shopping_session_id'] != null &&
+                  r.details['shopping_session_id'] ==
+                      parameters['p_shopping_session_id'])),
+    );
+    final explanation = switch (issue.reason) {
+      'finance_rejected_stale_receipt' => l.budgetReceiptStale,
+      'finance_rejected_amount' => l.budgetConflictAmount,
+      'finance_rejected_conflict' => l.budgetConflictLinks,
+      _ => l.budgetRejectedInvalid,
+    };
+    final action = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(l.budgetReviewIssue),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(explanation),
+            const SizedBox(height: 12),
+            if (purchase != null) ...[
+              Text(l.budgetRequestedChange),
+              Text(
+                "${purchase['label']} · ${purchase['amount']} ${purchase['currency']} · ${purchase['purchased_on']}",
+              ),
+            ] else if (issue.action == 'correct_receipt_metadata') ...[
+              Text(l.budgetRequestedChange),
+              Text(
+                "${parameters['p_store']} · ${parameters['p_receipt_date']}",
+              ),
+              Text(parameters['p_reason'] as String),
+            ],
+            if (existingReceipt != null) ...[
+              const SizedBox(height: 12),
+              Text(l.budgetReceipt),
+              Text(
+                "${existingReceipt.details['store'] ?? ''} · ${existingReceipt.details['receipt_date'] ?? existingReceipt.details['purchased_on']}",
+              ),
+            ],
+            if (expenseMatches.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l.budgetExistingExpenses),
+              for (final expense in expenseMatches)
+                Text(
+                  "${expense.details['label']} · ${_money(expense.amountMinor, expense.details['currency'] as String, digits)} · ${expense.details['purchased_on']}",
+                ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close)),
+          if (issue.reason != 'finance_rejected_stale_receipt')
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'retry'),
+              child: Text(l.retry),
+            ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, 'cancel'),
+            child: Text(l.budgetCancelRejected),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || ref.read(financeRepositoryProvider) != repo) return;
+    if (action == 'cancel') await _cancelRejected(repo, issue.id);
+    if (action == 'retry') unawaited(repo.sync(retryRejected: true));
+  }
+
   Future<void> _details(
     FinanceRepository repo,
     FinanceSnapshot snapshot,
@@ -136,7 +254,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
           row.entity == FinanceEntity.adjustment &&
           row.details['expense_id'] == expense.id,
     );
-    final addAdjustment = await showModalBottomSheet<bool>(
+    final action = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -164,6 +282,33 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                   ),
                   if (receipt.details['store'] case final String store)
                     Text(store),
+                  Text(l.budgetReceiptDate),
+                  Text(
+                    (receipt.details['receipt_date'] ??
+                            receipt.details['purchased_on'])
+                        as String,
+                  ),
+                  if (receipt.details['corrections']
+                      case final List<dynamic> corrections) ...[
+                    const SizedBox(height: 12),
+                    Text(l.budgetReceiptHistory),
+                    Text(l.budgetReceiptOriginal),
+                    Text(
+                      "${receipt.details['original_store'] ?? ''} · ${receipt.details['purchased_on']}",
+                    ),
+                    for (final correction in corrections)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          "${correction['store'] ?? ''} · ${correction['receipt_date']}",
+                        ),
+                        subtitle: Text(correction['reason'] as String),
+                      ),
+                  ],
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop('receipt'),
+                    child: Text(l.budgetEditReceipt),
+                  ),
                   for (final item in receipt.details['items'] as List<dynamic>)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -197,7 +342,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                 ],
                 const SizedBox(height: 16),
                 FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
+                  onPressed: () => Navigator.of(context).pop('adjust'),
                   child: Text(l.budgetAdjust),
                 ),
               ],
@@ -206,10 +351,12 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
         );
       },
     );
-    if (mounted &&
-        addAdjustment == true &&
-        ref.read(financeRepositoryProvider) == repo) {
+    if (!mounted || ref.read(financeRepositoryProvider) != repo) return;
+    if (action == 'adjust') {
       await _write(repo, FinanceForm.adjustment, currency, expense: expense);
+    }
+    if (action == 'receipt' && receipt != null) {
+      await _correctReceipt(repo, receipt);
     }
   }
 
@@ -356,15 +503,17 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
               current.needsAttention ? l.budgetAttention : l.budgetPending,
             ),
             trailing: IconButton(
-              onPressed: () => unawaited(repository.sync(retryRejected: true)),
+              onPressed: current.issue == null
+                  ? () => unawaited(repository.sync(retryRejected: true))
+                  : null,
               tooltip: l.retry,
               icon: const Icon(Icons.refresh),
             ),
           ),
-        if (current.rejectedOperation case final id?)
+        if (current.issue case final issue?)
           TextButton(
-            onPressed: () => _cancelRejected(repository, id),
-            child: Text(l.budgetCancelRejected),
+            onPressed: () => _reviewIssue(repository, current, issue, digits),
+            child: Text(l.budgetReviewIssue),
           ),
         for (final draft in current.pendingPurchases)
           ListTile(

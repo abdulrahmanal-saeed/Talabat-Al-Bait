@@ -70,6 +70,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String get budgetReceiptToggle => 'سجّل فاتورة';
 
   @override
+  String get budgetEditReceipt => 'تصحيح بيانات الفاتورة';
+
+  @override
+  String get budgetReceiptMetadataOnly =>
+      'عدّل اسم المتجر أو التاريخ المكتوب على الفاتورة. الفاتورة الأصلية والمبلغ المؤكد وشهر المصروف مش هيتغيّروا.';
+
+  @override
+  String get budgetReceiptDate => 'التاريخ على الفاتورة';
+
+  @override
+  String get budgetReceiptReasonRequired => 'اكتب سبب التصحيح.';
+
+  @override
+  String get budgetReceiptHistory => 'سجل تصحيحات الفاتورة';
+
+  @override
+  String get budgetReceiptOriginal => 'الفاتورة الأصلية';
+
+  @override
+  String get budgetReviewIssue => 'راجع التغيير المرفوض';
+
+  @override
+  String get budgetReceiptStale =>
+      'حد عدّل الفاتورة قبلك. قارن آخر نسخة بطلبك، وبعدها الغِ الطلب واكتب التصحيح من جديد لو لسه محتاجه.';
+
+  @override
+  String get budgetConflictAmount =>
+      'الإجمالي المدفوع مختلف عن المبلغ المسجّل. راجع المصروف الموجود قبل إعادة المحاولة. مفيش سجلات اتدمجت.';
+
+  @override
+  String get budgetConflictLinks =>
+      'الفاتورة أو الجولة مرتبطة بالفعل، أو البيانات بتشير لمصاريف مختلفة. راجع السجلات قبل إعادة المحاولة. مفيش سجلات اتدمجت.';
+
+  @override
+  String get budgetRejectedInvalid =>
+      'الخادم ما قبلش التغيير. راجع الطلب قبل ما تعيد المحاولة أو تلغيه.';
+
+  @override
+  String get budgetRequestedChange => 'التغيير المطلوب';
+
+  @override
+  String get budgetExistingExpenses => 'المصاريف الموجودة';
+
+  @override
   String get budgetReceipt => 'الفاتورة';
 
   @override

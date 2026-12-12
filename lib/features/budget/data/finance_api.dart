@@ -25,9 +25,18 @@ class SupabaseFinanceApi implements FinanceApi {
     try {
       await client.rpc(function, params: parameters);
     } on PostgrestException catch (error) {
-      final reason = switch (error.code) {
-        '22023' || '22P02' || '23502' || '23514' => 'finance_rejected_invalid',
-        '23503' || '23505' => 'finance_rejected_conflict',
+      final reason = switch ((error.code, error.message)) {
+        ('22023', 'receipt_metadata_changed') =>
+          'finance_rejected_stale_receipt',
+        (
+          '22023',
+          'confirmed total differs; record an audited correction before linking',
+        ) =>
+          'finance_rejected_amount',
+        ('23505', _) => 'finance_rejected_conflict',
+        ('23503', _) => 'finance_rejected_conflict',
+        ('22023' || '22P02' || '23502' || '23514', _) =>
+          'finance_rejected_invalid',
         _ => null,
       };
       if (reason != null) throw BackendFailure(reason);

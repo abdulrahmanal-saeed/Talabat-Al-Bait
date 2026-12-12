@@ -370,4 +370,110 @@ void main() {
     expect(await repo.sync(), isTrue);
     expect(server.payloads.single['p_receipt'], {'id': 'existing'});
   });
+  test('receipt correction persists its original revision and request through reconnect and lost ack', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final server = _ReceiptServer()..offline = true;
+    var repo = FinanceRepository(db, server, 'home', 'actor');
+    await repo.correctReceipt(
+      receiptId: 'receipt',
+      expectedRevision: 0,
+      store: ' Updated ',
+      receiptDate: DateTime(2027, 1, 1),
+      reason: 'Printed date',
+    );
+    expect(await repo.sync(), false);
+    repo.dispose();
+    repo = FinanceRepository(db, server, 'home', 'actor');
+    server
+      ..offline = false
+      ..loseAck = true;
+    expect(await repo.sync(), false);
+    expect((await repo.watch().first).issue, isNull);
+    expect(await repo.sync(), true);
+    expect(server.requests, hasLength(2));
+    expect(server.requests.last, server.requests.first);
+    expect(server.requests.first['p_expected_revision'], 0);
+    expect(server.requests.first['p_store'], 'Updated');
+    expect(server.requests.first['p_receipt_date'], '2027-01-01');
+    expect(server.applied, hasLength(1));
+    expect((await repo.watch().first).records.single.amountMinor, 4237);
+  });
+
+  test('a stale correction exposes the attempted change and current receipt without changing totals', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final server = _ReceiptServer()..revision = 1;
+    server.feed.add(
+      const FinanceChange(
+        1,
+        FinanceRecord(FinanceEntity.expense, 'confirmed', 4237, {
+          'label': 'Confirmed groceries',
+          'currency': 'AED',
+          'purchased_on': '2026-12-13',
+        }),
+      ),
+    );
+    final repo = FinanceRepository(db, server, 'home', 'actor');
+    await repo.correctReceipt(
+      receiptId: 'receipt',
+      expectedRevision: 0,
+      store: 'Draft',
+      receiptDate: DateTime(2026, 12, 13),
+      reason: 'Check date',
+    );
+    expect(await repo.sync(), false);
+    final snapshot = await repo.watch().first;
+    final issue = snapshot.issue!;
+    expect(issue.reason, 'finance_rejected_stale_receipt');
+    expect(issue.action, 'correct_receipt_metadata');
+    expect(issue.parameters['p_store'], 'Draft');
+    expect(server.applied, isEmpty);
+    final period = DateTime(2026, 12);
+    expect(snapshot.month(period, 'AED').spending().minor, 4237);
+    await repo.cancelRejected(issue.id);
+    final after = await repo.watch().first;
+    expect(after.issue, isNull);
+    expect(after.records.single.id, 'confirmed');
+    expect(after.month(period, 'AED').spending().minor, 4237);
+    expect((await db.select(db.outbox).getSingle()).status, 'cancelled');
+  });
+}
+
+class _ReceiptServer implements FinanceApi {
+  bool offline = false;
+  bool loseAck = false;
+  int revision = 0;
+  final applied = <String>{};
+  final requests = <FinanceJson>[];
+  final feed = <FinanceChange>[];
+
+  @override
+  Future<void> submit(String function, FinanceJson parameters) async {
+    if (offline) throw const NetworkFailure();
+    expect(function, 'correct_receipt_metadata');
+    requests.add(parameters);
+    final id = parameters['p_operation'] as String;
+    if (applied.contains(id)) return;
+    if (parameters['p_expected_revision'] != revision) {
+      throw const BackendFailure('finance_rejected_stale_receipt');
+    }
+    applied.add(id);
+    revision++;
+    feed.add(
+      FinanceChange(
+        revision,
+        FinanceRecord(FinanceEntity.receipt, 'receipt', 4237, {
+          'store': parameters['p_store'],
+          'receipt_date': parameters['p_receipt_date'],
+          'metadata_revision': revision,
+        }),
+      ),
+    );
+    if (loseAck) throw const NetworkFailure();
+  }
+
+  @override
+  Future<List<FinanceChange>> changes(String household, int after) async =>
+      feed.where((item) => item.id > after).toList();
 }

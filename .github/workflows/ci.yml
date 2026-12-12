@@ -85,6 +85,7 @@ jobs:
           psql -f - < supabase/migrations/20261203120000_phase3_shopping.sql
           psql -f - < supabase/migrations/20261203130000_phase4_food.sql
           psql -f - < supabase/migrations/20261203140000_phase5_finances.sql
+          psql -f - < supabase/migrations/20261203150000_phase5_receipt_corrections.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
