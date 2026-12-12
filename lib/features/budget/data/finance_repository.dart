@@ -19,15 +19,18 @@ class FinanceRepository {
   bool _disposed = false;
   Future<bool>? _working;
 
+  bool get supportsWrites => _api != null;
+
   void dispose() => _disposed = true;
 
   Stream<FinanceSnapshot> watch() => _db
       .customSelect(
         '''
-    select entity, record_id, minor, details, '' as status
+    select entity, record_id, minor, details, '' as status, null as last_error
     from local_finance_records where household_id = ?
     union all
-    select entity, op_id, 0, payload, status from outbox where entity = 'finance'
+    select entity, op_id, 0, payload, status, last_error from outbox
+    where entity = 'finance' and status in ('pending', 'needs_attention')
     ''',
         variables: [Variable.withString(household)],
         readsFrom: {_db.localFinanceRecords, _db.outbox},
@@ -38,13 +41,19 @@ class FinanceRepository {
         final drafts = <FinanceJson>[];
         var pending = 0;
         var attention = false;
+        String? rejectedOperation;
         for (final row in rows) {
           final type = row.read<String>('entity');
           final body = jsonDecode(row.read<String>('details')) as FinanceJson;
           if (type == 'finance') {
             if (!_owns(body)) continue;
             pending++;
-            attention |= row.read<String>('status') == 'needs_attention';
+            final rejected = row.read<String>('status') == 'needs_attention';
+            attention |= rejected;
+            final reason = row.readNullable<String>('last_error');
+            if (rejected && reason?.startsWith('finance_rejected_') == true) {
+              rejectedOperation ??= row.read<String>('record_id');
+            }
             final parameters = body['parameters'] as FinanceJson;
             if (parameters['p_purchase'] case final FinanceJson purchase) {
               drafts.add({
@@ -75,6 +84,7 @@ class FinanceRepository {
               .toList(),
           pending: pending,
           needsAttention: attention,
+          rejectedOperation: rejectedOperation,
         );
       });
 
@@ -125,6 +135,7 @@ class FinanceRepository {
 
   Future<void> _enqueue(String function, FinanceJson parameters) async {
     if (_disposed) throw const StorageFailure();
+    if (!supportsWrites) throw const ValidationFailure('finance_unsupported');
     await _db.enqueue(
       opId: newId(),
       entity: 'finance',
@@ -136,6 +147,39 @@ class FinanceRepository {
       }),
     );
   }
+
+  /// Archive only a verified server rejection. The original request stays on
+  /// this device, out of confirmed totals and out of the replay queue.
+  Future<void> cancelRejected(String operation) async {
+    while (_working != null) {
+      await _working;
+    }
+    if (_disposed) throw const StorageFailure();
+    final work = _cancelRejected(operation);
+    _working = work.then((_) => false, onError: (Object _) => false);
+    try {
+      await work;
+    } finally {
+      _working = null;
+    }
+  }
+
+  Future<void> _cancelRejected(String operation) => _db.transaction(() async {
+    final target = _db.select(_db.outbox)
+      ..where(
+        (row) => row.entity.equals('finance') & row.opId.equals(operation),
+      );
+    final row = await target.getSingleOrNull();
+    if (_disposed ||
+        row == null ||
+        row.status != 'needs_attention' ||
+        row.lastError?.startsWith('finance_rejected_') != true ||
+        !_owns(jsonDecode(row.payload) as FinanceJson)) {
+      throw const StorageFailure();
+    }
+    await (_db.update(_db.outbox)..where((row) => row.opId.equals(operation)))
+        .write(const OutboxCompanion(status: Value('cancelled')));
+  });
 
   Future<bool> sync({bool retryRejected = false}) async {
     final api = _api;
@@ -154,7 +198,7 @@ class FinanceRepository {
     try {
       final pending = await _db
           .customSelect(
-            "select op_id, action, payload, status from outbox where entity = 'finance' order by rowid",
+            "select op_id, action, payload, status from outbox where entity = 'finance' and status in ('pending', 'needs_attention') order by rowid",
             readsFrom: {_db.outbox},
           )
           .get();
@@ -168,6 +212,17 @@ class FinanceRepository {
         if (!retryRejected && row.read<String>('status') == 'needs_attention') {
           healthy = false;
           break;
+        }
+        if (row.read<String>('status') == 'needs_attention') {
+          await (_db.update(
+            _db.outbox,
+          )..where((r) => r.opId.equals(operation))).write(
+            const OutboxCompanion(
+              status: Value('pending'),
+              lastError: Value(null),
+            ),
+          );
+          if (_disposed) return false;
         }
         try {
           await api.submit(row.read<String>('action'), {

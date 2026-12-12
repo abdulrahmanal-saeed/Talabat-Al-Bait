@@ -54,12 +54,14 @@ class FinanceSnapshot {
     this.pendingPurchases = const [],
     this.pending = 0,
     this.needsAttention = false,
+    this.rejectedOperation,
   });
 
   final List<FinanceRecord> records;
   final List<FinanceJson> pendingPurchases;
   final int pending;
   final bool needsAttention;
+  final String? rejectedOperation;
 
   Set<String> get currencies => {
     for (final record in records)

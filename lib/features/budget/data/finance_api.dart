@@ -1,7 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../household/data/supabase_household_api.dart'
-    show mapPostgrestError;
+import '../../../core/errors/app_failure.dart';
 import '../domain/finance_records.dart';
 
 class FinanceChange {
@@ -26,7 +25,13 @@ class SupabaseFinanceApi implements FinanceApi {
     try {
       await client.rpc(function, params: parameters);
     } on PostgrestException catch (error) {
-      throw mapPostgrestError(error);
+      final reason = switch (error.code) {
+        '22023' || '22P02' || '23502' || '23514' => 'finance_rejected_invalid',
+        '23503' || '23505' => 'finance_rejected_conflict',
+        _ => null,
+      };
+      if (reason != null) throw BackendFailure(reason);
+      throw const NetworkFailure();
     }
   }
 

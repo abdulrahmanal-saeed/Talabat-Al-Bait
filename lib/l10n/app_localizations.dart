@@ -266,6 +266,24 @@ abstract class AppLocalizations {
   /// **'اكتب مبلغ صحيح وسبب التعديل.'**
   String get budgetInvalidAdjustment;
 
+  /// No description provided for @budgetCancelRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التغيير المرفوض'**
+  String get budgetCancelRejected;
+
+  /// No description provided for @budgetCancelRejectedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخادم ما حفظش التغيير ده. تلغيه عشان باقي التغييرات تتزامن؟ الطلب الأصلي هيفضل على الموبايل ومش هيتحسب في الإجمالي.'**
+  String get budgetCancelRejectedBody;
+
+  /// No description provided for @budgetBackendRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية محتاجة بيت متصل بالخادم. النسخة دي مش هتقدر تحفظ مصاريف.'**
+  String get budgetBackendRequired;
+
   /// No description provided for @budgetPending.
   ///
   /// In ar, this message translates to:

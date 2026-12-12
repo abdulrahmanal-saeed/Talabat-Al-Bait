@@ -40,6 +40,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     String currency, {
     FinanceRecord? expense,
   }) async {
+    if (!repo.supportsWrites) return;
     final now = DateTime.now();
     final initial =
         mode == FinanceForm.purchase &&
@@ -79,6 +80,41 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context).errorGeneric)),
         );
+      }
+    }
+  }
+
+  Future<void> _cancelRejected(FinanceRepository repo, String id) async {
+    final l = AppLocalizations.of(context);
+    final cancel = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.budgetCancelRejected),
+        content: Text(l.budgetCancelRejectedBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.marketCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.budgetCancelRejected),
+          ),
+        ],
+      ),
+    );
+    if (!mounted ||
+        cancel != true ||
+        ref.read(financeRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await repo.cancelRejected(id);
+      unawaited(repo.sync());
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
       }
     }
   }
@@ -202,6 +238,14 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     if (repository == null || snapshot.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
+    if (!repository.supportsWrites) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(l.budgetBackendRequired),
+        ),
+      );
+    }
     final current = snapshot.value ?? const FinanceSnapshot();
     final household = ref.watch(membershipProvider).value;
     final baseCurrency = household?.currency ?? 'AED';
@@ -316,6 +360,11 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
               tooltip: l.retry,
               icon: const Icon(Icons.refresh),
             ),
+          ),
+        if (current.rejectedOperation case final id?)
+          TextButton(
+            onPressed: () => _cancelRejected(repository, id),
+            child: Text(l.budgetCancelRejected),
           ),
         for (final draft in current.pendingPurchases)
           ListTile(

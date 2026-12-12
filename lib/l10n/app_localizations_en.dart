@@ -95,6 +95,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetInvalidAdjustment => 'Enter a valid amount and a reason.';
 
   @override
+  String get budgetCancelRejected => 'Cancel rejected change';
+
+  @override
+  String get budgetCancelRejectedBody =>
+      'The server did not save this change. Cancel it so later changes can sync? The original request stays on this phone and will not count toward your totals.';
+
+  @override
+  String get budgetBackendRequired =>
+      'Budget needs a connected household. This build cannot save expenses.';
+
+  @override
   String get budgetPending => 'Waiting for confirmation';
 
   @override

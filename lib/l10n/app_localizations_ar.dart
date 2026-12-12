@@ -94,6 +94,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get budgetInvalidAdjustment => 'اكتب مبلغ صحيح وسبب التعديل.';
 
   @override
+  String get budgetCancelRejected => 'إلغاء التغيير المرفوض';
+
+  @override
+  String get budgetCancelRejectedBody =>
+      'الخادم ما حفظش التغيير ده. تلغيه عشان باقي التغييرات تتزامن؟ الطلب الأصلي هيفضل على الموبايل ومش هيتحسب في الإجمالي.';
+
+  @override
+  String get budgetBackendRequired =>
+      'الميزانية محتاجة بيت متصل بالخادم. النسخة دي مش هتقدر تحفظ مصاريف.';
+
+  @override
   String get budgetPending => 'في انتظار تأكيد المزامنة';
 
   @override

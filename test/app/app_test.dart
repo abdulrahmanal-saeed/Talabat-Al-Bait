@@ -68,6 +68,28 @@ void main() {
     }
   });
 
+  testWidgets(
+    'budget explains why expense entry is unavailable without a backend',
+    (tester) async {
+      await tester.pumpWidget(await _app());
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('الميزانية'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'الميزانية محتاجة بيت متصل بالخادم. النسخة دي مش هتقدر تحفظ مصاريف.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('أضف مصروف'), findsNothing);
+    },
+  );
+
   testWidgets('English is LTR and switching language works from settings', (
     tester,
   ) async {

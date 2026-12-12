@@ -16,14 +16,19 @@ class _FinanceServer implements FinanceApi {
   final feed = <FinanceChange>[];
   bool offline = false;
   bool loseAcknowledgement = false;
+  bool reject = false;
+  String? rejectedLabel;
 
   @override
   Future<void> submit(String function, FinanceJson parameters) async {
     if (offline) throw const NetworkFailure();
     final operation = parameters['p_operation'] as String;
     requests.add(operation);
-    if (!applied.add(operation)) return;
     final data = parameters['p_purchase'] as FinanceJson;
+    if (reject || data['label'] == rejectedLabel) {
+      throw const BackendFailure('finance_rejected_conflict');
+    }
+    if (!applied.add(operation)) return;
     final amount = Money.parse(data['amount'] as String);
     feed.add(
       FinanceChange(
@@ -165,4 +170,86 @@ void main() {
     expect(confirmed.month(month, 'AED').spending().minor, 1025);
     expect((await db.select(db.localFinanceRecords).getSingle()).minor, 1025);
   });
+  test('without a configured backend expenses never enter the queue', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = FinanceRepository(db, null, 'device_local', 'device_local');
+    expect(repo.supportsWrites, isFalse);
+    await expectLater(
+      repo.addPurchase(
+        amount: Money.parse('1.00'),
+        date: DateTime(2026, 12),
+        label: 'Test',
+      ),
+      throwsA(isA<ValidationFailure>()),
+    );
+    expect(await db.select(db.outbox).get(), isEmpty);
+  });
+
+  test(
+    'cancelling a rejected draft preserves it and unblocks unrelated purchases',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final server = _FinanceServer()..rejectedLabel = 'Rejected';
+      final repo = FinanceRepository(db, server, 'household', 'actor');
+      final month = DateTime(2026, 12);
+      await repo.addPurchase(
+        amount: Money.parse('99.00'),
+        date: month,
+        label: 'Rejected',
+      );
+      await repo.addPurchase(
+        amount: Money.parse('2.00'),
+        date: month,
+        label: 'Groceries',
+      );
+      expect(await repo.sync(), isFalse);
+      final operation = (await repo.watch().first).rejectedOperation!;
+      final otherActor = FinanceRepository(db, server, 'household', 'other');
+      await expectLater(
+        otherActor.cancelRejected(operation),
+        throwsA(isA<StorageFailure>()),
+      );
+      await repo.cancelRejected(operation);
+      expect(await repo.sync(), isTrue);
+      final saved = await repo.watch().first;
+      expect(saved.month(month, 'AED').spending().minor, 200);
+      expect(saved.pending, 0);
+      final archived = await db.select(db.outbox).getSingle();
+      expect(archived.opId, operation);
+      expect(archived.status, 'cancelled');
+      expect(archived.payload, contains('Rejected'));
+    },
+  );
+
+  test(
+    'a retried expense with lost acknowledgement cannot be cancelled',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final server = _FinanceServer()..reject = true;
+      final repo = FinanceRepository(db, server, 'household', 'actor');
+      final month = DateTime(2026, 12);
+      await repo.addPurchase(
+        amount: Money.parse('2.00'),
+        date: month,
+        label: 'Groceries',
+      );
+      expect(await repo.sync(), isFalse);
+      final operation = (await repo.watch().first).rejectedOperation!;
+      server
+        ..reject = false
+        ..loseAcknowledgement = true;
+      expect(await repo.sync(retryRejected: true), isFalse);
+      expect((await repo.watch().first).rejectedOperation, isNull);
+      await expectLater(
+        repo.cancelRejected(operation),
+        throwsA(isA<StorageFailure>()),
+      );
+      expect(await repo.sync(), isTrue);
+      expect(server.requests, [operation, operation, operation]);
+      expect(server.feed, hasLength(1));
+    },
+  );
 }
