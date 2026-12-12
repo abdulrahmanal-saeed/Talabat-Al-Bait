@@ -210,6 +210,7 @@ class _FinanceEditorState extends State<_FinanceEditor> {
                     counterText: '',
                   ),
                 ),
+              const SizedBox(height: 12),
               TextField(
                 controller: _amount,
                 keyboardType: const TextInputType.numberWithOptions(
@@ -224,6 +225,7 @@ class _FinanceEditorState extends State<_FinanceEditor> {
                   counterText: '',
                 ),
               ),
+              const SizedBox(height: 12),
               if (purchase)
                 TextField(
                   controller: _currency,
@@ -233,6 +235,7 @@ class _FinanceEditorState extends State<_FinanceEditor> {
                     counterText: '',
                   ),
                 ),
+              const SizedBox(height: 12),
               if (!adjustment)
                 TextField(
                   controller: _category,
@@ -242,6 +245,7 @@ class _FinanceEditorState extends State<_FinanceEditor> {
                     counterText: '',
                   ),
                 ),
+              const SizedBox(height: 12),
               if (purchase) ...[
                 ListTile(
                   contentPadding: EdgeInsets.zero,
