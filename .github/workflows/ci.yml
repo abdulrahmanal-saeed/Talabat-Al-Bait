@@ -84,11 +84,12 @@ jobs:
           psql -f - < /tmp/m3_local.sql
           psql -f - < supabase/migrations/20261203120000_phase3_shopping.sql
           psql -f - < supabase/migrations/20261203130000_phase4_food.sql
+          psql -f - < supabase/migrations/20261203140000_phase5_finances.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
           psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
-          for suite in phase2_identity phase3_shopping phase4_food; do
+          for suite in phase2_identity phase3_shopping phase4_food phase5_finances; do
             psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
               cat "$suite.out"
               exit 1
@@ -102,6 +103,8 @@ jobs:
             fi
             echo "$suite assertions: $passed/$planned"
           done
+      - name: Run concurrent purchase settlement
+        run: bash supabase/tests/phase5_concurrency.sh
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
@@ -111,9 +114,8 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
 
   signed-acceptance:
-    # Repository-owner dispatches can build a candidate from main or the
-    # Phase 4 acceptance branch. This workflow does not publish releases.
-    if: github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/phase-4-food')
+    # Repository-owner dispatches can build a candidate from an approved ref.
+    if: github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/phase-4-food' || github.ref == 'refs/heads/phase-5-finances')
     needs: [edge-function, flutter, db-tests, secrets-scan]
     runs-on: ubuntu-latest
     steps:

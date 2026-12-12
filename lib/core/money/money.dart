@@ -22,6 +22,20 @@ class Money implements Comparable<Money> {
     return Money._(m.group(1) == null ? v : -v, currency);
   }
 
+  /// Amount entry accepts both Arabic digit sets and the Arabic decimal mark.
+  factory Money.parseLocalized(String text, {String currency = 'AED'}) {
+    const arabic = '٠١٢٣٤٥٦٧٨٩';
+    const eastern = '۰۱۲۳۴۵۶۷۸۹';
+    final normalized = text.trim().split('').map((char) {
+      final arabicDigit = arabic.indexOf(char);
+      if (arabicDigit >= 0) return '$arabicDigit';
+      final easternDigit = eastern.indexOf(char);
+      if (easternDigit >= 0) return '$easternDigit';
+      return char == '٫' || char == ',' ? '.' : char;
+    }).join();
+    return Money.parse(normalized, currency: currency);
+  }
+
   Money operator +(Money o) {
     _same(o);
     return Money._(minor + o.minor, currency);

@@ -31,3 +31,11 @@
   household feed, the guarded command RPC and the Realtime publication.
   Two-device Phase 4 acceptance is underway. See the
   [Phase 4 checklist](../docs/PHASE4_ACCEPTANCE.md).
+- The owner confirmed v1.3.0 on both phones, one-time idea sync, reverse
+  voting, per-account favorites, the filtered random picker and concurrent
+  edits to distinct fields. The owner then directed work to Phase 5.
+- Phase 5 preview is on `phase-5-finances`. Manual receipts, expenses,
+  audited adjustments and limits use the new scoped ledger. The signed
+  `1.4.0+7` preview was verified, and the owner-approved finance migration
+  committed on the existing Supabase project. The first two-device expense
+  sync check is pending. See [Phase 5 status](../docs/PHASE5_STATUS.md).

@@ -7,6 +7,9 @@ import 'package:talabatalbeit/app/app.dart';
 import 'package:talabatalbeit/core/database/app_database.dart';
 import 'package:talabatalbeit/core/settings/settings_controller.dart';
 import 'package:talabatalbeit/core/sync/sync_providers.dart';
+import 'package:talabatalbeit/features/budget/data/finance_providers.dart';
+import 'package:talabatalbeit/features/budget/data/finance_repository.dart';
+import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
 import 'package:talabatalbeit/features/food/data/food_providers.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
@@ -26,6 +29,12 @@ Future<Widget> _app({Map<String, Object> prefs = const {}}) async {
       ),
       foodSnapshotProvider.overrideWith(
         (ref) => Stream.value(const FoodSnapshot()),
+      ),
+      financeRepositoryProvider.overrideWithValue(
+        FinanceRepository(db, null, 'device_local', 'device_local'),
+      ),
+      financeSnapshotProvider.overrideWith(
+        (ref) => Stream.value(const FinanceSnapshot()),
       ),
     ],
     child: const TalabatApp(),
@@ -58,6 +67,28 @@ void main() {
       );
     }
   });
+
+  testWidgets(
+    'budget explains why expense entry is unavailable without a backend',
+    (tester) async {
+      await tester.pumpWidget(await _app());
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('الميزانية'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'الميزانية محتاجة بيت متصل بالخادم. النسخة دي مش هتقدر تحفظ مصاريف.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('أضف مصروف'), findsNothing);
+    },
+  );
 
   testWidgets('English is LTR and switching language works from settings', (
     tester,

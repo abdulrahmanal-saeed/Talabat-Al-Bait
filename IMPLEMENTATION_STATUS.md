@@ -6,7 +6,8 @@
 | 2 Auth and Household | Complete: merged to main (PR #2, squash 53ec290, 2026-12-02); two-device acceptance test PASSED (owner, 2026-12-02 6:24 PM) |
 | 3 Products and Shopping | Merged in PR #11 (`e0c8c6c`). Signed candidate and two-device owner acceptance tracked below. |
 | 4 Food | Signed candidate verified and production migration applied. Two-device acceptance underway. |
-| 5 to 9 | Pending |
+| 5 Finances | Signed preview verified and production migration applied. Two-device testing is pending. |
+| 6 to 9 | Pending |
 
 Last updated: 2026-12-02. Verified versions: docs/DEPENDENCIES.md.
 
@@ -120,3 +121,12 @@ permanently signed `1.3.0+6` candidate. The approved migration committed
 on the existing production Supabase project. Separate metadata verification
 confirmed the Food tables, RLS, permissions and Realtime publication.
 Two-device Phase 4 acceptance is underway.
+
+## Phase 5
+
+The owner reported Phase 4 idea creation, vote synchronization, local
+favorites, filtered random selection and independent field edits working on
+both phones, then directed the start of Phase 5. The finance preview adds
+the ledger, manual receipts, spending, adjustments and budget limits.
+See [Phase 5 status](docs/PHASE5_STATUS.md) for deployment, the signed
+preview and the remaining cases.

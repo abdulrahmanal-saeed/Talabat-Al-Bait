@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/budget/data/finance_providers.dart';
 import '../features/food/data/food_providers.dart';
 import '../features/market/data/market_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -20,6 +21,7 @@ class AppShell extends ConsumerWidget {
     // Auto-sync (outbox flush on reconnect/resume) lives app-wide.
     ref.watch(marketAutoSyncProvider);
     ref.watch(foodAutoSyncProvider);
+    ref.watch(financeAutoSyncProvider);
     final l = AppLocalizations.of(context);
     final titles = [
       l.tabHome,

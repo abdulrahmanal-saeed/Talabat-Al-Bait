@@ -179,6 +179,17 @@ class LocalFoodRecords extends Table {
   Set<Column> get primaryKey => {householdId, entity, recordId};
 }
 
+class LocalFinanceRecords extends Table {
+  TextColumn get householdId => text()();
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+  IntColumn get minor => integer()();
+  TextColumn get details => text()();
+
+  @override
+  Set<Column> get primaryKey => {householdId, entity, recordId};
+}
+
 @DriftDatabase(
   tables: [
     Outbox,
@@ -190,13 +201,14 @@ class LocalFoodRecords extends Table {
     LocalRecurringRules,
     LocalShoppingSessions,
     LocalFoodRecords,
+    LocalFinanceRecords,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -210,6 +222,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(localShoppingSessions);
       }
       if (from < 3) await m.createTable(localFoodRecords);
+      if (from < 4) await m.createTable(localFinanceRecords);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

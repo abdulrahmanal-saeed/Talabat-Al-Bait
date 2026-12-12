@@ -5,6 +5,11 @@ kept their accounts and household, and shared the test shopping list.
 The owner then directed work to begin on Phase 4. The Phase 3 audit and
 public-release approvals are still tracked separately.
 
+The owner later confirmed both v1.3.0 installations, idea sync, voting,
+per-account favorites, filtered random selection and independent field
+edits. He directed the start of Phase 5. The remaining checklist cases
+stay open.
+
 ## Candidate
 
 - Phase 4 version `1.3.0+6` upgrades the prior acceptance APK in place.

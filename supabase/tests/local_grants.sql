@@ -24,3 +24,9 @@ revoke all on public.market_item_operations from public, anon, authenticated;
 revoke all on public.food_entries, public.food_preferences, public.food_meals,
   public.food_changes, public.food_operations from public, anon, authenticated;
 grant select on public.food_changes to authenticated;
+
+-- Finance clients write through checked RPCs and read the scoped event feed.
+revoke all on public.receipts, public.receipt_items, public.expenses,
+  public.expense_adjustments, public.budgets, public.finance_operations,
+  public.finance_changes from public, anon, authenticated;
+grant select on public.finance_changes to authenticated;
