@@ -48,6 +48,8 @@ class MonthLedger {
   );
 }
 
+enum CheckoutSyncState { pending, needsAttention }
+
 class FinanceSnapshot {
   const FinanceSnapshot({
     this.records = const [],
@@ -55,6 +57,7 @@ class FinanceSnapshot {
     this.pending = 0,
     this.needsAttention = false,
     this.rejectedOperation,
+    this.checkouts = const {},
   });
 
   final List<FinanceRecord> records;
@@ -62,6 +65,7 @@ class FinanceSnapshot {
   final int pending;
   final bool needsAttention;
   final String? rejectedOperation;
+  final Map<String, CheckoutSyncState> checkouts;
 
   Set<String> get currencies => {
     for (final record in records)
