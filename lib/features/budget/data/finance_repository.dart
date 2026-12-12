@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_failure.dart';
@@ -10,7 +11,17 @@ import '../domain/finance_records.dart';
 import 'finance_api.dart';
 
 class FinanceRepository {
-  FinanceRepository(this._db, this._api, this.household, this.actor);
+  FinanceRepository(
+    this._db,
+    this._api,
+    this.household,
+    this.actor, {
+    this.prepareCheckout,
+    this.refreshCheckout,
+  });
+
+  final Future<bool> Function()? prepareCheckout;
+  final Future<void> Function()? refreshCheckout;
 
   final AppDatabase _db;
   final FinanceApi? _api;
@@ -39,6 +50,7 @@ class FinanceRepository {
       .map((rows) {
         final records = <FinanceRecord>[];
         final drafts = <FinanceJson>[];
+        final checkouts = <String, CheckoutSyncState>{};
         var pending = 0;
         var attention = false;
         String? rejectedOperation;
@@ -55,6 +67,15 @@ class FinanceRepository {
               rejectedOperation ??= row.read<String>('record_id');
             }
             final parameters = body['parameters'] as FinanceJson;
+            if ((
+                  parameters['p_finalize_session'],
+                  parameters['p_shopping_session_id'],
+                )
+                case (true, final String session)) {
+              checkouts[session] = rejected
+                  ? CheckoutSyncState.needsAttention
+                  : CheckoutSyncState.pending;
+            }
             if (parameters['p_purchase'] case final FinanceJson purchase) {
               drafts.add({
                 ...purchase,
@@ -85,6 +106,7 @@ class FinanceRepository {
           pending: pending,
           needsAttention: attention,
           rejectedOperation: rejectedOperation,
+          checkouts: checkouts,
         );
       });
 
@@ -111,6 +133,60 @@ class FinanceRepository {
     if (receipt != null) 'p_receipt': {'id': newId(), ...receipt},
     'p_shopping_session_id': ?sessionId,
     if (finalizeSession) 'p_finalize_session': true,
+  });
+
+  /// A checkout is one Finance operation, never a separate Market finalize.
+  /// Keep the first draft across taps/restart. A rejected draft must be
+  /// explicitly cancelled before another can be queued for the same session.
+  Future<void> checkout({
+    required String sessionId,
+    required Money amount,
+    required DateTime date,
+    required String label,
+    String? category,
+    FinanceJson? receipt,
+    String? existingReceiptId,
+  }) => _db.transaction(() async {
+    if (_disposed ||
+        !supportsWrites ||
+        prepareCheckout == null ||
+        sessionId.isEmpty ||
+        amount.minor <= 0 ||
+        amount.minor > 9999999999 ||
+        (receipt != null && existingReceiptId != null)) {
+      throw const ValidationFailure('invalid_checkout');
+    }
+    final rows = await _pendingOutbox();
+    for (final row in rows) {
+      final data = jsonDecode(row.read<String>('payload')) as FinanceJson;
+      if (!_owns(data)) continue;
+      final parameters = data['parameters'] as FinanceJson;
+      if (parameters['p_finalize_session'] == true &&
+          parameters['p_shopping_session_id'] == sessionId) {
+        return;
+      }
+    }
+    await _enqueue('reconcile_purchase', {
+      'p_purchase_key': sessionId,
+      'p_purchase': {
+        'amount': amount.toDecimalString(),
+        'currency': amount.currency,
+        'purchased_on': financeDate(date),
+        'label': label,
+        'category': category,
+      },
+      if (existingReceiptId != null) 'p_receipt': {'id': existingReceiptId},
+      if (receipt != null)
+        'p_receipt': {
+          ...receipt,
+          'id': const Uuid().v5(
+            Namespace.url.value,
+            jsonEncode(['talabat/checkout/receipt', household, sessionId]),
+          ),
+        },
+      'p_shopping_session_id': sessionId,
+      'p_finalize_session': true,
+    });
   });
 
   Future<void> adjust(
@@ -194,15 +270,18 @@ class FinanceRepository {
     }
   }
 
+  Future<List<QueryRow>> _pendingOutbox() => _db
+      .customSelect(
+        "select op_id, action, payload, status from outbox where entity = 'finance' and status in ('pending', 'needs_attention') order by rowid",
+        readsFrom: {_db.outbox},
+      )
+      .get();
+
   Future<bool> _sync(FinanceApi api, bool retryRejected) async {
     try {
-      final pending = await _db
-          .customSelect(
-            "select op_id, action, payload, status from outbox where entity = 'finance' and status in ('pending', 'needs_attention') order by rowid",
-            readsFrom: {_db.outbox},
-          )
-          .get();
+      final pending = await _pendingOutbox();
       final acknowledged = <String>[];
+      var settledCheckout = false;
       var healthy = true;
       for (final row in pending) {
         if (_disposed) return false;
@@ -213,6 +292,13 @@ class FinanceRepository {
           healthy = false;
           break;
         }
+        final parameters = data['parameters'] as FinanceJson;
+        if (parameters['p_finalize_session'] == true &&
+            (prepareCheckout == null || !await prepareCheckout!())) {
+          healthy = false;
+          break;
+        }
+        if (_disposed) return false;
         if (row.read<String>('status') == 'needs_attention') {
           await (_db.update(
             _db.outbox,
@@ -228,9 +314,10 @@ class FinanceRepository {
           await api.submit(row.read<String>('action'), {
             'p_household': household,
             'p_operation': operation,
-            ...data['parameters'] as FinanceJson,
+            ...parameters,
           });
           acknowledged.add(operation);
+          settledCheckout |= parameters['p_finalize_session'] == true;
         } on BackendFailure catch (error) {
           if (_disposed) return false;
           await (_db.update(
@@ -245,6 +332,7 @@ class FinanceRepository {
           break;
         }
       }
+      if (settledCheckout && !_disposed) await refreshCheckout?.call();
       if (!await _pull(api)) return false;
       if (acknowledged.isNotEmpty && !_disposed) {
         await (_db.delete(

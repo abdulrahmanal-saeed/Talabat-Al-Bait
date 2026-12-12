@@ -13,6 +13,7 @@ import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
 class _FinanceServer implements FinanceApi {
   final applied = <String>{};
   final requests = <String>[];
+  final payloads = <FinanceJson>[];
   final feed = <FinanceChange>[];
   bool offline = false;
   bool loseAcknowledgement = false;
@@ -24,6 +25,7 @@ class _FinanceServer implements FinanceApi {
     if (offline) throw const NetworkFailure();
     final operation = parameters['p_operation'] as String;
     requests.add(operation);
+    payloads.add(parameters);
     final data = parameters['p_purchase'] as FinanceJson;
     if (reject || data['label'] == rejectedLabel) {
       throw const BackendFailure('finance_rejected_conflict');
@@ -252,4 +254,120 @@ void main() {
       expect(server.feed, hasLength(1));
     },
   );
+  test('checkout waits for Market, survives restart, and replays the same receipt and operation', () async {
+    final temp = await Directory.systemTemp.createTemp('checkout_retry');
+    addTearDown(() => temp.delete(recursive: true));
+    final file = File('${temp.path}/checkout.sqlite');
+    final server = _FinanceServer();
+    var dependenciesReady = false;
+    var refreshes = 0;
+    var db = AppDatabase(NativeDatabase(file));
+    FinanceRepository open(AppDatabase database) => FinanceRepository(
+      database,
+      server,
+      'home',
+      'actor',
+      prepareCheckout: () async => dependenciesReady,
+      refreshCheckout: () async {
+        refreshes++;
+      },
+    );
+    var repository = open(db);
+    final date = DateTime(2026, 12, 13);
+    Future<void> queue() => repository.checkout(
+      sessionId: 'trip',
+      amount: Money.parseLocalized('٤٢٫٣٧'),
+      date: date,
+      label: 'Groceries',
+      receipt: {'store': 'Market', 'items': <FinanceJson>[]},
+    );
+    await Future.wait([queue(), queue()]);
+    expect((await db.select(db.outbox).get()).length, 1);
+    expect((await repository.watch().first).checkouts, {
+      'trip': CheckoutSyncState.pending,
+    });
+    expect(await repository.sync(), isFalse);
+    expect(server.requests, isEmpty);
+    repository.dispose();
+    await db.close();
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    repository = open(db);
+    dependenciesReady = true;
+    server.loseAcknowledgement = true;
+    expect(await repository.sync(), isFalse);
+    expect(refreshes, 0);
+    await queue();
+    expect(await repository.sync(), isTrue);
+    expect(refreshes, 1);
+    expect(server.applied, hasLength(1));
+    expect(server.payloads, hasLength(2));
+    final sent = server.payloads.first;
+    expect(server.payloads.last, sent);
+    expect(sent['p_finalize_session'], true);
+    expect(sent['p_shopping_session_id'], 'trip');
+    expect(sent['p_purchase_key'], 'trip');
+    expect((sent['p_purchase'] as FinanceJson)['amount'], '42.37');
+    expect((sent['p_receipt'] as FinanceJson)['id'], isNotEmpty);
+    expect((await repository.watch().first).checkouts, isEmpty);
+    expect(
+      (await repository.watch().first).month(date, 'AED').spending().minor,
+      4237,
+    );
+  });
+
+  test(
+    'separate phones derive the same receipt ID for the same session',
+    () async {
+      final payloads = <FinanceJson>[];
+      for (final actor in ['one', 'two']) {
+        final db = AppDatabase(NativeDatabase.memory());
+        final server = _FinanceServer();
+        final repo = FinanceRepository(
+          db,
+          server,
+          'home',
+          actor,
+          prepareCheckout: () async => true,
+        );
+        await repo.checkout(
+          sessionId: 'trip',
+          amount: Money.parse('2.00'),
+          date: DateTime(2026, 12, 13),
+          label: 'Groceries',
+          receipt: {'store': 'Market'},
+        );
+        expect(await repo.sync(), isTrue);
+        payloads.add(server.payloads.single);
+        await db.close();
+      }
+      expect(payloads.first['p_receipt'], payloads.last['p_receipt']);
+      expect(
+        payloads.first['p_operation'],
+        isNot(payloads.last['p_operation']),
+      );
+    },
+  );
+
+  test('receipt-first checkout submits the selected receipt ID without recreating its metadata', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final server = _FinanceServer();
+    final repo = FinanceRepository(
+      db,
+      server,
+      'home',
+      'actor',
+      prepareCheckout: () async => true,
+    );
+    await repo.checkout(
+      sessionId: 'trip',
+      amount: Money.parse('2.00'),
+      date: DateTime(2026, 12, 13),
+      label: 'Groceries',
+      existingReceiptId: 'existing',
+    );
+    expect(await repo.sync(), isTrue);
+    expect(server.payloads.single['p_receipt'], {'id': 'existing'});
+  });
 }

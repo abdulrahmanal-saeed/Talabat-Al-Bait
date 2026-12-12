@@ -1,6 +1,6 @@
 begin;
 set local search_path = public, extensions, pg_catalog;
-select plan(27);
+select plan(32);
 
 create schema tests;
 grant usage on schema tests to authenticated, anon;
@@ -152,6 +152,32 @@ select ok(tests.denied($q$select public.reconcile_purchase(tests.id('household')
   '{"amount":"1","currency":"AED","label":"Wrong session","purchased_on":"2026-12-31"}',
   null,'50000000-0000-4000-8000-000000000008',true)$q$, '22023'),
   'a valid member cannot reconcile a different household session');
+
+-- Checkout client shape: session ID doubles as purchase key; phones derive
+-- the same new receipt ID but use distinct actor-scoped operation IDs.
+set local request.jwt.claims = '{"sub":"50000000-0000-4000-8000-000000000001"}';
+insert into public.shopping_sessions(id, household_id, started_by)
+  values ('50000000-0000-4000-8000-000000000050', tests.id('household'), auth.uid());
+insert into fixture values ('checkout', public.reconcile_purchase(tests.id('household'),
+  '50000000-0000-4000-8000-000000000051','50000000-0000-4000-8000-000000000050',
+  '{"amount":"42.37","currency":"AED","label":"Checkout","purchased_on":"2026-12-13"}',
+  '{"id":"50000000-0000-4000-8000-000000000052"}',
+  '50000000-0000-4000-8000-000000000050',true)::text);
+set local request.jwt.claims = '{"sub":"50000000-0000-4000-8000-000000000002"}';
+select is(public.reconcile_purchase(tests.id('household'),
+  '50000000-0000-4000-8000-000000000053','50000000-0000-4000-8000-000000000050',
+  '{"amount":"42.37","currency":"AED","label":"Checkout","purchased_on":"2026-12-13"}',
+  '{"id":"50000000-0000-4000-8000-000000000052"}',
+  '50000000-0000-4000-8000-000000000050',true), tests.id('checkout'),
+  'second household member checkout returns the same expense');
+select is((select count(*)::int from public.finance_changes where entity='receipt' and record_id='50000000-0000-4000-8000-000000000052'),
+  1, 'checkout writes one receipt event');
+select is((select count(*)::int from public.finance_changes where entity='expense' and record_id=tests.id('checkout')),
+  1, 'checkout writes one expense event');
+select is((select actual_total from public.shopping_sessions where id='50000000-0000-4000-8000-000000000050'),
+  42.37::numeric, 'checkout retains the confirmed total across devices');
+select is((select receipt_id from public.shopping_sessions where id='50000000-0000-4000-8000-000000000050'),
+  '50000000-0000-4000-8000-000000000052'::uuid, 'checkout retains one linked receipt across devices');
 
 set local request.jwt.claims = '{"sub":"50000000-0000-4000-8000-000000000003"}';
 select is((select count(*)::int from public.finance_changes), 0,

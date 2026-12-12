@@ -931,6 +931,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingModeResume => 'Resume';
 
   @override
+  String get shoppingCheckoutTitle => 'Finish shopping and record spending';
+
+  @override
+  String get shoppingCheckoutConfirmedTotal => 'Confirmed total paid';
+
+  @override
+  String get shoppingCheckoutNew => 'New purchase';
+
+  @override
+  String get shoppingCheckoutLinkReceipt => 'Use this existing receipt?';
+
+  @override
+  String get shoppingCheckoutDescription => 'Shopping trip';
+
+  @override
+  String get shoppingCheckoutPending =>
+      'Checkout saved on this phone. Waiting for sync.';
+
+  @override
+  String get shoppingCheckoutNeedsAttention =>
+      'Checkout needs attention. Open Budget to retry or cancel it.';
+
+  @override
   String get shoppingModeFinish => 'Finish trip';
 
   @override

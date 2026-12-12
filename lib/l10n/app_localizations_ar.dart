@@ -927,6 +927,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingModeResume => 'كمّل';
 
   @override
+  String get shoppingCheckoutTitle => 'إنهاء التسوق وتسجيل المصروف';
+
+  @override
+  String get shoppingCheckoutConfirmedTotal => 'الإجمالي المدفوع فعلاً';
+
+  @override
+  String get shoppingCheckoutNew => 'عملية شراء جديدة';
+
+  @override
+  String get shoppingCheckoutLinkReceipt => 'تستخدم الفاتورة الموجودة دي؟';
+
+  @override
+  String get shoppingCheckoutDescription => 'جولة تسوق';
+
+  @override
+  String get shoppingCheckoutPending =>
+      'الإنهاء محفوظ على الموبايل وفي انتظار المزامنة.';
+
+  @override
+  String get shoppingCheckoutNeedsAttention =>
+      'إنهاء التسوق محتاج مراجعة. افتح الميزانية لإعادة المحاولة أو الإلغاء.';
+
+  @override
   String get shoppingModeFinish => 'إنهاء الجولة';
 
   @override

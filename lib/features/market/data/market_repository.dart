@@ -853,6 +853,14 @@ class MarketRepository {
   /// Replays pending outbox ops oldest-first. Returns the number flushed.
   Future<int> flushOutbox() => _serialize(_flushOutboxUnlocked);
 
+  /// Finance checkout must not overtake local Market changes, including the
+  /// session insert. It calls this again before every settlement replay.
+  Future<bool> prepareCheckout() => _serialize(() async {
+    if (_api == null) return false;
+    await _flushOutboxUnlocked();
+    return (await _pendingInOrder()).isEmpty;
+  });
+
   Future<List<OutboxData>> _pendingInOrder() =>
       (_db.select(_db.outbox)
             ..where(

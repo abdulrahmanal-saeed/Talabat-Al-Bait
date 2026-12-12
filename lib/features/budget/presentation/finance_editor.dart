@@ -28,12 +28,22 @@ Future<FinanceDraft?> editFinances(
   BuildContext context,
   FinanceForm mode,
   DateTime initialDate,
-  String currency,
-) => showModalBottomSheet<FinanceDraft>(
+  String currency, {
+  String initialDescription = '',
+  String initialStore = '',
+  bool checkout = false,
+}) => showModalBottomSheet<FinanceDraft>(
   context: context,
   showDragHandle: true,
   isScrollControlled: true,
-  builder: (context) => _FinanceEditor(mode, initialDate, currency),
+  builder: (context) => _FinanceEditor(
+    mode,
+    initialDate,
+    currency,
+    initialDescription,
+    initialStore,
+    checkout,
+  ),
 );
 
 String adjustmentLabel(AppLocalizations l, String kind) => switch (kind) {
@@ -44,11 +54,21 @@ String adjustmentLabel(AppLocalizations l, String kind) => switch (kind) {
 };
 
 class _FinanceEditor extends StatefulWidget {
-  const _FinanceEditor(this.mode, this.initialDate, this.currency);
+  const _FinanceEditor(
+    this.mode,
+    this.initialDate,
+    this.currency,
+    this.initialDescription,
+    this.initialStore,
+    this.checkout,
+  );
 
   final FinanceForm mode;
   final DateTime initialDate;
   final String currency;
+  final String initialDescription;
+  final String initialStore;
+  final bool checkout;
 
   @override
   State<_FinanceEditor> createState() => _FinanceEditorState();
@@ -56,9 +76,11 @@ class _FinanceEditor extends StatefulWidget {
 
 class _FinanceEditorState extends State<_FinanceEditor> {
   final _amount = TextEditingController();
-  final _description = TextEditingController();
+  late final _description = TextEditingController(
+    text: widget.initialDescription,
+  );
   final _category = TextEditingController();
-  final _store = TextEditingController();
+  late final _store = TextEditingController(text: widget.initialStore);
   late final _currency = TextEditingController(text: widget.currency);
   late DateTime _date = widget.initialDate;
   final _items = <FinanceJson>[];
@@ -100,7 +122,7 @@ class _FinanceEditorState extends State<_FinanceEditor> {
     if (money == null ||
         money.minor == 0 ||
         (!negativeAllowed && money.isNegative) ||
-        money.minor.abs() > 99999999999999 ||
+        money.minor.abs() > (widget.checkout ? 9999999999 : 99999999999999) ||
         !RegExp(r'^[A-Z]{3}$').hasMatch(money.currency) ||
         (widget.mode != FinanceForm.budget && description.isEmpty)) {
       setState(() => _invalid = true);
@@ -154,7 +176,10 @@ class _FinanceEditorState extends State<_FinanceEditor> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(switch (widget.mode) {
-                FinanceForm.purchase => l.budgetAddExpense,
+                FinanceForm.purchase =>
+                  widget.checkout
+                      ? l.shoppingCheckoutTitle
+                      : l.budgetAddExpense,
                 FinanceForm.budget => l.budgetSetLimit,
                 FinanceForm.adjustment => l.budgetAdjust,
               }, style: Theme.of(context).textTheme.titleLarge),
@@ -193,7 +218,9 @@ class _FinanceEditorState extends State<_FinanceEditor> {
                 ),
                 maxLength: 16,
                 decoration: InputDecoration(
-                  labelText: l.budgetAmount,
+                  labelText: widget.checkout
+                      ? l.shoppingCheckoutConfirmedTotal
+                      : l.budgetAmount,
                   counterText: '',
                 ),
               ),

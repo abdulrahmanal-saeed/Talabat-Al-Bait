@@ -1838,6 +1838,48 @@ abstract class AppLocalizations {
   /// **'كمّل'**
   String get shoppingModeResume;
 
+  /// No description provided for @shoppingCheckoutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء التسوق وتسجيل المصروف'**
+  String get shoppingCheckoutTitle;
+
+  /// No description provided for @shoppingCheckoutConfirmedTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي المدفوع فعلاً'**
+  String get shoppingCheckoutConfirmedTotal;
+
+  /// No description provided for @shoppingCheckoutNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'عملية شراء جديدة'**
+  String get shoppingCheckoutNew;
+
+  /// No description provided for @shoppingCheckoutLinkReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'تستخدم الفاتورة الموجودة دي؟'**
+  String get shoppingCheckoutLinkReceipt;
+
+  /// No description provided for @shoppingCheckoutDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'جولة تسوق'**
+  String get shoppingCheckoutDescription;
+
+  /// No description provided for @shoppingCheckoutPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنهاء محفوظ على الموبايل وفي انتظار المزامنة.'**
+  String get shoppingCheckoutPending;
+
+  /// No description provided for @shoppingCheckoutNeedsAttention.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء التسوق محتاج مراجعة. افتح الميزانية لإعادة المحاولة أو الإلغاء.'**
+  String get shoppingCheckoutNeedsAttention;
+
   /// No description provided for @shoppingModeFinish.
   ///
   /// In ar, this message translates to:
