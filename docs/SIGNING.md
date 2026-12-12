@@ -48,12 +48,13 @@ Repo -> Settings -> Secrets and variables -> Actions -> New repository secret:
 
 ## 3. What changes after that
 
-- The release workflow (.github/workflows/release.yml) decodes the keystore
-  into the runner, signs the APK with it, and the release notes say which key
-  signed the build.
-- The first keystore-signed release cannot update the debug-signed v1.0.x
-  builds in place: uninstall those one last time.
-- Every release after that updates in place via Obtainium. No data loss.
+- The release workflow decodes the keystore on the runner and verifies the
+  resulting APK with Android SDK Build Tools 36.0.0. The signer must match
+  the permanent SHA-256 fingerprint
+  `8b46001d5083135b895224e4fd3416dfb9e674b60942400261eb0738aa296fed`.
+- Install v1.2.0 over a permanently signed v1.1.x build on each test device.
+  If Android reports a signing mismatch, stop and preserve the installed app
+  and data.
 - Add the keystore's SHA-1 fingerprint to the Firebase Android app settings
   during Phase 2 setup (docs/PHASE2_SETUP.md); print it with
   `keytool -list -v -keystore talabat-release.keystore -alias talabat`.

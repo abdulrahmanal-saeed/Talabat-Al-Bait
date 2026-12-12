@@ -112,11 +112,11 @@ isolation between two households, RPC guards, recurring dedupe).
   for list updates when backend enabled.
 - Localization: ar (default) + en for every new string.
 
-## Gates (unchanged)
+## Gates
 
 dart format, flutter analyze, all Flutter tests run, pgTAP run locally,
-gitleaks, CI green, then signed test APK (v1.2.0+5) + owner review PR gate.
-No merge before his acceptance. No production changes without asking.
+gitleaks, CI green, then signed test APK (v1.2.0+5) and the owner's
+two-device acceptance before the public release and the start of Phase 4.
 
 ## Review / acceptance status
 
@@ -127,6 +127,25 @@ No merge before his acceptance. No production changes without asking.
 - Validate the actual signed release on two phones: create a list, add from both
   accounts, buy another member's item, share/copy/reuse a list, archive it,
   reconnect after offline changes, and skip exactly one scheduled occurrence.
-- Verify Realtime delivery (including remote deletes), scheduler, notification
-  worker deployment, and production RLS on the actual Supabase stack before
-  acceptance. No production changes or merge until owner approval.
+- Verify Realtime delivery (including remote deletes), one actual due
+  occurrence, and production RLS before acceptance. The owner reported
+  applying the migration and deploying the worker after PR #11 merged.
+  Production corrections require approval and a new migration.
+
+## Source audit after merge
+
+| Area | In the merged candidate | Remaining work |
+|---|---|---|
+| Delete and undo | Delete hides the Drift row and deletes it remotely. Undo re-inserts with the original attribution. | The insert policy requires the caller to be the original requester. Online undo of a different member's deleted item can fail and leave the outbox blocked. Restore must preserve requester and buyer without relaxing normal insert rules. Use a forward-only migration for the server fix. |
+| Shopping item replay | Edits persist a field patch and operation UUID. The server ledger deduplicates acknowledged edits. The mocked tests cover lost acknowledgements, concurrent flushes, dirty rows and remote deletion. | Queued insert replays from the current local row. Offline create followed by an edit or purchase before its first sync still needs a restart test, including attribution. |
+| Recurring rules | Exact occurrence skip, monthly anchor handling and scheduler deduplication have pgTAP coverage. | Rule creation and edit replay send a whole row, including `next_run_at`. A stale edit can overwrite a newer schedule. Add versioned edit handling and device coverage for the due occurrence. |
+| Sessions | Server uniqueness covers active and paused sessions. Finalization locks the session row and completed is terminal. Queued insert uses the ID, list, store and budget; finalize follows it. | The Flutter offline-finalize test starts with an existing server session. Add offline start → finalize across restart and handle the losing device's outbox after concurrent starts. |
+| Pull and reconciliation | Snapshot pulls are serialized with local changes. Realtime and periodic refresh trigger reconciliation. Archived list items are pulled for reuse when their lists appear in the snapshot. | Queries are unpaged. A partial result caused by a backend row cap can be mistaken for deletions. Implement complete paged pulling and the approved monotonic change log with a safe watermark. |
+| Retry and account scope | The outbox survives restart and retries in insertion order. Timers and channels dispose with their providers. Drift paths include both user and household IDs. | A permanent failure can block later rows and keep retrying. The UI shows a count without repair actions. Test in-flight replay during account changes and deletion of cached data after revoked membership. The app manifest has no explicit database backup exclusion. |
+| Market UI | Name-only add, catalog-backed suggestions, category grouping, list reuse, share sheet, quantities and estimated price. | Custom category management, catalog management, duplicate detection, multi-add, drag reorder, store grouping and editing item category/brand/store are missing from the current UI. |
+| Recurring UI | Rule editor supports the current schedules, quantity, auto-add, pause/resume, skip and cancel. History is recorded by the backend. | Add a history viewer, snooze, a confirmation flow for non-auto-add rules and UI for the additional metadata in the scope. |
+| Shopping Mode | Store and trip budget, grouped items, actual price, total, overspend warning, pause/resume and finalize. | The displayed total uses estimates for purchased items with no actual price and uses doubles in Dart. Use exact money arithmetic and distinguish missing actual prices before carrying totals into financial reports. Keep-screen-awake and session-completion push are missing. Receipt/expense reconciliation is due in Phase 5 and inventory/price history in Phase 6. |
+
+Device acceptance still covers app startup and scoped state during airplane
+mode, remote delete timing, notifications and a controlled scheduled rule.
+Resolve the cross-member undo and outbox blockage before accepting Phase 3.

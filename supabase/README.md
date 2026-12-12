@@ -1,10 +1,17 @@
-# Supabase backend (Phase 2)
+# Supabase backend
 
 Migrations in `migrations/` are applied in filename order. Every schema
 change ships as a migration here — never as console edits (owner rule,
 docs/PHASE2_SETUP.md).
 
-## Apply migrations (owner)
+The owner reported applying the Phase 3 shopping migration
+`20261203120000_phase3_shopping.sql` and updating the existing
+`send-notifications` function. The live worker returned
+`recurring_processed: 0`. A read-only production dashboard query confirmed
+seven expected tables, RLS on all seven and four expected RPCs.
+Corrections to an applied migration go in a new migration.
+
+## Apply new migrations (owner)
 
 With the Supabase CLI linked to the app's project:
 
@@ -27,12 +34,15 @@ household lifecycle, the one-household constraint, invitation security
 (hash-only storage, single use, rate limiting that survives failed
 attempts, row locking), the role matrix, device-token reassignment,
 notification dedupe for history AND queue, read_at-only updates, the
-worker claim/complete contract, and negative RLS checks. 45 assertions,
+worker claim/complete contract, and negative RLS checks. 48 assertions,
 all passing (2026-12-02) against a local Postgres 14 + pgTAP stack with a
 minimal auth-schema mock (auth.users, auth.uid()), which is exactly what
 `supabase test db` provides on a local Supabase stack. The file is
 self-contained: its helper functions are created inside the test
 transaction and removed by the final rollback.
+
+`tests/phase3_shopping_tests.sql` covers 67 assertions for shopping,
+recurring rules and sessions in the GitHub Actions PostgreSQL 14 suite.
 
 ## Worker contract
 
@@ -49,6 +59,7 @@ usable before the function is deployed, with in-app history
 filters by membership, notification preferences and quiet hours, sends
 via FCM v1 (OAuth2 from a Firebase service account, WebCrypto only, no
 npm deps), deletes invalid tokens, and completes or defers each job.
+The Phase 3 worker also invokes `process_recurring_due`.
 
 ## Deploy send-notifications (owner, dashboard only)
 

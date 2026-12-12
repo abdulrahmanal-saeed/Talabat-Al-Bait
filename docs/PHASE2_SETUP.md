@@ -33,8 +33,8 @@ implementation starts only after this checklist and the owner's go-ahead.
       `com.abdulrahmanalsaeed.talabatalbeit` (exactly this id).
 - [x] Download `google-services.json`; store it as the GitHub secret
       `GOOGLE_SERVICES_JSON` (base64). Never commit it.
-- [ ] Add the release keystore SHA-1 (docs/SIGNING.md) to the Firebase app.
-- [ ] Enable Firebase Cloud Messaging; note the sender ID.
+- [x] The owner reported configuring the release keystore fingerprints in Firebase.
+- [x] Firebase Cloud Messaging worked in the owner's Phase 2 two-device acceptance test.
 
 ## Secrets and environment
 
@@ -42,20 +42,15 @@ implementation starts only after this checklist and the owner's go-ahead.
       `SUPABASE_URL` and `SUPABASE_ANON_KEY` (assistant, via the API),
       `GOOGLE_SERVICES_JSON` and the four signing secrets (owner).
       Injected at build time via `--dart-define` and generated files; no
-      `.env` in Git. Still to add for the push worker:
-      `NOTIFICATION_FUNCTION_URL` and `WORKER_SECRET` (a dedicated secret
-      the owner generates; the service-role key never goes to GitHub).
-      See supabase/README.md.
+      `.env` in Git. The live worker invocation used the configured
+      `NOTIFICATION_FUNCTION_URL` and `WORKER_SECRET`. See [Supabase backend](../supabase/README.md).
 - [x] `.env` and `google-services.json` stay gitignored; gitleaks keeps
       scanning every PR.
 
 ## Data model and security
 
-- [x] Migrations live in `supabase/migrations/` in this repo, applied in
-      order; every schema change ships as a migration, never console edits.
-      Production application is pending the owner's review gate
-      (2026-12-02); until then the schema is validated on a local stack
-      with the pgTAP suite (supabase/tests/).
+- [x] The owner applied the three Phase 2 migrations and accepted the live
+      two-device test. New schema changes use forward-only migrations.
 - [x] Row Level Security enabled on every table from day one; policies
       scoped to household membership (no cross-household reads, no public
       tables). Covered by the pgTAP suite.

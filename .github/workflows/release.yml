@@ -1,11 +1,7 @@
 # Release pipeline: pushing a vX.Y.Z tag builds the Android APK and publishes a
 # GitHub Release with the APK attached directly (Obtainium-compatible, one APK
 # asset per release, stable naming).
-# Signing: when the repository secrets are set (docs/SIGNING.md), the APK is
-# signed with the owner-controlled release keystore and in-place updates work.
-# Until then it falls back to the Android debug key, which is regenerated per
-# CI run: Android then refuses in-place updates, so uninstall first.
-# No secret is ever stored in Git.
+# Publishing requires the owner-controlled signing certificate.
 name: Release
 on:
   push:
@@ -17,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
@@ -25,24 +23,28 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter gen-l10n
       - run: dart run build_runner build --delete-conflicting-outputs
-      - name: Decode release keystore (only when secrets are configured)
+      - name: Require permanent signing and decode the release keystore
+        shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "No keystore secrets configured; the release build falls back to the debug key (docs/SIGNING.md)."
-            exit 0
-          fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          set -euo pipefail
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Required configuration $key is missing"
+              exit 1
+            fi
+          done
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "release.keystore" \
             "$ANDROID_KEYSTORE_PASSWORD" \
             "$ANDROID_KEY_ALIAS" \
             "$ANDROID_KEY_PASSWORD" > android/key.properties
-          chmod 600 android/app/release.keystore android/key.properties
       - name: Resolve backend build config
         shell: bash
         env:
@@ -60,30 +62,32 @@ jobs:
           fi
           echo "DART_DEFINES=$DEFINES" >> "$GITHUB_ENV"
       - run: flutter build apk --release --target-platform android-arm64 $DART_DEFINES
-      - name: Verify which key signed the APK
+      - name: Install APK verification tools
+        run: test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" || sdkmanager "build-tools;36.0.0"
+      - name: Verify permanent certificate and APK version
+        shell: bash
         run: |
-          if [ -f android/key.properties ]; then
-            echo "signed_with=release-keystore" >> "$GITHUB_ENV"
-          else
-            echo "signed_with=debug-key" >> "$GITHUB_ENV"
+          set -euo pipefail
+          read -r version build_number <<< "$(sed -nE 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)[[:space:]]*$/\1 \2/p' pubspec.yaml)"
+          if [[ -z "$build_number" || "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo '::error::The release tag must match the version in pubspec.yaml'
+            exit 1
           fi
+          bash tool/verify_android_apk.sh build/app/outputs/flutter-apk/app-release.apk "$version" "$build_number"
+      - name: Remove temporary signing and backend files
+        if: always()
+        run: rm -f android/key.properties android/app/release.keystore android/app/google-services.json
       - name: Stage APK under its release name
-        run: cp build/app/outputs/flutter-apk/app-release.apk "talabat-al-bait-${{ github.ref_name }}.apk"
+        run: cp build/app/outputs/flutter-apk/app-release.apk "talabat-al-bait-$GITHUB_REF_NAME.apk"
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
-          SIGNED: ${{ env.signed_with }}
         run: |
-          if [ "$SIGNED" = "release-keystore" ]; then
-            SIGN_NOTE="Signed with the release keystore: in-place updates work from now on (uninstall debug-signed builds one last time first)."
-          else
-            SIGN_NOTE="Signed with the Android debug key (release keystore not configured yet, see docs/SIGNING.md): Android will not update over an older build, uninstall it first."
-          fi
           printf '%s\n' \
             "Talabat Al Beit $TAG. Built for arm64 devices (Galaxy A16 and most modern phones)." \
             "" \
-            "$SIGN_NOTE" \
+            "Signed with the permanent release key. Install over an earlier permanently signed version to preserve app data." \
             "" \
             "Install: download the APK asset below on the phone, allow installing from unknown sources, open it." \
             "Auto-updates: add this repo to Obtainium (https://github.com/ImranR98/Obtainium) and every new release appears as an update." \
