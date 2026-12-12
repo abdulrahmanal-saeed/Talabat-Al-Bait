@@ -136,6 +136,8 @@
   "foodShoppingQuantityLimit": "The total quantity for an ingredient is too large. Split the plan into smaller lists.",
   "foodShoppingNeedsHousehold": "Join a household to create a shared shopping list.",
   "foodPending": "Waiting to sync",
+  "foodDiscardRejected": "Discard rejected change",
+  "foodDiscardRejectedBody": "The server did not save this change. Discard it and any unsynced Food changes that depend on it? Other changes will continue syncing.",
   "foodSyncFailed": "Food changes are saved on this phone. Tap Retry to sync again.",
   "foodBadIngredient": "Enter a name and an amount from 0.01 to 9999.99.",
   "foodBadNumbers": "Use 1–100 servings and times between 0 and 1440 minutes.",

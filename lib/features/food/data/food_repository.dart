@@ -29,10 +29,10 @@ class FoodRepository {
 
   Selectable<QueryRow> _view() => _db.customSelect(
     '''
-    select entity, record_id, payload, 0 as queue_position, '' as status
+    select entity, record_id, payload, 0 as queue_position, '' as status, null as last_error
     from local_food_records where household_id = ?
     union all
-    select entity, op_id, payload, rowid, status from outbox where entity = ?
+    select entity, op_id, payload, rowid, status, last_error from outbox where entity = ?
     order by queue_position
     ''',
     variables: [
@@ -48,6 +48,7 @@ class FoodRepository {
     final state = <(String, String), FoodJson>{};
     var pending = 0;
     var failed = false;
+    String? rejectedOperation;
     for (final row in rows) {
       final type = row.read<String>('entity');
       final data = jsonDecode(row.read<String>('payload')) as FoodJson;
@@ -57,6 +58,13 @@ class FoodRepository {
         _project(state, data['action'] as String, data['data'] as FoodJson);
         pending++;
         failed |= row.read<String>('status') == 'failed';
+        if (row.read<String>('status') == 'failed' &&
+            row
+                    .readNullable<String>('last_error')
+                    ?.startsWith('food_rejected_') ==
+                true) {
+          rejectedOperation ??= row.read<String>('record_id');
+        }
       }
     }
     return FoodSnapshot(
@@ -76,6 +84,7 @@ class FoodRepository {
       ],
       pending: pending,
       syncFailed: failed,
+      rejectedOperation: rejectedOperation,
     );
   }
 
@@ -228,6 +237,73 @@ class FoodRepository {
         );
   }
 
+  /// Discard only a server-confirmed rejection. An uncertain outcome must
+  /// replay the unchanged command and UUID first. Never delete confirmed data.
+  Future<void> discardRejected(String operation) async {
+    while (_syncing != null) {
+      await _syncing;
+    }
+    if (_disposed) throw const StorageFailure();
+    final work = _discardRejected(operation);
+    _syncing = work.then((_) => false, onError: (Object _) => false);
+    try {
+      await work;
+    } finally {
+      _syncing = null;
+    }
+  }
+
+  Future<bool> _discardRejected(String operation) => _db.transaction(() async {
+    final rows = await _db
+        .customSelect(
+          'select op_id, payload, status, last_error from outbox where entity = ? order by rowid',
+          variables: [const Variable<String>(_entity)],
+          readsFrom: {_db.outbox},
+        )
+        .get();
+    final owned = [
+      for (final row in rows)
+        if (_owns(jsonDecode(row.read<String>('payload')) as FoodJson)) row,
+    ];
+    final index = owned.indexWhere(
+      (row) => row.read<String>('op_id') == operation,
+    );
+    if (index < 0 || _disposed) throw const StorageFailure();
+    final rejected = owned[index];
+    if (rejected.read<String>('status') != 'failed' ||
+        rejected
+                .readNullable<String>('last_error')
+                ?.startsWith('food_rejected_') !=
+            true) {
+      throw const StorageFailure();
+    }
+    final command = jsonDecode(rejected.read<String>('payload')) as FoodJson;
+    final action = command['action'];
+    final data = command['data'] as FoodJson;
+    final id = data['id'];
+    final ids = <String>[operation];
+    final mealIds = <Object?>{if (action == 'meal.schedule') id};
+    for (final row in owned.skip(index + 1)) {
+      final next = jsonDecode(row.read<String>('payload')) as FoodJson;
+      final nextData = next['data'] as FoodJson;
+      final nextAction = next['action'] as String;
+      final dependsOnEntry =
+          action == 'entry.create' &&
+          ((nextAction == 'entry.update' || nextAction == 'preference.set') &&
+                  nextData['id'] == id ||
+              nextAction == 'meal.schedule' && nextData['entry_id'] == id);
+      final dependsOnMeal =
+          (nextAction == 'meal.cook' || nextAction == 'meal.remove') &&
+          mealIds.contains(nextData['id']);
+      if (!dependsOnEntry && !dependsOnMeal) continue;
+      if (nextAction == 'meal.schedule') mealIds.add(nextData['id']);
+      ids.add(row.read<String>('op_id'));
+    }
+    if (_disposed) throw const StorageFailure();
+    await (_db.delete(_db.outbox)..where((row) => row.opId.isIn(ids))).go();
+    return true;
+  });
+
   Future<bool> sync({bool retryFailed = false}) async {
     final api = _api;
     if (api == null || _disposed) return true;
@@ -261,6 +337,19 @@ class FoodRepository {
           break;
         }
         final operation = row.read<String>('op_id');
+        if (row.read<String>('status') == 'failed') {
+          // A retry can now succeed and lose its acknowledgement. Remove the
+          // old rejection before sending, even if the process stops mid-call.
+          await (_db.update(
+            _db.outbox,
+          )..where((r) => r.opId.equals(operation))).write(
+            const OutboxCompanion(
+              status: Value('pending'),
+              lastError: Value(null),
+            ),
+          );
+          if (_disposed) return false;
+        }
         try {
           await api.apply(
             household,

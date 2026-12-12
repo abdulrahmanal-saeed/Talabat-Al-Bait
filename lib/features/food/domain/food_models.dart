@@ -155,6 +155,7 @@ class FoodSnapshot {
     this.meals = const [],
     this.pending = 0,
     this.syncFailed = false,
+    this.rejectedOperation,
   });
 
   final Map<String, FoodEntry> entries;
@@ -162,6 +163,7 @@ class FoodSnapshot {
   final List<PlannedMeal> meals;
   final int pending;
   final bool syncFailed;
+  final String? rejectedOperation;
 
   bool favorite(String entryId, String actor) => preferences.any(
     (p) => p.entryId == entryId && p.userId == actor && p.favorite,
