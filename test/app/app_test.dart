@@ -7,6 +7,7 @@ import 'package:talabatalbeit/app/app.dart';
 import 'package:talabatalbeit/core/database/app_database.dart';
 import 'package:talabatalbeit/core/settings/settings_controller.dart';
 import 'package:talabatalbeit/core/sync/sync_providers.dart';
+import 'package:talabatalbeit/features/budget/data/finance_api.dart';
 import 'package:talabatalbeit/features/budget/data/finance_providers.dart';
 import 'package:talabatalbeit/features/budget/data/finance_repository.dart';
 import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
@@ -14,7 +15,18 @@ import 'package:talabatalbeit/features/food/data/food_providers.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
 
-Future<Widget> _app({Map<String, Object> prefs = const {}}) async {
+class _ReviewApi implements FinanceApi {
+  @override
+  Future<void> submit(String function, FinanceJson parameters) async =>
+      throw StateError('Review must not mutate data');
+  @override
+  Future<List<FinanceChange>> changes(String household, int after) async => [];
+}
+
+Future<Widget> _app({
+  Map<String, Object> prefs = const {},
+  FinanceSnapshot? finance,
+}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
   final db = AppDatabase(NativeDatabase.memory());
@@ -31,10 +43,15 @@ Future<Widget> _app({Map<String, Object> prefs = const {}}) async {
         (ref) => Stream.value(const FoodSnapshot()),
       ),
       financeRepositoryProvider.overrideWithValue(
-        FinanceRepository(db, null, 'device_local', 'device_local'),
+        FinanceRepository(
+          db,
+          finance == null ? null : _ReviewApi(),
+          'device_local',
+          'device_local',
+        ),
       ),
       financeSnapshotProvider.overrideWith(
-        (ref) => Stream.value(const FinanceSnapshot()),
+        (ref) => Stream.value(finance ?? const FinanceSnapshot()),
       ),
     ],
     child: const TalabatApp(),
@@ -87,6 +104,62 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('أضف مصروف'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'Budget review compares rejected checkout with existing expense without mutating it',
+    (tester) async {
+      const finance = FinanceSnapshot(
+        pending: 1,
+        needsAttention: true,
+        records: [
+          FinanceRecord(FinanceEntity.expense, 'expense', 4000, {
+            'label': 'Existing groceries',
+            'currency': 'AED',
+            'purchased_on': '2026-12-13',
+            'shopping_session_id': 'trip',
+          }),
+        ],
+        issue: FinanceIssue(
+          'op',
+          'reconcile_purchase',
+          'finance_rejected_amount',
+          {
+            'p_shopping_session_id': 'trip',
+            'p_purchase': {
+              'label': 'Requested groceries',
+              'amount': '42.37',
+              'currency': 'AED',
+              'purchased_on': '2026-12-13',
+            },
+          },
+        ),
+      );
+      await tester.pumpWidget(await _app(finance: finance));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('الميزانية'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final button = find.text('راجع التغيير المرفوض');
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('الإجمالي المدفوع مختلف'), findsOneWidget);
+      expect(find.textContaining('Requested groceries'), findsOneWidget);
+      expect(find.textContaining('Existing groceries'), findsWidgets);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('إلغاء'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
     },
   );
 

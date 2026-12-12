@@ -218,6 +218,84 @@ abstract class AppLocalizations {
   /// **'سجّل فاتورة'**
   String get budgetReceiptToggle;
 
+  /// No description provided for @budgetEditReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح بيانات الفاتورة'**
+  String get budgetEditReceipt;
+
+  /// No description provided for @budgetReceiptMetadataOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل اسم المتجر أو التاريخ المكتوب على الفاتورة. الفاتورة الأصلية والمبلغ المؤكد وشهر المصروف مش هيتغيّروا.'**
+  String get budgetReceiptMetadataOnly;
+
+  /// No description provided for @budgetReceiptDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ على الفاتورة'**
+  String get budgetReceiptDate;
+
+  /// No description provided for @budgetReceiptReasonRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سبب التصحيح.'**
+  String get budgetReceiptReasonRequired;
+
+  /// No description provided for @budgetReceiptHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل تصحيحات الفاتورة'**
+  String get budgetReceiptHistory;
+
+  /// No description provided for @budgetReceiptOriginal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفاتورة الأصلية'**
+  String get budgetReceiptOriginal;
+
+  /// No description provided for @budgetReviewIssue.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع التغيير المرفوض'**
+  String get budgetReviewIssue;
+
+  /// No description provided for @budgetReceiptStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'حد عدّل الفاتورة قبلك. قارن آخر نسخة بطلبك، وبعدها الغِ الطلب واكتب التصحيح من جديد لو لسه محتاجه.'**
+  String get budgetReceiptStale;
+
+  /// No description provided for @budgetConflictAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي المدفوع مختلف عن المبلغ المسجّل. راجع المصروف الموجود قبل إعادة المحاولة. مفيش سجلات اتدمجت.'**
+  String get budgetConflictAmount;
+
+  /// No description provided for @budgetConflictLinks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفاتورة أو الجولة مرتبطة بالفعل، أو البيانات بتشير لمصاريف مختلفة. راجع السجلات قبل إعادة المحاولة. مفيش سجلات اتدمجت.'**
+  String get budgetConflictLinks;
+
+  /// No description provided for @budgetRejectedInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخادم ما قبلش التغيير. راجع الطلب قبل ما تعيد المحاولة أو تلغيه.'**
+  String get budgetRejectedInvalid;
+
+  /// No description provided for @budgetRequestedChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'التغيير المطلوب'**
+  String get budgetRequestedChange;
+
+  /// No description provided for @budgetExistingExpenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصاريف الموجودة'**
+  String get budgetExistingExpenses;
+
   /// No description provided for @budgetReceipt.
   ///
   /// In ar, this message translates to:

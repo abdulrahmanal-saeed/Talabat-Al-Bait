@@ -48,6 +48,14 @@ class MonthLedger {
   );
 }
 
+class FinanceIssue {
+  const FinanceIssue(this.id, this.action, this.reason, this.parameters);
+  final String id;
+  final String action;
+  final String reason;
+  final FinanceJson parameters;
+}
+
 enum CheckoutSyncState { pending, needsAttention }
 
 class FinanceSnapshot {
@@ -57,6 +65,7 @@ class FinanceSnapshot {
     this.pending = 0,
     this.needsAttention = false,
     this.rejectedOperation,
+    this.issue,
     this.checkouts = const {},
   });
 
@@ -65,6 +74,7 @@ class FinanceSnapshot {
   final int pending;
   final bool needsAttention;
   final String? rejectedOperation;
+  final FinanceIssue? issue;
   final Map<String, CheckoutSyncState> checkouts;
 
   Set<String> get currencies => {

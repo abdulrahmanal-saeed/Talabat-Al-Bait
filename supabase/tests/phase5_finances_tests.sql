@@ -1,6 +1,6 @@
 begin;
 set local search_path = public, extensions, pg_catalog;
-select plan(32);
+select plan(41);
 
 create schema tests;
 grant usage on schema tests to authenticated, anon;
@@ -178,6 +178,30 @@ select is((select actual_total from public.shopping_sessions where id='50000000-
   42.37::numeric, 'checkout retains the confirmed total across devices');
 select is((select receipt_id from public.shopping_sessions where id='50000000-0000-4000-8000-000000000050'),
   '50000000-0000-4000-8000-000000000052'::uuid, 'checkout retains one linked receipt across devices');
+
+select is(public.correct_receipt_metadata(tests.id('household'),
+  '50000000-0000-4000-8000-000000000055','50000000-0000-4000-8000-000000000052',0,
+  'Correct store','2027-01-01','Date printed on receipt'),
+  '50000000-0000-4000-8000-000000000052'::uuid,'receipt correction appends a revision');
+select is(public.correct_receipt_metadata(tests.id('household'),
+  '50000000-0000-4000-8000-000000000055','50000000-0000-4000-8000-000000000052',0,
+  'Correct store','2027-01-01','Date printed on receipt'),
+  '50000000-0000-4000-8000-000000000052'::uuid,'lost acknowledgement replays the original correction');
+select is((select count(*)::int from public.finance_changes where entity='receipt' and record_id='50000000-0000-4000-8000-000000000052'),
+  2,'only one new receipt event was added');
+select is((select payload->>'receipt_date' from public.finance_changes where entity='receipt' and record_id='50000000-0000-4000-8000-000000000052' order by id desc limit 1),
+  '2027-01-01','receipt date is displayed independently');
+select is((select payload->>'reason' from (select jsonb_array_elements(payload->'corrections') as payload from public.finance_changes where entity='receipt' and record_id='50000000-0000-4000-8000-000000000052') c),
+  'Date printed on receipt','reason is available in the audit history');
+select is((select payload->>'purchased_on' from public.finance_changes where entity='expense' and record_id=tests.id('checkout')),
+  '2026-12-13','spending month stays tied to original purchase date');
+select is((select payload->>'amount_minor' from public.finance_changes where entity='expense' and record_id=tests.id('checkout')),
+  '4237','committed spending remains unchanged');
+select ok(tests.denied($q$select public.correct_receipt_metadata(tests.id('household'),
+  '50000000-0000-4000-8000-000000000056','50000000-0000-4000-8000-000000000052',0,
+  'Stale store','2027-01-01','Stale revision')$q$, '22023'), 'a stale edit cannot overwrite the new metadata');
+select ok(tests.denied('update public.receipt_metadata_corrections set store = null', '42501'),
+  'clients cannot rewrite the correction audit directly');
 
 set local request.jwt.claims = '{"sub":"50000000-0000-4000-8000-000000000003"}';
 select is((select count(*)::int from public.finance_changes), 0,

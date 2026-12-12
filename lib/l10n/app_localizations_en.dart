@@ -70,6 +70,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetReceiptToggle => 'Record a receipt';
 
   @override
+  String get budgetEditReceipt => 'Correct receipt details';
+
+  @override
+  String get budgetReceiptMetadataOnly =>
+      'Change the store or the date printed on the receipt. The original, confirmed amount, and spending month stay the same.';
+
+  @override
+  String get budgetReceiptDate => 'Date on receipt';
+
+  @override
+  String get budgetReceiptReasonRequired =>
+      'Enter a reason for the correction.';
+
+  @override
+  String get budgetReceiptHistory => 'Receipt correction history';
+
+  @override
+  String get budgetReceiptOriginal => 'Original receipt';
+
+  @override
+  String get budgetReviewIssue => 'Review rejected change';
+
+  @override
+  String get budgetReceiptStale =>
+      'Someone changed this receipt first. Compare the latest receipt with your draft, then cancel this draft and enter the correction again if needed.';
+
+  @override
+  String get budgetConflictAmount =>
+      'The paid total differs from what is already recorded. Review the existing expense before trying again; no records were combined.';
+
+  @override
+  String get budgetConflictLinks =>
+      'The receipt or trip is already linked, or the references point to different expenses. Review the records before trying again; no records were combined.';
+
+  @override
+  String get budgetRejectedInvalid =>
+      'The server did not accept this change. Review the draft before retrying or cancelling it.';
+
+  @override
+  String get budgetRequestedChange => 'Requested change';
+
+  @override
+  String get budgetExistingExpenses => 'Existing expenses';
+
+  @override
   String get budgetReceipt => 'Receipt';
 
   @override
