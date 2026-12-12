@@ -404,6 +404,16 @@ void main() {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final server = _ReceiptServer()..revision = 1;
+    server.feed.add(
+      const FinanceChange(
+        1,
+        FinanceRecord(FinanceEntity.expense, 'confirmed', 4237, {
+          'label': 'Confirmed groceries',
+          'currency': 'AED',
+          'purchased_on': '2026-12-13',
+        }),
+      ),
+    );
     final repo = FinanceRepository(db, server, 'home', 'actor');
     await repo.correctReceipt(
       receiptId: 'receipt',
@@ -419,8 +429,14 @@ void main() {
     expect(issue.action, 'correct_receipt_metadata');
     expect(issue.parameters['p_store'], 'Draft');
     expect(server.applied, isEmpty);
+    final period = DateTime(2026, 12);
+    expect(snapshot.month(period, 'AED').spending().minor, 4237);
     await repo.cancelRejected(issue.id);
-    expect((await repo.watch().first).issue, isNull);
+    final after = await repo.watch().first;
+    expect(after.issue, isNull);
+    expect(after.records.single.id, 'confirmed');
+    expect(after.month(period, 'AED').spending().minor, 4237);
+    expect((await db.select(db.outbox).getSingle()).status, 'cancelled');
   });
 }
 

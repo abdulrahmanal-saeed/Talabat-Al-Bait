@@ -219,10 +219,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l.marketCancel),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close)),
           if (issue.reason != 'finance_rejected_stale_receipt')
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'retry'),
