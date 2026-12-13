@@ -1809,6 +1809,51 @@ class AppLocalizationsAr extends AppLocalizations {
       'بعض تفاصيل الأكلات المفضلة غير متاحة على هذا الجهاز.';
 
   @override
+  String get mealEstimateTitle => 'قدّر تكلفة المكونات الناقصة';
+
+  @override
+  String get mealEstimateScope =>
+      'يعتمد على الوصفة والمخزون المتزامنين. اختار الصنف المطابق لكل مكوّن ناقص. التقدير يستخدم آخر سعر مدفوع مؤكّد للكمية المطلوبة، مش سعر شراء العبوة الكاملة حاليًا.';
+
+  @override
+  String mealEstimateNeeded(String amount) {
+    return 'المطلوب: $amount';
+  }
+
+  @override
+  String mealEstimateMissing(String amount) {
+    return 'الناقص: $amount';
+  }
+
+  @override
+  String get mealEstimateStockUnknown =>
+      'لا يمكن تأكيد الكمية الصالحة من المخزون.';
+
+  @override
+  String get mealEstimatePickProduct => 'اختار الصنف المطابق';
+
+  @override
+  String mealEstimateSource(String amount, String date) {
+    return 'التقدير $amount، حسب فاتورة بتاريخ $date.';
+  }
+
+  @override
+  String get mealEstimateNoPrice => 'لا يوجد سعر مؤكد مطابق محدد.';
+
+  @override
+  String mealEstimateTotal(String amount) {
+    return 'التكلفة التقديرية للكميات الناقصة: $amount';
+  }
+
+  @override
+  String get mealEstimateNoTotal =>
+      'مفيش إجمالي لحد ما تتحدد تكلفة كل المكونات الناقصة.';
+
+  @override
+  String get mealEstimateUnavailable =>
+      'تحتاج وصفة متزامنة وبيانات مخزون موثوقة.';
+
+  @override
   String get mealReportTitle => 'الوجبات المسجلة';
 
   @override

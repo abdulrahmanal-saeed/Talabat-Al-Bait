@@ -1820,6 +1820,51 @@ class AppLocalizationsEn extends AppLocalizations {
       'Some favorite meal details are unavailable on this device.';
 
   @override
+  String get mealEstimateTitle => 'Estimate missing ingredients';
+
+  @override
+  String get mealEstimateScope =>
+      'Uses the synced recipe and stock. Pick an exact product for each ingredient that is missing. The estimate prorates its last confirmed paid price, not the current price of whole packages.';
+
+  @override
+  String mealEstimateNeeded(String amount) {
+    return 'Needed: $amount';
+  }
+
+  @override
+  String mealEstimateMissing(String amount) {
+    return 'Missing: $amount';
+  }
+
+  @override
+  String get mealEstimateStockUnknown =>
+      'The usable stock quantity cannot be confirmed.';
+
+  @override
+  String get mealEstimatePickProduct => 'Choose the matching product';
+
+  @override
+  String mealEstimateSource(String amount, String date) {
+    return 'Estimated $amount, based on a receipt dated $date.';
+  }
+
+  @override
+  String get mealEstimateNoPrice => 'No matching confirmed price selected.';
+
+  @override
+  String mealEstimateTotal(String amount) {
+    return 'Estimated cost of missing quantities: $amount';
+  }
+
+  @override
+  String get mealEstimateNoTotal =>
+      'No total until all missing ingredients can be priced.';
+
+  @override
+  String get mealEstimateUnavailable =>
+      'A synced recipe and reliable stock data are needed.';
+
+  @override
   String get mealReportTitle => 'Recorded meals';
 
   @override

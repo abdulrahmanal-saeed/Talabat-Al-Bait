@@ -3386,6 +3386,72 @@ abstract class AppLocalizations {
   /// **'بعض تفاصيل الأكلات المفضلة غير متاحة على هذا الجهاز.'**
   String get mealFavoritesReportUnavailable;
 
+  /// No description provided for @mealEstimateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قدّر تكلفة المكونات الناقصة'**
+  String get mealEstimateTitle;
+
+  /// No description provided for @mealEstimateScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعتمد على الوصفة والمخزون المتزامنين. اختار الصنف المطابق لكل مكوّن ناقص. التقدير يستخدم آخر سعر مدفوع مؤكّد للكمية المطلوبة، مش سعر شراء العبوة الكاملة حاليًا.'**
+  String get mealEstimateScope;
+
+  /// No description provided for @mealEstimateNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب: {amount}'**
+  String mealEstimateNeeded(String amount);
+
+  /// No description provided for @mealEstimateMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الناقص: {amount}'**
+  String mealEstimateMissing(String amount);
+
+  /// No description provided for @mealEstimateStockUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تأكيد الكمية الصالحة من المخزون.'**
+  String get mealEstimateStockUnknown;
+
+  /// No description provided for @mealEstimatePickProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الصنف المطابق'**
+  String get mealEstimatePickProduct;
+
+  /// No description provided for @mealEstimateSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير {amount}، حسب فاتورة بتاريخ {date}.'**
+  String mealEstimateSource(String amount, String date);
+
+  /// No description provided for @mealEstimateNoPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد سعر مؤكد مطابق محدد.'**
+  String get mealEstimateNoPrice;
+
+  /// No description provided for @mealEstimateTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكلفة التقديرية للكميات الناقصة: {amount}'**
+  String mealEstimateTotal(String amount);
+
+  /// No description provided for @mealEstimateNoTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش إجمالي لحد ما تتحدد تكلفة كل المكونات الناقصة.'**
+  String get mealEstimateNoTotal;
+
+  /// No description provided for @mealEstimateUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج وصفة متزامنة وبيانات مخزون موثوقة.'**
+  String get mealEstimateUnavailable;
+
   /// No description provided for @mealReportTitle.
   ///
   /// In ar, this message translates to:
