@@ -175,6 +175,7 @@ void main() {
               BackupGroup.meals => l.mealBackupExport,
               BackupGroup.inventory => l.inventoryBackupExport,
               BackupGroup.budgets => l.budgetBackupExport,
+              BackupGroup.expenses => l.expenseBackupExport,
             })),
           );
           await tester.pump();
@@ -186,6 +187,7 @@ void main() {
               BackupGroup.meals => l.mealBackupPrivacy,
               BackupGroup.inventory => l.inventoryBackupPrivacy,
               BackupGroup.budgets => l.budgetBackupPrivacy,
+              BackupGroup.expenses => l.expenseBackupPrivacy,
             })),
             findsOneWidget,
           );
@@ -201,6 +203,7 @@ void main() {
               BackupGroup.meals => l.mealBackupExport,
               BackupGroup.inventory => l.inventoryBackupExport,
               BackupGroup.budgets => l.budgetBackupExport,
+              BackupGroup.expenses => l.expenseBackupExport,
             })),
           );
           await tester.pump();
@@ -220,6 +223,7 @@ void main() {
               BackupGroup.meals => l.mealBackupBlocked,
               BackupGroup.inventory => l.inventoryBackupBlocked,
               BackupGroup.budgets => l.budgetBackupBlocked,
+              BackupGroup.expenses => l.expenseBackupBlocked,
             })),
             findsOneWidget,
           );
@@ -230,6 +234,7 @@ void main() {
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
+              BackupGroup.expenses => l.expenseBackupRestore,
             })),
             findsNothing,
           );
@@ -248,6 +253,7 @@ void main() {
                 BackupGroup.meals => l.mealBackupMissing,
                 BackupGroup.inventory => l.inventoryBackupMissing,
                 BackupGroup.budgets => l.budgetBackupMissing,
+                BackupGroup.expenses => l.expenseBackupMissing,
               })(2),
             ),
             findsOneWidget,
@@ -275,6 +281,7 @@ void main() {
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
+              BackupGroup.expenses => l.expenseBackupRestore,
             })),
           );
           await tester.pump();
@@ -288,6 +295,7 @@ void main() {
                 BackupGroup.meals => l.mealBackupRestored,
                 BackupGroup.inventory => l.inventoryBackupRestored,
                 BackupGroup.budgets => l.budgetBackupRestored,
+                BackupGroup.expenses => l.expenseBackupRestored,
               })(2),
             ),
             findsOneWidget,
@@ -305,6 +313,7 @@ void main() {
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
+              BackupGroup.expenses => l.expenseBackupRestore,
             })),
           );
           await tester.pump();

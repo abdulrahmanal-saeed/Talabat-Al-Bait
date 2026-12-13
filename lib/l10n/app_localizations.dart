@@ -3895,6 +3895,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة حدود الميزانية. تأكد من نوع الملف والبيت.'**
   String get budgetBackupInvalid;
+
+  /// No description provided for @expenseBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ المصروفات المستقلة'**
+  String get expenseBackupOpen;
+
+  /// No description provided for @expenseBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المصروفات المستقلة'**
+  String get expenseBackupTitle;
+
+  /// No description provided for @expenseBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة المصروفات المؤكدة غير المرتبطة بإيصال أو مشوار تسوق، مع المبالغ المستردة والتعديلات عليها. يمكن للمالك استرجاع المصروفات الناقصة لنفس البيت فقط. يلزم اتصال بالإنترنت.'**
+  String get expenseBackupScope;
+
+  /// No description provided for @expenseBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير المصروفات المستقلة'**
+  String get expenseBackupExport;
+
+  /// No description provided for @expenseBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على مبالغ وأسماء مصروفات وملاحظات خاصة. احفظه في مكان تثق به. لا يشمل الإيصالات أو مشاوير التسوق.'**
+  String get expenseBackupPrivacy;
+
+  /// No description provided for @expenseBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع المصروفات'**
+  String get expenseBackupPreview;
+
+  /// No description provided for @expenseBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات الناقصة: {count}'**
+  String expenseBackupMissing(int count);
+
+  /// No description provided for @expenseBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String expenseBackupUnchanged(int count);
+
+  /// No description provided for @expenseBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشتريات متعارضة: {count}'**
+  String expenseBackupConflicts(int count);
+
+  /// No description provided for @expenseBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع مصروفات إذا تعارضت عملية شراء، أو وُجد تعديل أحدث، أو تعذّر التحقق من سجلاتها الأصلية.'**
+  String get expenseBackupBlocked;
+
+  /// No description provided for @expenseBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع المصروفات الناقصة'**
+  String get expenseBackupRestore;
+
+  /// No description provided for @expenseBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات المسترجعة: {count}'**
+  String expenseBackupRestored(int count);
+
+  /// No description provided for @expenseBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المصروفات المستقلة غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.'**
+  String get expenseBackupUnavailable;
+
+  /// No description provided for @expenseBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت المصروفات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get expenseBackupStale;
+
+  /// No description provided for @expenseBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة المصروفات. تأكد من نوع الملف والبيت.'**
+  String get expenseBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

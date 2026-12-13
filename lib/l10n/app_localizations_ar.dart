@@ -2129,4 +2129,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get budgetBackupInvalid =>
       'لا يمكن استخدام نسخة حدود الميزانية. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get expenseBackupOpen => 'إدارة نسخ المصروفات المستقلة';
+
+  @override
+  String get expenseBackupTitle => 'نسخ المصروفات المستقلة';
+
+  @override
+  String get expenseBackupScope =>
+      'تشمل النسخة المصروفات المؤكدة غير المرتبطة بإيصال أو مشوار تسوق، مع المبالغ المستردة والتعديلات عليها. يمكن للمالك استرجاع المصروفات الناقصة لنفس البيت فقط. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get expenseBackupExport => 'تصدير المصروفات المستقلة';
+
+  @override
+  String get expenseBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على مبالغ وأسماء مصروفات وملاحظات خاصة. احفظه في مكان تثق به. لا يشمل الإيصالات أو مشاوير التسوق.';
+
+  @override
+  String get expenseBackupPreview => 'معاينة استرجاع المصروفات';
+
+  @override
+  String expenseBackupMissing(int count) {
+    return 'المصروفات الناقصة: $count';
+  }
+
+  @override
+  String expenseBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String expenseBackupConflicts(int count) {
+    return 'مشتريات متعارضة: $count';
+  }
+
+  @override
+  String get expenseBackupBlocked =>
+      'لن تُسترجع مصروفات إذا تعارضت عملية شراء، أو وُجد تعديل أحدث، أو تعذّر التحقق من سجلاتها الأصلية.';
+
+  @override
+  String get expenseBackupRestore => 'استرجاع المصروفات الناقصة';
+
+  @override
+  String expenseBackupRestored(int count) {
+    return 'المصروفات المسترجعة: $count';
+  }
+
+  @override
+  String get expenseBackupUnavailable =>
+      'نسخ المصروفات المستقلة غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.';
+
+  @override
+  String get expenseBackupStale =>
+      'تغيّرت المصروفات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get expenseBackupInvalid =>
+      'لا يمكن استخدام نسخة المصروفات. تأكد من نوع الملف والبيت.';
 }
