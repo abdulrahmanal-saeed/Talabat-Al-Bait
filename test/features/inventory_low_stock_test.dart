@@ -73,7 +73,14 @@ void main() {
         InventoryMovement('add', 1000, DateTime(2026, 12, 1, 18, 5), null),
       ];
       // 1.25 kg in stock against a configured 1.5 kg threshold: low.
-      final item = InventoryItem('rice', name, 'kg', lowStockThreshold: 1500);
+      final item = InventoryItem(
+        'rice',
+        name,
+        'kg',
+        lowStockThreshold: 1500,
+        storagePlace: 'pantry',
+        stockNote: language == 'ar' ? 'كيس احتياطي' : 'Spare bag',
+      );
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -91,7 +98,15 @@ void main() {
             inventorySnapshotProvider.overrideWith(
               (_) => Stream.value(
                 InventorySnapshot(
-                  [item],
+                  [
+                    item,
+                    InventoryItem(
+                      'milk',
+                      language == 'ar' ? 'حليب' : 'Milk',
+                      'l',
+                      storagePlace: 'fridge',
+                    ),
+                  ],
                   const [InventoryBatch('b1', 'rice', 1250, null, 1)],
                   const [],
                   initialSyncComplete: true,
@@ -138,6 +153,10 @@ void main() {
         }
       }
 
+      expect(find.text(l.inventoryPantry), findsOneWidget);
+      expect(find.text(l.inventoryFridge), findsOneWidget);
+      expect(find.text(item.stockNote!), findsOneWidget);
+      await capture('location-groups');
       // Movement history dialog lists newest first.
       await tester.tap(find.text(l.inventoryMovements));
       await tester.pumpAndSettle();
@@ -156,7 +175,18 @@ void main() {
       );
       await tester.enterText(find.byType(TextField).at(1), '2.5');
       await tester.pumpAndSettle();
-      await capture('threshold');
+      await tester.tap(find.byType(DropdownButtonFormField<String>).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.inventoryCustomLocation).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.marketSave));
+      await tester.pumpAndSettle();
+      expect(find.text(l.inventoryCustomLocationRequired), findsOneWidget);
+      final custom = language == 'ar' ? 'الرف السفلي' : 'Lower shelf';
+      await tester.enterText(find.byType(TextField).at(2), custom);
+      await tester.pumpAndSettle();
+      expect(find.text(l.inventoryCustomLocationRequired), findsNothing);
+      await capture('location-edit');
       await tester.tap(find.text(l.marketSave));
       await tester.pumpAndSettle();
       expect(api.submitted, hasLength(1));
@@ -165,6 +195,8 @@ void main() {
         'name': name,
         'unit': 'kg',
         'low_stock_threshold': '2.5',
+        'storage_place': 'custom',
+        'custom_place': custom,
       });
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

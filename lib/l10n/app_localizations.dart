@@ -2689,6 +2689,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الصلاحية: {before} ← {after}'**
   String inventoryExpiryChanged(String before, String after);
+
+  /// No description provided for @inventoryStorageLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان التخزين'**
+  String get inventoryStorageLocation;
+
+  /// No description provided for @inventoryFridge.
+  ///
+  /// In ar, this message translates to:
+  /// **'التلاجة'**
+  String get inventoryFridge;
+
+  /// No description provided for @inventoryFreezer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفريزر'**
+  String get inventoryFreezer;
+
+  /// No description provided for @inventoryKitchen.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ'**
+  String get inventoryKitchen;
+
+  /// No description provided for @inventoryPantry.
+  ///
+  /// In ar, this message translates to:
+  /// **'خزانة الأكل'**
+  String get inventoryPantry;
+
+  /// No description provided for @inventoryBathroom.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحمّام'**
+  String get inventoryBathroom;
+
+  /// No description provided for @inventoryCleaning.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات التنظيف'**
+  String get inventoryCleaning;
+
+  /// No description provided for @inventoryCustomLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان تاني'**
+  String get inventoryCustomLocation;
+
+  /// No description provided for @inventoryCustomLocationName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المكان'**
+  String get inventoryCustomLocationName;
+
+  /// No description provided for @inventoryCustomLocationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم المكان.'**
+  String get inventoryCustomLocationRequired;
+
+  /// No description provided for @inventoryNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير مكان'**
+  String get inventoryNoLocation;
+
+  /// No description provided for @inventoryStockNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات المخزون'**
+  String get inventoryStockNote;
 }
 
 class _AppLocalizationsDelegate

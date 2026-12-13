@@ -1,11 +1,22 @@
 typedef InventoryJson = Map<String, dynamic>;
 
 class InventoryItem {
-  const InventoryItem(this.id, this.name, this.unit, {this.lowStockThreshold});
+  const InventoryItem(
+    this.id,
+    this.name,
+    this.unit, {
+    this.lowStockThreshold,
+    this.storagePlace,
+    this.customPlace,
+    this.stockNote,
+  });
   factory InventoryItem.fromJson(InventoryJson json) => InventoryItem(
     json['id'] as String,
     json['name'] as String,
     json['unit'] as String,
+    storagePlace: json['storage_place'] as String?,
+    customPlace: json['custom_place'] as String?,
+    stockNote: json['stock_note'] as String?,
     lowStockThreshold: json['low_stock_threshold'] != null
         ? parseThousandths(json['low_stock_threshold'].toString())
         : null,
@@ -14,6 +25,10 @@ class InventoryItem {
   final String name;
   final String unit;
   final int? lowStockThreshold;
+  final String? storagePlace;
+  final String? customPlace;
+  final String? stockNote;
+  (String?, String?) get location => (storagePlace, customPlace);
 }
 
 class InventoryMovement {

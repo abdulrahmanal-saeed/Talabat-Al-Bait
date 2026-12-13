@@ -36,6 +36,30 @@ String _unit(AppLocalizations l, String unit) => switch (unit) {
   _ => unit,
 };
 
+const _places = [
+  'fridge',
+  'freezer',
+  'kitchen',
+  'pantry',
+  'bathroom',
+  'cleaning',
+  'custom',
+];
+
+String _placeLabel(AppLocalizations l, (String?, String?) location) =>
+    switch (location.$1) {
+      'fridge' => l.inventoryFridge,
+      'freezer' => l.inventoryFreezer,
+      'kitchen' => l.inventoryKitchen,
+      'pantry' => l.inventoryPantry,
+      'bathroom' => l.inventoryBathroom,
+      'cleaning' => l.inventoryCleaning,
+      'custom' => location.$2 ?? l.inventoryCustomLocation,
+      _ => l.inventoryNoLocation,
+    };
+
+typedef _ItemDraft = (String, String, int?, (String?, String?), String);
+
 class InventoryPage extends ConsumerStatefulWidget {
   const InventoryPage({super.key});
 
@@ -77,14 +101,21 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
   }
 
   Future<void> _addItem(InventoryRepository repo) async {
-    final draft = await showDialog<(String, String, int?)>(
+    final draft = await showDialog<_ItemDraft>(
       context: context,
       builder: (_) => const _ItemEditor(),
     );
     if (draft != null) {
       await _queue(
         repo,
-        () => repo.addItem(draft.$1, draft.$2, lowStockThreshold: draft.$3),
+        () => repo.addItem(
+          draft.$1,
+          draft.$2,
+          lowStockThreshold: draft.$3,
+          storagePlace: draft.$4.$1,
+          customPlace: draft.$4.$2,
+          stockNote: draft.$5.isEmpty ? null : draft.$5,
+        ),
       );
     }
   }
@@ -237,8 +268,21 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                                 : l.inventoryFirstSync,
                           ),
                         ),
-                      for (final item in snapshot.items)
-                        _item(l, repo, snapshot, item, today, digits),
+                      for (final entry in _groups(l, snapshot.items)) ...[
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: 8,
+                            top: 12,
+                            bottom: 3,
+                          ),
+                          child: Text(
+                            _placeLabel(l, entry.key),
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                        ),
+                        for (final item in entry.value)
+                          _item(l, repo, snapshot, item, today, digits),
+                      ],
                     ],
                   ),
                 ),
@@ -247,6 +291,24 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
       appBar: AppBar(title: Text(l.inventory)),
       body: SafeArea(child: body),
     );
+  }
+
+  Iterable<MapEntry<(String?, String?), List<InventoryItem>>> _groups(
+    AppLocalizations l,
+    List<InventoryItem> items,
+  ) {
+    final groups = <(String?, String?), List<InventoryItem>>{};
+    for (final item in items) {
+      (groups[item.location] ??= []).add(item);
+    }
+    return groups.entries.toList()..sort((a, b) {
+      if (a.key.$1 == null) return b.key.$1 == null ? 0 : 1;
+      if (b.key.$1 == null) return -1;
+      return _placeLabel(
+        l,
+        a.key,
+      ).toLowerCase().compareTo(_placeLabel(l, b.key).toLowerCase());
+    });
   }
 
   String _pendingLabel(
@@ -306,6 +368,8 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
         title: Text(item.name),
         subtitle: Text(_details ? '$stock · $quantity' : stock),
         children: [
+          if (item.stockNote case final note?)
+            ListTile(title: Text(l.inventoryStockNote), subtitle: Text(note)),
           for (final batch in batches)
             _batch(l, repo, item, batch, today, digits),
           if (batches.isEmpty) ListTile(title: Text(l.inventoryNoBatches)),
@@ -330,12 +394,21 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
   }
 
   Future<void> _editItem(InventoryRepository repo, InventoryItem item) async {
-    final draft = await showDialog<(String, String, int?)>(
+    final draft = await showDialog<_ItemDraft>(
       context: context,
       builder: (_) => _ItemEditor(item: item),
     );
     if (draft != null) {
-      await _queue(repo, () => repo.editItem(item, draft.$1, draft.$3));
+      await _queue(
+        repo,
+        () => repo.editItem(
+          item,
+          draft.$1,
+          draft.$3,
+          location: draft.$4,
+          stockNote: draft.$5,
+        ),
+      );
     }
   }
 
@@ -488,12 +561,20 @@ class _ItemEditorState extends State<_ItemEditor> {
         : formatThousandths(widget.item!.lowStockThreshold!),
   );
   late String _selectedUnit = widget.item?.unit ?? 'piece';
+  late String _place = widget.item?.storagePlace ?? '';
+  late final _customPlace = TextEditingController(
+    text: widget.item?.customPlace,
+  );
+  late final _note = TextEditingController(text: widget.item?.stockNote);
+  bool _invalidPlace = false;
   bool _invalid = false;
   bool _invalidThreshold = false;
   @override
   void dispose() {
     _name.dispose();
     _threshold.dispose();
+    _customPlace.dispose();
+    _note.dispose();
     super.dispose();
   }
 
@@ -547,6 +628,50 @@ class _ItemEditorState extends State<_ItemEditor> {
               errorText: _invalidThreshold ? l.inventoryInvalid : null,
             ),
           ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            initialValue: _place,
+            decoration: InputDecoration(labelText: l.inventoryStorageLocation),
+            isExpanded: true,
+            items: [
+              for (final place in ['', ..._places])
+                DropdownMenuItem(
+                  value: place,
+                  child: Text(
+                    _placeLabel(l, (place, null)),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (value) => setState(() {
+              _place = value ?? '';
+              _invalidPlace = false;
+            }),
+          ),
+          if (_place == 'custom') ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: _customPlace,
+              maxLength: 60,
+              onChanged: (_) {
+                if (_invalidPlace) setState(() => _invalidPlace = false);
+              },
+              decoration: InputDecoration(
+                labelText: l.inventoryCustomLocationName,
+                errorText: _invalidPlace
+                    ? l.inventoryCustomLocationRequired
+                    : null,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          TextField(
+            controller: _note,
+            maxLength: 300,
+            minLines: 1,
+            maxLines: 3,
+            decoration: InputDecoration(labelText: l.inventoryStockNote),
+          ),
         ],
       ),
       actions: [
@@ -566,10 +691,17 @@ class _ItemEditorState extends State<_ItemEditor> {
               setState(() => _invalidThreshold = true);
               return;
             }
+            final custom = _place == 'custom' ? _customPlace.text.trim() : null;
+            if (custom != null && custom.isEmpty) {
+              setState(() => _invalidPlace = true);
+              return;
+            }
             Navigator.pop(context, (
               _name.text.trim(),
               _selectedUnit,
               threshold,
+              (_place.isEmpty ? null : _place, custom),
+              _note.text.trim(),
             ));
           },
           child: Text(l.marketSave),

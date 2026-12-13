@@ -1434,4 +1434,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String inventoryExpiryChanged(String before, String after) {
     return 'Expiry: $before → $after';
   }
+
+  @override
+  String get inventoryStorageLocation => 'Storage location';
+
+  @override
+  String get inventoryFridge => 'Refrigerator';
+
+  @override
+  String get inventoryFreezer => 'Freezer';
+
+  @override
+  String get inventoryKitchen => 'Kitchen';
+
+  @override
+  String get inventoryPantry => 'Pantry';
+
+  @override
+  String get inventoryBathroom => 'Bathroom';
+
+  @override
+  String get inventoryCleaning => 'Cleaning supplies';
+
+  @override
+  String get inventoryCustomLocation => 'Custom location';
+
+  @override
+  String get inventoryCustomLocationName => 'Location name';
+
+  @override
+  String get inventoryCustomLocationRequired => 'Enter a location name.';
+
+  @override
+  String get inventoryNoLocation => 'No location';
+
+  @override
+  String get inventoryStockNote => 'Stock notes';
 }

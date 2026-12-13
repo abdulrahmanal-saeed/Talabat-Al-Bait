@@ -663,5 +663,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "inventoryStorageLocation": "Storage location",
+  "inventoryFridge": "Refrigerator",
+  "inventoryFreezer": "Freezer",
+  "inventoryKitchen": "Kitchen",
+  "inventoryPantry": "Pantry",
+  "inventoryBathroom": "Bathroom",
+  "inventoryCleaning": "Cleaning supplies",
+  "inventoryCustomLocation": "Custom location",
+  "inventoryCustomLocationName": "Location name",
+  "inventoryCustomLocationRequired": "Enter a location name.",
+  "inventoryNoLocation": "No location",
+  "inventoryStockNote": "Stock notes"
 }
