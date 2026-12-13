@@ -8,6 +8,7 @@ import 'notification_inbox.dart';
 
 typedef NotificationPreferences = ({
   String? revision,
+  bool groupShopping,
   Set<String> muted,
   TimeOfDay? start,
   TimeOfDay? end,
@@ -40,12 +41,13 @@ class _PreferencesRpc implements NotificationPreferencesApi {
     final row = await ref
         .read(supabaseClientProvider)
         .from('notification_preferences')
-        .select('updated_at,muted_types,quiet_start,quiet_end')
+        .select('updated_at,muted_types,quiet_start,quiet_end,group_shopping')
         .eq('household_id', scope.household)
         .eq('user_id', scope.actor)
         .maybeSingle();
     return (
       revision: row?['updated_at'] as String?,
+      groupShopping: row?['group_shopping'] == true,
       muted: Set<String>.from(row?['muted_types'] as List? ?? const []),
       start: _time(row?['quiet_start']),
       end: _time(row?['quiet_end']),
@@ -57,11 +59,12 @@ class _PreferencesRpc implements NotificationPreferencesApi {
     await ref
         .read(supabaseClientProvider)
         .rpc<void>(
-          'save_notification_preferences',
+          'save_notification_delivery_preferences',
           params: {
             'p_household': scope.household,
             'p_actor': scope.actor,
             'p_expected': values.revision,
+            'p_group_shopping': values.groupShopping,
             'p_muted': values.muted.toList()..sort(),
             'p_start': _encode(values.start),
             'p_end': _encode(values.end),
@@ -127,6 +130,7 @@ class _PreferencesEditor extends ConsumerStatefulWidget {
 }
 
 class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
+  late bool _groupShopping = widget.initial.groupShopping;
   late final _muted = {...widget.initial.muted};
   late TimeOfDay? _start = widget.initial.start;
   late TimeOfDay? _end = widget.initial.end;
@@ -158,6 +162,7 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
     try {
       await ref.read(notificationPreferencesApiProvider).save(widget.scope, (
         revision: widget.initial.revision,
+        groupShopping: _groupShopping,
         muted: {..._muted},
         start: _start,
         end: _end,
@@ -202,6 +207,15 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
                     }
                   }),
           ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.notificationPrefsGroup),
+          subtitle: Text(l.notificationPrefsGroupScope),
+          value: _groupShopping,
+          onChanged: _busy
+              ? null
+              : (value) => setState(() => _groupShopping = value),
+        ),
         const Divider(),
         Text(
           l.notificationPrefsQuiet,

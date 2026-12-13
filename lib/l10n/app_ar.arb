@@ -1193,5 +1193,7 @@
     "placeholders": {
       "zone": {}
     }
-  }
+  },
+  "notificationPrefsGroup": "تجميع تحديثات السوق",
+  "notificationPrefsGroupScope": "اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات."
 }

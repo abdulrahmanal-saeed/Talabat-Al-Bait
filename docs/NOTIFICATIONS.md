@@ -49,3 +49,9 @@ hours in the active household's timezone. The worker rechecks preferences at
 delivery; existing history is not rewritten. Saves are checked against the
 last-read revision to avoid overwriting an edit made on the other phone.
 Grouping and additional producer categories are separate work.
+
+Routine shopping additions use separate pushes by default. A recipient may opt
+into five-minute grouping. Grouped pushes become due when that UTC window ends,
+then wait for the next worker run and any quiet hours. Individual inbox records
+are still kept. Grouping does not apply to urgent or other event types, and a
+setting change does not requeue already recorded work.

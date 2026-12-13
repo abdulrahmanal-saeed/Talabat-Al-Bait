@@ -1176,5 +1176,7 @@
     "placeholders": {
       "zone": {}
     }
-  }
+  },
+  "notificationPrefsGroup": "Group shopping updates",
+  "notificationPrefsGroupScope": "Combine routine shopping additions in five-minute windows. Each update remains in the inbox."
 }
