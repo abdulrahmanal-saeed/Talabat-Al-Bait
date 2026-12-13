@@ -13,6 +13,7 @@ import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
 import '../domain/monthly_report_csv.dart';
+import '../domain/monthly_report_xlsx.dart';
 
 final monthlyReportShareProvider =
     Provider<Future<void> Function(MonthlyReportCsv)>(
@@ -23,6 +24,20 @@ final monthlyReportShareProvider =
               XFile.fromData(utf8.encode(csv.text), mimeType: 'text/csv'),
             ],
             fileNameOverrides: [csv.filename],
+          ),
+        );
+      },
+    );
+
+final monthlyReportWorkbookShareProvider =
+    Provider<Future<void> Function(MonthlyReportXlsx)>(
+      (ref) => (file) async {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [
+              XFile.fromData(file.bytes, mimeType: MonthlyReportXlsx.mimeType),
+            ],
+            fileNameOverrides: [file.filename],
           ),
         );
       },
@@ -45,15 +60,16 @@ class MonthlyReportPage extends ConsumerWidget {
   Future<void> _share(
     BuildContext context,
     WidgetRef ref,
-    MonthlyReport report,
-  ) async {
+    MonthlyReport report, {
+    bool workbook = false,
+  }) async {
     final l = AppLocalizations.of(context);
     final repo = ref.read(financeRepositoryProvider);
     if (repo?.household != household || repo?.actor != actor) return;
     final approved = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(l.reportCsvShare),
+        title: Text(workbook ? l.reportXlsxShare : l.reportCsvShare),
         content: Text(l.reportCsvShareWarning),
         actions: [
           TextButton(
@@ -73,7 +89,13 @@ class MonthlyReportPage extends ConsumerWidget {
       return;
     }
     try {
-      await ref.read(monthlyReportShareProvider)(MonthlyReportCsv(report));
+      if (workbook) {
+        await ref.read(monthlyReportWorkbookShareProvider)(
+          MonthlyReportXlsx(report),
+        );
+      } else {
+        await ref.read(monthlyReportShareProvider)(MonthlyReportCsv(report));
+      }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
@@ -119,13 +141,21 @@ class MonthlyReportPage extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(l.monthReportCache),
                 if (report.expenseCount > 0)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: () => _share(context, ref, report),
-                      icon: const Icon(Icons.ios_share),
-                      label: Text(l.reportCsvShare),
-                    ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      TextButton.icon(
+                        onPressed: () => _share(context, ref, report),
+                        icon: const Icon(Icons.ios_share),
+                        label: Text(l.reportCsvShare),
+                      ),
+                      TextButton.icon(
+                        onPressed: () =>
+                            _share(context, ref, report, workbook: true),
+                        icon: const Icon(Icons.ios_share),
+                        label: Text(l.reportXlsxShare),
+                      ),
+                    ],
                   ),
                 const Divider(),
                 if (report.expenseCount == 0)

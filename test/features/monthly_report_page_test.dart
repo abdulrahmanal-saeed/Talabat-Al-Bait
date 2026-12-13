@@ -16,6 +16,7 @@ import 'package:talabatalbeit/features/budget/data/finance_providers.dart';
 import 'package:talabatalbeit/features/budget/data/finance_repository.dart';
 import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
 import 'package:talabatalbeit/features/budget/domain/monthly_report_csv.dart';
+import 'package:talabatalbeit/features/budget/domain/monthly_report_xlsx.dart';
 import 'package:talabatalbeit/features/budget/presentation/monthly_report_page.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
 
@@ -51,9 +52,13 @@ void main() {
             ? 'مشتريات البيت'
             : 'Household groceries';
         final shares = <MonthlyReportCsv>[];
+        final workbookShares = <MonthlyReportXlsx>[];
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            monthlyReportWorkbookShareProvider.overrideWithValue(
+              (file) async => workbookShares.add(file),
+            ),
             monthlyReportShareProvider.overrideWithValue(
               (csv) async => shares.add(csv),
             ),
@@ -128,7 +133,7 @@ void main() {
         expect(find.text(category), findsOneWidget);
         expect(find.textContaining('98765'), findsNothing);
         expect(find.text(l.monthReportLimitUse), findsOneWidget);
-        await tester.tap(find.text(l.reportCsvShare));
+        await tester.tap(find.text(l.reportXlsxShare));
         await tester.pumpAndSettle();
         expect(find.text(l.reportCsvShareWarning), findsOneWidget);
         expect(shares, isEmpty);
@@ -143,7 +148,7 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-report-csv-$language.png')
+            await File('$renderDirectory/talabat-report-xlsx-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });
@@ -158,6 +163,17 @@ void main() {
         expect(shares.single.filename, 'talabat-finance-2027-01-AED.csv');
         expect(shares.single.text, contains('151.05'));
         expect(shares.single.text, isNot(contains('Private draft')));
+        await tester.tap(find.text(l.reportXlsxShare));
+        await tester.pumpAndSettle();
+        expect(workbookShares, isEmpty);
+        await tester.tap(find.text(l.reportCsvChooseApp));
+        await tester.pumpAndSettle();
+        expect(
+          workbookShares.single.filename,
+          'talabat-finance-2027-01-AED.xlsx',
+        );
+        expect(workbookShares.single.bytes.take(2), [0x50, 0x4b]);
+
         await tester.scrollUntilVisible(
           find.text(l.annualComparisonTitle),
           200,

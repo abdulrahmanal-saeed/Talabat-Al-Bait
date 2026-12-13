@@ -4,3 +4,5 @@ Verified = resolved and `flutter analyze` + `flutter test` executed with them. A
 Phase 2 additions (resolved 2026-12-02): supabase_flutter 2.18.3 (supabase 2.16.5), firebase_core 7.0.1, firebase_messaging 17.1.0, share_plus 13.3.1. firebase_messaging 17 API: register() + onRegistered stream (getToken/onTokenRefresh deprecated).
 
 Phase 3 uses connectivity_plus 7.3.2 from `pubspec.lock` to retry Market sync when a connection returns.
+
+Phase 8 Excel export adds MIT-licensed archive 4.7.1 and transitive posix 6.5.4. Export is local and uses ZIP packaging only.
