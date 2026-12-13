@@ -38,3 +38,6 @@ grant select on public.inventory_changes to authenticated;
 
 -- Price observations are accessible through checked RPCs only.
 revoke all on public.product_price_history from public, anon, authenticated;
+
+-- Manual offers are accessible through checked RPCs only.
+revoke all on public.household_offers from public, anon, authenticated;

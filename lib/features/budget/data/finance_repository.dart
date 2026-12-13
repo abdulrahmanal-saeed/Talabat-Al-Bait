@@ -53,6 +53,8 @@ class FinanceRepository {
         final checkouts = <String, CheckoutSyncState>{};
         var pending = 0;
         var attention = false;
+        var pendingOffers = 0;
+        var rejectedOffers = 0;
         String? rejectedOperation;
         FinanceIssue? issue;
         for (final row in rows) {
@@ -63,6 +65,13 @@ class FinanceRepository {
             pending++;
             final rejected = row.read<String>('status') == 'needs_attention';
             attention |= rejected;
+            if (row.read<String>('action') == 'save_manual_offer') {
+              if (rejected) {
+                rejectedOffers++;
+              } else {
+                pendingOffers++;
+              }
+            }
             final reason = row.readNullable<String>('last_error');
             final parameters = body['parameters'] as FinanceJson;
             if (rejected && reason?.startsWith('finance_rejected_') == true) {
@@ -116,6 +125,8 @@ class FinanceRepository {
           rejectedOperation: rejectedOperation,
           issue: issue,
           checkouts: checkouts,
+          pendingOffers: pendingOffers,
+          rejectedOffers: rejectedOffers,
         );
       });
 
@@ -221,6 +232,9 @@ class FinanceRepository {
       'p_reason': why,
     });
   }
+
+  Future<void> saveManualOffer(FinanceJson offer) =>
+      _enqueue('save_manual_offer', {'p_offer': offer});
 
   Future<void> recordReceiptLinePrice({
     required String receipt,

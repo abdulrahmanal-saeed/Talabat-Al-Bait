@@ -1217,4 +1217,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceOnePiece => 'piece';
+
+  @override
+  String get offersTitle => 'Saved offers';
+
+  @override
+  String get offersManualOnly =>
+      'Offers saved by your household. Prices and availability are not verified.';
+
+  @override
+  String get offersAdd => 'Save an offer';
+
+  @override
+  String get offersQueued => 'Offer saved on this device and queued for sync.';
+
+  @override
+  String get offersNoList => 'Create a shopping list first.';
+
+  @override
+  String get offersChooseList => 'Choose a shopping list';
+
+  @override
+  String get offersListSaved => 'Item added to your shopping list.';
+
+  @override
+  String get offersCurrent => 'Saved and upcoming';
+
+  @override
+  String get offersArchive => 'Expired offers';
+
+  @override
+  String get offersRefresh => 'Refresh offers';
+
+  @override
+  String get offersNoArchive => 'No expired offers.';
+
+  @override
+  String get offersEmpty => 'No offers saved yet.';
+
+  @override
+  String get offersLatest => 'Showing the most recent 100 offers in this view.';
+
+  @override
+  String offersPriceLabel(String amount) {
+    return 'Offer price: $amount';
+  }
+
+  @override
+  String offersOriginalLabel(String amount) {
+    return 'Original price: $amount';
+  }
+
+  @override
+  String offersSavings(String amount) {
+    return 'Potential savings: $amount';
+  }
+
+  @override
+  String offersStartsLabel(String date) {
+    return 'Starts: $date';
+  }
+
+  @override
+  String offersEndsLabel(String date) {
+    return 'Ends: $date';
+  }
+
+  @override
+  String get offersNotStarted => 'Not started yet';
+
+  @override
+  String get offersExpired => 'Expired';
+
+  @override
+  String get offersUnverifiedSource =>
+      'Source link added by a household member, not verified';
+
+  @override
+  String get offersToList => 'Add to shopping list';
+
+  @override
+  String get offersStore => 'Store';
+
+  @override
+  String get offersStarts => 'Start date (optional)';
+
+  @override
+  String get offersEnds => 'End date (optional)';
+
+  @override
+  String get offersSource => 'Source link (optional)';
+
+  @override
+  String get offersNotes => 'Notes (optional)';
+
+  @override
+  String get offersInvalid =>
+      'Check the product, store, prices, dates and source link.';
+
+  @override
+  String get offersDraftRejected =>
+      'An offer was not saved. Review or remove the rejected draft in Budget.';
+
+  @override
+  String get offersPending =>
+      'An offer is waiting to sync. It is not in the shared list yet.';
 }

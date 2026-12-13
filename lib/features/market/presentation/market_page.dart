@@ -239,6 +239,16 @@ class _MarketPageState extends ConsumerState<MarketPage> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             children: [
+              if (ref.watch(backendEnabledProvider) &&
+                  ref.watch(householdIdProvider) != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.local_offer_outlined, size: 18),
+                    label: Text(l.offersTitle),
+                    onPressed: () => context.push('/market/offers'),
+                  ),
+                ),
               for (final list in activeLists)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 8),

@@ -497,5 +497,70 @@
         "type": "String"
       }
     }
+  },
+  "offersTitle": "Saved offers",
+  "offersManualOnly": "Offers saved by your household. Prices and availability are not verified.",
+  "offersAdd": "Save an offer",
+  "offersQueued": "Offer saved on this device and queued for sync.",
+  "offersNoList": "Create a shopping list first.",
+  "offersChooseList": "Choose a shopping list",
+  "offersListSaved": "Item added to your shopping list.",
+  "offersCurrent": "Saved and upcoming",
+  "offersArchive": "Expired offers",
+  "offersRefresh": "Refresh offers",
+  "offersNoArchive": "No expired offers.",
+  "offersEmpty": "No offers saved yet.",
+  "offersLatest": "Showing the most recent 100 offers in this view.",
+  "offersPriceLabel": "Offer price: {amount}",
+  "offersOriginalLabel": "Original price: {amount}",
+  "offersSavings": "Potential savings: {amount}",
+  "offersStartsLabel": "Starts: {date}",
+  "offersEndsLabel": "Ends: {date}",
+  "offersNotStarted": "Not started yet",
+  "offersExpired": "Expired",
+  "offersUnverifiedSource": "Source link added by a household member, not verified",
+  "offersToList": "Add to shopping list",
+  "offersStore": "Store",
+  "offersStarts": "Start date (optional)",
+  "offersEnds": "End date (optional)",
+  "offersSource": "Source link (optional)",
+  "offersNotes": "Notes (optional)",
+  "offersInvalid": "Check the product, store, prices, dates and source link.",
+  "offersDraftRejected": "An offer was not saved. Review or remove the rejected draft in Budget.",
+  "offersPending": "An offer is waiting to sync. It is not in the shared list yet.",
+  "@offersPriceLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersOriginalLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersStartsLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersEndsLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
