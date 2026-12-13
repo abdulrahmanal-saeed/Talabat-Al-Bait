@@ -2387,4 +2387,89 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tripBackupInvalid =>
       'لا يمكن استخدام نسخة المشاوير. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get recurringBackupOpen => 'إدارة نسخ الشراء المتكرر';
+
+  @override
+  String get recurringBackupTitle => 'نسخ الشراء المتكرر';
+
+  @override
+  String get recurringBackupScope =>
+      'تشمل النسخة قواعد الشراء المتكرر المؤكدة وسجل مرات تشغيلها. تبقى القاعدة متوقفة بعد الاسترجاع ولا تعيد أي مرة سابقة. يمكن للمالك اختيار موعد مستقبلي من الجداول المسترجعة. لنفس البيت فقط.';
+
+  @override
+  String get recurringBackupExport => 'تصدير نسخة الشراء المتكرر';
+
+  @override
+  String get recurringBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على جداول شراء وتكاليف ومعرّفات أعضاء خاصة. احفظه في مكان تثق به.';
+
+  @override
+  String get recurringBackupPreview => 'معاينة استرجاع جداول الشراء';
+
+  @override
+  String recurringBackupMissing(int count) {
+    return 'الجداول الناقصة: $count';
+  }
+
+  @override
+  String recurringBackupUnchanged(int count) {
+    return 'الجداول المطابقة: $count';
+  }
+
+  @override
+  String recurringBackupConflicts(int count) {
+    return 'الجداول المتعارضة: $count';
+  }
+
+  @override
+  String get recurringBackupBlocked =>
+      'لن تُسترجع الجداول إذا وُجدت روابط ناقصة أو سجلات أحدث أو تعارضات.';
+
+  @override
+  String get recurringBackupRestore => 'استرجاع الجداول وهي متوقفة';
+
+  @override
+  String recurringBackupRestored(int count) {
+    return 'الجداول المسترجعة وهي متوقفة: $count';
+  }
+
+  @override
+  String get recurringBackupUnavailable =>
+      'نسخ جداول الشراء غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.';
+
+  @override
+  String get recurringBackupStale =>
+      'تغيّرت الجداول بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get recurringBackupInvalid =>
+      'لا يمكن استخدام نسخة الجداول. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get recoveredSchedulesOpen => 'الجداول المسترجعة';
+
+  @override
+  String get recoveredSchedulesScope =>
+      'لن تعمل الجداول المسترجعة حتى تختار وتؤكد موعدًا مستقبليًا بتوقيت البيت. لن تُعاد المواعيد السابقة.';
+
+  @override
+  String get recoveredSchedulesEmpty =>
+      'لا توجد جداول مسترجعة نشطة بانتظار تحديد موعد بدء.';
+
+  @override
+  String get recoveredSchedulesChoose => 'اختيار الموعد';
+
+  @override
+  String get recoveredSchedulesStart => 'البدء من هذا الموعد';
+
+  @override
+  String recoveredSchedulesConfirm(String stamp, String timezone) {
+    return 'هل تريد تشغيل هذا الجدول من $stamp ($timezone)؟ لن تُعاد المواعيد السابقة.';
+  }
+
+  @override
+  String get recoveredSchedulesInvalid =>
+      'اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى.';
 }

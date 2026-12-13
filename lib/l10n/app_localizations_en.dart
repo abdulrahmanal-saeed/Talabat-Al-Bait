@@ -2398,4 +2398,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripBackupInvalid =>
       'This trip backup cannot be used. Check its format and household.';
+
+  @override
+  String get recurringBackupOpen => 'Manage recurring shopping backups';
+
+  @override
+  String get recurringBackupTitle => 'Recurring shopping backup';
+
+  @override
+  String get recurringBackupScope =>
+      'Includes confirmed recurring shopping rules and their run history. If a rule is restored, it stays paused and will not repeat any past run. An owner can pick a future time in Recovered schedules. Same household only.';
+
+  @override
+  String get recurringBackupExport => 'Export recurring shopping backup';
+
+  @override
+  String get recurringBackupPrivacy =>
+      'This unencrypted file contains private grocery schedules, costs, and member IDs. Keep it somewhere you trust.';
+
+  @override
+  String get recurringBackupPreview => 'Recurring schedule restore preview';
+
+  @override
+  String recurringBackupMissing(int count) {
+    return 'Missing schedules: $count';
+  }
+
+  @override
+  String recurringBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String recurringBackupConflicts(int count) {
+    return 'Conflicting schedules: $count';
+  }
+
+  @override
+  String get recurringBackupBlocked =>
+      'No schedules will be restored when there are missing links, newer records, or conflicts.';
+
+  @override
+  String get recurringBackupRestore => 'Restore missing schedules paused';
+
+  @override
+  String recurringBackupRestored(int count) {
+    return 'Schedules restored paused: $count';
+  }
+
+  @override
+  String get recurringBackupUnavailable =>
+      'Schedule backup is unavailable. Check your connection, household access and file size.';
+
+  @override
+  String get recurringBackupStale =>
+      'Schedule data changed after the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get recurringBackupInvalid =>
+      'This schedule backup cannot be used. Check its format and household.';
+
+  @override
+  String get recoveredSchedulesOpen => 'Recovered schedules';
+
+  @override
+  String get recoveredSchedulesScope =>
+      'Recovered rules will not run until you choose and confirm a future household time. Past occurrences are not replayed.';
+
+  @override
+  String get recoveredSchedulesEmpty =>
+      'There are no active recovered schedules waiting for a start time.';
+
+  @override
+  String get recoveredSchedulesChoose => 'Choose time';
+
+  @override
+  String get recoveredSchedulesStart => 'Start from this time';
+
+  @override
+  String recoveredSchedulesConfirm(String stamp, String timezone) {
+    return 'Restart this schedule at $stamp ($timezone)? No past occurrences will run.';
+  }
+
+  @override
+  String get recoveredSchedulesInvalid =>
+      'Choose a future time that matches the rule in the current household timezone, and try again.';
 }

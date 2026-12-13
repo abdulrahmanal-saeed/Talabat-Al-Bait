@@ -42,6 +42,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupInvalid,
         BackupGroup.shoppingBackup => l.shoppingBackupInvalid,
         BackupGroup.trips => l.tripBackupInvalid,
+        BackupGroup.recurring => l.recurringBackupInvalid,
         BackupGroup.shopping => l.shoppingExportUnavailable,
       }));
     } on PostgrestException catch (error) {
@@ -56,6 +57,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupInvalid,
           BackupGroup.shoppingBackup => l.shoppingBackupInvalid,
           BackupGroup.trips => l.tripBackupInvalid,
+          BackupGroup.recurring => l.recurringBackupInvalid,
           BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
         '40001' => (switch (widget.group) {
@@ -68,6 +70,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupStale,
           BackupGroup.shoppingBackup => l.shoppingBackupStale,
           BackupGroup.trips => l.tripBackupStale,
+          BackupGroup.recurring => l.recurringBackupStale,
           BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
         _ => (switch (widget.group) {
@@ -80,6 +83,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnavailable,
           BackupGroup.shoppingBackup => l.shoppingBackupUnavailable,
           BackupGroup.trips => l.tripBackupUnavailable,
+          BackupGroup.recurring => l.recurringBackupUnavailable,
           BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
       });
@@ -94,6 +98,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnavailable,
         BackupGroup.shoppingBackup => l.shoppingBackupUnavailable,
         BackupGroup.trips => l.tripBackupUnavailable,
+        BackupGroup.recurring => l.recurringBackupUnavailable,
         BackupGroup.shopping => l.shoppingExportUnavailable,
       }));
     } finally {
@@ -142,6 +147,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
         BackupGroup.shoppingBackup => l.shoppingBackupExport,
         BackupGroup.trips => l.tripBackupExport,
+        BackupGroup.recurring => l.recurringBackupExport,
         BackupGroup.shopping => l.shoppingExportAction,
       }),
       Text((switch (widget.group) {
@@ -154,6 +160,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupPrivacy,
         BackupGroup.shoppingBackup => l.shoppingBackupPrivacy,
         BackupGroup.trips => l.tripBackupPrivacy,
+        BackupGroup.recurring => l.recurringBackupPrivacy,
         BackupGroup.shopping => l.shoppingExportPrivacy,
       })),
       l.reportCsvChooseApp,
@@ -185,6 +192,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupPreview,
         BackupGroup.shoppingBackup => l.shoppingBackupPreview,
         BackupGroup.trips => l.tripBackupPreview,
+        BackupGroup.recurring => l.recurringBackupPreview,
         BackupGroup.shopping => l.receiptPurchaseBackupPreview,
       }),
       Column(
@@ -204,6 +212,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupMissing,
               BackupGroup.shoppingBackup => l.shoppingBackupMissing,
               BackupGroup.trips => l.tripBackupMissing,
+              BackupGroup.recurring => l.recurringBackupMissing,
               BackupGroup.shopping => l.receiptPurchaseBackupMissing,
             })(check.missing),
           ),
@@ -218,6 +227,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnchanged,
               BackupGroup.shoppingBackup => l.shoppingBackupUnchanged,
               BackupGroup.trips => l.tripBackupUnchanged,
+              BackupGroup.recurring => l.recurringBackupUnchanged,
               BackupGroup.shopping => l.receiptPurchaseBackupUnchanged,
             })(check.unchanged),
           ),
@@ -230,6 +240,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupConflicts,
               BackupGroup.shoppingBackup => l.shoppingBackupConflicts,
               BackupGroup.trips => l.tripBackupConflicts,
+              BackupGroup.recurring => l.recurringBackupConflicts,
               BackupGroup.shopping => l.receiptPurchaseBackupConflicts,
               _ => l.taskBackupPreviewConflicts,
             })(check.conflicts),
@@ -250,6 +261,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupBlocked,
               BackupGroup.shoppingBackup => l.shoppingBackupBlocked,
               BackupGroup.trips => l.tripBackupBlocked,
+              BackupGroup.recurring => l.recurringBackupBlocked,
               BackupGroup.shopping => l.receiptPurchaseBackupBlocked,
             })),
         ],
@@ -265,6 +277,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
               BackupGroup.shoppingBackup => l.shoppingBackupRestore,
               BackupGroup.trips => l.tripBackupRestore,
+              BackupGroup.recurring => l.recurringBackupRestore,
               BackupGroup.shopping => l.receiptPurchaseBackupRestore,
             })
           : null,
@@ -283,6 +296,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestored,
         BackupGroup.shoppingBackup => l.shoppingBackupRestored,
         BackupGroup.trips => l.tripBackupRestored,
+        BackupGroup.recurring => l.recurringBackupRestored,
         BackupGroup.shopping => l.receiptPurchaseBackupRestored,
       })(result.restored),
     );
@@ -304,6 +318,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupTitle,
           BackupGroup.shoppingBackup => l.shoppingBackupTitle,
           BackupGroup.trips => l.tripBackupTitle,
+          BackupGroup.recurring => l.recurringBackupTitle,
           BackupGroup.shopping => l.shoppingExportTitle,
         })),
       ),
@@ -321,6 +336,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                   l.receiptPurchaseBackupUnavailable,
                 BackupGroup.shoppingBackup => l.shoppingBackupUnavailable,
                 BackupGroup.trips => l.tripBackupUnavailable,
+                BackupGroup.recurring => l.recurringBackupUnavailable,
                 BackupGroup.shopping => l.shoppingExportUnavailable,
               }))
             : ListView(
@@ -336,6 +352,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                       l.receiptPurchaseBackupScope,
                     BackupGroup.shoppingBackup => l.shoppingBackupScope,
                     BackupGroup.trips => l.tripBackupScope,
+                    BackupGroup.recurring => l.recurringBackupScope,
                     BackupGroup.shopping => l.shoppingExportScope,
                   })),
                   const SizedBox(height: 12),
@@ -353,6 +370,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                         l.receiptPurchaseBackupExport,
                       BackupGroup.shoppingBackup => l.shoppingBackupExport,
                       BackupGroup.trips => l.tripBackupExport,
+                      BackupGroup.recurring => l.recurringBackupExport,
                       BackupGroup.shopping => l.shoppingExportAction,
                     })),
                   ),

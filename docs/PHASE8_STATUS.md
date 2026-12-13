@@ -214,3 +214,14 @@ and required references still match. Partial and conflicting receipt graphs,
 known stock links, changed finance state and stale previews block recovery.
 The same-household restore cannot rerun checkout, reopen a trip or send an
 old alert. Completed history without a checkout remains without one.
+
+## Recurring shopping rule backup
+
+A separate signed, unencrypted archive covers recurring rules and deduplicated
+run history. A missing rule may be restored only while its preserved integrity
+markers and references match. Existing rules and changed/partial run history
+are not rewritten. Recovered rules are paused without an active due timestamp.
+The owner can select and confirm a future date and time in the household
+zone through Recovered schedules. A stale schedule or timezone, a mismatched
+recurrence date and already-recorded occurrences are rejected. Recovery never
+runs an old occurrence, creates a new shopping item or sends an old alert.
