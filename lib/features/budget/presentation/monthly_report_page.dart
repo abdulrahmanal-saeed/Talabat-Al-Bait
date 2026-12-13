@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +15,21 @@ import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
 import '../domain/monthly_report_csv.dart';
 import '../domain/monthly_report_xlsx.dart';
+import '../domain/monthly_report_pdf.dart';
+
+enum _ReportFormat { csv, xlsx, pdf }
+
+final monthlyReportPdfShareProvider =
+    Provider<Future<void> Function(MonthlyReportPdf)>(
+      (ref) => (file) async {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile.fromData(file.bytes, mimeType: 'application/pdf')],
+            fileNameOverrides: [file.filename],
+          ),
+        );
+      },
+    );
 
 final monthlyReportShareProvider =
     Provider<Future<void> Function(MonthlyReportCsv)>(
@@ -61,7 +77,7 @@ class MonthlyReportPage extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     MonthlyReport report, {
-    bool workbook = false,
+    _ReportFormat format = _ReportFormat.csv,
   }) async {
     final l = AppLocalizations.of(context);
     final repo = ref.read(financeRepositoryProvider);
@@ -69,7 +85,11 @@ class MonthlyReportPage extends ConsumerWidget {
     final approved = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(workbook ? l.reportXlsxShare : l.reportCsvShare),
+        title: Text(switch (format) {
+          _ReportFormat.csv => l.reportCsvShare,
+          _ReportFormat.xlsx => l.reportXlsxShare,
+          _ReportFormat.pdf => l.reportPdfShare,
+        }),
         content: Text(l.reportCsvShareWarning),
         actions: [
           TextButton(
@@ -89,12 +109,26 @@ class MonthlyReportPage extends ConsumerWidget {
       return;
     }
     try {
-      if (workbook) {
-        await ref.read(monthlyReportWorkbookShareProvider)(
-          MonthlyReportXlsx(report),
-        );
-      } else {
-        await ref.read(monthlyReportShareProvider)(MonthlyReportCsv(report));
+      switch (format) {
+        case _ReportFormat.csv:
+          await ref.read(monthlyReportShareProvider)(MonthlyReportCsv(report));
+        case _ReportFormat.xlsx:
+          await ref.read(monthlyReportWorkbookShareProvider)(
+            MonthlyReportXlsx(report),
+          );
+        case _ReportFormat.pdf:
+          final font = await rootBundle.load('assets/fonts/Cairo.ttf');
+          final file = await MonthlyReportPdf.build(
+            report,
+            l,
+            font,
+            monthLabel: DateFormat.yMMMM(l.localeName).format(month),
+          );
+          if (!context.mounted ||
+              !identical(ref.read(financeRepositoryProvider), repo)) {
+            return;
+          }
+          await ref.read(monthlyReportPdfShareProvider)(file);
       }
     } catch (_) {
       if (context.mounted) {
@@ -150,10 +184,24 @@ class MonthlyReportPage extends ConsumerWidget {
                         label: Text(l.reportCsvShare),
                       ),
                       TextButton.icon(
-                        onPressed: () =>
-                            _share(context, ref, report, workbook: true),
+                        onPressed: () => _share(
+                          context,
+                          ref,
+                          report,
+                          format: _ReportFormat.xlsx,
+                        ),
                         icon: const Icon(Icons.ios_share),
                         label: Text(l.reportXlsxShare),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => _share(
+                          context,
+                          ref,
+                          report,
+                          format: _ReportFormat.pdf,
+                        ),
+                        icon: const Icon(Icons.ios_share),
+                        label: Text(l.reportPdfShare),
                       ),
                     ],
                   ),

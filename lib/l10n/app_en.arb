@@ -784,5 +784,6 @@
   "reportCsvShare": "Share CSV",
   "reportCsvShareWarning": "This file contains private household spending totals, budget, categories and receipt store names. Choose an app and recipient yourself. Only choose an app you trust with this file.",
   "reportCsvChooseApp": "Choose app",
-  "reportXlsxShare": "Share Excel"
+  "reportXlsxShare": "Share Excel",
+  "reportPdfShare": "Share PDF"
 }

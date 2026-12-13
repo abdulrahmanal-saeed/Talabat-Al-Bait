@@ -16,7 +16,7 @@ records as a confirmed zero or convert currencies. The current month may be
 partial. The view updates when the scoped ledger syncs, and doesn't save a
 new server-side report or send notifications.
 
-Shopping, food, tasks and inventory summaries, PDF export,
+Shopping, food, tasks and inventory summaries,
 backup and restore, and deterministic suggestions are separate
 slices. Automatic monthly report notifications are in Step 9. The final
 signed two-phone acceptance, production migration and release are separate.
@@ -32,7 +32,7 @@ records. It does not present an incomplete year as a full-year total or infer
 any missing data. The amounts use the selected currency and confirmed net
 spending, with corrections applied to the original purchase month.
 
-## CSV, Excel, and manual sharing
+## CSV, Excel, PDF, and manual sharing
 
 Share CSV from a monthly finance report with confirmed expenses. Review the
 privacy warning, then choose the app and recipient yourself via Android's
@@ -48,3 +48,7 @@ The workbook stores household labels as inert text and normal-sized money as
 numeric cells; values beyond Excel's 15-digit precision are stored as text
 so that digits are never silently truncated. The same privacy confirmation
 and device share controls apply. There is no server-side workbook storage.
+
+Share PDF generates a paginated A4 finance summary in the app language on the
+phone, using the bundled Cairo font. The same privacy confirmation and native
+share sheet apply; there is no remote PDF rendering, storage, or send.
