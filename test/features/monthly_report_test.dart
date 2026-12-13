@@ -84,4 +84,44 @@ void main() {
     expect(refunded.previousDifferenceMinor, 500);
     expect(refunded.byCategory, {null: 500});
   });
+
+  test(
+    'groups by confirmed receipt store without guessing, and rounds budget use',
+    () {
+      final report = MonthlyReport(
+        const FinanceSnapshot(
+          records: [
+            FinanceRecord(FinanceEntity.expense, 'known', 15150, {
+              'currency': 'AED',
+              'purchased_on': '2027-01-02',
+              'receipt_id': 'match',
+            }),
+            FinanceRecord(FinanceEntity.expense, 'missing', 100, {
+              'currency': 'AED',
+              'purchased_on': '2027-01-02',
+              'receipt_id': 'other',
+            }),
+            FinanceRecord(FinanceEntity.receipt, 'match', 15150, {
+              'currency': 'AED',
+              'store': '  Corner store  ',
+            }),
+            FinanceRecord(FinanceEntity.receipt, 'other', 100, {
+              'currency': 'USD',
+              'store': 'Wrong currency',
+            }),
+            FinanceRecord(FinanceEntity.budget, 'limit', 10000, {
+              'currency': 'AED',
+              'month_start': '2027-01-01',
+              'category': '',
+            }),
+          ],
+        ),
+        DateTime(2027, 1),
+        'AED',
+      );
+      expect(report.byStore, {'Corner store': 15150, null: 100});
+      expect(report.utilizationPercent, BigInt.from(153));
+      expect(report.remainingMinor, -5250);
+    },
+  );
 }

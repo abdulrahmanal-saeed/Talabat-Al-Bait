@@ -770,5 +770,10 @@
   "monthReportPrevious": "Previous month spending",
   "monthReportChange": "Change from previous month",
   "monthReportCategories": "Spending by category",
-  "monthReportUncategorized": "Uncategorized"
+  "monthReportUncategorized": "Uncategorized",
+  "monthReportLimitUse": "Budget used (rounded)",
+  "monthReportPercent": "{number}%",
+  "monthReportStores": "Spending by receipt store",
+  "monthReportUnknownStore": "No receipt store on record",
+  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}}
 }

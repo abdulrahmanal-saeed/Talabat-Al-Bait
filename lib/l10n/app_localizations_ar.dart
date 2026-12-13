@@ -1674,4 +1674,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthReportUncategorized => 'بدون فئة';
+
+  @override
+  String get monthReportLimitUse => 'نسبة استخدام الميزانية (مقرّبة)';
+
+  @override
+  String monthReportPercent(String number) {
+    return '$number٪';
+  }
+
+  @override
+  String get monthReportStores => 'المصاريف حسب متجر الفاتورة';
+
+  @override
+  String get monthReportUnknownStore => 'المتجر غير مسجل في الفاتورة';
 }

@@ -3163,6 +3163,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بدون فئة'**
   String get monthReportUncategorized;
+
+  /// No description provided for @monthReportLimitUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة استخدام الميزانية (مقرّبة)'**
+  String get monthReportLimitUse;
+
+  /// No description provided for @monthReportPercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{number}٪'**
+  String monthReportPercent(String number);
+
+  /// No description provided for @monthReportStores.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصاريف حسب متجر الفاتورة'**
+  String get monthReportStores;
+
+  /// No description provided for @monthReportUnknownStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتجر غير مسجل في الفاتورة'**
+  String get monthReportUnknownStore;
 }
 
 class _AppLocalizationsDelegate

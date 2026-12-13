@@ -787,5 +787,10 @@
   "monthReportPrevious": "مصاريف الشهر السابق",
   "monthReportChange": "الفرق عن الشهر السابق",
   "monthReportCategories": "المصاريف حسب الفئة",
-  "monthReportUncategorized": "بدون فئة"
+  "monthReportUncategorized": "بدون فئة",
+  "monthReportLimitUse": "نسبة استخدام الميزانية (مقرّبة)",
+  "monthReportPercent": "{number}٪",
+  "monthReportStores": "المصاريف حسب متجر الفاتورة",
+  "monthReportUnknownStore": "المتجر غير مسجل في الفاتورة",
+  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}}
 }
