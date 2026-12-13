@@ -1578,4 +1578,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasksAssignedCount(int count) {
     return '$count assigned';
   }
+
+  @override
+  String get tasksDueHeading => 'Schedule (optional)';
+
+  @override
+  String tasksDueHouseholdTime(String zone) {
+    return 'Times use the household timezone: $zone';
+  }
+
+  @override
+  String get tasksDueDate => 'Due date';
+
+  @override
+  String get tasksDueTime => 'Due time (optional)';
+
+  @override
+  String get tasksClearDueDate => 'Remove due date and time';
+
+  @override
+  String get tasksClearDueTime => 'Remove due time';
+
+  @override
+  String get tasksScheduled => 'Scheduled open tasks';
+
+  @override
+  String get tasksNoScheduled => 'No open tasks with a due date.';
 }

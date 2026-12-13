@@ -82,7 +82,31 @@ void main() {
             membershipProvider.overrideWith((_) async => null),
             taskSnapshotProvider.overrideWith(
               (_) => Stream.value((
-                tasks: const [HouseholdTask('existing', 'Recycling', 1, false)],
+                tasks: const [
+                  HouseholdTask('existing', 'Recycling', 1, false),
+                  HouseholdTask(
+                    'later',
+                    'Later',
+                    1,
+                    false,
+                    dueOn: '2026-12-19',
+                  ),
+                  HouseholdTask(
+                    'earlier',
+                    'Earlier',
+                    1,
+                    false,
+                    dueOn: '2026-12-14',
+                    dueTime: '19:30',
+                  ),
+                  HouseholdTask(
+                    'done',
+                    'Done task',
+                    1,
+                    true,
+                    dueOn: '2026-12-13',
+                  ),
+                ],
                 pending: const <PendingTask>[],
                 synced: true,
               )),
@@ -104,6 +128,16 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.tasksScheduled));
+      await tester.pumpAndSettle();
+      expect(find.text('Recycling'), findsNothing);
+      expect(find.text('Done task'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('Earlier')).dy,
+        lessThan(tester.getTopLeft(find.text('Later')).dy),
+      );
+      await tester.tap(find.text(l.tasksScheduled));
       await tester.pumpAndSettle();
       await tester.tap(find.text(l.tasksAdd));
       await tester.pumpAndSettle();

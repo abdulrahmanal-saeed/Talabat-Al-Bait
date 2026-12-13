@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../household/data/household_providers.dart';
 import 'task_details_dialog.dart';
+import 'task_due.dart';
 import 'task_providers.dart';
 import 'task_repository.dart';
 
@@ -17,6 +18,7 @@ class HouseholdTasksPage extends ConsumerStatefulWidget {
 
 class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
   bool _working = false;
+  bool _dueOnly = false;
 
   Future<void> _write(
     TaskRepository repo,
@@ -74,6 +76,23 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (_, _) => Center(child: Text(l.errorGeneric)),
                 data: (state) {
+                  final visible = _dueOnly
+                      ? state.tasks
+                            .where(
+                              (task) => task.dueOn != null && !task.completed,
+                            )
+                            .toList()
+                      : state.tasks;
+                  if (_dueOnly) {
+                    visible.sort((a, b) {
+                      final day = a.dueOn!.compareTo(b.dueOn!);
+                      if (day != 0) return day;
+                      final time = (a.dueTime ?? '24:00').compareTo(
+                        b.dueTime ?? '24:00',
+                      );
+                      return time == 0 ? a.id.compareTo(b.id) : time;
+                    });
+                  }
                   final titles = {
                     for (final task in state.tasks) task.id: task.title,
                   };
@@ -100,6 +119,22 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                         ),
                         const SizedBox(height: 12),
                         Text(l.tasksSyncNote),
+                        if (state.tasks.any((task) => task.dueOn != null) ||
+                            _dueOnly)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: FilterChip(
+                              label: Text(l.tasksScheduled),
+                              selected: _dueOnly,
+                              onSelected: (value) =>
+                                  setState(() => _dueOnly = value),
+                            ),
+                          ),
+                        if (_dueOnly && visible.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Text(l.tasksNoScheduled),
+                          ),
                         if (!state.synced || state.pending.isNotEmpty)
                           Align(
                             alignment: AlignmentDirectional.centerStart,
@@ -142,7 +177,7 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                               state.synced ? l.tasksEmpty : l.tasksFirstSync,
                             ),
                           ),
-                        for (final task in state.tasks)
+                        for (final task in visible)
                           Card(
                             child: Row(
                               children: [
@@ -157,6 +192,8 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                                             ? l.tasksCompleted
                                             : l.tasksOpen,
                                         ?task.category,
+                                        if (task.dueOn case final due?)
+                                          dueLabel(context, due, task.dueTime),
                                         if (task.priority == 'high')
                                           l.tasksHighPriority,
                                         if (task.assignees.isNotEmpty)

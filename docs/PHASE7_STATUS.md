@@ -24,3 +24,11 @@ server validates current household membership and rejects a stale edit. The
 same scoped local queue handles offline edits and retries.
 
 Due dates, recurrence, reminders and notifications are not part of this slice.
+
+## Optional schedule
+
+A task can have a due date and an optional time in the household timezone.
+A date alone is not treated as midnight. Times are displayed as wall-clock
+values, not converted to the device's timezone. Scheduled open tasks can be
+filtered and are ordered by due date and time. No push or reminder is scheduled
+by setting a date. Title-only capture remains unchanged.

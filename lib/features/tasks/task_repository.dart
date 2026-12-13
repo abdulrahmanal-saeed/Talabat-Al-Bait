@@ -19,6 +19,8 @@ class HouseholdTask {
     this.category,
     this.priority,
     this.assignees = const [],
+    this.dueOn,
+    this.dueTime,
   });
   factory HouseholdTask.fromJson(TaskJson json) => HouseholdTask(
     json['id'] as String,
@@ -29,6 +31,8 @@ class HouseholdTask {
     notes: json['notes'] as String?,
     category: json['category'] as String?,
     priority: json['priority'] as String?,
+    dueOn: json['due_on'] as String?,
+    dueTime: (json['due_time'] as String?)?.substring(0, 5),
     assignees: (json['assignees'] as List?)?.cast<String>() ?? const [],
   );
   final String id;
@@ -37,6 +41,7 @@ class HouseholdTask {
   final bool completed;
   final String? description, notes, category, priority;
   final List<String> assignees;
+  final String? dueOn, dueTime;
 }
 
 typedef PendingTask = ({
@@ -234,7 +239,17 @@ class TaskRepository {
           accepted.add(op);
         } on PostgrestException catch (e) {
           if (_disposed) return false;
-          if (!(['40001', '22023', '23505', '42501'].contains(e.code))) rethrow;
+          if (!([
+            '40001',
+            '22023',
+            '23505',
+            '23514',
+            '22007',
+            '22008',
+            '42501',
+          ].contains(e.code))) {
+            rethrow;
+          }
           await (db.update(db.outbox)..where((r) => r.opId.equals(op))).write(
             OutboxCompanion(
               status: const Value('needs_attention'),

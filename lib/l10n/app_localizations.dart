@@ -2965,6 +2965,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المكلّفين: {count}'**
   String tasksAssignedCount(int count);
+
+  /// No description provided for @tasksDueHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد (اختياري)'**
+  String get tasksDueHeading;
+
+  /// No description provided for @tasksDueHouseholdTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد بتوقيت البيت: {zone}'**
+  String tasksDueHouseholdTime(String zone);
+
+  /// No description provided for @tasksDueDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم التسليم'**
+  String get tasksDueDate;
+
+  /// No description provided for @tasksDueTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التسليم (اختياري)'**
+  String get tasksDueTime;
+
+  /// No description provided for @tasksClearDueDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل يوم ووقت التسليم'**
+  String get tasksClearDueDate;
+
+  /// No description provided for @tasksClearDueTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل وقت التسليم'**
+  String get tasksClearDueTime;
+
+  /// No description provided for @tasksScheduled.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام المفتوحة بمواعيد'**
+  String get tasksScheduled;
+
+  /// No description provided for @tasksNoScheduled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مهام مفتوحة ليها موعد.'**
+  String get tasksNoScheduled;
 }
 
 class _AppLocalizationsDelegate

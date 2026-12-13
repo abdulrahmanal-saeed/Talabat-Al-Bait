@@ -1568,4 +1568,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String tasksAssignedCount(int count) {
     return 'المكلّفين: $count';
   }
+
+  @override
+  String get tasksDueHeading => 'الموعد (اختياري)';
+
+  @override
+  String tasksDueHouseholdTime(String zone) {
+    return 'المواعيد بتوقيت البيت: $zone';
+  }
+
+  @override
+  String get tasksDueDate => 'يوم التسليم';
+
+  @override
+  String get tasksDueTime => 'وقت التسليم (اختياري)';
+
+  @override
+  String get tasksClearDueDate => 'شيل يوم ووقت التسليم';
+
+  @override
+  String get tasksClearDueTime => 'شيل وقت التسليم';
+
+  @override
+  String get tasksScheduled => 'المهام المفتوحة بمواعيد';
+
+  @override
+  String get tasksNoScheduled => 'مفيش مهام مفتوحة ليها موعد.';
 }

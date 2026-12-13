@@ -723,5 +723,20 @@
         "type": "int"
       }
     }
+  },
+  "tasksDueHeading": "Schedule (optional)",
+  "tasksDueHouseholdTime": "Times use the household timezone: {zone}",
+  "tasksDueDate": "Due date",
+  "tasksDueTime": "Due time (optional)",
+  "tasksClearDueDate": "Remove due date and time",
+  "tasksClearDueTime": "Remove due time",
+  "tasksScheduled": "Scheduled open tasks",
+  "tasksNoScheduled": "No open tasks with a due date.",
+  "@tasksDueHouseholdTime": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
   }
 }
