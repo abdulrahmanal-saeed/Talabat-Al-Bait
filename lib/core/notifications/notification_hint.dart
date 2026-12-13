@@ -1,0 +1,29 @@
+/// The transport carries only a lookup hint. It cannot select a screen or
+/// supply UI text. The server must verify this ID for the current recipient.
+class NotificationHint {
+  const NotificationHint(this.id, {required this.open});
+  final String id;
+  final bool open;
+
+  static final _uuid = RegExp(
+    r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+  );
+  static NotificationHint? parse(
+    Map<String, dynamic> data, {
+    required bool open,
+  }) {
+    final id = data['notification_id'];
+    return id is String && _uuid.hasMatch(id)
+        ? NotificationHint(id, open: open)
+        : null;
+  }
+}
+
+/// Only server-confirmed event types may enter this allowlist.
+String notificationDestination(String kind) => switch (kind) {
+  'shopping_item_added' => '/market',
+  'recurring_reminder' => '/market/recurring',
+  'meal_planned' => '/food',
+  'budget_threshold' || 'expense_added' => '/budget',
+  _ => '/notifications',
+};

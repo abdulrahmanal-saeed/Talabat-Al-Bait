@@ -17,3 +17,15 @@ without changing the delivery queue. The unread badge refreshes with the
 inbox. Rows show localized event types, not arbitrary push text or private
 amounts. Account changes clear the displayed history. This slice does not yet
 add push handling, tap routing, grouping, or new notification producers.
+
+## Foreground and opened push
+
+A push carries generic Arabic lock-screen text and an opaque inbox record ID.
+The app resolves that ID for the signed-in recipient and active household; the
+push itself is not authorization. Foreground delivery refreshes the badge and
+inbox and offers an in-app link to Notifications. Opening a verified push from
+background or cold launch attempts to mark it read and opens the matching app
+section from a fixed allowlist. Unknown types fall back to Notifications; other
+recipients, foreign households and invalid payloads are ignored. A verified
+notice may open the section even if its specific object no longer exists. Live
+Android delivery remains an isolated two-device acceptance check.

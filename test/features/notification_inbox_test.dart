@@ -45,6 +45,12 @@ class _Inbox implements NotificationInboxApi {
   Future<int> unread(String household) async =>
       rows.where((n) => !n.read).length;
   @override
+  Future<String?> kindFor(String household, String id) async {
+    final matching = rows.where((row) => row.id == id);
+    return matching.isEmpty ? null : matching.single.kind;
+  }
+
+  @override
   Future<void> markRead(String household, String? id) async {
     expect(household, 'home');
     changes.add(id);

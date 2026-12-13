@@ -1,6 +1,6 @@
 begin;
 set local search_path=public,extensions,pg_catalog;
-select plan(13);
+select plan(17);
 insert into auth.users(id,email) values
  ('92000000-0000-4000-8000-000000000001','inbox-owner@test.talabat.local'),
  ('92000000-0000-4000-8000-000000000002','inbox-other@test.talabat.local');
@@ -30,6 +30,10 @@ select is((select id from public.notification_inbox(home,'2026-12-12','92000000-
 select ok((select not (to_jsonb(n) ? 'title') and not (to_jsonb(n) ? 'body') from public.notification_inbox(home,null,null,1) n),'inbox requires no arbitrary message text') from inbox_fixture;
 select throws_ok($$select * from public.notification_inbox((select other from inbox_fixture))$$,'42501',null,'different household inbox denied');
 select throws_ok($$select public.mark_notification_inbox_read((select other from inbox_fixture))$$,'42501',null,'different household mark all denied');
+select is((select kind from public.notification_inbox_entry(home,'92000000-0000-4000-8000-000000000011')),'meal_planned','can resolve a current recipient notice') from inbox_fixture;
+select is((select count(*) from public.notification_inbox_entry(home,'92000000-0000-4000-8000-000000000012')),0::bigint,'cannot resolve another recipient notice in same household') from inbox_fixture;
+select is((select count(*) from public.notification_inbox_entry(home,'92000000-0000-4000-8000-000000000013')),0::bigint,'cannot resolve former household notice') from inbox_fixture;
+select throws_ok($$select * from public.notification_inbox_entry((select other from inbox_fixture),'92000000-0000-4000-8000-000000000013')$$,'42501',null,'cannot switch lookup to another household');
 select is(public.mark_notification_inbox_read(home,'92000000-0000-4000-8000-000000000012'),0::bigint,'cannot mark another recipient row') from inbox_fixture;
 select is(public.mark_notification_inbox_read(home,'92000000-0000-4000-8000-000000000010'),1::bigint,'can mark one row') from inbox_fixture;
 select is(public.mark_notification_inbox_read(home),1::bigint,'mark all only touches this recipient unread rows') from inbox_fixture;

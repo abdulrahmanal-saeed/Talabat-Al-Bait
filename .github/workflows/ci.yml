@@ -132,6 +132,7 @@ jobs:
           psql -f - < supabase/migrations/20261205130000_phase8_recorded_discounts.sql
           psql -f - < supabase/migrations/20261205140000_phase8_meal_estimate_snapshots.sql
           psql -f - < supabase/migrations/20261206090000_phase9_notification_inbox.sql
+          psql -f - < supabase/migrations/20261206100000_phase9_notification_taps.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |

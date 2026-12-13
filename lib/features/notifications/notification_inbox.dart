@@ -42,6 +42,7 @@ class InboxNotice {
 abstract interface class NotificationInboxApi {
   Future<List<InboxNotice>> list(String household, InboxCursor? before);
   Future<int> unread(String household);
+  Future<String?> kindFor(String household, String id);
   Future<void> markRead(String household, String? id);
 }
 
@@ -73,6 +74,17 @@ class _RpcInbox implements NotificationInboxApi {
           read: row['read_at'] != null,
         ),
     ];
+  }
+
+  @override
+  Future<String?> kindFor(String household, String id) async {
+    final rows = await ref
+        .read(supabaseClientProvider)
+        .rpc<List<dynamic>>(
+          'notification_inbox_entry',
+          params: {'p_household': household, 'p_id': id},
+        );
+    return rows.isEmpty ? null : rows.single['kind'] as String;
   }
 
   @override
