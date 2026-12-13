@@ -12,6 +12,7 @@ import '../domain/food_models.dart';
 import 'food_editor.dart';
 import 'food_planner.dart';
 import 'food_starters.dart';
+import 'pantry_suggestions_panel.dart';
 
 enum _FoodTab { ideas, recipes, planner }
 
@@ -307,6 +308,13 @@ class _FoodPageState extends ConsumerState<FoodPage> {
                           ),
                       ],
                     ),
+                    if (_tab == _FoodTab.recipes)
+                      PantrySuggestionsPanel(
+                        household: repo.household,
+                        actor: repo.actor,
+                        recipes: visible,
+                        open: (entry) => _details(repo, entry),
+                      ),
                     const SizedBox(height: 12),
                     TextField(
                       controller: _search,

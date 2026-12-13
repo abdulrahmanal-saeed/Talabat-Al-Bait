@@ -1747,4 +1747,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptReportLineCount => 'Recorded receipt lines';
+
+  @override
+  String get pantrySuggestionTitle => 'Recipes that match your stock';
+
+  @override
+  String get pantrySuggestionScope =>
+      'Checks exact ingredient names, compatible units and quantities in synced stock. Excludes batches past their recorded expiry date. Check what you have before cooking.';
+
+  @override
+  String get pantrySuggestionEmpty => 'No matching saved recipes in this view.';
+
+  @override
+  String get pantrySuggestionUnavailable =>
+      'Stock or household date is unavailable.';
 }

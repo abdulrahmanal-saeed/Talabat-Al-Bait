@@ -790,5 +790,9 @@
   "receiptReportScope": "Counts synced receipts by their recorded date and selected currency. A receipt line is not a count of individual units.",
   "receiptReportEmpty": "No synced receipts for this month and currency.",
   "receiptReportCount": "Receipts",
-  "receiptReportLineCount": "Recorded receipt lines"
+  "receiptReportLineCount": "Recorded receipt lines",
+  "pantrySuggestionTitle": "Recipes that match your stock",
+  "pantrySuggestionScope": "Checks exact ingredient names, compatible units and quantities in synced stock. Excludes batches past their recorded expiry date. Check what you have before cooking.",
+  "pantrySuggestionEmpty": "No matching saved recipes in this view.",
+  "pantrySuggestionUnavailable": "Stock or household date is unavailable."
 }

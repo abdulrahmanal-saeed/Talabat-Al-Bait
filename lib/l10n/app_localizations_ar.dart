@@ -1736,4 +1736,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptReportLineCount => 'البنود المسجلة في الفواتير';
+
+  @override
+  String get pantrySuggestionTitle => 'وصفات تناسب المخزون';
+
+  @override
+  String get pantrySuggestionScope =>
+      'يُطابق أسماء المكونات والوحدات والكميات مع المخزون المتزامن. لا يشمل الدفعات التي تجاوزت تاريخ الصلاحية المسجل. تأكد من الموجود قبل الطبخ.';
+
+  @override
+  String get pantrySuggestionEmpty =>
+      'لا توجد وصفات محفوظة مطابقة في هذه القائمة.';
+
+  @override
+  String get pantrySuggestionUnavailable => 'المخزون أو تاريخ البيت غير متاح.';
 }
