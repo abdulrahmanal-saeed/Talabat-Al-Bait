@@ -27,21 +27,25 @@ weekly planner, offline restart and notification checks remain open.
   OS backup and device transfer. In-place APK updates continue to use the
   existing app data and an additive Drift v4 migration.
 
-## Remaining Phase 5 work
+## Follow-up work on the finance preview
 
-- Connect Shopping Mode checkout and receipt linking to the settlement RPC
-  with a confirmed actual total and ordered offline replay. Existing Market
-  estimates and legacy shopping totals are presentation data. They cannot
-  supply canonical amounts.
-- Add receipt metadata correction and an explicit review flow for
-  conflicting purchases. The preview preserves the receipt original and
-  supports audited amount corrections on its expense.
-- The preview displays threshold warnings in Budget. Delivery through the
-  existing notification queue still needs to be added and tested.
-- Photos, private receipt storage and OCR require a separate device spike.
-  No OCR suggestions or images are submitted to the finance RPCs.
-- Test the signed preview on both phones. Merging and publishing call for
-  separate approval.
+- Shopping Mode submits the confirmed paid amount with the optional receipt
+  in one settlement. The durable queue waits for earlier Market writes and
+  replays the original request. Estimates never enter the expense ledger.
+- Budget supports corrections to the store and printed receipt date with a
+  required reason. The original and all corrections remain in history. A
+  rejected draft can be reviewed without changing a confirmed expense.
+- Budget threshold alerts use the current household month, separate
+  currencies and exact confirmed totals. At 80% a budget may send one warning
+  per member; going over 100% may send one further alert. A direct jump over
+  the limit sends only the higher alert. The worker respects mute preferences
+  and quiet hours. Push copies omit amounts and categories. The migration
+  will not send a batch of alerts when installed; a subsequent relevant write
+  or limit change evaluates the affected current-month budgets.
+- Private receipt storage and OCR still require a separate decision and device
+  feasibility work. The app does not submit receipt photos or OCR suggestions.
+- Final two-phone acceptance is on isolated staging. Production migration and
+  a public release require separate approval.
 
 ## Production deployment
 
