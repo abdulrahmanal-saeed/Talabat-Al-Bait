@@ -32,3 +32,11 @@ A date alone is not treated as midnight. Times are displayed as wall-clock
 values, not converted to the device's timezone. Scheduled open tasks can be
 filtered and are ordered by due date and time. No push or reminder is scheduled
 by setting a date. Title-only capture remains unchanged.
+
+## Completion history
+
+A task's actions menu opens its latest 50 confirmed completion and reopening
+changes, newest first. This is an online household-only read. It shows each
+change in the viewing device's local time and the current roster name when
+known. Missing names are shown as unavailable, and a failed history read is
+not shown as an empty history. No scores or rankings are calculated.
