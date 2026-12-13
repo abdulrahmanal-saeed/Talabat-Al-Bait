@@ -3211,6 +3211,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{year}: {amount}'**
   String annualComparisonYearAmount(String year, String amount);
+
+  /// No description provided for @reportCsvShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة CSV'**
+  String get reportCsvShare;
+
+  /// No description provided for @reportCsvShareWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف يحتوي على إجمالي مصاريف البيت والميزانية والفئات وأسماء متاجر الفواتير. اختر التطبيق والمستلم بنفسك. اختر تطبيقًا تثق به لحفظ هذا الملف أو إرساله.'**
+  String get reportCsvShareWarning;
+
+  /// No description provided for @reportCsvChooseApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار التطبيق'**
+  String get reportCsvChooseApp;
 }
 
 class _AppLocalizationsDelegate

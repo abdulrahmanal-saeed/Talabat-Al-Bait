@@ -797,5 +797,8 @@
   "annualComparisonScope": "من يناير حتى الشهر المحدد في كل سنة. الأرقام من سجلات هذا الجهاز، وقد لا يكون الشهر المحدد انتهى بعد.",
   "annualComparisonNoData": "لا توجد سجلات",
   "annualComparisonYearAmount": "{year}: {amount}",
-  "@annualComparisonYearAmount": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}}
+  "@annualComparisonYearAmount": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
+  "reportCsvShare": "مشاركة CSV",
+  "reportCsvShareWarning": "الملف يحتوي على إجمالي مصاريف البيت والميزانية والفئات وأسماء متاجر الفواتير. اختر التطبيق والمستلم بنفسك. اختر تطبيقًا تثق به لحفظ هذا الملف أو إرساله.",
+  "reportCsvChooseApp": "اختيار التطبيق"
 }

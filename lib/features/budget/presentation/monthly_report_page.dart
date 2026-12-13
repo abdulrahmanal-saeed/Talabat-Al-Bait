@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/money/money.dart';
 import '../../../core/settings/digits.dart';
@@ -9,6 +12,21 @@ import '../../../l10n/app_localizations.dart';
 import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
+import '../domain/monthly_report_csv.dart';
+
+final monthlyReportShareProvider =
+    Provider<Future<void> Function(MonthlyReportCsv)>(
+      (ref) => (csv) async {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [
+              XFile.fromData(utf8.encode(csv.text), mimeType: 'text/csv'),
+            ],
+            fileNameOverrides: [csv.filename],
+          ),
+        );
+      },
+    );
 
 class MonthlyReportPage extends ConsumerWidget {
   const MonthlyReportPage({
@@ -23,6 +41,46 @@ class MonthlyReportPage extends ConsumerWidget {
   final String currency;
   final String household;
   final String actor;
+
+  Future<void> _share(
+    BuildContext context,
+    WidgetRef ref,
+    MonthlyReport report,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final repo = ref.read(financeRepositoryProvider);
+    if (repo?.household != household || repo?.actor != actor) return;
+    final approved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.reportCsvShare),
+        content: Text(l.reportCsvShareWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.marketCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.reportCsvChooseApp),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted ||
+        approved != true ||
+        !identical(ref.read(financeRepositoryProvider), repo)) {
+      return;
+    }
+    try {
+      await ref.read(monthlyReportShareProvider)(MonthlyReportCsv(report));
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,6 +118,15 @@ class MonthlyReportPage extends ConsumerWidget {
                 Text(currency),
                 const SizedBox(height: 8),
                 Text(l.monthReportCache),
+                if (report.expenseCount > 0)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: () => _share(context, ref, report),
+                      icon: const Icon(Icons.ios_share),
+                      label: Text(l.reportCsvShare),
+                    ),
+                  ),
                 const Divider(),
                 if (report.expenseCount == 0)
                   Text(l.monthReportEmpty)
