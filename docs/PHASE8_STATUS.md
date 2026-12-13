@@ -117,3 +117,11 @@ emit notifications. It does not recover a lost household or database; keeping
 its signing key is necessary for project-level recovery. No production restore
 has been run. Finance, shopping, food, inventory and media are not backed up
 by this slice.
+
+## Recipe and idea backup
+
+The same-household owner can preview and restore a separate confirmed recipe
+and idea JSON archive, with the same bounds and integrity checks as tasks.
+Food entry IDs and recipe quantities are preserved. Existing entries are
+never changed; unresolved creator IDs and other conflicts block the import.
+Meal plans, favorites, votes, and other record groups are not included.

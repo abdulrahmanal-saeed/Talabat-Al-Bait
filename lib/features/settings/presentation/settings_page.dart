@@ -92,14 +92,23 @@ class SettingsPage extends ConsumerWidget {
             section(l.accountSection, const _AccountSection()),
           if (ref.watch(taskBackupScopeProvider) case final scope?)
             section(
-              l.taskBackupTitle,
-              ListTile(
-                title: Text(l.taskBackupOpen),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => TaskBackupPage(scope: scope),
-                  ),
-                ),
+              l.backupSettingsSection,
+              Column(
+                children: [
+                  for (final (group, title) in [
+                    (BackupGroup.tasks, l.taskBackupOpen),
+                    (BackupGroup.recipes, l.recipeBackupOpen),
+                  ])
+                    ListTile(
+                      title: Text(title),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              TaskBackupPage(scope: scope, group: group),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           section(
