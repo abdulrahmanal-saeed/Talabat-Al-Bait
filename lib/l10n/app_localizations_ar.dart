@@ -1016,4 +1016,136 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingModeFinalizeFailed =>
       'مفيش نت. هنكمل الإنهاء أول ما يرجع.';
+
+  @override
+  String get inventory => 'المخزون';
+
+  @override
+  String get inventorySetup =>
+      'سجّل الدخول وانضم لبيت علشان تستخدم المخزون المشترك.';
+
+  @override
+  String get inventoryEmpty => 'المخزون فاضي. ضيف صنف وبعدين سجّل أول دفعة.';
+
+  @override
+  String get inventoryAddItem => 'إضافة صنف';
+
+  @override
+  String get inventoryItemName => 'اسم الصنف';
+
+  @override
+  String get inventoryUnit => 'الوحدة';
+
+  @override
+  String get inventoryPieces => 'قطع';
+
+  @override
+  String get inventoryKg => 'كجم';
+
+  @override
+  String get inventoryL => 'لتر';
+
+  @override
+  String get inventoryAddBatch => 'إضافة دفعة';
+
+  @override
+  String get inventoryQuantity => 'الكمية';
+
+  @override
+  String get inventoryExpiry => 'تاريخ الصلاحية';
+
+  @override
+  String get inventoryNoExpiry => 'من غير تاريخ صلاحية';
+
+  @override
+  String get inventoryExpired => 'عدّى تاريخ الصلاحية';
+
+  @override
+  String get inventoryToday => 'تنتهي الصلاحية النهارده';
+
+  @override
+  String get inventorySoon => 'الصلاحية تنتهي خلال ٧ أيام';
+
+  @override
+  String get inventoryHave => 'موجود';
+
+  @override
+  String get inventoryLow => 'قرب يخلص';
+
+  @override
+  String get inventoryOut => 'خلص';
+
+  @override
+  String get inventoryUse => 'تسجيل استخدام';
+
+  @override
+  String get inventoryCorrect => 'تصحيح الدفعة';
+
+  @override
+  String get inventoryDiscard => 'التخلص من الدفعة';
+
+  @override
+  String get inventoryDiscardPrompt =>
+      'أكد إنك تخلّصت من الكمية الباقية في الدفعة دي.';
+
+  @override
+  String get inventoryPending => 'اتحفظ على الجهاز ومستني المزامنة.';
+
+  @override
+  String get inventoryRejected =>
+      'التغيير ما اتحفظش. راجع المخزون الحالي وجرّب تاني.';
+
+  @override
+  String get inventoryStale =>
+      'في حد غيّر الدفعة دي. راجع المخزون الحالي قبل ما تحاول تاني.';
+
+  @override
+  String get inventoryDuplicate =>
+      'الصنف ده ممكن يكون موجود. راجع القائمة قبل ما تضيفه تاني.';
+
+  @override
+  String get inventoryRemoveDraft => 'إلغاء المسودة المرفوضة';
+
+  @override
+  String get inventoryRetry => 'زامن دلوقتي';
+
+  @override
+  String get inventoryInvalid => 'راجع الاسم أو الكمية وجرّب تاني.';
+
+  @override
+  String get inventoryLastKnown =>
+      'ده آخر مخزون متزامن. التغييرات بتظهر بعد المزامنة.';
+
+  @override
+  String get inventoryClearExpiry => 'مسح تاريخ الصلاحية';
+
+  @override
+  String get inventoryDetails => 'عرض الكميات';
+
+  @override
+  String get inventorySummary => 'إخفاء الكميات';
+
+  @override
+  String get inventoryNoBatches => 'مفيش دفعات متبقية.';
+
+  @override
+  String get inventoryStockNeeded =>
+      'المخزون المتاح ما بيحسبش الدفعات اللي عدّى تاريخ صلاحيتها.';
+
+  @override
+  String get inventoryUtcDates =>
+      'تواريخ الصلاحية معروضة بتوقيت UTC لأن توقيت البيت مش متاح.';
+
+  @override
+  String inventoryExpiryDateValue(String date) {
+    return 'الصلاحية: $date';
+  }
+
+  @override
+  String inventoryBatchQuantity(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String get inventoryFirstSync => 'المخزون مستني أول مزامنة.';
 }

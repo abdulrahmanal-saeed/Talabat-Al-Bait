@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/budget/data/finance_providers.dart';
 import '../features/food/data/food_providers.dart';
+import '../features/inventory/data/inventory_providers.dart';
 import '../features/market/data/market_providers.dart';
 import '../l10n/app_localizations.dart';
 
@@ -22,6 +23,7 @@ class AppShell extends ConsumerWidget {
     ref.watch(marketAutoSyncProvider);
     ref.watch(foodAutoSyncProvider);
     ref.watch(financeAutoSyncProvider);
+    ref.watch(inventoryAutoSyncProvider);
     final l = AppLocalizations.of(context);
     final titles = [
       l.tabHome,

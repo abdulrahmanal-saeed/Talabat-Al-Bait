@@ -1993,6 +1993,246 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مفيش نت. هنكمل الإنهاء أول ما يرجع.'**
   String get shoppingModeFinalizeFailed;
+
+  /// No description provided for @inventory.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون'**
+  String get inventory;
+
+  /// No description provided for @inventorySetup.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول وانضم لبيت علشان تستخدم المخزون المشترك.'**
+  String get inventorySetup;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون فاضي. ضيف صنف وبعدين سجّل أول دفعة.'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryAddItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صنف'**
+  String get inventoryAddItem;
+
+  /// No description provided for @inventoryItemName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الصنف'**
+  String get inventoryItemName;
+
+  /// No description provided for @inventoryUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get inventoryUnit;
+
+  /// No description provided for @inventoryPieces.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطع'**
+  String get inventoryPieces;
+
+  /// No description provided for @inventoryKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'كجم'**
+  String get inventoryKg;
+
+  /// No description provided for @inventoryL.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتر'**
+  String get inventoryL;
+
+  /// No description provided for @inventoryAddBatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة دفعة'**
+  String get inventoryAddBatch;
+
+  /// No description provided for @inventoryQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get inventoryQuantity;
+
+  /// No description provided for @inventoryExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الصلاحية'**
+  String get inventoryExpiry;
+
+  /// No description provided for @inventoryNoExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير تاريخ صلاحية'**
+  String get inventoryNoExpiry;
+
+  /// No description provided for @inventoryExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّى تاريخ الصلاحية'**
+  String get inventoryExpired;
+
+  /// No description provided for @inventoryToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي الصلاحية النهارده'**
+  String get inventoryToday;
+
+  /// No description provided for @inventorySoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية تنتهي خلال ٧ أيام'**
+  String get inventorySoon;
+
+  /// No description provided for @inventoryHave.
+  ///
+  /// In ar, this message translates to:
+  /// **'موجود'**
+  String get inventoryHave;
+
+  /// No description provided for @inventoryLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرب يخلص'**
+  String get inventoryLow;
+
+  /// No description provided for @inventoryOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلص'**
+  String get inventoryOut;
+
+  /// No description provided for @inventoryUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل استخدام'**
+  String get inventoryUse;
+
+  /// No description provided for @inventoryCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح الدفعة'**
+  String get inventoryCorrect;
+
+  /// No description provided for @inventoryDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخلص من الدفعة'**
+  String get inventoryDiscard;
+
+  /// No description provided for @inventoryDiscardPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكد إنك تخلّصت من الكمية الباقية في الدفعة دي.'**
+  String get inventoryDiscardPrompt;
+
+  /// No description provided for @inventoryPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحفظ على الجهاز ومستني المزامنة.'**
+  String get inventoryPending;
+
+  /// No description provided for @inventoryRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'التغيير ما اتحفظش. راجع المخزون الحالي وجرّب تاني.'**
+  String get inventoryRejected;
+
+  /// No description provided for @inventoryStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'في حد غيّر الدفعة دي. راجع المخزون الحالي قبل ما تحاول تاني.'**
+  String get inventoryStale;
+
+  /// No description provided for @inventoryDuplicate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصنف ده ممكن يكون موجود. راجع القائمة قبل ما تضيفه تاني.'**
+  String get inventoryDuplicate;
+
+  /// No description provided for @inventoryRemoveDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء المسودة المرفوضة'**
+  String get inventoryRemoveDraft;
+
+  /// No description provided for @inventoryRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن دلوقتي'**
+  String get inventoryRetry;
+
+  /// No description provided for @inventoryInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الاسم أو الكمية وجرّب تاني.'**
+  String get inventoryInvalid;
+
+  /// No description provided for @inventoryLastKnown.
+  ///
+  /// In ar, this message translates to:
+  /// **'ده آخر مخزون متزامن. التغييرات بتظهر بعد المزامنة.'**
+  String get inventoryLastKnown;
+
+  /// No description provided for @inventoryClearExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح تاريخ الصلاحية'**
+  String get inventoryClearExpiry;
+
+  /// No description provided for @inventoryDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكميات'**
+  String get inventoryDetails;
+
+  /// No description provided for @inventorySummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء الكميات'**
+  String get inventorySummary;
+
+  /// No description provided for @inventoryNoBatches.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش دفعات متبقية.'**
+  String get inventoryNoBatches;
+
+  /// No description provided for @inventoryStockNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون المتاح ما بيحسبش الدفعات اللي عدّى تاريخ صلاحيتها.'**
+  String get inventoryStockNeeded;
+
+  /// No description provided for @inventoryUtcDates.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواريخ الصلاحية معروضة بتوقيت UTC لأن توقيت البيت مش متاح.'**
+  String get inventoryUtcDates;
+
+  /// No description provided for @inventoryExpiryDateValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية: {date}'**
+  String inventoryExpiryDateValue(String date);
+
+  /// No description provided for @inventoryBatchQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'{quantity} {unit}'**
+  String inventoryBatchQuantity(String quantity, String unit);
+
+  /// No description provided for @inventoryFirstSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون مستني أول مزامنة.'**
+  String get inventoryFirstSync;
 }
 
 class _AppLocalizationsDelegate

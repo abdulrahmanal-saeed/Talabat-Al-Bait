@@ -21,3 +21,24 @@ plain stock status, purchase links, price history, offers and any expiry
 notifications are not included here. No migration has been run on a live
 project for this change. Final acceptance is on isolated staging; production
 and public release require separate approval.
+
+## Inventory app follow-up
+
+- Open Inventory from Our Home. The Arabic and English screens show a plain
+  stock status by default; quantities can be shown on demand. The low badge
+  means one unit or less. Expired batches stay visible with a date warning,
+  and are excluded from the available quantity. The household timezone is
+  used when known; a labeled UTC fallback is used otherwise.
+- Members can add an item and then record dated or undated batches, record
+  confirmed use from a specific batch, correct a quantity/expiry date, and
+  confirm a discard. Piece, kg and liter are separate units; no automatic
+  conversion or automatic deductions are performed.
+- Previously synced stock is cached per account/household. While offline,
+  new writes queue with their original operation ID and are shown separately
+  from confirmed stock. Opening from a cold offline start is subject to the
+  existing app sign-in and household loading flow. A rejected change can be
+  removed from the queue without changing confirmed stock; uncertain writes
+  remain queued for retry. Add batches to existing confirmed items.
+
+Purchase links, prices, offers, and expiry notifications are later work.
+No device permissions, live migrations or release changes are in this slice.
