@@ -1719,4 +1719,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportPdfShare => 'مشاركة PDF';
+
+  @override
+  String get receiptReportTitle => 'الفواتير المسجلة';
+
+  @override
+  String get receiptReportScope =>
+      'يُحسب عدد الفواتير المتزامنة حسب تاريخ الفاتورة المسجل والعملة المختارة. بند الفاتورة لا يعني عدد الوحدات.';
+
+  @override
+  String get receiptReportEmpty =>
+      'لا توجد فواتير متزامنة لهذا الشهر وهذه العملة.';
+
+  @override
+  String get receiptReportCount => 'الفواتير';
+
+  @override
+  String get receiptReportLineCount => 'البنود المسجلة في الفواتير';
 }

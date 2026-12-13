@@ -3241,6 +3241,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مشاركة PDF'**
   String get reportPdfShare;
+
+  /// No description provided for @receiptReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفواتير المسجلة'**
+  String get receiptReportTitle;
+
+  /// No description provided for @receiptReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحسب عدد الفواتير المتزامنة حسب تاريخ الفاتورة المسجل والعملة المختارة. بند الفاتورة لا يعني عدد الوحدات.'**
+  String get receiptReportScope;
+
+  /// No description provided for @receiptReportEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فواتير متزامنة لهذا الشهر وهذه العملة.'**
+  String get receiptReportEmpty;
+
+  /// No description provided for @receiptReportCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفواتير'**
+  String get receiptReportCount;
+
+  /// No description provided for @receiptReportLineCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنود المسجلة في الفواتير'**
+  String get receiptReportLineCount;
 }
 
 class _AppLocalizationsDelegate

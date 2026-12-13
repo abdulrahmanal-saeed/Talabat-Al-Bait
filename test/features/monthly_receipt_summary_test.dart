@@ -1,0 +1,63 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
+import 'package:talabatalbeit/features/budget/domain/monthly_receipt_summary.dart';
+
+void main() {
+  test('counts synchronized receipts by corrected date and currency, and counts lines not units', () {
+    const data = FinanceSnapshot(
+      records: [
+        FinanceRecord(FinanceEntity.receipt, 'a', 1000, {
+          'purchased_on': '2026-12-31',
+          'receipt_date': '2027-01-01',
+          'currency': 'AED',
+          'items': [
+            {'quantity': '10'},
+            {'quantity': '1.5'},
+          ],
+        }),
+        FinanceRecord(FinanceEntity.receipt, 'b', 1000, {
+          'purchased_on': '2027-01-31',
+          'currency': 'AED',
+          'items': [],
+        }),
+        FinanceRecord(FinanceEntity.receipt, 'c', 1000, {
+          'purchased_on': '2027-01-31',
+          'receipt_date': '2027-02-01',
+          'currency': 'AED',
+          'items': [
+            {'quantity': '1'},
+          ],
+        }),
+        FinanceRecord(FinanceEntity.receipt, 'd', 500, {
+          'purchased_on': '2027-01-31',
+          'currency': 'USD',
+          'items': [
+            {'quantity': '1'},
+          ],
+        }),
+        FinanceRecord(FinanceEntity.expense, 'e', 1000, {
+          'purchased_on': '2027-01-02',
+          'currency': 'AED',
+        }),
+      ],
+      pendingPurchases: [
+        {
+          'receipt': {
+            'items': [
+              {'quantity': '10'},
+            ],
+          },
+        },
+      ],
+    );
+    final jan = MonthlyReceiptSummary(data, DateTime(2027, 1), 'AED');
+    expect(jan.receiptCount, 2);
+    expect(jan.lineCount, 2);
+    final feb = MonthlyReceiptSummary(data, DateTime(2027, 2), 'AED');
+    expect(feb.receiptCount, 1);
+    expect(feb.lineCount, 1);
+    final dec = MonthlyReceiptSummary(data, DateTime(2026, 12), 'AED');
+    expect(dec.receiptCount, 0);
+    expect(dec.lineCount, 0);
+  });
+}

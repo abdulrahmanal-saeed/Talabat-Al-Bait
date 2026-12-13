@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
+import '../domain/monthly_receipt_summary.dart';
 import '../domain/monthly_report_csv.dart';
 import '../domain/monthly_report_xlsx.dart';
 import '../domain/monthly_report_pdf.dart';
@@ -275,6 +276,20 @@ class MonthlyReportPage extends ConsumerWidget {
                       subtitle: Text(money(category.value)),
                     ),
                 ],
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(l.receiptReportTitle),
+                  children: [
+                    _ReceiptSummaryRows(
+                      summary: MonthlyReceiptSummary(
+                        snapshot.requireValue,
+                        month,
+                        currency,
+                      ),
+                      digits: digits,
+                    ),
+                  ],
+                ),
                 if (report.byStore.isNotEmpty)
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
@@ -290,6 +305,40 @@ class MonthlyReportPage extends ConsumerWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+class _ReceiptSummaryRows extends StatelessWidget {
+  const _ReceiptSummaryRows({required this.summary, required this.digits});
+  final MonthlyReceiptSummary summary;
+  final DigitStyle digits;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.receiptReportScope),
+        if (summary.receiptCount == 0)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(l.receiptReportEmpty),
+          )
+        else ...[
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.receiptReportCount),
+            trailing: Text(formatDigits('${summary.receiptCount}', digits)),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.receiptReportLineCount),
+            trailing: Text(formatDigits('${summary.lineCount}', digits)),
+          ),
+        ],
+      ],
     );
   }
 }

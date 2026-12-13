@@ -86,6 +86,10 @@ void main() {
                     FinanceRecord(FinanceEntity.receipt, 'receipt', 12605, {
                       'currency': 'AED',
                       'store': language == 'ar' ? 'سوق الحي' : 'Corner store',
+                      'purchased_on': '2027-01-12',
+                      'items': const [
+                        {'quantity': '10'},
+                      ],
                     }),
                     const FinanceRecord(FinanceEntity.budget, 'limit', 30000, {
                       'month_start': '2027-01-01',
@@ -137,22 +141,6 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(l.reportCsvShareWarning), findsOneWidget);
         expect(shares, isEmpty);
-        final renderDirectory =
-            Platform.environment['TALABAT_REPORT_RENDER_DIR'];
-        if (renderDirectory != null) {
-          await tester.runAsync(() async {
-            final boundary =
-                key.currentContext!.findRenderObject()!
-                    as RenderRepaintBoundary;
-            final image = await boundary.toImage();
-            final byteData = (await image.toByteData(
-              format: ui.ImageByteFormat.png,
-            ))!;
-            await File('$renderDirectory/talabat-report-xlsx-$language.png')
-                .writeAsBytes(byteData.buffer.asUint8List());
-            image.dispose();
-          });
-        }
         await tester.tap(find.text(l.marketCancel));
         await tester.pumpAndSettle();
         expect(shares, isEmpty);
@@ -192,6 +180,34 @@ void main() {
         expect(comparison, findsOneWidget);
         expect(find.textContaining(l.annualComparisonNoData), findsOneWidget);
         expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(find.text(l.receiptReportTitle), 150);
+        await tester.tap(find.text(l.receiptReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(l.receiptReportLineCount),
+          120,
+        );
+        await tester.ensureVisible(find.text(l.receiptReportLineCount));
+        await tester.pumpAndSettle();
+        expect(find.text(l.receiptReportScope), findsOneWidget);
+        expect(find.text(l.receiptReportCount), findsOneWidget);
+        expect(find.text(l.receiptReportLineCount), findsOneWidget);
+        final renderDirectory =
+            Platform.environment['TALABAT_REPORT_RENDER_DIR'];
+        if (renderDirectory != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final byteData = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$renderDirectory/talabat-receipt-summary-$language.png')
+                .writeAsBytes(byteData.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.scrollUntilVisible(find.text(l.monthReportStores), 150);
         await tester.tap(find.text(l.monthReportStores));
         await tester.pumpAndSettle();
