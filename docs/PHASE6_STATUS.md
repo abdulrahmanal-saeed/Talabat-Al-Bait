@@ -76,3 +76,8 @@ whole comparison; the mean weights each receipt line equally and rounds once
 to the nearest minor unit after averaging those displayed rates. A cheapest
 recorded store is named only if all lowest-rate lines have the same known store.
 Neither the sample nor the store result is a live-price claim.
+
+The price trend uses the same comparable receipt sample. Each dot is one
+observed unit price on its purchase date; the chart does not interpolate
+between purchases. Same-day-only records remain visible in the detail list
+without implying a trend over time. The exact values remain in the list.

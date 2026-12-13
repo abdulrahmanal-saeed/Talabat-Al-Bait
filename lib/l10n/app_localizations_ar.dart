@@ -1346,4 +1346,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String priceComparisonLowStore(String store) {
     return 'المحل اللي اتسجّل فيه أقل سعر: $store';
   }
+
+  @override
+  String get priceTrendTitle => 'تغيّر الأسعار المسجّلة';
+
+  @override
+  String get priceTrendBasis =>
+      'كل نقطة هي سعر وحدة مسجّل في تاريخ الشراء. الأسعار بالتفصيل تحت.';
+
+  @override
+  String get priceTrendOneDay => 'المشتريات دي كلها في نفس اليوم.';
 }

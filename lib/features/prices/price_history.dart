@@ -12,6 +12,7 @@ import '../inventory/domain/inventory_records.dart';
 import '../market/data/market_models.dart';
 import '../market/data/market_providers.dart';
 import 'price_summary.dart';
+import 'price_trend.dart';
 
 final priceProductsProvider = StreamProvider.autoDispose<List<Product>>((ref) {
   final household = ref.watch(activeHouseholdIdProvider);
@@ -126,6 +127,8 @@ class _HistoryPageState extends ConsumerState<PriceHistoryPage> {
                             _unitCode,
                             digits,
                           ),
+                        if (rows.length > 1)
+                          PriceTrend(rows, digits, widget.currency),
                         for (final row in rows)
                           Card(
                             child: Padding(

@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:talabatalbeit/app/theme/app_theme.dart';
 import 'package:talabatalbeit/core/settings/settings_controller.dart';
+import 'package:talabatalbeit/core/settings/digits.dart';
+import 'package:talabatalbeit/features/prices/price_trend.dart';
 import 'package:talabatalbeit/features/market/data/market_models.dart';
 import 'package:talabatalbeit/features/prices/price_history.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
@@ -26,6 +28,39 @@ void main() {
     await (FontLoader(
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+  });
+  testWidgets('no time-series plot when all observations share one date', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: PriceTrend(
+            [
+              {'purchased_on': '2026-12-01', 'normalized_minor': '625'},
+              {'purchased_on': '2026-12-01', 'normalized_minor': '500'},
+            ],
+            DigitStyle.western,
+            'AED',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('These purchases are all from the same date.'),
+      findsOneWidget,
+    );
+    final plot = find.descendant(
+      of: find.byType(PriceTrend),
+      matching: find.byType(ExcludeSemantics),
+    );
+    expect(plot, findsNothing);
   });
   for (final language in ['ar', 'en']) {
     testWidgets(
@@ -95,6 +130,8 @@ void main() {
         await tester.tap(find.text(name).last);
         await tester.pumpAndSettle();
         expect(find.text(store), findsOneWidget);
+        expect(find.text(l.priceTrendTitle), findsOneWidget);
+        expect(find.text(l.priceTrendBasis), findsOneWidget);
         expect(find.text(l.priceComparisonSample('2')), findsOneWidget);
         String rate(String amount) =>
             l.priceNormalized(amount, 'AED', l.priceOnePiece);
@@ -130,7 +167,7 @@ void main() {
             final data = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$path/talabat-price-summary-$language.png')
+            await File('$path/talabat-price-trend-$language.png')
                 .writeAsBytes(data.buffer.asUint8List());
             image.dispose();
           });

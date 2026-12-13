@@ -2563,6 +2563,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المحل اللي اتسجّل فيه أقل سعر: {store}'**
   String priceComparisonLowStore(String store);
+
+  /// No description provided for @priceTrendTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر الأسعار المسجّلة'**
+  String get priceTrendTitle;
+
+  /// No description provided for @priceTrendBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل نقطة هي سعر وحدة مسجّل في تاريخ الشراء. الأسعار بالتفصيل تحت.'**
+  String get priceTrendBasis;
+
+  /// No description provided for @priceTrendOneDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشتريات دي كلها في نفس اليوم.'**
+  String get priceTrendOneDay;
 }
 
 class _AppLocalizationsDelegate

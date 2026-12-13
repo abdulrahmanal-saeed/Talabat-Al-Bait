@@ -611,5 +611,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "priceTrendTitle": "Recorded price trend",
+  "priceTrendBasis": "Each dot is one recorded unit price on its purchase date. Exact prices are listed below.",
+  "priceTrendOneDay": "These purchases are all from the same date."
 }
