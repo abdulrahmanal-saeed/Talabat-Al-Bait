@@ -8,3 +8,5 @@ Phase 3 uses connectivity_plus 7.3.2 from `pubspec.lock` to retry Market sync wh
 Phase 8 Excel export adds MIT-licensed archive 4.7.1 and transitive posix 6.5.4. Export is local and uses ZIP packaging only.
 
 Phase 8 PDF export adds Apache-2.0 pdf 3.13.1 (see locked transitives). It renders the PDF offline with the bundled Cairo font. No paid or remote renderer.
+
+Phase 8 task recovery adds file_selector 1.1.0 for the native JSON file picker. No broad storage permission or remote file host.

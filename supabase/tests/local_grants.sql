@@ -46,3 +46,6 @@ revoke all on public.inventory_receipt_imports from public, anon, authenticated;
 
 -- Task state and operation records are private; clients only read the checked feed.
 revoke all on public.household_tasks, public.household_task_operations from public, anon, authenticated;
+
+-- Backup signing material is database-only.
+revoke all on public.task_backup_signing_key from public, anon, authenticated, service_role;

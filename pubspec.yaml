@@ -55,6 +55,7 @@ dependencies:
   timezone: ^0.11.0
   archive: 4.7.1
   pdf: 3.13.1
+  file_selector: 1.1.0
 
 dev_dependencies:
   flutter_test:

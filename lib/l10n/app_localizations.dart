@@ -3421,6 +3421,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بلا تاريخ صلاحية مسجل'**
   String get stockReportUnknown;
+
+  /// No description provided for @taskBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المهام واسترجاعها'**
+  String get taskBackupTitle;
+
+  /// No description provided for @taskBackupScopeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمالك هذا البيت. تشمل النسخة المهام المؤكدة فقط، وليس المصاريف أو المخزون أو سجل المهام. يمكن إضافة المهام الناقصة لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.'**
+  String get taskBackupScopeLabel;
+
+  /// No description provided for @taskBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة المهام'**
+  String get taskBackupExport;
+
+  /// No description provided for @taskBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي الملف على عناوين المهام وملاحظاتها ومعرّفات الأعضاء. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.'**
+  String get taskBackupPrivacy;
+
+  /// No description provided for @taskBackupPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار نسخة لمعاينة الاسترجاع'**
+  String get taskBackupPick;
+
+  /// No description provided for @taskBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع المهام'**
+  String get taskBackupPreview;
+
+  /// No description provided for @taskBackupPreviewScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتغيّر شيء. راجع الأعداد قبل الاسترجاع.'**
+  String get taskBackupPreviewScope;
+
+  /// No description provided for @taskBackupPreviewMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام الناقصة: {count}'**
+  String taskBackupPreviewMissing(int count);
+
+  /// No description provided for @taskBackupPreviewUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام المطابقة: {count}'**
+  String taskBackupPreviewUnchanged(int count);
+
+  /// No description provided for @taskBackupPreviewConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت منذ النسخ: {count}'**
+  String taskBackupPreviewConflicts(int count);
+
+  /// No description provided for @taskBackupPreviewUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات مرتبطة غير متاحة: {count}'**
+  String taskBackupPreviewUnavailable(int count);
+
+  /// No description provided for @taskBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع أي مهام من هذا الملف ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة.'**
+  String get taskBackupBlocked;
+
+  /// No description provided for @taskBackupRestoreConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع المهام الناقصة'**
+  String get taskBackupRestoreConfirm;
+
+  /// No description provided for @taskBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة المهام. تأكد من نوع الملف والبيت.'**
+  String get taskBackupInvalid;
+
+  /// No description provided for @taskBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت المهام بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get taskBackupStale;
+
+  /// No description provided for @taskBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المهام غير متاح. تحقق من الاتصال وصلاحيتك في البيت.'**
+  String get taskBackupUnavailable;
+
+  /// No description provided for @taskBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام المسترجعة: {count}'**
+  String taskBackupRestored(int count);
+
+  /// No description provided for @taskBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ المهام'**
+  String get taskBackupOpen;
 }
 
 class _AppLocalizationsDelegate
