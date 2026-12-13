@@ -3385,6 +3385,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتملت في التطبيق'**
   String get tripReportCompleted;
+
+  /// No description provided for @stockReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحية المخزون الحالي'**
+  String get stockReportTitle;
+
+  /// No description provided for @stockReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون المتزامن غير متاح.'**
+  String get stockReportUnavailable;
+
+  /// No description provided for @stockReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحسب الدفعات الموجودة في المخزون المتزامن على الجهاز حسب تاريخ اليوم بتوقيت البيت، بغض النظر عن شهر التقرير المحدد. هذه تواريخ مسجلة وليست تقديرًا لسلامة الطعام أو الهدر.'**
+  String get stockReportScope;
+
+  /// No description provided for @stockReportSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية تنتهي اليوم أو خلال ٧ أيام'**
+  String get stockReportSoon;
+
+  /// No description provided for @stockReportPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت الصلاحية المسجلة'**
+  String get stockReportPast;
+
+  /// No description provided for @stockReportUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تاريخ صلاحية مسجل'**
+  String get stockReportUnknown;
 }
 
 class _AppLocalizationsDelegate

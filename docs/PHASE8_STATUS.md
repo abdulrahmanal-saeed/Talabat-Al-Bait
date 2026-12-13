@@ -94,3 +94,11 @@ household read. Month boundaries use the household timezone and the confirmed
 session end timestamp; the count is not filtered by currency. Local drafts,
 unfinished sessions, and off-app shopping do not count. The device needs an
 online read for this section; an unavailable value is not shown as zero.
+
+## Stock expiry snapshot
+
+Shows positive-quantity synced batches due to expire today or within the next
+seven calendar days (the existing Inventory display window), past their
+recorded dates, or without a date. It uses today's household date, not a
+snapshot of the selected report month. It neither estimates waste nor treats
+a recorded date as proof of safety. No change to alert settings or delivery.

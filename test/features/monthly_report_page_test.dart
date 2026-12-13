@@ -24,6 +24,12 @@ import 'package:talabatalbeit/features/food/domain/food_models.dart';
 import 'package:talabatalbeit/features/market/report/monthly_trip_report.dart';
 import 'package:talabatalbeit/features/tasks/task_providers.dart';
 import 'package:talabatalbeit/features/tasks/task_repository.dart';
+import 'package:talabatalbeit/features/household/data/household_api.dart';
+import 'package:talabatalbeit/features/household/data/household_providers.dart';
+import 'package:talabatalbeit/features/inventory/data/inventory_api.dart';
+import 'package:talabatalbeit/features/inventory/data/inventory_providers.dart';
+import 'package:talabatalbeit/features/inventory/data/inventory_repository.dart';
+import 'package:talabatalbeit/features/inventory/domain/inventory_records.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
 
 class _TaskApi implements TaskApi {
@@ -32,6 +38,20 @@ class _TaskApi implements TaskApi {
   @override
   Future<void> submit(TaskJson request) async =>
       throw UnsupportedError('read only');
+}
+
+class _InventoryApi implements InventoryApi {
+  @override
+  Future<void> submit(String function, InventoryJson parameters) async =>
+      throw UnsupportedError('read only');
+  @override
+  Future<List<InventoryChange>> changes(String household, int after) async =>
+      [];
+  @override
+  Future<List<InventoryMovement>> movements(
+    String household,
+    String item,
+  ) async => [];
 }
 
 final _actor = StateProvider<String>((_) => 'm1');
@@ -70,6 +90,37 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            membershipProvider.overrideWith(
+              (ref) async => const HouseholdInfo(
+                id: 'home',
+                name: 'Home',
+                currency: 'AED',
+                timezone: 'Asia/Dubai',
+                role: 'member',
+              ),
+            ),
+            inventoryRepositoryProvider.overrideWith(
+              (ref) => InventoryRepository(
+                db,
+                _InventoryApi(),
+                'home',
+                ref.watch(_actor),
+              ),
+            ),
+            inventorySnapshotProvider.overrideWith(
+              (ref) => Stream.value(
+                const InventorySnapshot(
+                  [],
+                  [
+                    InventoryBatch('past', 'item', 100, '2001-01-01', 1),
+                    InventoryBatch('unknown', 'item', 250, null, 1),
+                  ],
+                  [],
+                  initialSyncComplete: true,
+                ),
+              ),
+            ),
+
             monthlyTripCountProvider((
               household: 'home',
               actor: 'm1',
@@ -291,6 +342,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(l.tripReportScope), findsOneWidget);
         expect(find.text('7'), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.stockReportTitle), 150);
+        await tester.tap(find.text(l.stockReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text(l.stockReportUnknown), 120);
+        await tester.ensureVisible(find.text(l.stockReportUnknown));
+        await tester.pumpAndSettle();
+        expect(find.text(l.stockReportScope), findsOneWidget);
+        expect(find.text(l.stockReportSoon), findsOneWidget);
+        expect(find.text(l.stockReportPast), findsOneWidget);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
         if (renderDirectory != null) {
@@ -302,7 +362,7 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-trip-report-$language.png')
+            await File('$renderDirectory/talabat-stock-report-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });

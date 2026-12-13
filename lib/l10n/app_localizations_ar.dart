@@ -1800,4 +1800,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tripReportCompleted => 'اكتملت في التطبيق';
+
+  @override
+  String get stockReportTitle => 'صلاحية المخزون الحالي';
+
+  @override
+  String get stockReportUnavailable => 'المخزون المتزامن غير متاح.';
+
+  @override
+  String get stockReportScope =>
+      'يحسب الدفعات الموجودة في المخزون المتزامن على الجهاز حسب تاريخ اليوم بتوقيت البيت، بغض النظر عن شهر التقرير المحدد. هذه تواريخ مسجلة وليست تقديرًا لسلامة الطعام أو الهدر.';
+
+  @override
+  String get stockReportSoon => 'الصلاحية تنتهي اليوم أو خلال ٧ أيام';
+
+  @override
+  String get stockReportPast => 'تجاوزت الصلاحية المسجلة';
+
+  @override
+  String get stockReportUnknown => 'بلا تاريخ صلاحية مسجل';
 }
