@@ -104,6 +104,7 @@ class SettingsPage extends ConsumerWidget {
                     (BackupGroup.expenses, l.expenseBackupOpen),
                     (BackupGroup.receiptPurchases, l.receiptPurchaseBackupOpen),
                     (BackupGroup.shoppingBackup, l.shoppingBackupOpen),
+                    (BackupGroup.trips, l.tripBackupOpen),
                     (BackupGroup.shopping, l.shoppingExportOpen),
                   ])
                     ListTile(

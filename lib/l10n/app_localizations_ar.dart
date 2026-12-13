@@ -2328,4 +2328,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingBackupInvalid =>
       'لا يمكن استخدام نسخة التسوق. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get tripBackupOpen => 'إدارة نسخ مشاوير التسوق المكتملة';
+
+  @override
+  String get tripBackupTitle => 'نسخ المشاوير المكتملة';
+
+  @override
+  String get tripBackupScope =>
+      'تشمل النسخة مشاوير التسوق المكتملة وسجلات الدفع المؤكدة إن وُجدت. لا تشمل المشاوير الجارية أو المتوقفة مؤقتًا أو صور الإيصالات. يسترجع السجل الناقص لنفس البيت دون إعادة الدفع. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get tripBackupExport => 'تصدير المشاوير المكتملة';
+
+  @override
+  String get tripBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على سجل التسوق وتفاصيل الإيصالات والمبالغ ومعرّفات الأعضاء. احفظه في مكان تثق به.';
+
+  @override
+  String get tripBackupPreview => 'معاينة استرجاع المشاوير المكتملة';
+
+  @override
+  String tripBackupMissing(int count) {
+    return 'سجلات المشاوير الناقصة: $count';
+  }
+
+  @override
+  String tripBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String tripBackupConflicts(int count) {
+    return 'سجلات مشاوير متعارضة: $count';
+  }
+
+  @override
+  String get tripBackupBlocked =>
+      'لن تُسترجع المشاوير إذا نقصت سجلات التأكيد، أو استُخدم إيصال للمخزون، أو وُجدت بيانات أحدث أو متعارضة.';
+
+  @override
+  String get tripBackupRestore => 'استرجاع سجلات المشاوير الناقصة';
+
+  @override
+  String tripBackupRestored(int count) {
+    return 'سجلات المشاوير المسترجعة: $count';
+  }
+
+  @override
+  String get tripBackupUnavailable =>
+      'نسخ المشاوير غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.';
+
+  @override
+  String get tripBackupStale =>
+      'تغيّرت سجلات المشاوير بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get tripBackupInvalid =>
+      'لا يمكن استخدام نسخة المشاوير. تأكد من نوع الملف والبيت.';
 }

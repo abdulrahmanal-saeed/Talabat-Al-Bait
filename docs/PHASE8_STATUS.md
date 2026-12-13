@@ -202,3 +202,15 @@ integrity record matches the signed archive. An ordinary removal writes a
 separate marker and cannot be undone by restore. Existing rows and recorded
 buyer attribution are preserved. Conflicting data blocks the whole restore.
 Restored records sync without replaying original shopping notifications.
+
+## Completed shopping trip backup
+
+A separate signed, unencrypted file covers completed shopping trips, and their
+confirmed checkout expense, original receipt graph and adjustments if linked.
+Active and paused trips and receipt photos are excluded. The original trip,
+checkout identity, receipt relationships and exact amounts can be recovered
+only where the preserved authoritative trip marker, finance source state,
+and required references still match. Partial and conflicting receipt graphs,
+known stock links, changed finance state and stale previews block recovery.
+The same-household restore cannot rerun checkout, reopen a trip or send an
+old alert. Completed history without a checkout remains without one.
