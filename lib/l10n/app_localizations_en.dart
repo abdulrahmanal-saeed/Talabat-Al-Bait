@@ -1365,4 +1365,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceTrendOneDay => 'These purchases are all from the same date.';
+
+  @override
+  String get offersCompare => 'Compare with purchase history';
+
+  @override
+  String get offersCompareHint =>
+      'Choose the matching product and enter the total quantity covered by this offer price. This comparison does not change the saved offer.';
+
+  @override
+  String get offersCompareBasis =>
+      'Same product, currency and unit. The offer is unverified; the purchase below is historical.';
+
+  @override
+  String offersLastRecorded(String rate) {
+    return 'Most recent recorded purchase: $rate';
+  }
 }

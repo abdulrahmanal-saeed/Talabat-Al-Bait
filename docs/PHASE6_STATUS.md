@@ -81,3 +81,11 @@ The price trend uses the same comparable receipt sample. Each dot is one
 observed unit price on its purchase date; the chart does not interpolate
 between purchases. Same-day-only records remain visible in the detail list
 without implying a trend over time. The exact values remain in the list.
+
+Saved offers can be compared with the most recent comparable paid receipt
+line. The viewer explicitly selects the matching household product and enters
+the total quantity covered by the saved offer price. The comparison normalizes
+count, mass or volume and queries the same currency and dimension; it does not
+infer a match from a name or fetch or verify the offer. The offer and historical
+purchase are separately labeled with dated receipt context. The comparison
+never changes the offer, receipt, stock or shopping list.

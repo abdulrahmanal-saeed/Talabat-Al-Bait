@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'offer_history_comparison.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/database/scoped_database.dart';
@@ -143,6 +146,9 @@ class _ManualOffersState extends ConsumerState<ManualOffersPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final household = ref.watch(membershipProvider).value;
+    final canCompare =
+        ref.watch(activeHouseholdIdProvider) != null &&
+        ref.watch(authUserIdProvider).value != null;
     final offers = ref.watch(manualOffersProvider(_archived));
     ref.watch(shoppingListsProvider);
     final digits = ref.watch(settingsProvider).digits;
@@ -192,7 +198,8 @@ class _ManualOffersState extends ConsumerState<ManualOffersPage> {
                   if (rows.isEmpty)
                     Text(_archived ? l.offersNoArchive : l.offersEmpty),
                   if (rows.length == 100) Text(l.offersLatest),
-                  for (final row in rows) _card(context, l, row, digits),
+                  for (final row in rows)
+                    _card(context, l, row, digits, canCompare),
                 ],
               ),
             ),
@@ -207,6 +214,7 @@ class _ManualOffersState extends ConsumerState<ManualOffersPage> {
     AppLocalizations l,
     FinanceJson row,
     DigitStyle digits,
+    bool canCompare,
   ) {
     String money(int minor) => formatDigits(
       Money.fromMinor(minor, currency: row['currency'] as String).toString(),
@@ -241,6 +249,11 @@ class _ManualOffersState extends ConsumerState<ManualOffersPage> {
               Text(l.offersUnverifiedSource),
               SelectableText(link),
             ],
+            if (canCompare)
+              TextButton(
+                onPressed: () => showOfferComparison(context, ref, row, digits),
+                child: Text(l.offersCompare),
+              ),
             if (row['state'] != 'expired')
               TextButton(
                 onPressed: () => _addToList(row),
