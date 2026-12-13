@@ -6,6 +6,7 @@ class MonthlyMealSummary {
       (meal) => meal.day.year == month.year && meal.day.month == month.month,
     );
     plannedCount = planned.length;
+    plannedEntries = Set.unmodifiable(planned.map((meal) => meal.entryId));
     final cooked = planned.where((meal) => meal.cookedAt != null);
     cookedCount = cooked.length;
     final counts = <String, int>{};
@@ -16,8 +17,18 @@ class MonthlyMealSummary {
   }
 
   late final int plannedCount;
+  late final Set<String> plannedEntries;
   late final int cookedCount;
   late final Map<String, int> cookedByEntry;
+
+  List<String> favoritePlannedNames(
+    Set<String> favoriteIds,
+    Map<String, FoodEntry> confirmedEntries,
+  ) => [
+    for (final id in plannedEntries)
+      if (favoriteIds.contains(id))
+        if (confirmedEntries[id] case final entry?) entry.name,
+  ]..sort();
 
   List<MapEntry<String, int>> namedCookingFrequency(
     Map<String, FoodEntry> entries,

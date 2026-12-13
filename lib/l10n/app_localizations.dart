@@ -3308,6 +3308,30 @@ abstract class AppLocalizations {
   /// **'المخزون أو تاريخ البيت غير متاح.'**
   String get pantrySuggestionUnavailable;
 
+  /// No description provided for @mealFavoritesReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفضلاتي في خطة هذا الشهر'**
+  String get mealFavoritesReportTitle;
+
+  /// No description provided for @mealFavoritesReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى عشر أكلات من خطة هذا الشهر ضمن مفضلاتك الحالية. لا يعرض هذا القسم تفضيلات الأعضاء الآخرين.'**
+  String get mealFavoritesReportScope;
+
+  /// No description provided for @mealFavoritesReportEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مفضلات متزامنة ضمن الأكلات المخططة.'**
+  String get mealFavoritesReportEmpty;
+
+  /// No description provided for @mealFavoritesReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض تفاصيل الأكلات المفضلة غير متاحة على هذا الجهاز.'**
+  String get mealFavoritesReportUnavailable;
+
   /// No description provided for @mealReportTitle.
   ///
   /// In ar, this message translates to:

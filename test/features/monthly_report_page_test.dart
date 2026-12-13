@@ -190,6 +190,9 @@ void main() {
             foodRepositoryProvider.overrideWith(
               (ref) => FoodRepository(db, null, 'home', ref.watch(_actor)),
             ),
+            confirmedFavoriteIdsProvider.overrideWith(
+              (_) => Stream.value({'food'}),
+            ),
             confirmedFoodEntriesProvider.overrideWith(
               (_) => Stream.value({
                 'food': FoodEntry(
@@ -421,6 +424,44 @@ void main() {
         expect(find.text(l.mealReportScope), findsOneWidget);
         expect(find.text(l.mealReportPlanned), findsOneWidget);
         expect(find.text(l.mealReportCooked), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(l.mealFavoritesReportTitle),
+          110,
+        );
+        await tester.tap(find.text(l.mealFavoritesReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(l.mealFavoritesReportScope),
+          100,
+        );
+        expect(find.text(l.mealFavoritesReportScope), findsOneWidget);
+        final favoritesDir =
+            Platform.environment['REPORT_FAVORITES_CAPTURE_DIR'];
+        if (favoritesDir != null) {
+          await Scrollable.ensureVisible(
+            tester.element(find.text(l.mealFavoritesReportScope)),
+            alignment: .35,
+          );
+          await tester.pumpAndSettle();
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$favoritesDir/talabat-favorites-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.scrollUntilVisible(
+          find.text(l.mealFavoritesReportTitle),
+          -100,
+        );
+        await tester.tap(find.text(l.mealFavoritesReportTitle));
+        await tester.pumpAndSettle();
         final cookedName = find.text(
           language == 'ar' ? 'أرز مطهو' : 'Cooked rice',
         );

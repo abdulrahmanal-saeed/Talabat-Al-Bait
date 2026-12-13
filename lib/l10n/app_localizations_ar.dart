@@ -1760,6 +1760,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuggestionUnavailable => 'المخزون أو تاريخ البيت غير متاح.';
 
   @override
+  String get mealFavoritesReportTitle => 'مفضلاتي في خطة هذا الشهر';
+
+  @override
+  String get mealFavoritesReportScope =>
+      'حتى عشر أكلات من خطة هذا الشهر ضمن مفضلاتك الحالية. لا يعرض هذا القسم تفضيلات الأعضاء الآخرين.';
+
+  @override
+  String get mealFavoritesReportEmpty =>
+      'لا توجد مفضلات متزامنة ضمن الأكلات المخططة.';
+
+  @override
+  String get mealFavoritesReportUnavailable =>
+      'بعض تفاصيل الأكلات المفضلة غير متاحة على هذا الجهاز.';
+
+  @override
   String get mealReportTitle => 'الوجبات المسجلة';
 
   @override

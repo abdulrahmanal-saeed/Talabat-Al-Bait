@@ -28,6 +28,24 @@ void main() {
       expect(summary.plannedCount, 4);
       expect(summary.cookedCount, 3);
       expect(summary.cookedByEntry, {'rice': 2, 'tea': 1});
+      expect(
+        summary.favoritePlannedNames(
+          {'rice', 'other', 'unknown'},
+          {
+            'rice': const FoodEntry(
+              id: 'rice',
+              kind: FoodKind.recipe,
+              name: 'Rice',
+            ),
+            'other': const FoodEntry(
+              id: 'other',
+              kind: FoodKind.idea,
+              name: 'Outside the plan',
+            ),
+          },
+        ),
+        ['Rice'],
+      );
       final rows = summary.namedCookingFrequency({
         'rice': const FoodEntry(
           id: 'rice',

@@ -1771,6 +1771,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stock or household date is unavailable.';
 
   @override
+  String get mealFavoritesReportTitle => 'My favorites in this month’s plan';
+
+  @override
+  String get mealFavoritesReportScope =>
+      'Up to ten meals from this plan that you currently marked as favorites. This does not show other members’ preferences.';
+
+  @override
+  String get mealFavoritesReportEmpty =>
+      'No synced favorites among the planned meals.';
+
+  @override
+  String get mealFavoritesReportUnavailable =>
+      'Some favorite meal details are unavailable on this device.';
+
+  @override
   String get mealReportTitle => 'Recorded meals';
 
   @override

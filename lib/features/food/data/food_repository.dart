@@ -79,6 +79,28 @@ class FoodRepository {
         },
       );
 
+  /// Only the signed-in member's confirmed favorite IDs. Other member
+  /// preferences, votes, and pending edits never enter the report.
+  Stream<Set<String>> watchConfirmedFavoriteIds() => _db
+      .customSelect(
+        r"""
+        select payload from local_food_records
+        where household_id = ? and entity = 'preference'
+          and json_extract(payload, '$.user_id') = ?
+          and json_type(payload, '$.favorite') = 'true'
+        """,
+        variables: [Variable.withString(household), Variable.withString(actor)],
+        readsFrom: {_db.localFoodRecords},
+      )
+      .watch()
+      .map(
+        (rows) => Set.unmodifiable({
+          for (final row in rows)
+            (jsonDecode(row.read<String>('payload')) as FoodJson)['entry_id']
+                as String,
+        }),
+      );
+
   FoodSnapshot _snapshot(List<QueryRow> rows) {
     final state = <(String, String), FoodJson>{};
     var pending = 0;

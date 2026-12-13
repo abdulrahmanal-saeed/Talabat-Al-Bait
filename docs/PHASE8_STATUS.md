@@ -83,8 +83,14 @@ missing-ingredient shopping flow or a recommendation based on dietary needs.
 The report shows confirmed meal plan entries in the selected month, grouped
 by scheduled day. Of those, it counts how many are marked cooked, even if
 cooking happened on a different day. Currency, local pending edits, and drafts
-are excluded. This view does not infer favorite meals or actual meal costs.
+are excluded. These counts do not infer actual meal costs.
 Export files are still scoped to the finance summary.
+
+My favorites lists up to ten different planned meals for the selected month
+that the signed-in member has currently marked as a favorite in confirmed
+synced records. It does not show anyone else's preferences, votes, pending
+changes, or entries outside the selected plan, and does not add favorites to
+exports or backups. The current favorite flag is not a historical snapshot.
 
 ## Tasks due in the selected month
 
