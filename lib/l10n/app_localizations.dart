@@ -3271,6 +3271,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البنود المسجلة في الفواتير'**
   String get receiptReportLineCount;
+
+  /// No description provided for @pantrySuggestionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصفات تناسب المخزون'**
+  String get pantrySuggestionTitle;
+
+  /// No description provided for @pantrySuggestionScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُطابق أسماء المكونات والوحدات والكميات مع المخزون المتزامن. لا يشمل الدفعات التي تجاوزت تاريخ الصلاحية المسجل. تأكد من الموجود قبل الطبخ.'**
+  String get pantrySuggestionScope;
+
+  /// No description provided for @pantrySuggestionEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وصفات محفوظة مطابقة في هذه القائمة.'**
+  String get pantrySuggestionEmpty;
+
+  /// No description provided for @pantrySuggestionUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخزون أو تاريخ البيت غير متاح.'**
+  String get pantrySuggestionUnavailable;
 }
 
 class _AppLocalizationsDelegate

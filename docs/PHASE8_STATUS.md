@@ -60,3 +60,13 @@ month and currency. It uses the corrected receipt date when present and
 otherwise the original receipt date, independently of the expense's ledger
 month. Lines can each cover multiple units; no quantity or shopping-trip
 count is inferred. Drafts are excluded. Export files remain finance summaries.
+
+## Recipe suggestions from synced stock
+
+Food > Recipes can show matching saved recipes in the current filters. Every
+recorded ingredient needs one unambiguous normalized-name match, enough
+confirmed quantity in a compatible unit and a batch not past its recorded
+expiry date in the household timezone. Unknown expiry does not prove a batch
+is usable; check stock before cooking. No account, internet feed, AI service,
+recipe creation or stock movement is triggered by a suggestion. This is not a
+missing-ingredient shopping flow or a recommendation based on dietary needs.
