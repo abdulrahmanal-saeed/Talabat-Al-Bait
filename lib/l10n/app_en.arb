@@ -785,5 +785,10 @@
   "reportCsvShareWarning": "This file contains private household spending totals, budget, categories and receipt store names. Choose an app and recipient yourself. Only choose an app you trust with this file.",
   "reportCsvChooseApp": "Choose app",
   "reportXlsxShare": "Share Excel",
-  "reportPdfShare": "Share PDF"
+  "reportPdfShare": "Share PDF",
+  "receiptReportTitle": "Recorded receipts",
+  "receiptReportScope": "Counts synced receipts by their recorded date and selected currency. A receipt line is not a count of individual units.",
+  "receiptReportEmpty": "No synced receipts for this month and currency.",
+  "receiptReportCount": "Receipts",
+  "receiptReportLineCount": "Recorded receipt lines"
 }

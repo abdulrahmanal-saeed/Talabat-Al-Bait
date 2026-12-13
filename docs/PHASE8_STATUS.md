@@ -52,3 +52,11 @@ and device share controls apply. There is no server-side workbook storage.
 Share PDF generates a paginated A4 finance summary in the app language on the
 phone, using the bundled Cairo font. The same privacy confirmation and native
 share sheet apply; there is no remote PDF rendering, storage, or send.
+
+## Recorded receipts
+
+The report counts synced receipts and their recorded line count in the selected
+month and currency. It uses the corrected receipt date when present and
+otherwise the original receipt date, independently of the expense's ledger
+month. Lines can each cover multiple units; no quantity or shopping-trip
+count is inferred. Drafts are excluded. Export files remain finance summaries.

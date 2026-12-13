@@ -802,5 +802,10 @@
   "reportCsvShareWarning": "الملف يحتوي على إجمالي مصاريف البيت والميزانية والفئات وأسماء متاجر الفواتير. اختر التطبيق والمستلم بنفسك. اختر تطبيقًا تثق به لحفظ هذا الملف أو إرساله.",
   "reportCsvChooseApp": "اختيار التطبيق",
   "reportXlsxShare": "مشاركة Excel",
-  "reportPdfShare": "مشاركة PDF"
+  "reportPdfShare": "مشاركة PDF",
+  "receiptReportTitle": "الفواتير المسجلة",
+  "receiptReportScope": "يُحسب عدد الفواتير المتزامنة حسب تاريخ الفاتورة المسجل والعملة المختارة. بند الفاتورة لا يعني عدد الوحدات.",
+  "receiptReportEmpty": "لا توجد فواتير متزامنة لهذا الشهر وهذه العملة.",
+  "receiptReportCount": "الفواتير",
+  "receiptReportLineCount": "البنود المسجلة في الفواتير"
 }

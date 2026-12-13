@@ -1730,4 +1730,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportPdfShare => 'Share PDF';
+
+  @override
+  String get receiptReportTitle => 'Recorded receipts';
+
+  @override
+  String get receiptReportScope =>
+      'Counts synced receipts by their recorded date and selected currency. A receipt line is not a count of individual units.';
+
+  @override
+  String get receiptReportEmpty =>
+      'No synced receipts for this month and currency.';
+
+  @override
+  String get receiptReportCount => 'Receipts';
+
+  @override
+  String get receiptReportLineCount => 'Recorded receipt lines';
 }
