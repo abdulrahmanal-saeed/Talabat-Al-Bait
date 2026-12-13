@@ -62,6 +62,12 @@ void main() {
                     'normalized_minor': '625',
                     'paid_minor': 1250,
                   },
+                  {
+                    'store': language == 'ar' ? 'متجر تاني' : 'Another store',
+                    'purchased_on': '2026-11-30',
+                    'normalized_minor': '500',
+                    'paid_minor': 1000,
+                  },
                 ];
               }),
             ],
@@ -88,7 +94,26 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(name).last);
         await tester.pumpAndSettle();
-        expect(find.textContaining(store), findsOneWidget);
+        expect(find.text(store), findsOneWidget);
+        expect(find.text(l.priceComparisonSample('2')), findsOneWidget);
+        String rate(String amount) =>
+            l.priceNormalized(amount, 'AED', l.priceOnePiece);
+        expect(
+          find.text(l.priceComparisonLatest(rate('6.25'))),
+          findsOneWidget,
+        );
+        expect(
+          find.text(l.priceComparisonAverage(rate('5.63'))),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            l.priceComparisonLowStore(
+              language == 'ar' ? 'متجر تاني' : 'Another store',
+            ),
+          ),
+          findsOneWidget,
+        );
         expect(find.text(l.priceLinePaid('12.50 AED')), findsOneWidget);
         expect(
           find.text(l.priceNormalized('6.25', 'AED', l.priceOnePiece)),
@@ -105,7 +130,7 @@ void main() {
             final data = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$path/talabat-price-$language.png')
+            await File('$path/talabat-price-summary-$language.png')
                 .writeAsBytes(data.buffer.asUint8List());
             image.dispose();
           });

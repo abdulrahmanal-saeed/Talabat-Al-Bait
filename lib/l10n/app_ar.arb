@@ -579,5 +579,54 @@
         "type": "String"
       }
     }
+  },
+  "priceComparison": "مقارنة الأسعار المسجلة",
+  "priceComparisonSample": "الحساب من أحدث سطور الفواتير الظاهرة تحت ({count}).",
+  "@priceComparisonSample": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLatest": "أحدث سعر: {rate}",
+  "@priceComparisonLatest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLowest": "أقل سعر: {rate}",
+  "@priceComparisonLowest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonHighest": "أعلى سعر: {rate}",
+  "@priceComparisonHighest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonAverage": "متوسط السعر لكل سطر مسجّل: {rate}",
+  "@priceComparisonAverage": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLowStore": "المحل اللي اتسجّل فيه أقل سعر: {store}",
+  "@priceComparisonLowStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -66,3 +66,13 @@ its price to the item's paid or estimated amount.
 Offline additions use the existing durable queue. The offer list itself requires
 an online read. Images, external feeds, cross-product price comparisons, and
 expiry push notifications are not included in this slice.
+
+## Historical price comparison
+
+Price History summarizes the same latest (up to 50) confirmed receipt lines
+shown on screen. It reports the latest, lowest, highest and arithmetic mean of
+those displayed unit rates. Currency, product and unit filters apply to the
+whole comparison; the mean weights each receipt line equally and rounds once
+to the nearest minor unit after averaging those displayed rates. A cheapest
+recorded store is named only if all lowest-rate lines have the same known store.
+Neither the sample nor the store result is a live-price claim.

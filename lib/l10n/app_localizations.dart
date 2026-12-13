@@ -2521,6 +2521,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'في عرض مستني المزامنة، لسه مش ظاهر في القائمة المشتركة.'**
   String get offersPending;
+
+  /// No description provided for @priceComparison.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنة الأسعار المسجلة'**
+  String get priceComparison;
+
+  /// No description provided for @priceComparisonSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب من أحدث سطور الفواتير الظاهرة تحت ({count}).'**
+  String priceComparisonSample(String count);
+
+  /// No description provided for @priceComparisonLatest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحدث سعر: {rate}'**
+  String priceComparisonLatest(String rate);
+
+  /// No description provided for @priceComparisonLowest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل سعر: {rate}'**
+  String priceComparisonLowest(String rate);
+
+  /// No description provided for @priceComparisonHighest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى سعر: {rate}'**
+  String priceComparisonHighest(String rate);
+
+  /// No description provided for @priceComparisonAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط السعر لكل سطر مسجّل: {rate}'**
+  String priceComparisonAverage(String rate);
+
+  /// No description provided for @priceComparisonLowStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحل اللي اتسجّل فيه أقل سعر: {store}'**
+  String priceComparisonLowStore(String store);
 }
 
 class _AppLocalizationsDelegate

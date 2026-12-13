@@ -562,5 +562,54 @@
         "type": "String"
       }
     }
+  },
+  "priceComparison": "Historical comparison",
+  "priceComparisonSample": "Based on the latest recorded receipt lines shown below ({count}).",
+  "@priceComparisonSample": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLatest": "Most recent: {rate}",
+  "@priceComparisonLatest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLowest": "Lowest: {rate}",
+  "@priceComparisonLowest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonHighest": "Highest: {rate}",
+  "@priceComparisonHighest": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonAverage": "Average per recorded line: {rate}",
+  "@priceComparisonAverage": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "priceComparisonLowStore": "Store with the lowest recorded rate: {store}",
+  "@priceComparisonLowStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
   }
 }
