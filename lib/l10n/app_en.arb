@@ -745,5 +745,22 @@
   "tasksHistoryUnavailable": "Could not load completion history.",
   "tasksHistoryLimit": "Latest 50 changes · times shown on this device",
   "tasksReopened": "Reopened",
-  "tasksMemberUnavailable": "Member name unavailable"
+  "tasksMemberUnavailable": "Member name unavailable",
+  "tasksRepeat": "Repeat (optional)",
+  "tasksRepeatDaily": "Daily",
+  "tasksRepeatWeekly": "Weekly",
+  "tasksRepeatMonthly": "Monthly",
+  "tasksRepeatCustom": "Custom interval",
+  "tasksRepeatNone": "Does not repeat",
+  "tasksRepeatDays": "Days between occurrences",
+  "tasksRepeatDaysError": "Enter a whole number from 1 to 365.",
+  "tasksRepeatHint": "Completing this task creates the next occurrence from its due date.",
+  "tasksRepeatEveryDays": "Every {count} days",
+  "@tasksRepeatEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

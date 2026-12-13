@@ -202,6 +202,12 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                                             ? l.tasksCompleted
                                             : l.tasksOpen,
                                         ?task.category,
+                                        if (task.repeatRule != null)
+                                          repeatLabel(
+                                            l,
+                                            task.repeatRule,
+                                            task.repeatDays,
+                                          ),
                                         if (task.dueOn case final due?)
                                           dueLabel(context, due, task.dueTime),
                                         if (task.priority == 'high')
