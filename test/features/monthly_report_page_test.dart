@@ -27,6 +27,7 @@ import 'package:talabatalbeit/features/tasks/task_repository.dart';
 import 'package:talabatalbeit/features/household/data/household_api.dart';
 import 'package:talabatalbeit/features/household/data/household_providers.dart';
 import 'package:talabatalbeit/features/inventory/data/inventory_api.dart';
+import 'package:talabatalbeit/features/inventory/presentation/inventory_activity_section.dart';
 import 'package:talabatalbeit/features/inventory/data/inventory_providers.dart';
 import 'package:talabatalbeit/features/inventory/data/inventory_repository.dart';
 import 'package:talabatalbeit/features/inventory/domain/inventory_records.dart';
@@ -122,6 +123,22 @@ void main() {
                   initialSyncComplete: true,
                 ),
               ),
+            ),
+
+            inventoryActivityProvider((
+              household: 'home',
+              actor: 'm1',
+              year: 2027,
+              month: 1,
+            )).overrideWith(
+              (_) async => const {
+                'added': 4,
+                'used': 2,
+                'corrected': 0,
+                'discarded': 3,
+                'past_date_discards': 1,
+                'discarded_products': 2,
+              },
             ),
 
             monthlyTripAnalysisProvider((
@@ -462,6 +479,44 @@ void main() {
               format: ui.ImageByteFormat.png,
             );
             await File('$tripDir/talabat-trip-analysis-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.scrollUntilVisible(
+          find.text(l.inventoryReportActivity),
+          110,
+        );
+        await tester.tap(find.text(l.inventoryReportActivity));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(l.inventoryReportActivityPast),
+          120,
+        );
+        final discards = tester.widget<ListTile>(
+          find.ancestor(
+            of: find.text(l.inventoryReportActivityDiscarded),
+            matching: find.byType(ListTile),
+          ),
+        );
+        expect((discards.trailing! as Text).data, '3');
+        final stockActivityDir =
+            Platform.environment['REPORT_STOCK_ACTIVITY_CAPTURE_DIR'];
+        if (stockActivityDir != null) {
+          await Scrollable.ensureVisible(
+            tester.element(find.text(l.inventoryReportActivityPast)),
+            alignment: .88,
+          );
+          await tester.pumpAndSettle();
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$stockActivityDir/talabat-stock-activity-$language.png')
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });

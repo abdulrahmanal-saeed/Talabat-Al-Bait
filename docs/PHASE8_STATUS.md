@@ -118,6 +118,16 @@ recorded dates, or without a date. It uses today's household date, not a
 snapshot of the selected report month. It neither estimates waste nor treats
 a recorded date as proof of safety. No change to alert settings or delivery.
 
+## Monthly inventory activity
+
+With an online household read, counts confirmed batch additions, uses,
+corrections and discards in the selected household month using the movement
+recording timestamp. Includes distinct inventory items involved in discards
+and the subset of discards recorded strictly after the batch's then-recorded
+expiry date. Unknown expiry never counts toward the subset. These are event
+counts, not quantities or a finding about why someone discarded a batch.
+Does not expose discard reasons or member IDs and does not estimate waste.
+
 ## Task backup and restore (first recovery slice)
 
 The household owner can export up to 500 confirmed task records from Settings.

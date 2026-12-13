@@ -1849,6 +1849,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripReportCompleted => 'Completed in the app';
 
   @override
+  String get inventoryReportActivity => 'Inventory activity this month';
+
+  @override
+  String get inventoryReportActivityScope =>
+      'Online counts of confirmed batch movements in the household month. A discard after the recorded expiry date does not establish why it was discarded.';
+
+  @override
+  String get inventoryReportActivityAdded => 'Batch additions';
+
+  @override
+  String get inventoryReportActivityUsed => 'Batch uses';
+
+  @override
+  String get inventoryReportActivityCorrected => 'Batch corrections';
+
+  @override
+  String get inventoryReportActivityDiscarded => 'Batch discards';
+
+  @override
+  String get inventoryReportActivityProducts => 'Distinct products discarded';
+
+  @override
+  String get inventoryReportActivityPast =>
+      'Discards after the recorded expiry date';
+
+  @override
+  String get inventoryReportActivityUnavailable =>
+      'Inventory activity is unavailable.';
+
+  @override
   String get stockReportTitle => 'Current stock expiry';
 
   @override

@@ -3434,6 +3434,60 @@ abstract class AppLocalizations {
   /// **'اكتملت في التطبيق'**
   String get tripReportCompleted;
 
+  /// No description provided for @inventoryReportActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة المخزون هذا الشهر'**
+  String get inventoryReportActivity;
+
+  /// No description provided for @inventoryReportActivityScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد حركات دفعات المخزون المؤكدة خلال الشهر بتوقيت البيت. التخلص بعد تاريخ الصلاحية المسجّل لا يحدد سبب التخلص.'**
+  String get inventoryReportActivityScope;
+
+  /// No description provided for @inventoryReportActivityAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافات الدفعات'**
+  String get inventoryReportActivityAdded;
+
+  /// No description provided for @inventoryReportActivityUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمليات استخدام الدفعات'**
+  String get inventoryReportActivityUsed;
+
+  /// No description provided for @inventoryReportActivityCorrected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيحات الدفعات'**
+  String get inventoryReportActivityCorrected;
+
+  /// No description provided for @inventoryReportActivityDiscarded.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمليات التخلص من الدفعات'**
+  String get inventoryReportActivityDiscarded;
+
+  /// No description provided for @inventoryReportActivityProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصناف مختلفة تم التخلص منها'**
+  String get inventoryReportActivityProducts;
+
+  /// No description provided for @inventoryReportActivityPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمليات التخلص بعد تاريخ الصلاحية المسجّل'**
+  String get inventoryReportActivityPast;
+
+  /// No description provided for @inventoryReportActivityUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات حركة المخزون غير متاحة.'**
+  String get inventoryReportActivityUnavailable;
+
   /// No description provided for @stockReportTitle.
   ///
   /// In ar, this message translates to:
