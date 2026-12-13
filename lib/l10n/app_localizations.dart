@@ -4075,6 +4075,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة المشتريات بإيصالات. تأكد من نوع الملف والبيت.'**
   String get receiptPurchaseBackupInvalid;
+
+  /// No description provided for @shoppingExportOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير بيانات التسوق'**
+  String get shoppingExportOpen;
+
+  /// No description provided for @shoppingExportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير بيانات التسوق'**
+  String get shoppingExportTitle;
+
+  /// No description provided for @shoppingExportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمالك البيت. يشمل القوائم والمنتجات وعناصر التسوق وجداول الشراء المتكرر والمشاوير المتزامنة. الملف للرجوع إليه فقط، ولا يمكن استرجاع القوائم أو إعادة تشغيل الجداول منه. لا يشمل تفاصيل الإيصالات أو كلمات المرور أو الصور.'**
+  String get shoppingExportScope;
+
+  /// No description provided for @shoppingExportAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار مكان التصدير'**
+  String get shoppingExportAction;
+
+  /// No description provided for @shoppingExportPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على تفاصيل التسوق والتكاليف ومعرّفات الأعضاء. احفظه في مكان تثق به. لن يتم إرسال البيانات تلقائيًا.'**
+  String get shoppingExportPrivacy;
+
+  /// No description provided for @shoppingExportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.'**
+  String get shoppingExportUnavailable;
 }
 
 class _AppLocalizationsDelegate

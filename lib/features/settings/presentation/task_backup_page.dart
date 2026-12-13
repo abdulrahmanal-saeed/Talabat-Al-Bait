@@ -40,6 +40,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupInvalid,
         BackupGroup.expenses => l.expenseBackupInvalid,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupInvalid,
+        BackupGroup.shopping => l.shoppingExportUnavailable,
       }));
     } on PostgrestException catch (error) {
       _message(switch (error.code) {
@@ -51,6 +52,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.budgets => l.budgetBackupInvalid,
           BackupGroup.expenses => l.expenseBackupInvalid,
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupInvalid,
+          BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
         '40001' => (switch (widget.group) {
           BackupGroup.tasks => l.taskBackupStale,
@@ -60,6 +62,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.budgets => l.budgetBackupStale,
           BackupGroup.expenses => l.expenseBackupStale,
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupStale,
+          BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
         _ => (switch (widget.group) {
           BackupGroup.tasks => l.taskBackupUnavailable,
@@ -69,6 +72,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.budgets => l.budgetBackupUnavailable,
           BackupGroup.expenses => l.expenseBackupUnavailable,
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnavailable,
+          BackupGroup.shopping => l.shoppingExportUnavailable,
         }),
       });
     } catch (_) {
@@ -80,6 +84,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupUnavailable,
         BackupGroup.expenses => l.expenseBackupUnavailable,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnavailable,
+        BackupGroup.shopping => l.shoppingExportUnavailable,
       }));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -125,6 +130,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupExport,
         BackupGroup.expenses => l.expenseBackupExport,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
+        BackupGroup.shopping => l.shoppingExportAction,
       }),
       Text((switch (widget.group) {
         BackupGroup.tasks => l.taskBackupPrivacy,
@@ -134,6 +140,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupPrivacy,
         BackupGroup.expenses => l.expenseBackupPrivacy,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupPrivacy,
+        BackupGroup.shopping => l.shoppingExportPrivacy,
       })),
       l.reportCsvChooseApp,
     );
@@ -143,6 +150,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
   });
 
   void _restore() => _run((api, l) async {
+    if (!widget.group.canRestore) return;
     final data = await ref.read(taskBackupPickProvider)();
     if (data == null || !_current) return;
     final backup = parseTaskBackup(
@@ -161,6 +169,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupPreview,
         BackupGroup.expenses => l.expenseBackupPreview,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupPreview,
+        BackupGroup.shopping => l.receiptPurchaseBackupPreview,
       }),
       Column(
         mainAxisSize: MainAxisSize.min,
@@ -177,6 +186,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.budgets => l.budgetBackupMissing,
               BackupGroup.expenses => l.expenseBackupMissing,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupMissing,
+              BackupGroup.shopping => l.receiptPurchaseBackupMissing,
             })(check.missing),
           ),
           Text(
@@ -188,6 +198,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.budgets => l.budgetBackupUnchanged,
               BackupGroup.expenses => l.expenseBackupUnchanged,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupUnchanged,
+              BackupGroup.shopping => l.receiptPurchaseBackupUnchanged,
             })(check.unchanged),
           ),
           Text(
@@ -197,6 +208,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.budgets => l.budgetBackupConflicts,
               BackupGroup.expenses => l.expenseBackupConflicts,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupConflicts,
+              BackupGroup.shopping => l.receiptPurchaseBackupConflicts,
               _ => l.taskBackupPreviewConflicts,
             })(check.conflicts),
           ),
@@ -214,6 +226,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.budgets => l.budgetBackupBlocked,
               BackupGroup.expenses => l.expenseBackupBlocked,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupBlocked,
+              BackupGroup.shopping => l.receiptPurchaseBackupBlocked,
             })),
         ],
       ),
@@ -226,6 +239,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
+              BackupGroup.shopping => l.receiptPurchaseBackupRestore,
             })
           : null,
     );
@@ -241,6 +255,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.budgets => l.budgetBackupRestored,
         BackupGroup.expenses => l.expenseBackupRestored,
         BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestored,
+        BackupGroup.shopping => l.receiptPurchaseBackupRestored,
       })(result.restored),
     );
   });
@@ -259,6 +274,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.budgets => l.budgetBackupTitle,
           BackupGroup.expenses => l.expenseBackupTitle,
           BackupGroup.receiptPurchases => l.receiptPurchaseBackupTitle,
+          BackupGroup.shopping => l.shoppingExportTitle,
         })),
       ),
       body: Padding(
@@ -273,6 +289,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                 BackupGroup.expenses => l.expenseBackupUnavailable,
                 BackupGroup.receiptPurchases =>
                   l.receiptPurchaseBackupUnavailable,
+                BackupGroup.shopping => l.shoppingExportUnavailable,
               }))
             : ListView(
                 children: [
@@ -285,6 +302,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                     BackupGroup.expenses => l.expenseBackupScope,
                     BackupGroup.receiptPurchases =>
                       l.receiptPurchaseBackupScope,
+                    BackupGroup.shopping => l.shoppingExportScope,
                   })),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -299,13 +317,15 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                       BackupGroup.expenses => l.expenseBackupExport,
                       BackupGroup.receiptPurchases =>
                         l.receiptPurchaseBackupExport,
+                      BackupGroup.shopping => l.shoppingExportAction,
                     })),
                   ),
-                  OutlinedButton.icon(
-                    onPressed: _busy ? null : _restore,
-                    icon: const Icon(Icons.file_open_outlined),
-                    label: Text(l.taskBackupPick),
-                  ),
+                  if (widget.group.canRestore)
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : _restore,
+                      icon: const Icon(Icons.file_open_outlined),
+                      label: Text(l.taskBackupPick),
+                    ),
                   if (_busy) const LinearProgressIndicator(),
                 ],
               ),

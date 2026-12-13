@@ -112,7 +112,97 @@ void main() {
     expect((parsed['items'] as List).single['low_stock_threshold'], '1.230');
     expect((parsed['batches'] as List).single['batch']['quantity'], '2.530');
   });
-  for (final group in BackupGroup.values) {
+  for (final language in ['ar', 'en']) {
+    testWidgets('shopping export never opens restore ($language)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final l = lookupAppLocalizations(Locale(language));
+      final archive = <String, dynamic>{
+        'format': 'talabat-household-shopping-export',
+        'version': 1,
+        'household_id': 'home',
+        'restorable': false,
+        'lists': [],
+      };
+      final api = _Tasks(archive);
+      final shared = <TaskBackupJson>[];
+      final container = ProviderContainer(
+        overrides: [
+          taskBackupScopeProvider.overrideWith((ref) => ref.watch(_scope)),
+          taskBackupApiProvider(BackupGroup.shopping).overrideWithValue(api),
+          taskBackupShareProvider.overrideWithValue(
+            (data) async => shared.add(data),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: RepaintBoundary(
+            key: key,
+            child: MaterialApp(
+              locale: Locale(language),
+              theme: AppTheme.light(),
+              debugShowCheckedModeBanner: false,
+              localizationsDelegates: [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const TaskBackupPage(
+                scope: (household: 'home', actor: 'owner'),
+                group: BackupGroup.shopping,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(find.text(l.taskBackupPick), findsNothing);
+      expect(find.text(l.shoppingExportScope), findsOneWidget);
+      await tester.tap(find.text(l.shoppingExportAction));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(find.text(l.shoppingExportPrivacy), findsOneWidget);
+      final dir = Platform.environment['TALABAT_BACKUP_RENDER_DIR'];
+      if (dir != null) {
+        await tester.runAsync(() async {
+          final image =
+              await (key.currentContext!.findRenderObject()!
+                      as RenderRepaintBoundary)
+                  .toImage();
+          final bytes = (await image.toByteData(
+            format: ui.ImageByteFormat.png,
+          ))!;
+          await File('$dir/talabat-shopping-export-$language.png')
+              .writeAsBytes(bytes.buffer.asUint8List());
+          image.dispose();
+        });
+      }
+      expect(shared, isEmpty);
+      await tester.tap(find.text(l.reportCsvChooseApp));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(shared, [archive]);
+      expect(api.tokens, isEmpty);
+      expect(
+        () => parseTaskBackup(
+          jsonEncode(archive),
+          'home',
+          group: BackupGroup.shopping,
+        ),
+        throwsFormatException,
+      );
+    });
+  }
+  for (final group in BackupGroup.values.where((group) => group.canRestore)) {
     for (final language in ['ar', 'en']) {
       testWidgets(
         'preview, conflict guard and exact confirmation (${group.name}, $language)',
@@ -177,6 +267,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupExport,
               BackupGroup.expenses => l.expenseBackupExport,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
           );
           await tester.pump();
@@ -190,6 +281,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupPrivacy,
               BackupGroup.expenses => l.expenseBackupPrivacy,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupPrivacy,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
             findsOneWidget,
           );
@@ -207,6 +299,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupExport,
               BackupGroup.expenses => l.expenseBackupExport,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
           );
           await tester.pump();
@@ -228,6 +321,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupBlocked,
               BackupGroup.expenses => l.expenseBackupBlocked,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupBlocked,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
             findsOneWidget,
           );
@@ -240,6 +334,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
             findsNothing,
           );
@@ -260,6 +355,7 @@ void main() {
                 BackupGroup.budgets => l.budgetBackupMissing,
                 BackupGroup.expenses => l.expenseBackupMissing,
                 BackupGroup.receiptPurchases => l.receiptPurchaseBackupMissing,
+                BackupGroup.shopping => throw StateError('Export only'),
               })(2),
             ),
             findsOneWidget,
@@ -289,6 +385,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
           );
           await tester.pump();
@@ -304,6 +401,7 @@ void main() {
                 BackupGroup.budgets => l.budgetBackupRestored,
                 BackupGroup.expenses => l.expenseBackupRestored,
                 BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestored,
+                BackupGroup.shopping => throw StateError('Export only'),
               })(2),
             ),
             findsOneWidget,
@@ -323,6 +421,7 @@ void main() {
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
               BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
+              BackupGroup.shopping => throw StateError('Export only'),
             })),
           );
           await tester.pump();

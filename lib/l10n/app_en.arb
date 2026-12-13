@@ -953,5 +953,11 @@
   "@receiptPurchaseBackupRestored": {"placeholders":{"count":{"type":"int"}}},
   "receiptPurchaseBackupUnavailable": "Receipt purchase backup is unavailable. Check your connection, household access and file size.",
   "receiptPurchaseBackupStale": "Records changed since the preview. Open the file again and review the updated counts.",
-  "receiptPurchaseBackupInvalid": "This receipt purchase backup cannot be used. Check its format and household."
+  "receiptPurchaseBackupInvalid": "This receipt purchase backup cannot be used. Check its format and household.",
+  "shoppingExportOpen": "Export shopping data",
+  "shoppingExportTitle": "Shopping data export",
+  "shoppingExportScope": "For the household owner. Includes synced lists, catalog, shopping items, recurring schedules and trip records. This file is for reference only. It cannot restore lists or restart schedules. Receipt details, passwords and media are not included.",
+  "shoppingExportAction": "Choose where to export",
+  "shoppingExportPrivacy": "This unencrypted file contains private shopping details, costs and member IDs. Save it somewhere you trust. No data is sent automatically.",
+  "shoppingExportUnavailable": "Shopping export is unavailable. Check your connection, household access and export size."
 }
