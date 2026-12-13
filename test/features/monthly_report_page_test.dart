@@ -21,7 +21,17 @@ import 'package:talabatalbeit/features/budget/presentation/monthly_report_page.d
 import 'package:talabatalbeit/features/food/data/food_providers.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
+import 'package:talabatalbeit/features/tasks/task_providers.dart';
+import 'package:talabatalbeit/features/tasks/task_repository.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
+
+class _TaskApi implements TaskApi {
+  @override
+  Future<List<TaskJson>> changes(String household, int after) async => [];
+  @override
+  Future<void> submit(TaskJson request) async =>
+      throw UnsupportedError('read only');
+}
 
 final _actor = StateProvider<String>((_) => 'm1');
 
@@ -59,6 +69,36 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            taskRepositoryProvider.overrideWith(
+              (ref) =>
+                  TaskRepository(db, _TaskApi(), 'home', ref.watch(_actor)),
+            ),
+            taskSnapshotProvider.overrideWith(
+              (ref) => Stream.value((
+                synced: true,
+                tasks: const [
+                  HouseholdTask(
+                    'done',
+                    'Example',
+                    1,
+                    true,
+                    dueOn: '2027-01-03',
+                    repeatRule: 'monthly',
+                  ),
+                  HouseholdTask(
+                    'open',
+                    'Another',
+                    1,
+                    false,
+                    dueOn: '2027-01-31',
+                  ),
+                ],
+                pending: const <PendingTask>[
+                  (op: 'o', id: 'draft', title: 'Unconfirmed', rejection: null),
+                ],
+              )),
+            ),
+
             foodRepositoryProvider.overrideWith(
               (ref) => FoodRepository(db, null, 'home', ref.watch(_actor)),
             ),
@@ -225,6 +265,16 @@ void main() {
         expect(find.text(l.mealReportScope), findsOneWidget);
         expect(find.text(l.mealReportPlanned), findsOneWidget);
         expect(find.text(l.mealReportCooked), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.taskReportTitle), 150);
+        await tester.tap(find.text(l.taskReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text(l.taskReportRepeating), 120);
+        await tester.ensureVisible(find.text(l.taskReportRepeating));
+        await tester.pumpAndSettle();
+        expect(find.text(l.taskReportScope), findsOneWidget);
+        expect(find.text(l.tasksCompleted), findsOneWidget);
+        expect(find.text(l.tasksOpen), findsOneWidget);
+        expect(find.text('Unconfirmed'), findsNothing);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
         if (renderDirectory != null) {
@@ -236,7 +286,7 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-meal-report-$language.png')
+            await File('$renderDirectory/talabat-task-report-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });

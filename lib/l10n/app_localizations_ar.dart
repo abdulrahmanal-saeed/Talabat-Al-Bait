@@ -1770,4 +1770,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mealReportCooked => 'سُجّلت كمطبوخة';
+
+  @override
+  String get taskReportTitle => 'المهام المستحقة في هذا الشهر';
+
+  @override
+  String get taskReportUnavailable => 'سجلات المهام المتزامنة غير متاحة.';
+
+  @override
+  String get taskReportScope =>
+      'يعرض آخر حالة متزامنة للمهام المستحقة في الشهر المحدد. يشمل التكرار المهام المفتوحة أو المكتملة. المهام بلا موعد والتغييرات المعلّقة غير مشمولة.';
+
+  @override
+  String get taskReportEmpty => 'لا توجد مهام متزامنة مستحقة في هذا الشهر.';
+
+  @override
+  String get taskReportRepeating => 'متكررة';
 }

@@ -800,5 +800,10 @@
   "mealReportScope": "Uses synced entries by their planned day. The cooked count includes those marked cooked, even if cooked on a different day. Currency does not affect these counts.",
   "mealReportEmpty": "No synced planned meals for this month on this device.",
   "mealReportPlanned": "Planned meals",
-  "mealReportCooked": "Marked cooked"
+  "mealReportCooked": "Marked cooked",
+  "taskReportTitle": "Tasks due this month",
+  "taskReportUnavailable": "Synced task records are unavailable.",
+  "taskReportScope": "Shows the latest synced status of tasks due in the selected month. The repeating count can include open or completed tasks. Unscheduled tasks and pending changes are excluded.",
+  "taskReportEmpty": "No synced tasks with a due date in this month.",
+  "taskReportRepeating": "Repeating"
 }

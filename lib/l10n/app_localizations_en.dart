@@ -1781,4 +1781,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealReportCooked => 'Marked cooked';
+
+  @override
+  String get taskReportTitle => 'Tasks due this month';
+
+  @override
+  String get taskReportUnavailable => 'Synced task records are unavailable.';
+
+  @override
+  String get taskReportScope =>
+      'Shows the latest synced status of tasks due in the selected month. The repeating count can include open or completed tasks. Unscheduled tasks and pending changes are excluded.';
+
+  @override
+  String get taskReportEmpty =>
+      'No synced tasks with a due date in this month.';
+
+  @override
+  String get taskReportRepeating => 'Repeating';
 }
