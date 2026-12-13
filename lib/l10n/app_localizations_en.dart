@@ -1154,4 +1154,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inventoryFirstSync => 'Waiting for the first inventory sync.';
+
+  @override
+  String get priceHistory => 'Price history';
+
+  @override
+  String get priceHistoricalOnly =>
+      'Recorded household purchases only. These are not live store prices.';
+
+  @override
+  String get pricePickProduct => 'Choose a product';
+
+  @override
+  String get priceNoProducts => 'Add a product in Market first.';
+
+  @override
+  String get priceNoHistory =>
+      'No recorded purchases for this product, currency and unit.';
+
+  @override
+  String get priceMostRecent => 'Showing up to 50 most recent prices.';
+
+  @override
+  String get priceUnknownStore => 'Store not recorded';
+
+  @override
+  String priceNormalized(String amount, String currency, String unit) {
+    return '$amount $currency per $unit';
+  }
+
+  @override
+  String get priceLinkLine => 'Record in price history';
+
+  @override
+  String get pricePackageHint =>
+      'Enter the size of one package. Use Pieces for a count, not the number of packs bought.';
+
+  @override
+  String get pricePackageSize => 'Size of one package';
+
+  @override
+  String get priceGrams => 'g';
+
+  @override
+  String get priceMilliliters => 'mL';
+
+  @override
+  String get priceDraftQueued =>
+      'Price record saved on this device and queued for sync.';
+
+  @override
+  String get priceDraftConflict =>
+      'This receipt line is already linked to a different product or package size.';
+
+  @override
+  String get priceRefresh => 'Refresh history';
+
+  @override
+  String priceLinePaid(String amount) {
+    return 'Paid for this line: $amount';
+  }
+
+  @override
+  String get priceOnePiece => 'piece';
 }

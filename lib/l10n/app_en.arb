@@ -459,5 +459,43 @@
       }
     }
   },
-  "inventoryFirstSync": "Waiting for the first inventory sync."
+  "inventoryFirstSync": "Waiting for the first inventory sync.",
+  "priceHistory": "Price history",
+  "priceHistoricalOnly": "Recorded household purchases only. These are not live store prices.",
+  "pricePickProduct": "Choose a product",
+  "priceNoProducts": "Add a product in Market first.",
+  "priceNoHistory": "No recorded purchases for this product, currency and unit.",
+  "priceMostRecent": "Showing up to 50 most recent prices.",
+  "priceUnknownStore": "Store not recorded",
+  "priceNormalized": "{amount} {currency} per {unit}",
+  "priceLinkLine": "Record in price history",
+  "pricePackageHint": "Enter the size of one package. Use Pieces for a count, not the number of packs bought.",
+  "pricePackageSize": "Size of one package",
+  "priceGrams": "g",
+  "priceMilliliters": "mL",
+  "priceDraftQueued": "Price record saved on this device and queued for sync.",
+  "priceDraftConflict": "This receipt line is already linked to a different product or package size.",
+  "@priceNormalized": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "priceRefresh": "Refresh history",
+  "priceLinePaid": "Paid for this line: {amount}",
+  "priceOnePiece": "piece",
+  "@priceLinePaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

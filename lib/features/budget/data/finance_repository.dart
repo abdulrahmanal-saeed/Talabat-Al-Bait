@@ -222,6 +222,20 @@ class FinanceRepository {
     });
   }
 
+  Future<void> recordReceiptLinePrice({
+    required String receipt,
+    required int line,
+    required String product,
+    required String packageSize,
+    required String packageUnit,
+  }) => _enqueue('record_receipt_line_price', {
+    'p_receipt': receipt,
+    'p_line': line,
+    'p_product': product,
+    'p_package_size': packageSize,
+    'p_package_unit': packageUnit,
+  });
+
   Future<void> adjust(
     String expenseId,
     String kind,

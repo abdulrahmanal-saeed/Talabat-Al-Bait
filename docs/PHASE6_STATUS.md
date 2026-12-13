@@ -42,3 +42,13 @@ and public release require separate approval.
 
 Purchase links, prices, offers, and expiry notifications are later work.
 No device permissions, live migrations or release changes are in this slice.
+
+## Price history foundation
+
+Price history accepts only explicitly matched product and package details for
+an already confirmed receipt line with its own paid total. It does not infer
+a price from the basket total, an estimate, or an offer. Currency and quantity
+dimensions stay separate. Gram/kilogram and milliliter/liter packages normalize
+to the same basis. A replay cannot duplicate a receipt line, and an audited
+receipt date/store correction does not alter the recorded amount. A normalized
+rate is not a current store price. Existing lines are not automatically backfilled.

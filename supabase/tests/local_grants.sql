@@ -35,3 +35,6 @@ grant select on public.finance_changes to authenticated;
 revoke all on public.inventory_items, public.inventory_batches,
   public.inventory_transactions, public.inventory_operations, public.inventory_changes from public, anon, authenticated;
 grant select on public.inventory_changes to authenticated;
+
+-- Price observations are accessible through checked RPCs only.
+revoke all on public.product_price_history from public, anon, authenticated;

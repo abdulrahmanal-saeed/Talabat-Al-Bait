@@ -10,6 +10,7 @@ import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../household/data/household_providers.dart';
+import '../../prices/price_history.dart';
 import '../data/finance_providers.dart';
 import '../data/finance_repository.dart';
 import '../domain/finance_records.dart';
@@ -175,6 +176,9 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     final explanation = switch (issue.reason) {
       'finance_rejected_stale_receipt' => l.budgetReceiptStale,
       'finance_rejected_amount' => l.budgetConflictAmount,
+      'finance_rejected_conflict'
+          when issue.action == 'record_receipt_line_price' =>
+        l.priceDraftConflict,
       'finance_rejected_conflict' => l.budgetConflictLinks,
       _ => l.budgetRejectedInvalid,
     };
@@ -237,6 +241,51 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     if (action == 'retry') unawaited(repo.sync(retryRejected: true));
   }
 
+  Future<void> _recordPrice(
+    FinanceRepository repo,
+    FinanceRecord receipt,
+    FinanceJson line,
+    String currency,
+    DigitStyle digits,
+  ) async {
+    final draft = await showDialog<(String, String, String)>(
+      context: context,
+      builder: (context) => LinkPriceDialog(
+        line['name'] as String,
+        _money(line['total_minor'] as int, currency, digits),
+        formatDigits(line['quantity'] as String, digits),
+      ),
+    );
+    if (!mounted ||
+        draft == null ||
+        ref.read(financeRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await repo.recordReceiptLinePrice(
+        receipt: receipt.id,
+        line: line['line_number'] as int,
+        product: draft.$1,
+        packageSize: draft.$2,
+        packageUnit: draft.$3,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).priceDraftQueued),
+          ),
+        );
+      }
+      unawaited(repo.sync());
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).errorGeneric)),
+        );
+      }
+    }
+  }
+
   Future<void> _details(
     FinanceRepository repo,
     FinanceSnapshot snapshot,
@@ -254,7 +303,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
           row.entity == FinanceEntity.adjustment &&
           row.details['expense_id'] == expense.id,
     );
-    final action = await showModalBottomSheet<String>(
+    final action = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -314,8 +363,13 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                       contentPadding: EdgeInsets.zero,
                       title: Text(item['name'] as String),
                       subtitle: Text(
-                        formatDigits(item['quantity'] as String, digits),
+                        item['total_minor'] is int
+                            ? '${formatDigits(item['quantity'] as String, digits)} · ${l.priceLinkLine}'
+                            : formatDigits(item['quantity'] as String, digits),
                       ),
+                      onTap: item['total_minor'] is int
+                          ? () => Navigator.of(context).pop(item)
+                          : null,
                       trailing: switch (item['total_minor']) {
                         final int total => Text(
                           _money(total, currency, digits),
@@ -354,6 +408,9 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     if (!mounted || ref.read(financeRepositoryProvider) != repo) return;
     if (action == 'adjust') {
       await _write(repo, FinanceForm.adjustment, currency, expense: expense);
+    }
+    if (action is FinanceJson && receipt != null) {
+      await _recordPrice(repo, receipt, action, currency, digits);
     }
     if (action == 'receipt' && receipt != null) {
       await _correctReceipt(repo, receipt);
@@ -441,6 +498,15 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
           subtitle: Text(
             _money(ledger.spending().minor, currency, digits),
             style: Theme.of(context).textTheme.headlineSmall,
+          ),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.history),
+          title: Text(l.priceHistory),
+          subtitle: Text(currency),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => PriceHistoryPage(currency)),
           ),
         ),
         for (final budget in ledger.budgets)
