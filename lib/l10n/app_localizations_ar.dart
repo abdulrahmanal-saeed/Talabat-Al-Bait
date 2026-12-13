@@ -1750,4 +1750,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuggestionUnavailable => 'المخزون أو تاريخ البيت غير متاح.';
+
+  @override
+  String get mealReportTitle => 'الوجبات المسجلة';
+
+  @override
+  String get mealReportUnavailable => 'سجلات الوجبات غير متاحة.';
+
+  @override
+  String get mealReportScope =>
+      'يعرض الوجبات المتزامنة حسب يومها في الخطة. يشمل عدد الوجبات المطبوخة ما سُجّل كمطبوخ حتى إذا كان الطبخ في يوم آخر. العملة لا تؤثر على العدد.';
+
+  @override
+  String get mealReportEmpty =>
+      'لا توجد وجبات مخططة متزامنة لهذا الشهر على هذا الجهاز.';
+
+  @override
+  String get mealReportPlanned => 'الوجبات المخططة';
+
+  @override
+  String get mealReportCooked => 'سُجّلت كمطبوخة';
 }

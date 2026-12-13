@@ -3295,6 +3295,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المخزون أو تاريخ البيت غير متاح.'**
   String get pantrySuggestionUnavailable;
+
+  /// No description provided for @mealReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجبات المسجلة'**
+  String get mealReportTitle;
+
+  /// No description provided for @mealReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات الوجبات غير متاحة.'**
+  String get mealReportUnavailable;
+
+  /// No description provided for @mealReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعرض الوجبات المتزامنة حسب يومها في الخطة. يشمل عدد الوجبات المطبوخة ما سُجّل كمطبوخ حتى إذا كان الطبخ في يوم آخر. العملة لا تؤثر على العدد.'**
+  String get mealReportScope;
+
+  /// No description provided for @mealReportEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وجبات مخططة متزامنة لهذا الشهر على هذا الجهاز.'**
+  String get mealReportEmpty;
+
+  /// No description provided for @mealReportPlanned.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجبات المخططة'**
+  String get mealReportPlanned;
+
+  /// No description provided for @mealReportCooked.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّلت كمطبوخة'**
+  String get mealReportCooked;
 }
 
 class _AppLocalizationsDelegate

@@ -1761,4 +1761,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pantrySuggestionUnavailable =>
       'Stock or household date is unavailable.';
+
+  @override
+  String get mealReportTitle => 'Recorded meals';
+
+  @override
+  String get mealReportUnavailable => 'Meal records are unavailable.';
+
+  @override
+  String get mealReportScope =>
+      'Uses synced entries by their planned day. The cooked count includes those marked cooked, even if cooked on a different day. Currency does not affect these counts.';
+
+  @override
+  String get mealReportEmpty =>
+      'No synced planned meals for this month on this device.';
+
+  @override
+  String get mealReportPlanned => 'Planned meals';
+
+  @override
+  String get mealReportCooked => 'Marked cooked';
 }

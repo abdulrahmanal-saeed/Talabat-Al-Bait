@@ -8,6 +8,7 @@ import 'package:talabatalbeit/features/food/data/food_api.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/data/meal_shopping_list.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
+import 'package:talabatalbeit/features/food/domain/monthly_meal_summary.dart';
 import 'package:talabatalbeit/features/market/data/market_api.dart';
 import 'package:talabatalbeit/features/market/data/market_models.dart';
 import 'package:talabatalbeit/features/market/data/market_repository.dart';
@@ -88,6 +89,47 @@ const _recipe = FoodEntry(
 );
 
 void main() {
+  test(
+    'meal report reads confirmed records, not queued or other-household meals',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final api = _FoodServer();
+      final repo = FoodRepository(db, api, 'home', 'actor');
+      final other = FoodRepository(db, null, 'other', 'actor');
+      await other.schedule('food', DateTime(2027, 1, 1), 'Lunch');
+      await repo.schedule('food', DateTime(2027, 1, 2), 'Lunch');
+      expect(await repo.watchConfirmedMeals().first, isEmpty);
+      expect(await repo.sync(), isTrue);
+      expect((await repo.watchConfirmedMeals().first).single.day.day, 2);
+      api.feed.add(
+        const FoodChange(2, 'meal', 'done', {
+          'id': 'done',
+          'entry_id': 'food',
+          'meal_day': '2027-01-31',
+          'slot': 'Dinner',
+          'cooked_at': '2027-02-01T12:00:00Z',
+        }),
+      );
+      api.feed.add(
+        const FoodChange(3, 'meal', 'previous', {
+          'id': 'previous',
+          'entry_id': 'food',
+          'meal_day': '2026-12-31',
+          'slot': 'Dinner',
+          'cooked_at': '2027-01-01T12:00:00Z',
+        }),
+      );
+      expect(await repo.sync(), isTrue);
+      final report = MonthlyMealSummary(
+        await repo.watchConfirmedMeals().first,
+        DateTime(2027, 1),
+      );
+      expect(report.plannedCount, 2);
+      expect(report.cookedCount, 1);
+    },
+  );
+
   test('supports Arabic quantities and separates mass, volume and count', () {
     expect(parseIngredientAmount('١٫٢٥'), 125);
     expect(parseIngredientAmount('0,05'), 5);
