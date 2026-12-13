@@ -1398,4 +1398,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String receiptStockReference(String quantity) {
     return 'الكمية المكتوبة في الفاتورة: $quantity';
   }
+
+  @override
+  String get inventoryEditItem => 'تعديل الصنف';
+
+  @override
+  String get inventoryMovements => 'سجل الحركة';
+
+  @override
+  String get inventoryNoMovements => 'لسه مفيش حركة.';
+
+  @override
+  String get inventoryMovementsOffline => 'ما قدرناش نحمّل سجل الحركة.';
+
+  @override
+  String inventoryLowStockThreshold(String unit) {
+    return 'حد المخزون المنخفض ($unit)، اختياري';
+  }
+
+  @override
+  String get inventoryRecentMovements => 'آخر ٥٠ حركة';
+
+  @override
+  String inventoryExpiryChanged(String before, String after) {
+    return 'الصلاحية: $before ← $after';
+  }
 }

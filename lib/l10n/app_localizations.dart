@@ -2647,6 +2647,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الكمية المكتوبة في الفاتورة: {quantity}'**
   String receiptStockReference(String quantity);
+
+  /// No description provided for @inventoryEditItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الصنف'**
+  String get inventoryEditItem;
+
+  /// No description provided for @inventoryMovements.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الحركة'**
+  String get inventoryMovements;
+
+  /// No description provided for @inventoryNoMovements.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش حركة.'**
+  String get inventoryNoMovements;
+
+  /// No description provided for @inventoryMovementsOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرناش نحمّل سجل الحركة.'**
+  String get inventoryMovementsOffline;
+
+  /// No description provided for @inventoryLowStockThreshold.
+  ///
+  /// In ar, this message translates to:
+  /// **'حد المخزون المنخفض ({unit})، اختياري'**
+  String inventoryLowStockThreshold(String unit);
+
+  /// No description provided for @inventoryRecentMovements.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ٥٠ حركة'**
+  String get inventoryRecentMovements;
+
+  /// No description provided for @inventoryExpiryChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية: {before} ← {after}'**
+  String inventoryExpiryChanged(String before, String after);
 }
 
 class _AppLocalizationsDelegate

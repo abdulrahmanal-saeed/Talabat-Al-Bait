@@ -1408,4 +1408,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String receiptStockReference(String quantity) {
     return 'Quantity shown on receipt: $quantity';
   }
+
+  @override
+  String get inventoryEditItem => 'Edit item';
+
+  @override
+  String get inventoryMovements => 'Movement history';
+
+  @override
+  String get inventoryNoMovements => 'No movements yet.';
+
+  @override
+  String get inventoryMovementsOffline =>
+      'Could not load the movement history.';
+
+  @override
+  String inventoryLowStockThreshold(String unit) {
+    return 'Low-stock level ($unit), optional';
+  }
+
+  @override
+  String get inventoryRecentMovements => 'Latest 50 movements';
+
+  @override
+  String inventoryExpiryChanged(String before, String after) {
+    return 'Expiry: $before → $after';
+  }
 }

@@ -14,6 +14,7 @@ class InventoryChange {
 abstract interface class InventoryApi {
   Future<void> submit(String function, InventoryJson parameters);
   Future<List<InventoryChange>> changes(String household, int after);
+  Future<List<InventoryMovement>> movements(String household, String item);
 }
 
 class SupabaseInventoryApi implements InventoryApi {
@@ -36,6 +37,21 @@ class SupabaseInventoryApi implements InventoryApi {
       if (reason != null) throw BackendFailure(reason);
       throw const NetworkFailure();
     }
+  }
+
+  @override
+  Future<List<InventoryMovement>> movements(
+    String household,
+    String item,
+  ) async {
+    final rows = await client.rpc<List<dynamic>>(
+      'inventory_item_movements',
+      params: {'p_household': household, 'p_item': item},
+    );
+    return [
+      for (final row in rows.cast<InventoryJson>())
+        InventoryMovement.fromJson(row),
+    ];
   }
 
   @override

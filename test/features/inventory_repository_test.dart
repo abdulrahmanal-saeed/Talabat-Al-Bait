@@ -41,6 +41,12 @@ class _Server implements InventoryApi {
     if (offline) throw const NetworkFailure();
     return feed.where((change) => change.id > after).take(1).toList();
   }
+
+  @override
+  Future<List<InventoryMovement>> movements(
+    String household,
+    String item,
+  ) async => [];
 }
 
 void main() {

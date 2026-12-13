@@ -656,5 +656,29 @@
         "type": "String"
       }
     }
+  },
+  "inventoryEditItem": "تعديل الصنف",
+  "inventoryMovements": "سجل الحركة",
+  "inventoryNoMovements": "لسه مفيش حركة.",
+  "inventoryMovementsOffline": "ما قدرناش نحمّل سجل الحركة.",
+  "inventoryLowStockThreshold": "حد المخزون المنخفض ({unit})، اختياري",
+  "@inventoryLowStockThreshold": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryRecentMovements": "آخر ٥٠ حركة",
+  "inventoryExpiryChanged": "الصلاحية: {before} ← {after}",
+  "@inventoryExpiryChanged": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
   }
 }

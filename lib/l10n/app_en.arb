@@ -639,5 +639,29 @@
         "type": "String"
       }
     }
+  },
+  "inventoryEditItem": "Edit item",
+  "inventoryMovements": "Movement history",
+  "inventoryNoMovements": "No movements yet.",
+  "inventoryMovementsOffline": "Could not load the movement history.",
+  "inventoryLowStockThreshold": "Low-stock level ({unit}), optional",
+  "@inventoryLowStockThreshold": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryRecentMovements": "Latest 50 movements",
+  "inventoryExpiryChanged": "Expiry: {before} → {after}",
+  "@inventoryExpiryChanged": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -98,3 +98,16 @@ calendar date. The receipt quantity is a reference, not a suggested stock value.
 One line can create one batch, even across members or devices. The stable retry
 ID is kept in the inventory outbox, and the operation writes stock and a movement
 record atomically without changing the receipt, recorded prices or expenses.
+
+## Low-stock level and movement history
+
+The optional low-stock level is shared per item and uses that item's unit. An
+item with a positive available balance at or below its level shows Running low;
+zero available stock shows Out of stock. Expired batches do not count toward
+available stock. Leaving the level blank disables the low-stock indicator for
+that item. This does not send a push notification.
+
+Movement history lists the latest 50 confirmed adds, uses, discards and
+corrections for the selected item, newest first. It shows the signed change,
+time, any recorded reason and changes to expiry. Loading requires a connection;
+a failed load is not shown as an empty history.
