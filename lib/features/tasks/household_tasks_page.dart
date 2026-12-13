@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../household/data/household_providers.dart';
 import 'task_details_dialog.dart';
 import 'task_due.dart';
+import 'task_history_dialog.dart';
 import 'task_providers.dart';
 import 'task_repository.dart';
 
@@ -48,6 +49,15 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
       builder: (_) => const _TaskTitleDialog(),
     );
     if (title != null) await _write(repo, () => repo.create(title));
+  }
+
+  Future<void> _history(TaskRepository repo, HouseholdTask task) async {
+    final history = repo.history(task.id);
+    await showDialog<void>(
+      context: context,
+      builder: (_) =>
+          TaskHistoryDialog(task: task, repository: repo, history: history),
+    );
   }
 
   Future<void> _edit(TaskRepository repo, HouseholdTask task) async {
@@ -211,13 +221,29 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                                           ),
                                   ),
                                 ),
-                                IconButton(
-                                  tooltip: l.tasksEdit,
-                                  icon: const Icon(Icons.edit_outlined),
-                                  onPressed:
-                                      _working || inQueue.contains(task.id)
-                                      ? null
-                                      : () => _edit(repo, task),
+                                PopupMenuButton<String>(
+                                  tooltip: l.tasksMoreActions,
+                                  onSelected: (action) {
+                                    if (action == 'history') {
+                                      unawaited(_history(repo, task));
+                                    }
+                                    if (action == 'edit') {
+                                      unawaited(_edit(repo, task));
+                                    }
+                                  },
+                                  itemBuilder: (_) => [
+                                    PopupMenuItem(
+                                      value: 'history',
+                                      child: Text(l.tasksHistory),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'edit',
+                                      enabled:
+                                          !_working &&
+                                          !inQueue.contains(task.id),
+                                      child: Text(l.tasksEdit),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),

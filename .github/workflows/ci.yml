@@ -113,6 +113,7 @@ jobs:
           psql -f - < supabase/migrations/20261204090000_phase7_tasks.sql
           psql -f - < supabase/migrations/20261204100000_phase7_task_details.sql
           psql -f - < supabase/migrations/20261204110000_phase7_task_dates.sql
+          psql -f - < supabase/migrations/20261204120000_phase7_task_history.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |

@@ -61,7 +61,7 @@ abstract interface class TaskApi {
   Future<List<TaskJson>> changes(String household, int after);
 }
 
-class SupabaseTaskApi implements TaskApi {
+class SupabaseTaskApi implements TaskApi, TaskHistoryApi {
   const SupabaseTaskApi(this.client);
   final SupabaseClient client;
   @override
@@ -76,6 +76,22 @@ class SupabaseTaskApi implements TaskApi {
   }
 
   @override
+  Future<List<TaskHistoryEntry>> history(String household, String id) async {
+    final rows = await client.rpc<List<dynamic>>(
+      'household_task_history',
+      params: {'p_household': household, 'p_task': id},
+    );
+    return [
+      for (final row in rows.cast<TaskJson>())
+        (
+          completed: row['kind'] == 'complete',
+          at: DateTime.parse(row['recorded_at'] as String),
+          actor: row['actor_id'] as String?,
+        ),
+    ];
+  }
+
+  @override
   Future<List<TaskJson>> changes(String household, int after) => client
       .from('household_task_changes')
       .select('id,task_id,payload')
@@ -83,6 +99,12 @@ class SupabaseTaskApi implements TaskApi {
       .gt('id', after)
       .order('id', ascending: true)
       .limit(100);
+}
+
+typedef TaskHistoryEntry = ({bool completed, DateTime at, String? actor});
+
+abstract interface class TaskHistoryApi {
+  Future<List<TaskHistoryEntry>> history(String household, String id);
 }
 
 class TaskRepository {
@@ -149,6 +171,18 @@ class TaskRepository {
         });
         return (tasks: tasks, pending: pending, synced: synced);
       });
+
+  Future<List<TaskHistoryEntry>?> history(String id) async {
+    if (_disposed) return null;
+    final reader = api;
+    if (reader is! TaskHistoryApi) return null;
+    try {
+      final rows = await (reader as TaskHistoryApi).history(household, id);
+      return _disposed ? null : rows;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<void> create(String title) {
     final value = title.trim();

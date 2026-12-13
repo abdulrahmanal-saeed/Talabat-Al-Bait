@@ -755,5 +755,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tasksMoreActions": "خيارات المهمة",
+  "tasksHistory": "سجل إكمال المهمة",
+  "tasksHistoryEmpty": "لسه مفيش إكمال أو إعادة فتح مسجّلة.",
+  "tasksHistoryUnavailable": "ما قدرناش نحمّل سجل إكمال المهمة.",
+  "tasksHistoryLimit": "آخر ٥٠ تغيير · بتوقيت الجهاز ده",
+  "tasksReopened": "اتفتحت تاني",
+  "tasksMemberUnavailable": "اسم العضو مش متاح"
 }

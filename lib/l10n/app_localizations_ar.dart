@@ -1594,4 +1594,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasksNoScheduled => 'مفيش مهام مفتوحة ليها موعد.';
+
+  @override
+  String get tasksMoreActions => 'خيارات المهمة';
+
+  @override
+  String get tasksHistory => 'سجل إكمال المهمة';
+
+  @override
+  String get tasksHistoryEmpty => 'لسه مفيش إكمال أو إعادة فتح مسجّلة.';
+
+  @override
+  String get tasksHistoryUnavailable => 'ما قدرناش نحمّل سجل إكمال المهمة.';
+
+  @override
+  String get tasksHistoryLimit => 'آخر ٥٠ تغيير · بتوقيت الجهاز ده';
+
+  @override
+  String get tasksReopened => 'اتفتحت تاني';
+
+  @override
+  String get tasksMemberUnavailable => 'اسم العضو مش متاح';
 }

@@ -3013,6 +3013,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مفيش مهام مفتوحة ليها موعد.'**
   String get tasksNoScheduled;
+
+  /// No description provided for @tasksMoreActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات المهمة'**
+  String get tasksMoreActions;
+
+  /// No description provided for @tasksHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل إكمال المهمة'**
+  String get tasksHistory;
+
+  /// No description provided for @tasksHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش إكمال أو إعادة فتح مسجّلة.'**
+  String get tasksHistoryEmpty;
+
+  /// No description provided for @tasksHistoryUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرناش نحمّل سجل إكمال المهمة.'**
+  String get tasksHistoryUnavailable;
+
+  /// No description provided for @tasksHistoryLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ٥٠ تغيير · بتوقيت الجهاز ده'**
+  String get tasksHistoryLimit;
+
+  /// No description provided for @tasksReopened.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفتحت تاني'**
+  String get tasksReopened;
+
+  /// No description provided for @tasksMemberUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العضو مش متاح'**
+  String get tasksMemberUnavailable;
 }
 
 class _AppLocalizationsDelegate

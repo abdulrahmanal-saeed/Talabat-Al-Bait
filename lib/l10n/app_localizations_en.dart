@@ -1604,4 +1604,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasksNoScheduled => 'No open tasks with a due date.';
+
+  @override
+  String get tasksMoreActions => 'Task actions';
+
+  @override
+  String get tasksHistory => 'Completion history';
+
+  @override
+  String get tasksHistoryEmpty => 'No completion or reopening recorded.';
+
+  @override
+  String get tasksHistoryUnavailable => 'Could not load completion history.';
+
+  @override
+  String get tasksHistoryLimit =>
+      'Latest 50 changes · times shown on this device';
+
+  @override
+  String get tasksReopened => 'Reopened';
+
+  @override
+  String get tasksMemberUnavailable => 'Member name unavailable';
 }

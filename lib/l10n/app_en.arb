@@ -738,5 +738,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tasksMoreActions": "Task actions",
+  "tasksHistory": "Completion history",
+  "tasksHistoryEmpty": "No completion or reopening recorded.",
+  "tasksHistoryUnavailable": "Could not load completion history.",
+  "tasksHistoryLimit": "Latest 50 changes · times shown on this device",
+  "tasksReopened": "Reopened",
+  "tasksMemberUnavailable": "Member name unavailable"
 }
