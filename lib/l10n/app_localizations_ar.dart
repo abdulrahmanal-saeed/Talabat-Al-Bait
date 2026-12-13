@@ -2906,4 +2906,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationPrefsGroupScope =>
       'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.';
+
+  @override
+  String get notificationEventIdea => 'فكرة أكلة جديدة';
+
+  @override
+  String get notificationEventVote => 'تصويت على وجبة';
+
+  @override
+  String get notificationEventReceipt => 'إيصال جديد';
+
+  @override
+  String get notificationEventExpense => 'مصروف جديد';
+
+  @override
+  String get notificationEventTask => 'تم تعيين مهمة لك';
+
+  @override
+  String get notificationEventTrip => 'اكتملت جولة السوق';
 }

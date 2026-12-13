@@ -5129,6 +5129,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.'**
   String get notificationPrefsGroupScope;
+
+  /// No description provided for @notificationEventIdea.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة أكلة جديدة'**
+  String get notificationEventIdea;
+
+  /// No description provided for @notificationEventVote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصويت على وجبة'**
+  String get notificationEventVote;
+
+  /// No description provided for @notificationEventReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيصال جديد'**
+  String get notificationEventReceipt;
+
+  /// No description provided for @notificationEventExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف جديد'**
+  String get notificationEventExpense;
+
+  /// No description provided for @notificationEventTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعيين مهمة لك'**
+  String get notificationEventTask;
+
+  /// No description provided for @notificationEventTrip.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت جولة السوق'**
+  String get notificationEventTrip;
 }
 
 class _AppLocalizationsDelegate

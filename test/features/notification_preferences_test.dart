@@ -95,11 +95,6 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(
-        find.text(l.notificationPrefsZone('\u2066Asia/Dubai\u2069')),
-        findsOneWidget,
-      );
-      expect(find.text(l.notificationPrefsClear), findsOneWidget);
       final dir = Platform.environment['PREFS_CAPTURE_DIR'];
       if (dir != null) {
         await tester.runAsync(() async {
@@ -113,12 +108,23 @@ void main() {
         });
       }
       await tester.tap(find.text(l.notificationInboxShopping));
+      await tester.scrollUntilVisible(find.text(l.notificationEventTrip), 150);
+      await tester.tap(find.text(l.notificationEventTrip));
+      await tester.scrollUntilVisible(find.text(l.notificationPrefsClear), 150);
+      expect(
+        find.text(l.notificationPrefsZone('\u2066Asia/Dubai\u2069')),
+        findsOneWidget,
+      );
       await tester.tap(find.text(l.notificationPrefsClear));
       await tester.pumpAndSettle();
       expect(api.writes, isEmpty);
+      await tester.scrollUntilVisible(find.text(l.marketSave), 150);
       await tester.tap(find.text(l.marketSave));
       await tester.pumpAndSettle();
-      expect(api.writes.single.muted, {'shopping_item_added'});
+      expect(api.writes.single.muted, {
+        'shopping_item_added',
+        'trip_completed',
+      });
       expect(api.writes.single.revision, 'original');
       expect(api.writes.single.start, isNull);
     });

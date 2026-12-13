@@ -2920,4 +2920,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationPrefsGroupScope =>
       'Combine routine shopping additions in five-minute windows. Each update remains in the inbox.';
+
+  @override
+  String get notificationEventIdea => 'New meal idea';
+
+  @override
+  String get notificationEventVote => 'Meal vote';
+
+  @override
+  String get notificationEventReceipt => 'New receipt';
+
+  @override
+  String get notificationEventExpense => 'New expense';
+
+  @override
+  String get notificationEventTask => 'Task assigned to you';
+
+  @override
+  String get notificationEventTrip => 'Shopping trip completed';
 }

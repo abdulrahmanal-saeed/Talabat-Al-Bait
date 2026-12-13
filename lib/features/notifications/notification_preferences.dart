@@ -192,6 +192,12 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
           ('recurring_reminder', l.notificationInboxRecurring),
           ('meal_planned', l.notificationInboxMeal),
           ('budget_threshold', l.notificationInboxBudget),
+          ('idea_added', l.notificationEventIdea),
+          ('meal_voted', l.notificationEventVote),
+          ('receipt_added', l.notificationEventReceipt),
+          ('expense_added', l.notificationEventExpense),
+          ('task_assigned', l.notificationEventTask),
+          ('trip_completed', l.notificationEventTrip),
         ])
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
