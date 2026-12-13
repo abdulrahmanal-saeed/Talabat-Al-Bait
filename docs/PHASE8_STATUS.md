@@ -234,3 +234,11 @@ the recorded store/date, original paid total and available line amounts, not
 images, refunds, correction reasons or entire expense history. Both show the
 exact text before opening the device share sheet. The device owner selects
 the destination; no automatic WhatsApp send or third-party account access.
+
+## Monthly expense attribution
+
+The app report groups confirmed net amounts by the original expense recorder,
+not necessarily the payer. Adjustments follow the original expense, not the
+member who made the adjustment. Names come from the current household roster;
+unknown or unavailable members are combined rather than exposing IDs. Names
+and member totals do not enter CSV, Excel or PDF exports.

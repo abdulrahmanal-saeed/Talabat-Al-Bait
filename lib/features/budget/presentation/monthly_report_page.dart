@@ -12,6 +12,8 @@ import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../food/data/food_providers.dart';
 import '../../food/domain/monthly_meal_summary.dart';
+import '../../household/data/household_providers.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../tasks/monthly_task_report_section.dart';
 import '../../inventory/presentation/stock_report_section.dart';
 import '../../market/report/monthly_trip_report.dart';
@@ -64,6 +66,29 @@ final monthlyReportWorkbookShareProvider =
         );
       },
     );
+
+typedef ReportMemberScope = ({String household, String actor});
+
+final reportMemberNamesProvider = FutureProvider.autoDispose
+    .family<Map<String, String>, ReportMemberScope>((ref, scope) async {
+      final membership = ref.watch(membershipProvider);
+      final auth = ref.watch(authUserIdProvider);
+      final api = ref.watch(householdApiProvider);
+      if (membership.isLoading ||
+          membership.hasError ||
+          auth.isLoading ||
+          auth.hasError ||
+          membership.value?.id != scope.household ||
+          auth.value != scope.actor ||
+          api == null) {
+        return const {};
+      }
+      return {
+        for (final member in await api.fetchMembers(scope.household))
+          if (member.displayName.trim().isNotEmpty)
+            member.userId: member.displayName.trim(),
+      };
+    });
 
 class MonthlyReportPage extends ConsumerWidget {
   const MonthlyReportPage({
@@ -327,6 +352,57 @@ class MonthlyReportPage extends ConsumerWidget {
                   actor: actor,
                   digits: digits,
                 ),
+                if (report.byRecorder.isNotEmpty)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(l.monthReportRecorders),
+                    children: [
+                      Text(l.monthReportRecordersScope),
+                      Consumer(
+                        builder: (context, ref, _) {
+                          final members = ref.watch(
+                            reportMemberNamesProvider((
+                              household: household,
+                              actor: actor,
+                            )),
+                          );
+                          final names = members.isLoading || members.hasError
+                              ? const <String, String>{}
+                              : members.value ?? const <String, String>{};
+                          final identified = <MapEntry<String, int>>[];
+                          var unmatched = 0;
+                          var hasUnmatched = false;
+                          for (final row in report.byRecorder.entries) {
+                            final name = row.key == actor
+                                ? l.monthReportYou
+                                : names[row.key];
+                            if (name == null) {
+                              hasUnmatched = true;
+                              unmatched += row.value;
+                            } else {
+                              identified.add(MapEntry(name, row.value));
+                            }
+                          }
+                          return Column(
+                            children: [
+                              for (final row in identified)
+                                ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(row.key),
+                                  subtitle: Text(money(row.value)),
+                                ),
+                              if (hasUnmatched)
+                                ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(l.monthReportRecorderUnknown),
+                                  subtitle: Text(money(unmatched)),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 if (report.byStore.isNotEmpty)
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,

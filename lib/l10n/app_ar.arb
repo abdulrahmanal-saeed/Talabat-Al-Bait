@@ -1045,5 +1045,9 @@
   "shareRecipe": "مشاركة الوصفة",
   "shareReceiptSummary": "مشاركة ملخص الإيصال",
   "shareReceiptTotal": "إجمالي الإيصال",
-  "shareExactTextPrivacy": "راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا."
+  "shareExactTextPrivacy": "راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا.",
+  "monthReportRecorders": "المصروفات حسب من سجّلها",
+  "monthReportRecordersScope": "تُنسب المصروفات لمن سجّلها، وليس بالضرورة لمن دفعها. تُحسب المبالغ المستردة والتصحيحات مع المصروف الأصلي.",
+  "monthReportRecorderUnknown": "عضو غير متاح أو غير مسجل",
+  "monthReportYou": "أنت"
 }

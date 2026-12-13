@@ -4447,6 +4447,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا.'**
   String get shareExactTextPrivacy;
+
+  /// No description provided for @monthReportRecorders.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات حسب من سجّلها'**
+  String get monthReportRecorders;
+
+  /// No description provided for @monthReportRecordersScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُنسب المصروفات لمن سجّلها، وليس بالضرورة لمن دفعها. تُحسب المبالغ المستردة والتصحيحات مع المصروف الأصلي.'**
+  String get monthReportRecordersScope;
+
+  /// No description provided for @monthReportRecorderUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عضو غير متاح أو غير مسجل'**
+  String get monthReportRecorderUnknown;
+
+  /// No description provided for @monthReportYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get monthReportYou;
 }
 
 class _AppLocalizationsDelegate

@@ -2496,4 +2496,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareExactTextPrivacy =>
       'Review the exact text before sharing. Choose an app and recipient on your device. Nothing is sent automatically.';
+
+  @override
+  String get monthReportRecorders => 'Spending by who recorded it';
+
+  @override
+  String get monthReportRecordersScope =>
+      'These totals use the member who recorded each expense, not necessarily the person who paid. Refunds and corrections follow the original expense.';
+
+  @override
+  String get monthReportRecorderUnknown => 'Member unavailable or not recorded';
+
+  @override
+  String get monthReportYou => 'You';
 }
