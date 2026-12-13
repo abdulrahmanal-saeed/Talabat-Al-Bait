@@ -2341,6 +2341,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قطعة'**
   String get priceOnePiece;
+
+  /// No description provided for @offersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العروض المحفوظة'**
+  String get offersTitle;
+
+  /// No description provided for @offersManualOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'دي عروض أهل البيت حفظوها. السعر والتوفر مش متأكدين منهم.'**
+  String get offersManualOnly;
+
+  /// No description provided for @offersAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ عرض'**
+  String get offersAdd;
+
+  /// No description provided for @offersQueued.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض اتحفظ على الجهاز ومستني المزامنة.'**
+  String get offersQueued;
+
+  /// No description provided for @offersNoList.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل قائمة تسوّق الأول.'**
+  String get offersNoList;
+
+  /// No description provided for @offersChooseList.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار قائمة تسوّق'**
+  String get offersChooseList;
+
+  /// No description provided for @offersListSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصنف اتضاف لقائمة التسوّق.'**
+  String get offersListSaved;
+
+  /// No description provided for @offersCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظة والقادمة'**
+  String get offersCurrent;
+
+  /// No description provided for @offersArchive.
+  ///
+  /// In ar, this message translates to:
+  /// **'العروض المنتهية'**
+  String get offersArchive;
+
+  /// No description provided for @offersRefresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث العروض'**
+  String get offersRefresh;
+
+  /// No description provided for @offersNoArchive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش عروض منتهية.'**
+  String get offersNoArchive;
+
+  /// No description provided for @offersEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش عروض محفوظة.'**
+  String get offersEmpty;
+
+  /// No description provided for @offersLatest.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهر أحدث ١٠٠ عرض في القائمة دي.'**
+  String get offersLatest;
+
+  /// No description provided for @offersPriceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر العرض: {amount}'**
+  String offersPriceLabel(String amount);
+
+  /// No description provided for @offersOriginalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر الأصلي: {amount}'**
+  String offersOriginalLabel(String amount);
+
+  /// No description provided for @offersSavings.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوفير المتوقع: {amount}'**
+  String offersSavings(String amount);
+
+  /// No description provided for @offersStartsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ: {date}'**
+  String offersStartsLabel(String date);
+
+  /// No description provided for @offersEndsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتهي: {date}'**
+  String offersEndsLabel(String date);
+
+  /// No description provided for @offersNotStarted.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه ما بدأش'**
+  String get offersNotStarted;
+
+  /// No description provided for @offersExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى'**
+  String get offersExpired;
+
+  /// No description provided for @offersUnverifiedSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط ضافه حد من البيت، مش متحقق منه'**
+  String get offersUnverifiedSource;
+
+  /// No description provided for @offersToList.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف لقائمة التسوّق'**
+  String get offersToList;
+
+  /// No description provided for @offersStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحل'**
+  String get offersStore;
+
+  /// No description provided for @offersStarts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ البداية (اختياري)'**
+  String get offersStarts;
+
+  /// No description provided for @offersEnds.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ النهاية (اختياري)'**
+  String get offersEnds;
+
+  /// No description provided for @offersSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط المصدر (اختياري)'**
+  String get offersSource;
+
+  /// No description provided for @offersNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات (اختياري)'**
+  String get offersNotes;
+
+  /// No description provided for @offersInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الصنف والمحل والأسعار والتواريخ ورابط المصدر.'**
+  String get offersInvalid;
+
+  /// No description provided for @offersDraftRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'في عرض ما اتحفظش. راجع المسودة المرفوضة أو الغيها من الميزانية.'**
+  String get offersDraftRejected;
+
+  /// No description provided for @offersPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في عرض مستني المزامنة، لسه مش ظاهر في القائمة المشتركة.'**
+  String get offersPending;
 }
 
 class _AppLocalizationsDelegate

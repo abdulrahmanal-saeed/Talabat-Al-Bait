@@ -67,6 +67,8 @@ class FinanceSnapshot {
     this.rejectedOperation,
     this.issue,
     this.checkouts = const {},
+    this.pendingOffers = 0,
+    this.rejectedOffers = 0,
   });
 
   final List<FinanceRecord> records;
@@ -76,6 +78,8 @@ class FinanceSnapshot {
   final String? rejectedOperation;
   final FinanceIssue? issue;
   final Map<String, CheckoutSyncState> checkouts;
+  final int pendingOffers;
+  final int rejectedOffers;
 
   Set<String> get currencies => {
     for (final record in records)

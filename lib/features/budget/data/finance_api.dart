@@ -35,7 +35,7 @@ class SupabaseFinanceApi implements FinanceApi {
           'finance_rejected_amount',
         ('23505', _) => 'finance_rejected_conflict',
         ('23503', _) => 'finance_rejected_conflict',
-        ('22023' || '22P02' || '23502' || '23514', _) =>
+        ('22023' || '22P02' || '23502' || '23514' || '22007' || '22008', _) =>
           'finance_rejected_invalid',
         _ => null,
       };

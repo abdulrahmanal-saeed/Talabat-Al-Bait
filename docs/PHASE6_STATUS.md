@@ -52,3 +52,17 @@ dimensions stay separate. Gram/kilogram and milliliter/liter packages normalize
 to the same basis. A replay cannot duplicate a receipt line, and an audited
 receipt date/store correction does not alter the recorded amount. A normalized
 rate is not a current store price. Existing lines are not automatically backfilled.
+
+## Manually saved offers
+
+Market has a shared household offer list, with a separately viewable expired
+archive. Members enter the price and may also record an original price, start/end
+dates, notes and a source URL. Savings are a calculation from those entered
+prices, not a claim about the current retailer price. URLs are plain selectable
+text and are never fetched, opened automatically, or verified. A member can
+choose an active shopping list to add an offer's name and store, without copying
+its price to the item's paid or estimated amount.
+
+Offline additions use the existing durable queue. The offer list itself requires
+an online read. Images, external feeds, cross-product price comparisons, and
+expiry push notifications are not included in this slice.

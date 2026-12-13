@@ -514,5 +514,70 @@
         "type": "String"
       }
     }
+  },
+  "offersTitle": "العروض المحفوظة",
+  "offersManualOnly": "دي عروض أهل البيت حفظوها. السعر والتوفر مش متأكدين منهم.",
+  "offersAdd": "احفظ عرض",
+  "offersQueued": "العرض اتحفظ على الجهاز ومستني المزامنة.",
+  "offersNoList": "اعمل قائمة تسوّق الأول.",
+  "offersChooseList": "اختار قائمة تسوّق",
+  "offersListSaved": "الصنف اتضاف لقائمة التسوّق.",
+  "offersCurrent": "المحفوظة والقادمة",
+  "offersArchive": "العروض المنتهية",
+  "offersRefresh": "حدّث العروض",
+  "offersNoArchive": "مفيش عروض منتهية.",
+  "offersEmpty": "لسه مفيش عروض محفوظة.",
+  "offersLatest": "ظاهر أحدث ١٠٠ عرض في القائمة دي.",
+  "offersPriceLabel": "سعر العرض: {amount}",
+  "offersOriginalLabel": "السعر الأصلي: {amount}",
+  "offersSavings": "التوفير المتوقع: {amount}",
+  "offersStartsLabel": "يبدأ: {date}",
+  "offersEndsLabel": "ينتهي: {date}",
+  "offersNotStarted": "لسه ما بدأش",
+  "offersExpired": "انتهى",
+  "offersUnverifiedSource": "رابط ضافه حد من البيت، مش متحقق منه",
+  "offersToList": "ضيف لقائمة التسوّق",
+  "offersStore": "المحل",
+  "offersStarts": "تاريخ البداية (اختياري)",
+  "offersEnds": "تاريخ النهاية (اختياري)",
+  "offersSource": "رابط المصدر (اختياري)",
+  "offersNotes": "ملاحظات (اختياري)",
+  "offersInvalid": "راجع الصنف والمحل والأسعار والتواريخ ورابط المصدر.",
+  "offersDraftRejected": "في عرض ما اتحفظش. راجع المسودة المرفوضة أو الغيها من الميزانية.",
+  "offersPending": "في عرض مستني المزامنة، لسه مش ظاهر في القائمة المشتركة.",
+  "@offersPriceLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersOriginalLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersSavings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersStartsLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@offersEndsLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

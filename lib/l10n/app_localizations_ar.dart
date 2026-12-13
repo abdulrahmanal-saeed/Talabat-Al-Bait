@@ -1209,4 +1209,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get priceOnePiece => 'قطعة';
+
+  @override
+  String get offersTitle => 'العروض المحفوظة';
+
+  @override
+  String get offersManualOnly =>
+      'دي عروض أهل البيت حفظوها. السعر والتوفر مش متأكدين منهم.';
+
+  @override
+  String get offersAdd => 'احفظ عرض';
+
+  @override
+  String get offersQueued => 'العرض اتحفظ على الجهاز ومستني المزامنة.';
+
+  @override
+  String get offersNoList => 'اعمل قائمة تسوّق الأول.';
+
+  @override
+  String get offersChooseList => 'اختار قائمة تسوّق';
+
+  @override
+  String get offersListSaved => 'الصنف اتضاف لقائمة التسوّق.';
+
+  @override
+  String get offersCurrent => 'المحفوظة والقادمة';
+
+  @override
+  String get offersArchive => 'العروض المنتهية';
+
+  @override
+  String get offersRefresh => 'حدّث العروض';
+
+  @override
+  String get offersNoArchive => 'مفيش عروض منتهية.';
+
+  @override
+  String get offersEmpty => 'لسه مفيش عروض محفوظة.';
+
+  @override
+  String get offersLatest => 'ظاهر أحدث ١٠٠ عرض في القائمة دي.';
+
+  @override
+  String offersPriceLabel(String amount) {
+    return 'سعر العرض: $amount';
+  }
+
+  @override
+  String offersOriginalLabel(String amount) {
+    return 'السعر الأصلي: $amount';
+  }
+
+  @override
+  String offersSavings(String amount) {
+    return 'التوفير المتوقع: $amount';
+  }
+
+  @override
+  String offersStartsLabel(String date) {
+    return 'يبدأ: $date';
+  }
+
+  @override
+  String offersEndsLabel(String date) {
+    return 'ينتهي: $date';
+  }
+
+  @override
+  String get offersNotStarted => 'لسه ما بدأش';
+
+  @override
+  String get offersExpired => 'انتهى';
+
+  @override
+  String get offersUnverifiedSource => 'رابط ضافه حد من البيت، مش متحقق منه';
+
+  @override
+  String get offersToList => 'ضيف لقائمة التسوّق';
+
+  @override
+  String get offersStore => 'المحل';
+
+  @override
+  String get offersStarts => 'تاريخ البداية (اختياري)';
+
+  @override
+  String get offersEnds => 'تاريخ النهاية (اختياري)';
+
+  @override
+  String get offersSource => 'رابط المصدر (اختياري)';
+
+  @override
+  String get offersNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get offersInvalid =>
+      'راجع الصنف والمحل والأسعار والتواريخ ورابط المصدر.';
+
+  @override
+  String get offersDraftRejected =>
+      'في عرض ما اتحفظش. راجع المسودة المرفوضة أو الغيها من الميزانية.';
+
+  @override
+  String get offersPending =>
+      'في عرض مستني المزامنة، لسه مش ظاهر في القائمة المشتركة.';
 }
