@@ -1823,6 +1823,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskReportRepeating => 'Repeating';
 
   @override
+  String get monthPriceChangesTitle => 'Largest recorded price changes';
+
+  @override
+  String get monthPriceChangesScope =>
+      'Up to five changes of at least 10% from the previous month. Compares average paid price per package from confirmed receipts for the same product, store and package size. This does not measure discounts or savings.';
+
+  @override
+  String get monthPriceChangesUnavailable =>
+      'Price comparisons are unavailable.';
+
+  @override
+  String get monthPriceChangesNoComparable =>
+      'No matching confirmed prices across both months.';
+
+  @override
+  String get monthPriceChangesNone =>
+      'No matching recorded prices changed by at least 10%.';
+
+  @override
+  String monthPriceChangesPack(String store, String size, String unit) {
+    return '$store · $size $unit per package';
+  }
+
+  @override
+  String monthPriceChangesRates(String before, String after) {
+    return 'Previous: $before. Selected: $after.';
+  }
+
+  @override
+  String monthPriceChangesUp(String rate) {
+    return 'Up $rate';
+  }
+
+  @override
+  String monthPriceChangesDown(String rate) {
+    return 'Down $rate';
+  }
+
+  @override
+  String monthPriceChangesSample(String before, String after) {
+    return 'Receipt lines: $before previous, $after selected.';
+  }
+
+  @override
   String get tripReportTitle => 'Shopping trips';
 
   @override

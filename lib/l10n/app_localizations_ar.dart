@@ -1811,6 +1811,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskReportRepeating => 'متكررة';
 
   @override
+  String get monthPriceChangesTitle => 'أكبر تغيّرات الأسعار المسجّلة';
+
+  @override
+  String get monthPriceChangesScope =>
+      'حتى خمسة تغيّرات بنسبة 10٪ أو أكثر عن الشهر السابق. يقارن متوسط السعر المدفوع للعبوة من الفواتير المؤكدة لنفس الصنف والمتجر وحجم العبوة. لا يقيس الخصومات أو التوفير.';
+
+  @override
+  String get monthPriceChangesUnavailable => 'مقارنات الأسعار غير متاحة.';
+
+  @override
+  String get monthPriceChangesNoComparable =>
+      'لا توجد أسعار مؤكدة قابلة للمقارنة بين الشهرين.';
+
+  @override
+  String get monthPriceChangesNone =>
+      'لم تتغيّر الأسعار المسجّلة القابلة للمقارنة بنسبة 10٪ أو أكثر.';
+
+  @override
+  String monthPriceChangesPack(String store, String size, String unit) {
+    return '$store · $size $unit لكل عبوة';
+  }
+
+  @override
+  String monthPriceChangesRates(String before, String after) {
+    return 'السابق: $before. المحدد: $after.';
+  }
+
+  @override
+  String monthPriceChangesUp(String rate) {
+    return 'ارتفاع $rate';
+  }
+
+  @override
+  String monthPriceChangesDown(String rate) {
+    return 'انخفاض $rate';
+  }
+
+  @override
+  String monthPriceChangesSample(String before, String after) {
+    return 'بنود الفواتير: $before في السابق، و$after في المحدد.';
+  }
+
+  @override
   String get tripReportTitle => 'جولات التسوق';
 
   @override

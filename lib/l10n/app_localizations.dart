@@ -3398,6 +3398,66 @@ abstract class AppLocalizations {
   /// **'متكررة'**
   String get taskReportRepeating;
 
+  /// No description provided for @monthPriceChangesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكبر تغيّرات الأسعار المسجّلة'**
+  String get monthPriceChangesTitle;
+
+  /// No description provided for @monthPriceChangesScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى خمسة تغيّرات بنسبة 10٪ أو أكثر عن الشهر السابق. يقارن متوسط السعر المدفوع للعبوة من الفواتير المؤكدة لنفس الصنف والمتجر وحجم العبوة. لا يقيس الخصومات أو التوفير.'**
+  String get monthPriceChangesScope;
+
+  /// No description provided for @monthPriceChangesUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنات الأسعار غير متاحة.'**
+  String get monthPriceChangesUnavailable;
+
+  /// No description provided for @monthPriceChangesNoComparable.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أسعار مؤكدة قابلة للمقارنة بين الشهرين.'**
+  String get monthPriceChangesNoComparable;
+
+  /// No description provided for @monthPriceChangesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتغيّر الأسعار المسجّلة القابلة للمقارنة بنسبة 10٪ أو أكثر.'**
+  String get monthPriceChangesNone;
+
+  /// No description provided for @monthPriceChangesPack.
+  ///
+  /// In ar, this message translates to:
+  /// **'{store} · {size} {unit} لكل عبوة'**
+  String monthPriceChangesPack(String store, String size, String unit);
+
+  /// No description provided for @monthPriceChangesRates.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق: {before}. المحدد: {after}.'**
+  String monthPriceChangesRates(String before, String after);
+
+  /// No description provided for @monthPriceChangesUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارتفاع {rate}'**
+  String monthPriceChangesUp(String rate);
+
+  /// No description provided for @monthPriceChangesDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'انخفاض {rate}'**
+  String monthPriceChangesDown(String rate);
+
+  /// No description provided for @monthPriceChangesSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنود الفواتير: {before} في السابق، و{after} في المحدد.'**
+  String monthPriceChangesSample(String before, String after);
+
   /// No description provided for @tripReportTitle.
   ///
   /// In ar, this message translates to:
