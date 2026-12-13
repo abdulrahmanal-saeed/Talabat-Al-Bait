@@ -14,3 +14,13 @@ reflects the second device before sync.
 This slice does not include assignment, descriptions, due dates, recurrence,
 reminders, task templates or a calendar. No notifications are sent. Device
 acceptance remains a separate final check on isolated staging.
+
+## Optional details and assignment
+
+After creating the task, use Edit task to add or clear its description, notes,
+category, priority or assigned household members. The title-only add dialog is
+unchanged. Assignment starts empty; members must be selected explicitly. The
+server validates current household membership and rejects a stale edit. The
+same scoped local queue handles offline edits and retries.
+
+Due dates, recurrence, reminders and notifications are not part of this slice.

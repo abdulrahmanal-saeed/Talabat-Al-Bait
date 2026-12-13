@@ -1540,4 +1540,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasksOpen => 'Open';
+
+  @override
+  String get tasksEdit => 'Edit task';
+
+  @override
+  String get tasksDescription => 'Description (optional)';
+
+  @override
+  String get tasksNotes => 'Notes (optional)';
+
+  @override
+  String get tasksCategory => 'Category (optional)';
+
+  @override
+  String get tasksPriority => 'Priority';
+
+  @override
+  String get tasksNoPriority => 'No priority set';
+
+  @override
+  String get tasksNormalPriority => 'Normal';
+
+  @override
+  String get tasksHighPriority => 'High priority';
+
+  @override
+  String get tasksAssignees => 'Assigned members (optional)';
+
+  @override
+  String get tasksMembersUnavailable => 'Could not load the member list.';
+
+  @override
+  String get tasksRemoveUnavailable => 'Remove former members from this task';
+
+  @override
+  String tasksAssignedCount(int count) {
+    return '$count assigned';
+  }
 }

@@ -9,17 +9,34 @@ import '../../core/ids.dart';
 typedef TaskJson = Map<String, dynamic>;
 
 class HouseholdTask {
-  const HouseholdTask(this.id, this.title, this.revision, this.completed);
+  const HouseholdTask(
+    this.id,
+    this.title,
+    this.revision,
+    this.completed, {
+    this.description,
+    this.notes,
+    this.category,
+    this.priority,
+    this.assignees = const [],
+  });
   factory HouseholdTask.fromJson(TaskJson json) => HouseholdTask(
     json['id'] as String,
     json['title'] as String,
     json['revision'] as int,
     json['completed_at'] != null,
+    description: json['description'] as String?,
+    notes: json['notes'] as String?,
+    category: json['category'] as String?,
+    priority: json['priority'] as String?,
+    assignees: (json['assignees'] as List?)?.cast<String>() ?? const [],
   );
   final String id;
   final String title;
   final int revision;
   final bool completed;
+  final String? description, notes, category, priority;
+  final List<String> assignees;
 }
 
 typedef PendingTask = ({
@@ -44,7 +61,13 @@ class SupabaseTaskApi implements TaskApi {
   final SupabaseClient client;
   @override
   Future<void> submit(TaskJson request) async {
-    await client.rpc('apply_household_task', params: request);
+    final params = {...request};
+    if (params['p_action'] == 'edit') {
+      params.remove('p_action');
+      await client.rpc('edit_household_task', params: params);
+    } else {
+      await client.rpc('apply_household_task', params: params);
+    }
   }
 
   @override
@@ -133,6 +156,13 @@ class TaskRepository {
       'p_title': value,
     });
   }
+
+  Future<void> edit(HouseholdTask task, TaskJson details) => _enqueue({
+    'p_task': task.id,
+    'p_action': 'edit',
+    'p_revision': task.revision,
+    'p_details': details,
+  });
 
   Future<void> toggle(HouseholdTask task) => _enqueue({
     'p_task': task.id,
