@@ -30,3 +30,8 @@ revoke all on public.receipts, public.receipt_items, public.expenses,
   public.expense_adjustments, public.budgets, public.finance_operations,
   public.finance_changes, public.receipt_metadata_corrections from public, anon, authenticated;
 grant select on public.finance_changes to authenticated;
+
+-- Inventory clients write through checked RPCs and read the scoped event feed.
+revoke all on public.inventory_items, public.inventory_batches,
+  public.inventory_transactions, public.inventory_operations, public.inventory_changes from public, anon, authenticated;
+grant select on public.inventory_changes to authenticated;
