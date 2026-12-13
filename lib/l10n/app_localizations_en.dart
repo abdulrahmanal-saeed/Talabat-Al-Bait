@@ -1355,4 +1355,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String priceComparisonLowStore(String store) {
     return 'Store with the lowest recorded rate: $store';
   }
+
+  @override
+  String get priceTrendTitle => 'Recorded price trend';
+
+  @override
+  String get priceTrendBasis =>
+      'Each dot is one recorded unit price on its purchase date. Exact prices are listed below.';
+
+  @override
+  String get priceTrendOneDay => 'These purchases are all from the same date.';
 }
