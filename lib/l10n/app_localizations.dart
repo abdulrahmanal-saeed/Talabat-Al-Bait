@@ -3317,7 +3317,7 @@ abstract class AppLocalizations {
   /// No description provided for @receiptReportScope.
   ///
   /// In ar, this message translates to:
-  /// **'يُحسب عدد الفواتير المتزامنة حسب تاريخ الفاتورة المسجل والعملة المختارة. بند الفاتورة لا يعني عدد الوحدات.'**
+  /// **'يُحسب عدد الفواتير المتزامنة حسب التاريخ والعملة. يُحسب الاسم المطابق مرة واحدة في الشهر. البنود والأسماء لا تمثّل كميات أو هويات منتجات مؤكدة.'**
   String get receiptReportScope;
 
   /// No description provided for @receiptReportEmpty.
@@ -3337,6 +3337,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البنود المسجلة في الفواتير'**
   String get receiptReportLineCount;
+
+  /// No description provided for @receiptReportDistinctNames.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء المنتجات المختلفة في الفواتير'**
+  String get receiptReportDistinctNames;
 
   /// No description provided for @pantrySuggestionTitle.
   ///

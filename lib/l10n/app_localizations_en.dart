@@ -1778,7 +1778,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptReportScope =>
-      'Counts synced receipts by their recorded date and selected currency. A receipt line is not a count of individual units.';
+      'Counts synced receipts by recorded date and currency. Matching names count once across the month. Neither receipt lines nor names are quantities or verified product identities.';
 
   @override
   String get receiptReportEmpty =>
@@ -1789,6 +1789,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptReportLineCount => 'Recorded receipt lines';
+
+  @override
+  String get receiptReportDistinctNames => 'Distinct product names on receipts';
 
   @override
   String get pantrySuggestionTitle => 'Recipes that match your stock';

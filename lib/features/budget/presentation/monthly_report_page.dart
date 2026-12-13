@@ -677,6 +677,14 @@ class _ReceiptSummaryRows extends StatelessWidget {
             title: Text(l.receiptReportLineCount),
             trailing: Text(formatDigits('${summary.lineCount}', digits)),
           ),
+          if (summary.namedProductCount > 0)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.receiptReportDistinctNames),
+              trailing: Text(
+                formatDigits('${summary.namedProductCount}', digits),
+              ),
+            ),
           if (summary.productFrequency.isNotEmpty ||
               summary.storeFrequency.isNotEmpty)
             ExpansionTile(

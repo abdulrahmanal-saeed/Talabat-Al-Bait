@@ -53,6 +53,7 @@ void main() {
     final jan = MonthlyReceiptSummary(data, DateTime(2027, 1), 'AED');
     expect(jan.receiptCount, 2);
     expect(jan.lineCount, 2);
+    expect(jan.namedProductCount, 0);
     final feb = MonthlyReceiptSummary(data, DateTime(2027, 2), 'AED');
     expect(feb.receiptCount, 1);
     expect(feb.lineCount, 1);
@@ -113,5 +114,6 @@ void main() {
       ('Store A', 2),
     ]);
     expect(summary.lineCount, 5);
+    expect(summary.namedProductCount, 2);
   });
 }

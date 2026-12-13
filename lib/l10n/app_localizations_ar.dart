@@ -1767,7 +1767,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptReportScope =>
-      'يُحسب عدد الفواتير المتزامنة حسب تاريخ الفاتورة المسجل والعملة المختارة. بند الفاتورة لا يعني عدد الوحدات.';
+      'يُحسب عدد الفواتير المتزامنة حسب التاريخ والعملة. يُحسب الاسم المطابق مرة واحدة في الشهر. البنود والأسماء لا تمثّل كميات أو هويات منتجات مؤكدة.';
 
   @override
   String get receiptReportEmpty =>
@@ -1778,6 +1778,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptReportLineCount => 'البنود المسجلة في الفواتير';
+
+  @override
+  String get receiptReportDistinctNames =>
+      'أسماء المنتجات المختلفة في الفواتير';
 
   @override
   String get pantrySuggestionTitle => 'وصفات تناسب المخزون';
