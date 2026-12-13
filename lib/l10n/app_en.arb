@@ -1178,5 +1178,11 @@
     }
   },
   "notificationPrefsGroup": "Group shopping updates",
-  "notificationPrefsGroupScope": "Combine routine shopping additions in five-minute windows. Each update remains in the inbox."
+  "notificationPrefsGroupScope": "Combine routine shopping additions in five-minute windows. Each update remains in the inbox.",
+  "notificationEventIdea": "New meal idea",
+  "notificationEventVote": "Meal vote",
+  "notificationEventReceipt": "New receipt",
+  "notificationEventExpense": "New expense",
+  "notificationEventTask": "Task assigned to you",
+  "notificationEventTrip": "Shopping trip completed"
 }

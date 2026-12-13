@@ -24,6 +24,12 @@ String notificationDestination(String kind) => switch (kind) {
   'shopping_item_added' => '/market',
   'recurring_reminder' => '/market/recurring',
   'meal_planned' => '/food',
-  'budget_threshold' || 'expense_added' => '/budget',
+  'budget_threshold' => '/budget',
+  'idea_added' => '/food',
+  'meal_voted' => '/food',
+  'receipt_added' => '/budget',
+  'expense_added' => '/budget',
+  'task_assigned' => '/tasks',
+  'trip_completed' => '/market',
   _ => '/notifications',
 };

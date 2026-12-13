@@ -28,6 +28,12 @@ void main() {
     expect(notificationDestination('meal_planned'), '/food');
     expect(notificationDestination('budget_threshold'), '/budget');
     expect(notificationDestination('recurring_reminder'), '/market/recurring');
+    expect(notificationDestination('idea_added'), '/food');
+    expect(notificationDestination('meal_voted'), '/food');
+    expect(notificationDestination('receipt_added'), '/budget');
+    expect(notificationDestination('expense_added'), '/budget');
+    expect(notificationDestination('task_assigned'), '/tasks');
+    expect(notificationDestination('trip_completed'), '/market');
     expect(notificationDestination('/settings'), '/notifications');
   });
 }

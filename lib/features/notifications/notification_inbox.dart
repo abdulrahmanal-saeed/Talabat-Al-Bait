@@ -232,8 +232,13 @@ class _InboxBodyState extends ConsumerState<_InboxBody> {
     'meal_planned' => l.notificationInboxMeal,
     'budget_threshold' ||
     'budget_near' ||
-    'budget_over' ||
-    'expense_added' => l.notificationInboxBudget,
+    'budget_over' => l.notificationInboxBudget,
+    'idea_added' => l.notificationEventIdea,
+    'meal_voted' => l.notificationEventVote,
+    'receipt_added' => l.notificationEventReceipt,
+    'expense_added' => l.notificationEventExpense,
+    'task_assigned' => l.notificationEventTask,
+    'trip_completed' => l.notificationEventTrip,
     _ => l.notificationInboxGeneric,
   };
   @override

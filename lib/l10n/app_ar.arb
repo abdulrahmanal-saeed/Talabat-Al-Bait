@@ -1195,5 +1195,11 @@
     }
   },
   "notificationPrefsGroup": "تجميع تحديثات السوق",
-  "notificationPrefsGroupScope": "اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات."
+  "notificationPrefsGroupScope": "اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.",
+  "notificationEventIdea": "فكرة أكلة جديدة",
+  "notificationEventVote": "تصويت على وجبة",
+  "notificationEventReceipt": "إيصال جديد",
+  "notificationEventExpense": "مصروف جديد",
+  "notificationEventTask": "تم تعيين مهمة لك",
+  "notificationEventTrip": "اكتملت جولة السوق"
 }
