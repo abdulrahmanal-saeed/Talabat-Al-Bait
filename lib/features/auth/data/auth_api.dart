@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/database/scoped_database.dart';
 import '../../../core/errors/app_failure.dart';
+import '../../../core/notifications/notification_service.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../household/data/household_providers.dart';
 
@@ -85,7 +86,22 @@ class SupabaseAuthApi implements AuthApi {
       userId: _client.auth.currentUser?.id,
       householdId: _ref.read(activeHouseholdIdProvider),
     );
-    await _client.auth.signOut();
+    final actor = currentUserId;
+    final notifications = _ref.read(notificationServiceProvider);
+    if (actor != null) {
+      await notifications.suspendDelivery((id) async {
+        await _client.rpc<void>(
+          'release_notification_installation',
+          params: {'p_actor': actor, 'p_fid': id},
+        );
+      });
+    }
+    try {
+      await _client.auth.signOut();
+    } catch (_) {
+      notifications.resumeDelivery();
+      rethrow;
+    }
     _ref.invalidate(membershipProvider);
     if (scope != kDeviceLocalScope) {
       await wipeScopedDatabase(scope);

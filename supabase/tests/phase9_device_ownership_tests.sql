@@ -1,0 +1,32 @@
+begin;
+set local search_path=public,extensions,pg_catalog;
+select plan(8);
+insert into auth.users(id,email) values
+ ('93000000-0000-4000-8000-000000000001','device-a@test.talabat.local'),
+ ('93000000-0000-4000-8000-000000000002','device-b@test.talabat.local');
+create temp table device_scope(a uuid,b uuid);
+insert into device_scope default values;
+grant select,update on device_scope to authenticated;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"93000000-0000-4000-8000-000000000001"}';
+update device_scope set a=public.create_household('Device A');
+select public.bind_notification_installation(a,auth.uid(),'sample-fid-old','android') from device_scope;
+select public.bind_notification_installation(a,auth.uid(),'sample-fid-new','android','sample-fid-old') from device_scope;
+select is((select count(*) from public.device_tokens),1::bigint,'rotation drops prior owned binding');
+select is((select target_kind from public.device_tokens),'fid','new client is explicitly typed');
+select throws_ok($$select public.bind_notification_installation((select a from device_scope),'93000000-0000-4000-8000-000000000002','sample-fid-new','android')$$,'42501',null,'stale actor blocked');
+set local request.jwt.claims='{"sub":"93000000-0000-4000-8000-000000000002"}';
+update device_scope set b=public.create_household('Device B');
+select throws_ok($$select public.bind_notification_installation((select a from device_scope),auth.uid(),'sample-fid-new','android')$$,'42501',null,'wrong household blocked');
+select public.release_notification_installation(auth.uid(),'sample-fid-new');
+reset role;
+select is((select count(*) from public.device_tokens),1::bigint,'another actor cannot remove old binding');
+set local role authenticated;
+select public.bind_notification_installation(b,auth.uid(),'sample-fid-new','android') from device_scope;
+select is((select household_id from public.device_tokens),(select b from device_scope),'account switch moves installation');
+select public.release_notification_installation(auth.uid(),'sample-fid-new');
+select is((select count(*) from public.device_tokens),0::bigint,'sign-out removal is scoped and final');
+reset role;
+select is((select count(*) from public.device_tokens),0::bigint,'no stale binding after switch and removal');
+select * from finish();
+rollback;

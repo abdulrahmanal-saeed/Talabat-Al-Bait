@@ -172,8 +172,15 @@ class _AccountSection extends ConsumerWidget {
         Expanded(child: Text(email)),
         TextButton(
           onPressed: () async {
-            await api.signOut();
-            if (context.mounted) context.pop();
+            try {
+              await api.signOut();
+              if (context.mounted) context.pop();
+            } catch (_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+              }
+            }
           },
           child: Text(l.signOutCta),
         ),

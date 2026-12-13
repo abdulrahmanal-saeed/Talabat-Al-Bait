@@ -22,6 +22,64 @@ class NotificationService {
 
   final AppLogger _log;
   String? _currentToken;
+  String? get previousToken => _previousToken;
+  String? _previousToken;
+  bool _muted = false;
+  bool get isMuted => _muted;
+  Future<void> _binding = Future.value();
+  Future<void> bind(Future<void> Function() action) {
+    _binding = _binding
+        .then((_) async {
+          if (!_muted) await action();
+        })
+        .catchError((Object _) {
+          _log.info('FCM installation binding unavailable');
+        });
+    return _binding;
+  }
+
+  Future<void> suspendDelivery(Future<void> Function(String) release) async {
+    _muted = true;
+    try {
+      await _binding.timeout(const Duration(seconds: 3));
+    } catch (_) {
+      /* Keep native and server revocation bounded. */
+    }
+    final identifiers = <String?>{
+      _currentToken,
+      _previousToken,
+    }.whereType<String>();
+    for (final id in identifiers) {
+      try {
+        await release(id).timeout(const Duration(seconds: 3));
+      } catch (_) {
+        /* Native unregister still runs. */
+      }
+    }
+    if (AppEnv.firebaseEnabled) {
+      try {
+        final messaging = FirebaseMessaging.instance;
+        await messaging
+            .setAutoInitEnabled(false)
+            .timeout(const Duration(seconds: 2));
+        await messaging.unregister().timeout(const Duration(seconds: 3));
+      } catch (_) {
+        _log.info('FCM unregistration unavailable');
+      }
+    }
+  }
+
+  void resumeDelivery() {
+    if (!_muted) return;
+    _muted = false;
+    if (!AppEnv.firebaseEnabled) return;
+    unawaited(
+      FirebaseMessaging.instance.register().catchError((Object _) {
+        _log.info('FCM registration unavailable');
+      }),
+    );
+  }
+
   final _hints = StreamController<NotificationHint>.broadcast();
   Stream<NotificationHint> get hints => _hints.stream;
   NotificationHint? _coldStart;
@@ -96,6 +154,10 @@ class NotificationService {
     if (_disposed) return;
     _subscriptions.add(
       messaging.onRegistered.listen((token) {
+        if (_muted) return;
+        if (_currentToken != token) {
+          _previousToken = _currentToken ?? _previousToken;
+        }
         _currentToken = token;
         onTokenAvailable?.call(token);
       }),
@@ -103,7 +165,7 @@ class NotificationService {
     // Registration is async; the token arrives on onRegistered. This awaits
     // Play services and can hang on some devices, so main() runs it after
     // the first frame with a timeout.
-    await messaging.register();
+    if (!_muted) await messaging.register();
     _log.info('fcm: register() returned');
   }
 }

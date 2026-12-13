@@ -29,3 +29,14 @@ section from a fixed allowlist. Unknown types fall back to Notifications; other
 recipients, foreign households and invalid payloads are ignored. A verified
 notice may open the section even if its specific object no longer exists. Live
 Android delivery remains an isolated two-device acceptance check.
+
+## Installation ownership
+
+New registrations carry an explicit Firebase Installation ID (FID) target
+kind; old device rows still use the legacy `token` field. See the official
+[migration guide](https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids).
+A bind checks the authenticated actor and active household and replaces the
+previous known FID for that actor. Signing out attempts both scoped backend
+removal and native FCM unregistration before ending the session. Offline
+cleanup is best effort, so the generic lock-screen copy and verified inbox
+lookup remain required even when an old registration still exists.
