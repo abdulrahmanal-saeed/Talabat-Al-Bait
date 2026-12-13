@@ -123,21 +123,17 @@ void main() {
         expect(find.text(category), findsOneWidget);
         expect(find.textContaining('98765'), findsNothing);
         expect(find.text(l.monthReportLimitUse), findsOneWidget);
-        await tester.scrollUntilVisible(find.text(l.monthReportStores), 200);
-        await tester.tap(find.text(l.monthReportStores));
-        await tester.pumpAndSettle();
-        final storeName = find.text(
-          language == 'ar' ? 'سوق الحي' : 'Corner store',
-        );
-        await tester.scrollUntilVisible(storeName, 140);
-        expect(storeName, findsOneWidget);
         await tester.scrollUntilVisible(
-          find.text(l.monthReportUnknownStore),
-          140,
+          find.text(l.annualComparisonTitle),
+          200,
         );
-        expect(find.text(l.monthReportUnknownStore), findsOneWidget);
-        await tester.ensureVisible(find.text(l.monthReportUnknownStore));
+        await tester.tap(find.text(l.annualComparisonTitle));
         await tester.pumpAndSettle();
+        final comparison = find.text(l.annualComparisonScope);
+        await tester.ensureVisible(comparison);
+        await tester.pumpAndSettle();
+        expect(comparison, findsOneWidget);
+        expect(find.textContaining(l.annualComparisonNoData), findsOneWidget);
         expect(tester.takeException(), isNull);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
@@ -151,11 +147,24 @@ void main() {
               format: ui.ImageByteFormat.png,
             ))!;
             await File(
-              '$renderDirectory/talabat-finance-breakdown-$language.png',
+              '$renderDirectory/talabat-annual-comparison-$language.png',
             ).writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });
         }
+        await tester.scrollUntilVisible(find.text(l.monthReportStores), 150);
+        await tester.tap(find.text(l.monthReportStores));
+        await tester.pumpAndSettle();
+        final storeName = find.text(
+          language == 'ar' ? 'سوق الحي' : 'Corner store',
+        );
+        await tester.scrollUntilVisible(storeName, 140);
+        expect(storeName, findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(l.monthReportUnknownStore),
+          140,
+        );
+        expect(find.text(l.monthReportUnknownStore), findsOneWidget);
         container.read(_actor.notifier).state = 'm2';
         await tester.pumpAndSettle();
         expect(find.text(l.monthReportUnavailable), findsOneWidget);

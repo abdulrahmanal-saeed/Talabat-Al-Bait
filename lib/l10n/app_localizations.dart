@@ -3187,6 +3187,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المتجر غير مسجل في الفاتورة'**
   String get monthReportUnknownStore;
+
+  /// No description provided for @annualComparisonTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفس الشهور من السنة السابقة'**
+  String get annualComparisonTitle;
+
+  /// No description provided for @annualComparisonScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يناير حتى الشهر المحدد في كل سنة. الأرقام من سجلات هذا الجهاز، وقد لا يكون الشهر المحدد انتهى بعد.'**
+  String get annualComparisonScope;
+
+  /// No description provided for @annualComparisonNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سجلات'**
+  String get annualComparisonNoData;
+
+  /// No description provided for @annualComparisonYearAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{year}: {amount}'**
+  String annualComparisonYearAmount(String year, String amount);
 }
 
 class _AppLocalizationsDelegate

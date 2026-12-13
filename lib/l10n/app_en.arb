@@ -775,5 +775,10 @@
   "monthReportPercent": "{number}%",
   "monthReportStores": "Spending by receipt store",
   "monthReportUnknownStore": "No receipt store on record",
-  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}}
+  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}},
+  "annualComparisonTitle": "Same months last year",
+  "annualComparisonScope": "January through the selected month in each year. Figures use the records on this device; the selected month may still be in progress.",
+  "annualComparisonNoData": "No records",
+  "annualComparisonYearAmount": "{year}: {amount}",
+  "@annualComparisonYearAmount": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}}
 }
