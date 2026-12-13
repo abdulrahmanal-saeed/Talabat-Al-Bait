@@ -2280,4 +2280,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingExportUnavailable =>
       'Shopping export is unavailable. Check your connection, household access and export size.';
+
+  @override
+  String get shoppingBackupOpen => 'Manage shopping list backups';
+
+  @override
+  String get shoppingBackupTitle => 'Shopping list backup';
+
+  @override
+  String get shoppingBackupScope =>
+      'Includes confirmed products, lists, and items not linked to a recurring schedule. Does not include trips, linked receipts, photos, or barcodes. Restore can add missing records to this same household, but cannot undo a deletion. Internet required.';
+
+  @override
+  String get shoppingBackupExport => 'Export shopping list backup';
+
+  @override
+  String get shoppingBackupPrivacy =>
+      'This unencrypted file contains private list names, shopping notes, prices and member IDs. Save it somewhere you trust.';
+
+  @override
+  String get shoppingBackupPreview => 'Shopping list restore preview';
+
+  @override
+  String shoppingBackupMissing(int count) {
+    return 'Missing shopping records: $count';
+  }
+
+  @override
+  String shoppingBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String shoppingBackupConflicts(int count) {
+    return 'Conflicting shopping records: $count';
+  }
+
+  @override
+  String get shoppingBackupBlocked =>
+      'No records will be restored while this file has conflicts, deleted or newer records, or missing links.';
+
+  @override
+  String get shoppingBackupRestore => 'Restore missing shopping records';
+
+  @override
+  String shoppingBackupRestored(int count) {
+    return 'Shopping records restored: $count';
+  }
+
+  @override
+  String get shoppingBackupUnavailable =>
+      'Shopping backup is unavailable. Check your connection, household access and file size.';
+
+  @override
+  String get shoppingBackupStale =>
+      'Shopping records changed after the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get shoppingBackupInvalid =>
+      'This shopping backup cannot be used. Check its format and household.';
 }

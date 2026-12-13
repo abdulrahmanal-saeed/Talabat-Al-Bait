@@ -4111,6 +4111,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تصدير التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.'**
   String get shoppingExportUnavailable;
+
+  /// No description provided for @shoppingBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ قوائم التسوق'**
+  String get shoppingBackupOpen;
+
+  /// No description provided for @shoppingBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ قوائم التسوق'**
+  String get shoppingBackupTitle;
+
+  /// No description provided for @shoppingBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة المنتجات والقوائم المؤكدة والعناصر غير المرتبطة بجدول شراء متكرر. لا تشمل المشاوير أو الإيصالات المرتبطة أو الصور أو الباركود. يمكن استرجاع السجلات الناقصة لنفس البيت دون التراجع عن الحذف. يلزم اتصال بالإنترنت.'**
+  String get shoppingBackupScope;
+
+  /// No description provided for @shoppingBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة قوائم التسوق'**
+  String get shoppingBackupExport;
+
+  /// No description provided for @shoppingBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على أسماء قوائم وملاحظات وأسعار ومعرّفات أعضاء خاصة. احفظه في مكان تثق به.'**
+  String get shoppingBackupPrivacy;
+
+  /// No description provided for @shoppingBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع قوائم التسوق'**
+  String get shoppingBackupPreview;
+
+  /// No description provided for @shoppingBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات التسوق الناقصة: {count}'**
+  String shoppingBackupMissing(int count);
+
+  /// No description provided for @shoppingBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String shoppingBackupUnchanged(int count);
+
+  /// No description provided for @shoppingBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات التسوق المتعارضة: {count}'**
+  String shoppingBackupConflicts(int count);
+
+  /// No description provided for @shoppingBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع سجلات ما دامت هناك تعارضات أو سجلات محذوفة أو أحدث أو روابط ناقصة.'**
+  String get shoppingBackupBlocked;
+
+  /// No description provided for @shoppingBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع سجلات التسوق الناقصة'**
+  String get shoppingBackupRestore;
+
+  /// No description provided for @shoppingBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات التسوق المسترجعة: {count}'**
+  String shoppingBackupRestored(int count);
+
+  /// No description provided for @shoppingBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.'**
+  String get shoppingBackupUnavailable;
+
+  /// No description provided for @shoppingBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت سجلات التسوق بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get shoppingBackupStale;
+
+  /// No description provided for @shoppingBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة التسوق. تأكد من نوع الملف والبيت.'**
+  String get shoppingBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

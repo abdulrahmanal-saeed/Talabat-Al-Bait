@@ -123,11 +123,12 @@ jobs:
           psql -f - < supabase/migrations/20261204190000_phase8_standalone_expense_backup.sql
           psql -f - < supabase/migrations/20261204200000_phase8_receipt_purchase_backup.sql
           psql -f - < supabase/migrations/20261204210000_phase8_shopping_export.sql
+          psql -f - < supabase/migrations/20261204220000_phase8_shopping_restore.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
           psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
-          for suite in phase2_identity phase3_shopping phase4_food phase5_finances phase5_budget_alerts phase6_inventory phase6_price_history phase6_manual_offers phase6_receipt_stock phase6_low_stock phase6_inventory_locations phase6_price_on_confirm phase7_tasks phase7_task_details phase7_task_dates phase7_task_recurrence phase8_task_backup phase8_food_backup phase8_meal_backup phase8_inventory_backup phase8_budget_backup phase8_standalone_expense_backup phase8_receipt_purchase_backup phase8_shopping_export; do
+          for suite in phase2_identity phase3_shopping phase4_food phase5_finances phase5_budget_alerts phase6_inventory phase6_price_history phase6_manual_offers phase6_receipt_stock phase6_low_stock phase6_inventory_locations phase6_price_on_confirm phase7_tasks phase7_task_details phase7_task_dates phase7_task_recurrence phase8_task_backup phase8_food_backup phase8_meal_backup phase8_inventory_backup phase8_budget_backup phase8_standalone_expense_backup phase8_receipt_purchase_backup phase8_shopping_export phase8_shopping_restore; do
             psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
               cat "$suite.out"
               exit 1

@@ -49,3 +49,7 @@ revoke all on public.household_tasks, public.household_task_operations from publ
 
 -- Backup signing material is database-only.
 revoke all on public.task_backup_signing_key from public, anon, authenticated, service_role;
+
+-- Shopping restore is guarded by internal non-client-writeable records.
+revoke all on public.shopping_recovery_marks, public.shopping_restore_inserts
+  from public, anon, authenticated, service_role;
