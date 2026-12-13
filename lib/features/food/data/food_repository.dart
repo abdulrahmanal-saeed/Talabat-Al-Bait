@@ -61,6 +61,24 @@ class FoodRepository {
         ],
       );
 
+  Stream<Map<String, FoodEntry>> watchConfirmedEntries() => _db
+      .customSelect(
+        "select payload from local_food_records where household_id = ? and entity = 'entry'",
+        variables: [Variable.withString(household)],
+        readsFrom: {_db.localFoodRecords},
+      )
+      .watch()
+      .map(
+        (rows) => {
+          for (final row in rows.map(
+            (row) => FoodEntry.fromJson(
+              jsonDecode(row.read<String>('payload')) as FoodJson,
+            ),
+          ))
+            row.id: row,
+        },
+      );
+
   FoodSnapshot _snapshot(List<QueryRow> rows) {
     final state = <(String, String), FoodJson>{};
     var pending = 0;

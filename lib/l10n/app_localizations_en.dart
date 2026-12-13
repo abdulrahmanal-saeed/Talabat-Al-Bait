@@ -2522,4 +2522,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptFrequencyStores => 'Stores by receipt count';
+
+  @override
+  String get mealFrequencyTitle => 'Most often marked cooked';
+
+  @override
+  String get mealFrequencyScope =>
+      'Up to five saved meals, counted by entries marked cooked in this planned month. Names come from synced recipes and ideas.';
+
+  @override
+  String get mealFrequencyUnavailable =>
+      'Some or all meal names are not available on this device.';
 }
