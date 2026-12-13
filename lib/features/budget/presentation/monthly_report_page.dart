@@ -15,6 +15,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../food/data/food_providers.dart';
 import '../../food/domain/monthly_meal_summary.dart';
 import '../../household/data/household_providers.dart';
+import '../../food/presentation/meal_estimate_history.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../tasks/monthly_task_report_section.dart';
 import '../../inventory/presentation/stock_report_section.dart';
@@ -399,6 +400,35 @@ class MonthlyReportPage extends ConsumerWidget {
                       actor: actor,
                       month: month,
                       digits: digits,
+                    ),
+                    Consumer(
+                      builder: (context, ref, _) {
+                        final entries = ref.watch(confirmedFoodEntriesProvider);
+                        final meals = ref.watch(confirmedMealsProvider);
+                        return entries.isLoading ||
+                                entries.hasError ||
+                                meals.isLoading ||
+                                meals.hasError
+                            ? Text(
+                                AppLocalizations.of(context)
+                                    .mealEstimateHistoryUnavailable,
+                              )
+                            : MonthlyMealEstimates(
+                                reportKey: (
+                                  home: household,
+                                  actor: actor,
+                                  month:
+                                      '${month.year.toString().padLeft(4, '0')}-${month.month.toString().padLeft(2, '0')}-01',
+                                  currency: currency,
+                                ),
+                                month: month,
+                                summary: MonthlyMealSummary(
+                                  meals.requireValue,
+                                  month,
+                                ),
+                                entries: entries.requireValue,
+                              );
+                      },
                     ),
                   ],
                 ),

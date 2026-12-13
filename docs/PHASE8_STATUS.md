@@ -39,6 +39,17 @@ no qualifying records, a future month, or unavailable household date has no
 average. Display rounds to the nearest minor unit, ties away from zero.
 The figure is in-app only and measures synced records, not off-app spending.
 
+From the planner, a household member can explicitly save the missing-ingredient
+estimate for a synced uncooked meal dated today or later. The server checks the
+shown price sources and quantities against confirmed records before saving and
+rejects changed estimates. It never records an actual meal cost, changes stock
+or finance, or backfills earlier meals. The monthly report lists one latest
+saved estimate per planned meal in the selected month and currency. Blank and
+zero remain distinct. These separate meal estimates are not added together:
+several meals may have used the same pantry snapshot. The signed same-household
+meal backup includes estimate history and can restore it with a missing meal
+on the originating database, without overwriting existing meals or estimates.
+
 The separate date-range view reads confirmed net spending from the same
 scoped ledger for any selected inclusive range and currency. It groups by
 original purchase date and keeps posted adjustments with their purchase.

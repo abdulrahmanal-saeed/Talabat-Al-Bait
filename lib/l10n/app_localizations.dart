@@ -4889,6 +4889,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد خصومات مسجّلة لهذا الشهر.'**
   String get receiptDiscountMonthEmpty;
+
+  /// No description provided for @mealEstimateHistoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديرات الأكلات المحفوظة'**
+  String get mealEstimateHistoryTitle;
+
+  /// No description provided for @mealEstimateHistoryScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديرات المكونات الناقصة المحفوظة فقط. لا تمثّل التكلفة الفعلية للوجبات.'**
+  String get mealEstimateHistoryScope;
+
+  /// No description provided for @mealEstimateHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقديرات محفوظة لهذا الشهر وهذه العملة.'**
+  String get mealEstimateHistoryEmpty;
+
+  /// No description provided for @mealEstimateHistoryUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقديرات المحفوظة غير متاحة الآن.'**
+  String get mealEstimateHistoryUnavailable;
+
+  /// No description provided for @mealEstimateHistoryUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصفة غير متاحة على هذا الجهاز'**
+  String get mealEstimateHistoryUnknown;
+
+  /// No description provided for @mealEstimateSavedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ {date} · {ingredients} مكونات تم التحقق منها'**
+  String mealEstimateSavedAt(Object date, Object ingredients);
+
+  /// No description provided for @mealEstimatePlanOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدير هذه الوجبة'**
+  String get mealEstimatePlanOpen;
+
+  /// No description provided for @mealEstimateSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ التقدير'**
+  String get mealEstimateSave;
+
+  /// No description provided for @mealEstimateSaveDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ التقدير.'**
+  String get mealEstimateSaveDone;
+
+  /// No description provided for @mealEstimateSaveError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى.'**
+  String get mealEstimateSaveError;
 }
 
 class _AppLocalizationsDelegate

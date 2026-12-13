@@ -55,3 +55,5 @@ revoke all on public.shopping_recovery_marks, public.shopping_restore_inserts
   from public, anon, authenticated, service_role;
 
 revoke all on public.shopping_recurring_recovery from public,anon,authenticated,service_role;
+
+revoke all on public.meal_estimate_snapshots from public, anon, authenticated;

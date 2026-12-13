@@ -2781,4 +2781,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptDiscountMonthEmpty =>
       'No discounts recorded for this month.';
+
+  @override
+  String get mealEstimateHistoryTitle => 'Saved meal estimates';
+
+  @override
+  String get mealEstimateHistoryScope =>
+      'Only saved estimates for missing ingredients. These are not the actual costs of the meals.';
+
+  @override
+  String get mealEstimateHistoryEmpty =>
+      'No saved estimates for this month and currency.';
+
+  @override
+  String get mealEstimateHistoryUnavailable =>
+      'Saved estimates are not available right now.';
+
+  @override
+  String get mealEstimateHistoryUnknown => 'Recipe unavailable on this device';
+
+  @override
+  String mealEstimateSavedAt(Object date, Object ingredients) {
+    return 'Saved $date · $ingredients ingredients checked';
+  }
+
+  @override
+  String get mealEstimatePlanOpen => 'Estimate this meal';
+
+  @override
+  String get mealEstimateSave => 'Save this estimate';
+
+  @override
+  String get mealEstimateSaveDone => 'Estimate saved.';
+
+  @override
+  String get mealEstimateSaveError =>
+      'Could not confirm the save. Check the current estimate before trying again.';
 }

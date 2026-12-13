@@ -11,6 +11,7 @@ import 'package:talabatalbeit/app/theme/app_theme.dart';
 import 'package:talabatalbeit/core/database/app_database.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:talabatalbeit/core/supabase/supabase_providers.dart';
 import 'package:talabatalbeit/core/settings/settings_controller.dart';
 import 'package:talabatalbeit/features/food/presentation/meal_estimate_panel.dart';
 import 'package:talabatalbeit/features/food/data/food_providers.dart';
@@ -59,6 +60,7 @@ void main() {
         final db = AppDatabase(NativeDatabase.memory());
         addTearDown(db.close);
         final key = GlobalKey();
+        final writes = <Map<String, dynamic>>[];
         final locale = Locale(lang);
         final l = lookupAppLocalizations(locale);
         final name = lang == 'ar' ? 'أرز' : 'Rice';
@@ -68,6 +70,22 @@ void main() {
           ProviderScope(
             overrides: [
               sharedPreferencesProvider.overrideWithValue(prefs),
+              backendEnabledProvider.overrideWithValue(true),
+              authUserIdProvider.overrideWith((_) => Stream.value('actor')),
+              confirmedMealsProvider.overrideWith(
+                (_) => Stream.value([
+                  PlannedMeal(
+                    id: 'meal',
+                    entryId: 'r',
+                    day: DateTime.utc(2026, 12, 14),
+                    slot: 'dinner',
+                  ),
+                ]),
+              ),
+              mealEstimateSaveProvider.overrideWithValue((params) async {
+                writes.add(params);
+                if (writes.length == 1) throw StateError('uncertain response');
+              }),
               mealEstimateClockProvider.overrideWithValue(() => time),
               membershipProvider.overrideWith(
                 (ref) async => const HouseholdInfo(
@@ -125,6 +143,8 @@ void main() {
                 day: '2026-12-14',
               )).overrideWith(
                 (ref) async => {
+                  'receipt_id': 'receipt',
+                  'line_number': 1,
                   'paid_minor': 999,
                   'quantity': '3.000',
                   'package_size': '0.250',
@@ -152,6 +172,7 @@ void main() {
                       household: 'home',
                       actor: 'actor',
                       id: 'r',
+                      planId: 'meal',
                     ),
                   ),
                 ),
@@ -161,6 +182,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text(l.mealEstimateNoTotal), findsOneWidget);
+        expect(find.text(l.mealEstimateSave), findsNothing);
+        expect(writes, isEmpty);
         await tester.tap(find.byType(DropdownButton<String>));
         await tester.pumpAndSettle();
         await tester.tap(find.text(product).last);
@@ -180,6 +203,21 @@ void main() {
             shot.dispose();
           });
         }
+        await tester.tap(find.text(l.mealEstimateSave));
+        await tester.pumpAndSettle();
+        expect(writes.single['p_expected_minor'], 400);
+        expect(writes.single['p_meal'], 'meal');
+        expect(writes.single['p_products'], ['p']);
+        expect(
+          (writes.single['p_expected_sources'] as List).single['receipt'],
+          'receipt',
+        );
+        expect(find.text(l.mealEstimateSaveDone), findsNothing);
+        await tester.tap(find.text(l.mealEstimateSave));
+        await tester.pumpAndSettle();
+        expect(writes.length, 2);
+        expect(writes.first['p_operation'], writes.last['p_operation']);
+        expect(find.text(l.mealEstimateSaveDone), findsOneWidget);
       },
     );
   }
