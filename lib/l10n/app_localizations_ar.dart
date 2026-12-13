@@ -2248,4 +2248,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get receiptPurchaseBackupInvalid =>
       'لا يمكن استخدام نسخة المشتريات بإيصالات. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get shoppingExportOpen => 'تصدير بيانات التسوق';
+
+  @override
+  String get shoppingExportTitle => 'تصدير بيانات التسوق';
+
+  @override
+  String get shoppingExportScope =>
+      'لمالك البيت. يشمل القوائم والمنتجات وعناصر التسوق وجداول الشراء المتكرر والمشاوير المتزامنة. الملف للرجوع إليه فقط، ولا يمكن استرجاع القوائم أو إعادة تشغيل الجداول منه. لا يشمل تفاصيل الإيصالات أو كلمات المرور أو الصور.';
+
+  @override
+  String get shoppingExportAction => 'اختيار مكان التصدير';
+
+  @override
+  String get shoppingExportPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على تفاصيل التسوق والتكاليف ومعرّفات الأعضاء. احفظه في مكان تثق به. لن يتم إرسال البيانات تلقائيًا.';
+
+  @override
+  String get shoppingExportUnavailable =>
+      'تصدير التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.';
 }

@@ -2259,4 +2259,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptPurchaseBackupInvalid =>
       'This receipt purchase backup cannot be used. Check its format and household.';
+
+  @override
+  String get shoppingExportOpen => 'Export shopping data';
+
+  @override
+  String get shoppingExportTitle => 'Shopping data export';
+
+  @override
+  String get shoppingExportScope =>
+      'For the household owner. Includes synced lists, catalog, shopping items, recurring schedules and trip records. This file is for reference only. It cannot restore lists or restart schedules. Receipt details, passwords and media are not included.';
+
+  @override
+  String get shoppingExportAction => 'Choose where to export';
+
+  @override
+  String get shoppingExportPrivacy =>
+      'This unencrypted file contains private shopping details, costs and member IDs. Save it somewhere you trust. No data is sent automatically.';
+
+  @override
+  String get shoppingExportUnavailable =>
+      'Shopping export is unavailable. Check your connection, household access and export size.';
 }

@@ -103,6 +103,7 @@ class SettingsPage extends ConsumerWidget {
                     (BackupGroup.budgets, l.budgetBackupOpen),
                     (BackupGroup.expenses, l.expenseBackupOpen),
                     (BackupGroup.receiptPurchases, l.receiptPurchaseBackupOpen),
+                    (BackupGroup.shopping, l.shoppingExportOpen),
                   ])
                     ListTile(
                       title: Text(title),

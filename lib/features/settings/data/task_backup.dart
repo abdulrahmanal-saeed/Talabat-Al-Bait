@@ -18,10 +18,12 @@ enum BackupGroup {
   inventory('inventory', 'items', 'inventory'),
   budgets('budgets', 'budgets', 'budget'),
   expenses('expenses', 'expenses', 'expense'),
-  receiptPurchases('receipt-purchases', 'purchases', 'receipt_purchase');
+  receiptPurchases('receipt-purchases', 'purchases', 'receipt_purchase'),
+  shopping('shopping-export', 'lists', 'shopping');
 
   const BackupGroup(this.code, this.records, this.rpc);
   final String code, records, rpc;
+  bool get canRestore => this != shopping;
 }
 
 TaskBackupJson parseTaskBackup(
@@ -30,7 +32,8 @@ TaskBackupJson parseTaskBackup(
   BackupGroup group = BackupGroup.tasks,
 }) {
   final parsed = jsonDecode(data);
-  if (parsed is! TaskBackupJson ||
+  if (!group.canRestore ||
+      parsed is! TaskBackupJson ||
       parsed['format'] != 'talabat-household-${group.code}' ||
       parsed['version'] != 1 ||
       parsed['household_id'] != household ||
@@ -93,19 +96,26 @@ final taskBackupApiProvider = Provider.family<TaskBackupApi?, BackupGroup>((
   final client = ref.watch(supabaseClientProvider);
   return _TaskBackupApi(
     (scope) => client.rpc<TaskBackupJson>(
-      'export_household_${group.rpc}_backup',
+      group == BackupGroup.shopping
+          ? 'export_household_shopping_data'
+          : 'export_household_${group.rpc}_backup',
       params: {'p_household': scope.household},
     ),
-    (scope, backup, token) async => TaskBackupPreview(
-      await client.rpc<TaskBackupJson>(
-        'restore_household_${group.rpc}_backup',
-        params: {
-          'p_household': scope.household,
-          'p_backup': backup,
-          'p_preview': token,
-        },
-      ),
-    ),
+    (scope, backup, token) async {
+      if (!group.canRestore) {
+        throw const FormatException('This export cannot be restored');
+      }
+      return TaskBackupPreview(
+        await client.rpc<TaskBackupJson>(
+          'restore_household_${group.rpc}_backup',
+          params: {
+            'p_household': scope.household,
+            'p_backup': backup,
+            'p_preview': token,
+          },
+        ),
+      );
+    },
   );
 });
 
@@ -173,6 +183,8 @@ final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
             'talabat-household-expenses' => 'talabat-expense-backup.json',
             'talabat-household-receipt-purchases' =>
               'talabat-receipt-purchases.json',
+            'talabat-household-shopping-export' =>
+              'talabat-shopping-export.json',
             _ => 'talabat-task-backup.json',
           },
         ],

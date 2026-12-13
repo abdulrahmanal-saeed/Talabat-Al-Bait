@@ -181,3 +181,13 @@ restored together. Partial or conflicting bundles, receipt-to-stock history,
 shopping links, changed or missing finance replay records and stale previews
 block restore. There must not be a newer finance operation since the archive.
 This does not overwrite live data or replay old budget alerts.
+
+## Shopping data export (no restore)
+
+The household owner can choose where to save an unencrypted structured file
+of synced catalog entries, lists, shopping items, recurring schedules and
+recorded runs, and trip records. It excludes media URLs, barcodes, linked
+receipt details, and pending device operations. Amounts and quantities are
+exact decimal text. It does not send to a recipient automatically. This
+export is for reference and cannot be used to import or restart a shopping
+schedule. Shopping restore is not implemented in this slice.
