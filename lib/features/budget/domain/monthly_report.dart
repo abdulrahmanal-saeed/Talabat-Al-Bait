@@ -3,7 +3,12 @@ import 'finance_records.dart';
 /// A read-only view of the confirmed ledger already available on this device.
 /// Amounts from different currencies and drafts never enter the same summary.
 class MonthlyReport {
-  MonthlyReport(FinanceSnapshot snapshot, this.month, this.currency) {
+  MonthlyReport(
+    FinanceSnapshot snapshot,
+    this.month,
+    this.currency, {
+    DateTime? householdToday,
+  }) {
     final ledger = snapshot.month(month, currency);
     final previous = snapshot.month(
       DateTime(month.year, month.month - 1),
@@ -11,6 +16,7 @@ class MonthlyReport {
     );
     expenseCount = ledger.expenses.length;
     spentMinor = ledger.spending().minor;
+    dailyAverage = _dailyAverage(ledger, month, householdToday);
     previousMinor = previous.expenses.isEmpty
         ? null
         : previous.spending().minor;
@@ -38,6 +44,36 @@ class MonthlyReport {
     byRecorder = _sorted(recorders);
   }
 
+  static ({int minor, int days})? _dailyAverage(
+    MonthLedger ledger,
+    DateTime month,
+    DateTime? today,
+  ) {
+    if (today == null) return null;
+    final start = DateTime.utc(month.year, month.month);
+    final end = DateTime.utc(month.year, month.month + 1, 0);
+    final day = DateTime.utc(today.year, today.month, today.day);
+    if (day.isBefore(start)) return null;
+    final through = day.isBefore(end) ? day : end;
+    final last = financeDate(through);
+    final days = through.difference(start).inDays + 1;
+    var count = 0;
+    var total = BigInt.zero;
+    for (final row in ledger.expenses) {
+      final date = row.details['purchased_on'] as String;
+      if (date.compareTo(last) > 0) continue;
+      count++;
+      total += BigInt.from(ledger.effectiveMinor(row));
+    }
+    if (count == 0) return null;
+    final divisor = BigInt.from(days);
+    final rounded = (total.abs() + divisor ~/ BigInt.two) ~/ divisor;
+    return (
+      minor: total.isNegative ? -rounded.toInt() : rounded.toInt(),
+      days: days,
+    );
+  }
+
   static String? _nonempty(Object? value) =>
       value is String && value.trim().isNotEmpty ? value.trim() : null;
 
@@ -60,6 +96,7 @@ class MonthlyReport {
   final String currency;
   late final int expenseCount;
   late final int spentMinor;
+  late final ({int minor, int days})? dailyAverage;
   late final int? previousMinor;
   late final int? limitMinor;
   late final Map<String?, int> byCategory;

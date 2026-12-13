@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/money/money.dart';
 import '../../../core/settings/digits.dart';
@@ -89,6 +91,29 @@ final reportMemberNamesProvider = FutureProvider.autoDispose
             member.userId: member.displayName.trim(),
       };
     });
+
+final reportClockProvider = Provider<DateTime Function()>((_) => DateTime.now);
+
+final _reportZoneLookup = (() {
+  tz_data.initializeTimeZones();
+  return tz.getLocation;
+})();
+
+DateTime? _householdDay(WidgetRef ref, String household) {
+  final membership = ref.watch(membershipProvider);
+  final member = membership.value;
+  if (membership.isLoading || membership.hasError || member?.id != household) {
+    return null;
+  }
+  try {
+    return tz.TZDateTime.from(
+      ref.watch(reportClockProvider)(),
+      _reportZoneLookup(member!.timezone),
+    );
+  } on tz.LocationNotFoundException {
+    return null;
+  }
+}
 
 class MonthlyReportPage extends ConsumerWidget {
   const MonthlyReportPage({
@@ -187,7 +212,12 @@ class MonthlyReportPage extends ConsumerWidget {
             !snapshot.isLoading &&
             !snapshot.hasError &&
             snapshot.hasValue
-        ? MonthlyReport(snapshot.requireValue, month, currency)
+        ? MonthlyReport(
+            snapshot.requireValue,
+            month,
+            currency,
+            householdToday: _householdDay(ref, household),
+          )
         : null;
     return Scaffold(
       appBar: AppBar(title: Text(l.monthReportTitle)),
@@ -244,6 +274,17 @@ class MonthlyReportPage extends ConsumerWidget {
                     contentPadding: EdgeInsets.zero,
                     title: Text(l.budgetMonthlySpend),
                     subtitle: Text(money(report.spentMinor)),
+                  ),
+                if (report.dailyAverage case final average?)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.reportDailySpendTitle),
+                    subtitle: Text(
+                      l.reportDailySpendValue(
+                        money(average.minor),
+                        formatDigits('${average.days}', digits),
+                      ),
+                    ),
                   ),
                 if (report.limitMinor case final int limit) ...[
                   ListTile(

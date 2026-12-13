@@ -1671,6 +1671,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Uses confirmed records synced to this device. The month may be incomplete. Drafts are excluded.';
 
   @override
+  String get reportDailySpendTitle => 'Average daily recorded spending';
+
+  @override
+  String reportDailySpendValue(String amount, String days) {
+    return '$amount per day across $days calendar days';
+  }
+
+  @override
   String get monthReportEmpty =>
       'No confirmed expenses for this month on this device.';
 
