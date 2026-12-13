@@ -1667,6 +1667,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthReportUnavailable => 'This household report is unavailable.';
 
   @override
+  String get reportRangeTitle => 'Spending by date range';
+
+  @override
+  String get reportRangeTotal => 'Confirmed spending in this range';
+
+  @override
+  String get reportRangePick => 'Choose dates';
+
+  @override
+  String get reportRangeScope =>
+      'Confirmed net expenses in the selected currency, by original purchase date. Sync may be incomplete. This does not change monthly budgets or exports.';
+
+  @override
+  String reportRangeDates(String start, String end) {
+    return '$start through $end, inclusive';
+  }
+
+  @override
+  String get reportRangeNoData =>
+      'No confirmed expenses in this range on this device.';
+
+  @override
+  String get reportRangeChart => 'Recorded spending by day';
+
+  @override
+  String get reportRangeChartScope =>
+      'Only days with records appear. Bars share a zero point and scale. Scroll the chart to see more days, or tap a day to highlight its amount.';
+
+  @override
+  String reportRangeSelected(String day, String amount) {
+    return 'Selected: $day, $amount';
+  }
+
+  @override
   String get monthReportCache =>
       'Uses confirmed records synced to this device. The month may be incomplete. Drafts are excluded.';
 

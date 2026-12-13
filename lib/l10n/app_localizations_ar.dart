@@ -1656,6 +1656,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get monthReportUnavailable => 'تقرير هذا البيت غير متاح.';
 
   @override
+  String get reportRangeTitle => 'الإنفاق حسب الفترة';
+
+  @override
+  String get reportRangeTotal => 'الإنفاق المؤكد في هذه الفترة';
+
+  @override
+  String get reportRangePick => 'اختار التواريخ';
+
+  @override
+  String get reportRangeScope =>
+      'صافي المصاريف المؤكدة بالعملة المحددة حسب تاريخ الشراء الأصلي. قد تكون المزامنة غير مكتملة. لا يغيّر هذا التقرير الميزانيات الشهرية أو ملفات التصدير.';
+
+  @override
+  String reportRangeDates(String start, String end) {
+    return 'من $start إلى $end، شامل اليومين';
+  }
+
+  @override
+  String get reportRangeNoData =>
+      'لا توجد مصاريف مؤكدة في هذه الفترة على الجهاز.';
+
+  @override
+  String get reportRangeChart => 'الإنفاق المسجّل حسب اليوم';
+
+  @override
+  String get reportRangeChartScope =>
+      'تظهر الأيام التي فيها سجلات فقط. الأشرطة لها نفس نقطة الصفر والمقياس. مرّر الرسم لعرض أيام أكثر، أو اضغط على يوم لإبراز مبلغه.';
+
+  @override
+  String reportRangeSelected(String day, String amount) {
+    return 'المحدد: $day، $amount';
+  }
+
+  @override
   String get monthReportCache =>
       'يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.';
 

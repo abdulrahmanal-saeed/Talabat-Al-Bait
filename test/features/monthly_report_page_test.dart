@@ -389,6 +389,41 @@ void main() {
         await tester.tap(find.text(l.marketCancel));
         await tester.pumpAndSettle();
 
+        await tester.scrollUntilVisible(find.text(l.reportRangeTitle), 110);
+        await tester.tap(find.text(l.reportRangeTitle));
+        await tester.pumpAndSettle();
+        expect(find.text(l.reportRangeScope), findsOneWidget);
+        expect(find.text(l.reportRangeChart), findsOneWidget);
+        await tester.tap(find.text(l.reportRangePick));
+        await tester.pumpAndSettle();
+        expect(find.byType(DateRangePickerDialog), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        final sample = find.descendant(
+          of: find.byType(Scrollable).last,
+          matching: find.text('126.05 AED'),
+        );
+        expect(sample, findsOneWidget);
+        await tester.tap(sample);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('126.05 AED'), findsNWidgets(2));
+        final rangeDir = Platform.environment['REPORT_RANGE_CAPTURE_DIR'];
+        if (rangeDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$rangeDir/talabat-finance-range-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.text(l.annualComparisonTitle),
           200,

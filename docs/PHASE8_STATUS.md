@@ -39,6 +39,13 @@ no qualifying records, a future month, or unavailable household date has no
 average. Display rounds to the nearest minor unit, ties away from zero.
 The figure is in-app only and measures synced records, not off-app spending.
 
+The separate date-range view reads confirmed net spending from the same
+scoped ledger for any selected inclusive range and currency. It groups by
+original purchase date and keeps posted adjustments with their purchase.
+The scrollable daily bar chart distinguishes recorded zero from missing days;
+a tap highlights the date and its exact amount. This does not change budgets,
+monthly reports, exports, or filters for the other household summaries.
+
 ## CSV, Excel, PDF, and manual sharing
 
 Share CSV from a monthly finance report with confirmed expenses. Review the
