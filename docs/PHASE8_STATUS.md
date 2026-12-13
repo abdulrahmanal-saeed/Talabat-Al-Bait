@@ -78,3 +78,11 @@ by scheduled day. Of those, it counts how many are marked cooked, even if
 cooking happened on a different day. Currency, local pending edits, and drafts
 are excluded. This view does not infer favorite meals or actual meal costs.
 Export files are still scoped to the finance summary.
+
+## Tasks due in the selected month
+
+The report shows current synced states for scheduled tasks due in the selected
+month: open, completed, and those with a repeat rule (a subset, not a separate
+status). Pending operations and unscheduled tasks do not count. This is not
+an activity total for actions taken during that month; finance exports are
+unchanged.

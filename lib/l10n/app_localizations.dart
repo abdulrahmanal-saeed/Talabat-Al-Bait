@@ -3331,6 +3331,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سُجّلت كمطبوخة'**
   String get mealReportCooked;
+
+  /// No description provided for @taskReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام المستحقة في هذا الشهر'**
+  String get taskReportTitle;
+
+  /// No description provided for @taskReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات المهام المتزامنة غير متاحة.'**
+  String get taskReportUnavailable;
+
+  /// No description provided for @taskReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعرض آخر حالة متزامنة للمهام المستحقة في الشهر المحدد. يشمل التكرار المهام المفتوحة أو المكتملة. المهام بلا موعد والتغييرات المعلّقة غير مشمولة.'**
+  String get taskReportScope;
+
+  /// No description provided for @taskReportEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام متزامنة مستحقة في هذا الشهر.'**
+  String get taskReportEmpty;
+
+  /// No description provided for @taskReportRepeating.
+  ///
+  /// In ar, this message translates to:
+  /// **'متكررة'**
+  String get taskReportRepeating;
 }
 
 class _AppLocalizationsDelegate
