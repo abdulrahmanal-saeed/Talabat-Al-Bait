@@ -1837,6 +1837,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tripReportCompleted => 'اكتملت في التطبيق';
 
   @override
+  String get inventoryReportActivity => 'حركة المخزون هذا الشهر';
+
+  @override
+  String get inventoryReportActivityScope =>
+      'عدد حركات دفعات المخزون المؤكدة خلال الشهر بتوقيت البيت. التخلص بعد تاريخ الصلاحية المسجّل لا يحدد سبب التخلص.';
+
+  @override
+  String get inventoryReportActivityAdded => 'إضافات الدفعات';
+
+  @override
+  String get inventoryReportActivityUsed => 'عمليات استخدام الدفعات';
+
+  @override
+  String get inventoryReportActivityCorrected => 'تصحيحات الدفعات';
+
+  @override
+  String get inventoryReportActivityDiscarded => 'عمليات التخلص من الدفعات';
+
+  @override
+  String get inventoryReportActivityProducts => 'أصناف مختلفة تم التخلص منها';
+
+  @override
+  String get inventoryReportActivityPast =>
+      'عمليات التخلص بعد تاريخ الصلاحية المسجّل';
+
+  @override
+  String get inventoryReportActivityUnavailable =>
+      'بيانات حركة المخزون غير متاحة.';
+
+  @override
   String get stockReportTitle => 'صلاحية المخزون الحالي';
 
   @override
