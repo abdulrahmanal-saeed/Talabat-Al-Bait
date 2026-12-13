@@ -2899,4 +2899,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationPrefsConflict =>
       'تعذّر تأكيد الحفظ. حدّث الصفحة للتحقق من أي تغييرات من الهاتف الآخر.';
+
+  @override
+  String get notificationPrefsGroup => 'تجميع تحديثات السوق';
+
+  @override
+  String get notificationPrefsGroupScope =>
+      'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.';
 }

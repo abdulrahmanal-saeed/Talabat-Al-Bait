@@ -2913,4 +2913,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationPrefsConflict =>
       'Could not confirm the save. Refresh to check for changes from another phone.';
+
+  @override
+  String get notificationPrefsGroup => 'Group shopping updates';
+
+  @override
+  String get notificationPrefsGroupScope =>
+      'Combine routine shopping additions in five-minute windows. Each update remains in the inbox.';
 }

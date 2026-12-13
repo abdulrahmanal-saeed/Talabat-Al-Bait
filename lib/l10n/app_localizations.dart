@@ -5117,6 +5117,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر تأكيد الحفظ. حدّث الصفحة للتحقق من أي تغييرات من الهاتف الآخر.'**
   String get notificationPrefsConflict;
+
+  /// No description provided for @notificationPrefsGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجميع تحديثات السوق'**
+  String get notificationPrefsGroup;
+
+  /// No description provided for @notificationPrefsGroupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.'**
+  String get notificationPrefsGroupScope;
 }
 
 class _AppLocalizationsDelegate

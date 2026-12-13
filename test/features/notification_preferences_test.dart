@@ -16,6 +16,7 @@ import 'package:talabatalbeit/l10n/app_localizations.dart';
 class _Api implements NotificationPreferencesApi {
   NotificationPreferences prefs = (
     revision: 'original',
+    groupShopping: false,
     muted: {},
     start: const TimeOfDay(hour: 22, minute: 0),
     end: const TimeOfDay(hour: 7, minute: 0),
@@ -29,6 +30,7 @@ class _Api implements NotificationPreferencesApi {
     writes.add(values);
     prefs = (
       revision: 'next',
+      groupShopping: values.groupShopping,
       muted: values.muted,
       start: values.start,
       end: values.end,
