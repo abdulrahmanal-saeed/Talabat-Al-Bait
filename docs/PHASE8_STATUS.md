@@ -125,3 +125,13 @@ and idea JSON archive, with the same bounds and integrity checks as tasks.
 Food entry IDs and recipe quantities are preserved. Existing entries are
 never changed; unresolved creator IDs and other conflicts block the import.
 Meal plans, favorites, votes, and other record groups are not included.
+
+## Meal plan backup
+
+A separate owner-only JSON archive covers confirmed scheduled meals and their
+recorded cooked state, including dates, slots and cook attribution. The meal
+archive does not contain the referenced recipes or ideas. Restore those first
+if needed. Restore only adds missing meals; a changed record, an occupied slot,
+or a missing reference blocks the whole import. Restore syncs the meal state
+without notifying anyone about old meals. This does not recover previous
+versions of meal plans or personal votes and favorites.

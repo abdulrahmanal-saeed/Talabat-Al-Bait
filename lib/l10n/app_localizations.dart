@@ -3619,6 +3619,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة الوصفات. تأكد من نوع الملف والبيت.'**
   String get recipeBackupInvalid;
+
+  /// No description provided for @mealBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ الوجبات'**
+  String get mealBackupOpen;
+
+  /// No description provided for @mealBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الوجبات واسترجاعها'**
+  String get mealBackupTitle;
+
+  /// No description provided for @mealBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمالك هذا البيت. تشمل النسخة خطط الوجبات المؤكدة وما إذا تم طهيها. الوصفات وأفكار الأكل لها نسخة منفصلة. يمكن استرجاع الوجبات الناقصة لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.'**
+  String get mealBackupScope;
+
+  /// No description provided for @mealBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة الوجبات'**
+  String get mealBackupExport;
+
+  /// No description provided for @mealBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي الملف على خطط وجبات وتواريخ ومعرّفات من طهوا الوجبات. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.'**
+  String get mealBackupPrivacy;
+
+  /// No description provided for @mealBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع الوجبات'**
+  String get mealBackupPreview;
+
+  /// No description provided for @mealBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجبات الناقصة: {count}'**
+  String mealBackupMissing(int count);
+
+  /// No description provided for @mealBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجبات المطابقة: {count}'**
+  String mealBackupUnchanged(int count);
+
+  /// No description provided for @mealBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبات أو مواعيد متعارضة: {count}'**
+  String mealBackupConflicts(int count);
+
+  /// No description provided for @mealBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع أي وجبات ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة. استرجع الوصفة أو فكرة الأكل المطلوبة أولًا.'**
+  String get mealBackupBlocked;
+
+  /// No description provided for @mealBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع الوجبات الناقصة'**
+  String get mealBackupRestore;
+
+  /// No description provided for @mealBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجبات المسترجعة: {count}'**
+  String mealBackupRestored(int count);
+
+  /// No description provided for @mealBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الوجبات غير متاح. تحقق من الاتصال وصلاحيتك في البيت.'**
+  String get mealBackupUnavailable;
+
+  /// No description provided for @mealBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت الوجبات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get mealBackupStale;
+
+  /// No description provided for @mealBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة الوجبات. تأكد من نوع الملف والبيت.'**
+  String get mealBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

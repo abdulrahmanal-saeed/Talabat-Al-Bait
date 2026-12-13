@@ -91,10 +91,11 @@ void main() {
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final l = lookupAppLocalizations(Locale(language));
-          final recipes = group == BackupGroup.recipes;
-          final library = recipes
-              ? {..._fixture, 'format': 'talabat-household-food', 'entries': []}
-              : _fixture;
+          final library = {
+            ..._fixture,
+            'format': 'talabat-household-${group.code}',
+            group.records: [],
+          };
           final api = _Tasks(library);
           final shared = <TaskBackupJson>[];
           final container = ProviderContainer(
@@ -136,12 +137,20 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
           await tester.tap(
-            find.text((recipes ? l.recipeBackupExport : l.taskBackupExport)),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupExport,
+              BackupGroup.recipes => l.recipeBackupExport,
+              BackupGroup.meals => l.mealBackupExport,
+            })),
           );
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
           expect(
-            find.text((recipes ? l.recipeBackupPrivacy : l.taskBackupPrivacy)),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupPrivacy,
+              BackupGroup.recipes => l.recipeBackupPrivacy,
+              BackupGroup.meals => l.mealBackupPrivacy,
+            })),
             findsOneWidget,
           );
           expect(shared, isEmpty);
@@ -150,7 +159,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 450));
           expect(shared, isEmpty);
           await tester.tap(
-            find.text((recipes ? l.recipeBackupExport : l.taskBackupExport)),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupExport,
+              BackupGroup.recipes => l.recipeBackupExport,
+              BackupGroup.meals => l.mealBackupExport,
+            })),
           );
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
@@ -163,13 +176,19 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
           expect(
-            find.text((recipes ? l.recipeBackupBlocked : l.taskBackupBlocked)),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupBlocked,
+              BackupGroup.recipes => l.recipeBackupBlocked,
+              BackupGroup.meals => l.mealBackupBlocked,
+            })),
             findsOneWidget,
           );
           expect(
-            find.text(
-              (recipes ? l.recipeBackupRestore : l.taskBackupRestoreConfirm),
-            ),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupRestoreConfirm,
+              BackupGroup.recipes => l.recipeBackupRestore,
+              BackupGroup.meals => l.mealBackupRestore,
+            })),
             findsNothing,
           );
           await tester.tap(find.text(l.marketCancel));
@@ -181,7 +200,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 450));
           expect(
             find.text(
-              (recipes ? l.recipeBackupMissing : l.taskBackupPreviewMissing)(2),
+              (switch (group) {
+                BackupGroup.tasks => l.taskBackupPreviewMissing,
+                BackupGroup.recipes => l.recipeBackupMissing,
+                BackupGroup.meals => l.mealBackupMissing,
+              })(2),
             ),
             findsOneWidget,
           );
@@ -202,16 +225,22 @@ void main() {
             });
           }
           await tester.tap(
-            find.text(
-              (recipes ? l.recipeBackupRestore : l.taskBackupRestoreConfirm),
-            ),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupRestoreConfirm,
+              BackupGroup.recipes => l.recipeBackupRestore,
+              BackupGroup.meals => l.mealBackupRestore,
+            })),
           );
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
           expect(api.tokens, [null, null, 'verified']);
           expect(
             find.text(
-              (recipes ? l.recipeBackupRestored : l.taskBackupRestored)(2),
+              (switch (group) {
+                BackupGroup.tasks => l.taskBackupRestored,
+                BackupGroup.recipes => l.recipeBackupRestored,
+                BackupGroup.meals => l.mealBackupRestored,
+              })(2),
             ),
             findsOneWidget,
           );
@@ -222,9 +251,11 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));
           await tester.tap(
-            find.text(
-              (recipes ? l.recipeBackupRestore : l.taskBackupRestoreConfirm),
-            ),
+            find.text((switch (group) {
+              BackupGroup.tasks => l.taskBackupRestoreConfirm,
+              BackupGroup.recipes => l.recipeBackupRestore,
+              BackupGroup.meals => l.mealBackupRestore,
+            })),
           );
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 450));

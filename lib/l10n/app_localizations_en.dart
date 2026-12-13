@@ -1959,4 +1959,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recipeBackupInvalid =>
       'The recipe backup cannot be used. Check its format and household.';
+
+  @override
+  String get mealBackupOpen => 'Manage meal backups';
+
+  @override
+  String get mealBackupTitle => 'Meal backup and restore';
+
+  @override
+  String get mealBackupScope =>
+      'For the owner of this household. Includes confirmed meal plans and whether each was marked cooked. Recipes and food ideas are separate. Restore adds missing meals to this same household without replacing existing meals. Internet required.';
+
+  @override
+  String get mealBackupExport => 'Export meal backup';
+
+  @override
+  String get mealBackupPrivacy =>
+      'This file contains private meal plans, dates and cook IDs. It is not encrypted. Only save it somewhere you trust. It can be restored only to this household on this service.';
+
+  @override
+  String get mealBackupPreview => 'Meal restore preview';
+
+  @override
+  String mealBackupMissing(int count) {
+    return 'Missing meals: $count';
+  }
+
+  @override
+  String mealBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String mealBackupConflicts(int count) {
+    return 'Conflicting meals or slots: $count';
+  }
+
+  @override
+  String get mealBackupBlocked =>
+      'No meals will be restored while this file has conflicts or missing links. Restore any needed recipe or food idea first.';
+
+  @override
+  String get mealBackupRestore => 'Restore missing meals';
+
+  @override
+  String mealBackupRestored(int count) {
+    return 'Meals restored: $count';
+  }
+
+  @override
+  String get mealBackupUnavailable =>
+      'Meal backup is unavailable. Check your connection and household access.';
+
+  @override
+  String get mealBackupStale =>
+      'Meals changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get mealBackupInvalid =>
+      'The meal backup cannot be used. Check its format and household.';
 }

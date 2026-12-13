@@ -13,7 +13,8 @@ const maxTaskBackupBytes = 1500000;
 
 enum BackupGroup {
   tasks('tasks', 'tasks', 'task'),
-  recipes('food', 'entries', 'food');
+  recipes('food', 'entries', 'food'),
+  meals('meals', 'meals', 'meal');
 
   const BackupGroup(this.code, this.records, this.rpc);
   final String code, records, rpc;
@@ -157,9 +158,11 @@ final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
           ),
         ],
         fileNameOverrides: [
-          backup['format'] == 'talabat-household-food'
-              ? 'talabat-recipe-backup.json'
-              : 'talabat-task-backup.json',
+          switch (backup['format']) {
+            'talabat-household-food' => 'talabat-recipe-backup.json',
+            'talabat-household-meals' => 'talabat-meal-backup.json',
+            _ => 'talabat-task-backup.json',
+          },
         ],
       ),
     );

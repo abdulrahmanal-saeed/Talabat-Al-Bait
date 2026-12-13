@@ -98,6 +98,7 @@ class SettingsPage extends ConsumerWidget {
                   for (final (group, title) in [
                     (BackupGroup.tasks, l.taskBackupOpen),
                     (BackupGroup.recipes, l.recipeBackupOpen),
+                    (BackupGroup.meals, l.mealBackupOpen),
                   ])
                     ListTile(
                       title: Text(title),

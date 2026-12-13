@@ -19,7 +19,6 @@ class TaskBackupPage extends ConsumerStatefulWidget {
 
 class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
   bool _busy = false;
-  bool get _recipes => widget.group == BackupGroup.recipes;
   bool get _current =>
       mounted && ref.read(taskBackupScopeProvider) == widget.scope;
 
@@ -33,17 +32,35 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
     try {
       await action(api, l);
     } on FormatException {
-      _message((_recipes ? l.recipeBackupInvalid : l.taskBackupInvalid));
+      _message((switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupInvalid,
+        BackupGroup.recipes => l.recipeBackupInvalid,
+        BackupGroup.meals => l.mealBackupInvalid,
+      }));
     } on PostgrestException catch (error) {
       _message(switch (error.code) {
-        '22023' => (_recipes ? l.recipeBackupInvalid : l.taskBackupInvalid),
-        '40001' => (_recipes ? l.recipeBackupStale : l.taskBackupStale),
-        _ => (_recipes ? l.recipeBackupUnavailable : l.taskBackupUnavailable),
+        '22023' => (switch (widget.group) {
+          BackupGroup.tasks => l.taskBackupInvalid,
+          BackupGroup.recipes => l.recipeBackupInvalid,
+          BackupGroup.meals => l.mealBackupInvalid,
+        }),
+        '40001' => (switch (widget.group) {
+          BackupGroup.tasks => l.taskBackupStale,
+          BackupGroup.recipes => l.recipeBackupStale,
+          BackupGroup.meals => l.mealBackupStale,
+        }),
+        _ => (switch (widget.group) {
+          BackupGroup.tasks => l.taskBackupUnavailable,
+          BackupGroup.recipes => l.recipeBackupUnavailable,
+          BackupGroup.meals => l.mealBackupUnavailable,
+        }),
       });
     } catch (_) {
-      _message(
-        (_recipes ? l.recipeBackupUnavailable : l.taskBackupUnavailable),
-      );
+      _message((switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupUnavailable,
+        BackupGroup.recipes => l.recipeBackupUnavailable,
+        BackupGroup.meals => l.mealBackupUnavailable,
+      }));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -80,8 +97,16 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
 
   void _export() => _run((api, l) async {
     final approve = await _confirm(
-      (_recipes ? l.recipeBackupExport : l.taskBackupExport),
-      Text((_recipes ? l.recipeBackupPrivacy : l.taskBackupPrivacy)),
+      (switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupExport,
+        BackupGroup.recipes => l.recipeBackupExport,
+        BackupGroup.meals => l.mealBackupExport,
+      }),
+      Text((switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupPrivacy,
+        BackupGroup.recipes => l.recipeBackupPrivacy,
+        BackupGroup.meals => l.mealBackupPrivacy,
+      })),
       l.reportCsvChooseApp,
     );
     if (!approve || !_current) return;
@@ -100,7 +125,11 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
     final check = await api.inspect(widget.scope, backup);
     if (!_current) return;
     final approve = await _confirm(
-      (_recipes ? l.recipeBackupPreview : l.taskBackupPreview),
+      (switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupPreview,
+        BackupGroup.recipes => l.recipeBackupPreview,
+        BackupGroup.meals => l.mealBackupPreview,
+      }),
       Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,32 +137,50 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           Text(l.taskBackupPreviewScope),
           const SizedBox(height: 8),
           Text(
-            (_recipes ? l.recipeBackupMissing : l.taskBackupPreviewMissing)(
-              check.missing,
-            ),
+            (switch (widget.group) {
+              BackupGroup.tasks => l.taskBackupPreviewMissing,
+              BackupGroup.recipes => l.recipeBackupMissing,
+              BackupGroup.meals => l.mealBackupMissing,
+            })(check.missing),
           ),
           Text(
-            (_recipes ? l.recipeBackupUnchanged : l.taskBackupPreviewUnchanged)(
-              check.unchanged,
-            ),
+            (switch (widget.group) {
+              BackupGroup.tasks => l.taskBackupPreviewUnchanged,
+              BackupGroup.recipes => l.recipeBackupUnchanged,
+              BackupGroup.meals => l.mealBackupUnchanged,
+            })(check.unchanged),
           ),
-          Text(l.taskBackupPreviewConflicts(check.conflicts)),
+          Text(
+            (widget.group == BackupGroup.meals
+                ? l.mealBackupConflicts
+                : l.taskBackupPreviewConflicts)(check.conflicts),
+          ),
           Text(l.taskBackupPreviewUnavailable(check.unavailable)),
           if (check.conflicts > 0 || check.unavailable > 0)
-            Text((_recipes ? l.recipeBackupBlocked : l.taskBackupBlocked)),
+            Text((switch (widget.group) {
+              BackupGroup.tasks => l.taskBackupBlocked,
+              BackupGroup.recipes => l.recipeBackupBlocked,
+              BackupGroup.meals => l.mealBackupBlocked,
+            })),
         ],
       ),
       check.canRestore
-          ? (_recipes ? l.recipeBackupRestore : l.taskBackupRestoreConfirm)
+          ? (switch (widget.group) {
+              BackupGroup.tasks => l.taskBackupRestoreConfirm,
+              BackupGroup.recipes => l.recipeBackupRestore,
+              BackupGroup.meals => l.mealBackupRestore,
+            })
           : null,
     );
     if (!approve || !_current) return;
     final result = await api.inspect(widget.scope, backup, token: check.token);
     if (!_current) return;
     _message(
-      (_recipes ? l.recipeBackupRestored : l.taskBackupRestored)(
-        result.restored,
-      ),
+      (switch (widget.group) {
+        BackupGroup.tasks => l.taskBackupRestored,
+        BackupGroup.recipes => l.recipeBackupRestored,
+        BackupGroup.meals => l.mealBackupRestored,
+      })(result.restored),
     );
   });
 
@@ -143,28 +190,36 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
     final permitted = ref.watch(taskBackupScopeProvider) == widget.scope;
     return Scaffold(
       appBar: AppBar(
-        title: Text((_recipes ? l.recipeBackupTitle : l.taskBackupTitle)),
+        title: Text((switch (widget.group) {
+          BackupGroup.tasks => l.taskBackupTitle,
+          BackupGroup.recipes => l.recipeBackupTitle,
+          BackupGroup.meals => l.mealBackupTitle,
+        })),
       ),
       body: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
         child: !permitted
-            ? Text(
-                (_recipes
-                    ? l.recipeBackupUnavailable
-                    : l.taskBackupUnavailable),
-              )
+            ? Text((switch (widget.group) {
+                BackupGroup.tasks => l.taskBackupUnavailable,
+                BackupGroup.recipes => l.recipeBackupUnavailable,
+                BackupGroup.meals => l.mealBackupUnavailable,
+              }))
             : ListView(
                 children: [
-                  Text(
-                    (_recipes ? l.recipeBackupScope : l.taskBackupScopeLabel),
-                  ),
+                  Text((switch (widget.group) {
+                    BackupGroup.tasks => l.taskBackupScopeLabel,
+                    BackupGroup.recipes => l.recipeBackupScope,
+                    BackupGroup.meals => l.mealBackupScope,
+                  })),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: _busy ? null : _export,
                     icon: const Icon(Icons.ios_share),
-                    label: Text(
-                      (_recipes ? l.recipeBackupExport : l.taskBackupExport),
-                    ),
+                    label: Text((switch (widget.group) {
+                      BackupGroup.tasks => l.taskBackupExport,
+                      BackupGroup.recipes => l.recipeBackupExport,
+                      BackupGroup.meals => l.mealBackupExport,
+                    })),
                   ),
                   OutlinedButton.icon(
                     onPressed: _busy ? null : _restore,

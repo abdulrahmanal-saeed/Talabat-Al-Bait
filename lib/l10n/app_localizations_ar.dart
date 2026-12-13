@@ -1947,4 +1947,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recipeBackupInvalid =>
       'لا يمكن استخدام نسخة الوصفات. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get mealBackupOpen => 'إدارة نسخ الوجبات';
+
+  @override
+  String get mealBackupTitle => 'نسخ الوجبات واسترجاعها';
+
+  @override
+  String get mealBackupScope =>
+      'لمالك هذا البيت. تشمل النسخة خطط الوجبات المؤكدة وما إذا تم طهيها. الوصفات وأفكار الأكل لها نسخة منفصلة. يمكن استرجاع الوجبات الناقصة لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get mealBackupExport => 'تصدير نسخة الوجبات';
+
+  @override
+  String get mealBackupPrivacy =>
+      'يحتوي الملف على خطط وجبات وتواريخ ومعرّفات من طهوا الوجبات. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.';
+
+  @override
+  String get mealBackupPreview => 'معاينة استرجاع الوجبات';
+
+  @override
+  String mealBackupMissing(int count) {
+    return 'الوجبات الناقصة: $count';
+  }
+
+  @override
+  String mealBackupUnchanged(int count) {
+    return 'الوجبات المطابقة: $count';
+  }
+
+  @override
+  String mealBackupConflicts(int count) {
+    return 'وجبات أو مواعيد متعارضة: $count';
+  }
+
+  @override
+  String get mealBackupBlocked =>
+      'لن تُسترجع أي وجبات ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة. استرجع الوصفة أو فكرة الأكل المطلوبة أولًا.';
+
+  @override
+  String get mealBackupRestore => 'استرجاع الوجبات الناقصة';
+
+  @override
+  String mealBackupRestored(int count) {
+    return 'الوجبات المسترجعة: $count';
+  }
+
+  @override
+  String get mealBackupUnavailable =>
+      'نسخ الوجبات غير متاح. تحقق من الاتصال وصلاحيتك في البيت.';
+
+  @override
+  String get mealBackupStale =>
+      'تغيّرت الوجبات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get mealBackupInvalid =>
+      'لا يمكن استخدام نسخة الوجبات. تأكد من نوع الملف والبيت.';
 }
