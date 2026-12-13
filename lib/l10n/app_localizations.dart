@@ -3229,6 +3229,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختيار التطبيق'**
   String get reportCsvChooseApp;
+
+  /// No description provided for @reportXlsxShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة Excel'**
+  String get reportXlsxShare;
 }
 
 class _AppLocalizationsDelegate

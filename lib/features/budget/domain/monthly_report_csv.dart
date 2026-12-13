@@ -1,47 +1,20 @@
-import '../../../core/money/money.dart';
 import 'monthly_report.dart';
+import 'monthly_report_export_rows.dart';
 
 /// Portable summary only. No receipt details, identifiers, or member names.
 class MonthlyReportCsv {
   MonthlyReportCsv(MonthlyReport report) {
-    final month =
-        '${report.month.year.toString().padLeft(4, '0')}-'
-        '${report.month.month.toString().padLeft(2, '0')}';
-    final currency = report.currency;
-    final currencyCode = RegExp(r'^[A-Z]{3}$').hasMatch(currency)
-        ? currency
-        : 'report';
-    filename = 'talabat-finance-$month-$currencyCode.csv';
-    final rows = <List<String>>[
-      ['month', 'currency', 'section', 'label', 'amount', 'data_scope'],
+    final source = MonthlyReportExportRows(report);
+    filename = '${source.filenameStem}.csv';
+    final rows = [
+      MonthlyReportExportRows.headers,
+      for (final row in source.entries)
+        [
+          ...row.take(3),
+          if (row[2] == 'summary') row[3] else _safeLabel(row[3]),
+          ...row.skip(4),
+        ],
     ];
-    void amount(String section, String label, int? minor) {
-      if (minor == null) return;
-      rows.add([
-        month,
-        currencyCode,
-        section,
-        label,
-        Money.fromMinor(minor, currency: currency).toDecimalString(),
-        'confirmed_synced_records_may_be_incomplete',
-      ]);
-    }
-
-    amount('summary', 'confirmed_spending', report.spentMinor);
-    amount('summary', 'saved_budget', report.limitMinor);
-    amount('summary', 'remaining_budget', report.remainingMinor);
-    amount('summary', 'previous_month_spending', report.previousMinor);
-    amount(
-      'summary',
-      'change_from_previous_month',
-      report.previousDifferenceMinor,
-    );
-    for (final row in report.byCategory.entries) {
-      amount('category', _safeLabel(row.key ?? ''), row.value);
-    }
-    for (final row in report.byStore.entries) {
-      amount('receipt_store', _safeLabel(row.key ?? ''), row.value);
-    }
     // A BOM lets Excel recognize Arabic labels when opened directly.
     text =
         '\uFEFF${rows.map((row) => row.map(_quote).join(',')).join('\r\n')}\r\n';

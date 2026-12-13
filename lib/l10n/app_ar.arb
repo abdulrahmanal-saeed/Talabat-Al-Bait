@@ -800,5 +800,6 @@
   "@annualComparisonYearAmount": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
   "reportCsvShare": "مشاركة CSV",
   "reportCsvShareWarning": "الملف يحتوي على إجمالي مصاريف البيت والميزانية والفئات وأسماء متاجر الفواتير. اختر التطبيق والمستلم بنفسك. اختر تطبيقًا تثق به لحفظ هذا الملف أو إرساله.",
-  "reportCsvChooseApp": "اختيار التطبيق"
+  "reportCsvChooseApp": "اختيار التطبيق",
+  "reportXlsxShare": "مشاركة Excel"
 }
