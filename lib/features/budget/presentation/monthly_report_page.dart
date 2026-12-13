@@ -22,6 +22,7 @@ import '../../inventory/presentation/inventory_activity_section.dart';
 import '../../market/report/monthly_trip_report.dart';
 import '../../prices/monthly_price_report_section.dart';
 import '../data/finance_providers.dart';
+import 'finance_date_range_page.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
 import '../domain/monthly_receipt_summary.dart';
@@ -321,6 +322,21 @@ class MonthlyReportPage extends ConsumerWidget {
                     title: Text(l.monthReportChange),
                     subtitle: Text(money(difference)),
                   ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.reportRangeTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FinanceDateRangePage(
+                        month: month,
+                        currency: currency,
+                        household: household,
+                        actor: actor,
+                      ),
+                    ),
+                  ),
+                ),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   title: Text(l.annualComparisonTitle),

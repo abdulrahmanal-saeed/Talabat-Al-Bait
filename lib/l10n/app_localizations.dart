@@ -3128,6 +3128,60 @@ abstract class AppLocalizations {
   /// **'تقرير هذا البيت غير متاح.'**
   String get monthReportUnavailable;
 
+  /// No description provided for @reportRangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنفاق حسب الفترة'**
+  String get reportRangeTitle;
+
+  /// No description provided for @reportRangeTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنفاق المؤكد في هذه الفترة'**
+  String get reportRangeTotal;
+
+  /// No description provided for @reportRangePick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار التواريخ'**
+  String get reportRangePick;
+
+  /// No description provided for @reportRangeScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'صافي المصاريف المؤكدة بالعملة المحددة حسب تاريخ الشراء الأصلي. قد تكون المزامنة غير مكتملة. لا يغيّر هذا التقرير الميزانيات الشهرية أو ملفات التصدير.'**
+  String get reportRangeScope;
+
+  /// No description provided for @reportRangeDates.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {start} إلى {end}، شامل اليومين'**
+  String reportRangeDates(String start, String end);
+
+  /// No description provided for @reportRangeNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مصاريف مؤكدة في هذه الفترة على الجهاز.'**
+  String get reportRangeNoData;
+
+  /// No description provided for @reportRangeChart.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنفاق المسجّل حسب اليوم'**
+  String get reportRangeChart;
+
+  /// No description provided for @reportRangeChartScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الأيام التي فيها سجلات فقط. الأشرطة لها نفس نقطة الصفر والمقياس. مرّر الرسم لعرض أيام أكثر، أو اضغط على يوم لإبراز مبلغه.'**
+  String get reportRangeChartScope;
+
+  /// No description provided for @reportRangeSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحدد: {day}، {amount}'**
+  String reportRangeSelected(String day, String amount);
+
   /// No description provided for @monthReportCache.
   ///
   /// In ar, this message translates to:
