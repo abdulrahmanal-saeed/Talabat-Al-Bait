@@ -85,6 +85,14 @@ is usable; check stock before cooking. No account, internet feed, AI service,
 recipe creation or stock movement is triggered by a suggestion. This is not a
 missing-ingredient shopping flow or a recommendation based on dietary needs.
 
+Saved recipe details can estimate the missing quantities against synced
+stock and price a shortage after the user selects the matching catalog
+product. Each estimate prorates the latest confirmed receipt line at or
+before the household date in household currency and compatible units. It
+shows the source date. Unknown expiry/stock, ambiguous matches and missing
+prices do not become zero. This is not an actual meal cost, current checkout
+total or historical monthly estimate. Selecting a product saves nothing.
+
 ## Recorded meals
 
 The report shows confirmed meal plan entries in the selected month, grouped

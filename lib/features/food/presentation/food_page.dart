@@ -16,6 +16,7 @@ import 'food_editor.dart';
 import 'food_planner.dart';
 import 'food_starters.dart';
 import 'pantry_suggestions_panel.dart';
+import 'meal_estimate_panel.dart';
 
 enum _FoodTab { ideas, recipes, planner }
 
@@ -157,6 +158,20 @@ class _FoodPageState extends ConsumerState<FoodPage> {
                       ),
                     ),
                 ],
+                if (!starter &&
+                    entry.kind == FoodKind.recipe &&
+                    entry.ingredients.isNotEmpty)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(l.mealEstimateTitle),
+                    children: [
+                      MealEstimatePanel(
+                        household: repo.household,
+                        actor: repo.actor,
+                        id: entry.id,
+                      ),
+                    ],
+                  ),
                 if (entry.steps case final steps?) ...[
                   const SizedBox(height: 12),
                   Text(
