@@ -18,24 +18,40 @@ class MonthlyReport {
         .where((row) => row.details['category'] == '')
         .firstOrNull
         ?.amountMinor;
+    final stores = <String?, int>{};
     final categories = <String?, int>{};
+    final storeByReceipt = {
+      for (final record in snapshot.records)
+        if (record.entity == FinanceEntity.receipt &&
+            record.details['currency'] == currency)
+          record.id: _nonempty(record.details['store']),
+    };
     for (final expense in ledger.expenses) {
-      final label = expense.details['category'] as String?;
-      categories.update(
-        label == '' ? null : label,
-        (total) => total + ledger.effectiveMinor(expense),
-        ifAbsent: () => ledger.effectiveMinor(expense),
-      );
+      final net = ledger.effectiveMinor(expense);
+      _add(categories, _nonempty(expense.details['category']), net);
+      _add(stores, storeByReceipt[expense.details['receipt_id']], net);
     }
-    byCategory = Map.unmodifiable(
-      Map.fromEntries(
-        categories.entries.toList()..sort((a, b) {
-          final bySpend = b.value.compareTo(a.value);
-          return bySpend != 0 ? bySpend : (a.key ?? '').compareTo(b.key ?? '');
-        }),
-      ),
-    );
+    byCategory = _sorted(categories);
+    byStore = _sorted(stores);
   }
+
+  static String? _nonempty(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value.trim() : null;
+
+  static void _add(Map<String?, int> groups, String? key, int minor) =>
+      groups.update(key, (total) => total + minor, ifAbsent: () => minor);
+
+  static Map<String?, int> _sorted(Map<String?, int> groups) =>
+      Map.unmodifiable(
+        Map.fromEntries(
+          groups.entries.toList()..sort((a, b) {
+            final bySpend = b.value.compareTo(a.value);
+            return bySpend != 0
+                ? bySpend
+                : (a.key ?? '').compareTo(b.key ?? '');
+          }),
+        ),
+      );
 
   final DateTime month;
   final String currency;
@@ -44,6 +60,18 @@ class MonthlyReport {
   late final int? previousMinor;
   late final int? limitMinor;
   late final Map<String?, int> byCategory;
+  late final Map<String?, int> byStore;
+
+  /// Integer percent, rounded to nearest whole percent, ties away from zero.
+  /// Do not turn a missing ledger or absent limit into 0%.
+  BigInt? get utilizationPercent {
+    final limit = limitMinor;
+    if (expenseCount == 0 || limit == null || limit <= 0) return null;
+    final divisor = BigInt.from(limit);
+    final scaled = BigInt.from(spentMinor).abs() * BigInt.from(100);
+    final rounded = (scaled + divisor ~/ BigInt.two) ~/ divisor;
+    return spentMinor < 0 ? -rounded : rounded;
+  }
 
   int? get remainingMinor =>
       limitMinor == null ? null : limitMinor! - spentMinor;

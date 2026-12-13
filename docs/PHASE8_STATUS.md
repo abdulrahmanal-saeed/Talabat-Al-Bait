@@ -20,3 +20,8 @@ Shopping, food, tasks and inventory summaries, annual comparisons, exports,
 backup and restore, manual sharing, and deterministic suggestions are separate
 slices. Automatic monthly report notifications are in Step 9. The final
 signed two-phone acceptance, production migration and release are separate.
+
+The finance report also shows rounded budget utilization and a breakdown by
+recorded receipt store. Stores are grouped by the exact trimmed receipt name,
+not a retail chain lookup. Expenses without a matched receipt store stay in a
+separate group, and adjustments still affect the original expense amount.

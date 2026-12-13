@@ -61,6 +61,7 @@ void main() {
                   records: [
                     FinanceRecord(FinanceEntity.expense, 'a', 12605, {
                       'purchased_on': '2027-01-12',
+                      'receipt_id': 'receipt',
                       'currency': 'AED',
                       'category': category,
                     }),
@@ -71,6 +72,10 @@ void main() {
                     const FinanceRecord(FinanceEntity.expense, 'c', 10000, {
                       'purchased_on': '2026-12-31',
                       'currency': 'AED',
+                    }),
+                    FinanceRecord(FinanceEntity.receipt, 'receipt', 12605, {
+                      'currency': 'AED',
+                      'store': language == 'ar' ? 'سوق الحي' : 'Corner store',
                     }),
                     const FinanceRecord(FinanceEntity.budget, 'limit', 30000, {
                       'month_start': '2027-01-01',
@@ -117,6 +122,22 @@ void main() {
         expect(find.text(l.monthReportPrevious), findsOneWidget);
         expect(find.text(category), findsOneWidget);
         expect(find.textContaining('98765'), findsNothing);
+        expect(find.text(l.monthReportLimitUse), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.monthReportStores), 200);
+        await tester.tap(find.text(l.monthReportStores));
+        await tester.pumpAndSettle();
+        final storeName = find.text(
+          language == 'ar' ? 'سوق الحي' : 'Corner store',
+        );
+        await tester.scrollUntilVisible(storeName, 140);
+        expect(storeName, findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(l.monthReportUnknownStore),
+          140,
+        );
+        expect(find.text(l.monthReportUnknownStore), findsOneWidget);
+        await tester.ensureVisible(find.text(l.monthReportUnknownStore));
+        await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
@@ -129,8 +150,9 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-monthly-report-$language.png')
-                .writeAsBytes(byteData.buffer.asUint8List());
+            await File(
+              '$renderDirectory/talabat-finance-breakdown-$language.png',
+            ).writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });
         }

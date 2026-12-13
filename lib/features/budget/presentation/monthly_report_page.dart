@@ -81,6 +81,14 @@ class MonthlyReportPage extends ConsumerWidget {
                       subtitle: Text(money(report.remainingMinor!)),
                     ),
                 ],
+                if (report.utilizationPercent case final used?)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.monthReportLimitUse),
+                    subtitle: Text(
+                      l.monthReportPercent(formatDigits('$used', digits)),
+                    ),
+                  ),
                 if (report.previousMinor case final int previous)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -106,6 +114,19 @@ class MonthlyReportPage extends ConsumerWidget {
                       subtitle: Text(money(category.value)),
                     ),
                 ],
+                if (report.byStore.isNotEmpty)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(l.monthReportStores),
+                    children: [
+                      for (final store in report.byStore.entries)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(store.key ?? l.monthReportUnknownStore),
+                          subtitle: Text(money(store.value)),
+                        ),
+                    ],
+                  ),
               ],
             ),
     );

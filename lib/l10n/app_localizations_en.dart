@@ -1685,4 +1685,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthReportUncategorized => 'Uncategorized';
+
+  @override
+  String get monthReportLimitUse => 'Budget used (rounded)';
+
+  @override
+  String monthReportPercent(String number) {
+    return '$number%';
+  }
+
+  @override
+  String get monthReportStores => 'Spending by receipt store';
+
+  @override
+  String get monthReportUnknownStore => 'No receipt store on record';
 }
