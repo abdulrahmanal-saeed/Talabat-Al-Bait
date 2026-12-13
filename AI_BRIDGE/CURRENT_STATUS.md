@@ -39,3 +39,12 @@
   `1.4.0+7` preview was verified, and the owner-approved finance migration
   committed on the existing Supabase project. The first two-device expense
   sync check is pending. See [Phase 5 status](../docs/PHASE5_STATUS.md).
+
+## Revised completion sequence
+
+- [Phase 6](../docs/PHASE6_STATUS.md) and [Phase 7](../docs/PHASE7_STATUS.md)
+  track merged slices and scope. The exact main run for task recurrence
+  [passed CI](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/49123493466)
+  including the debug build. This is not the final two-phone acceptance.
+- [Phase 8](../docs/PHASE8_STATUS.md) separates the monthly finance report
+  from other report sections, exports, backup/restore and sharing.

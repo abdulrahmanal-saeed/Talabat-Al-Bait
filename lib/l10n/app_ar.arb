@@ -779,5 +779,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "monthReportTitle": "التقرير المالي الشهري",
+  "monthReportUnavailable": "تقرير هذا البيت غير متاح.",
+  "monthReportCache": "يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.",
+  "monthReportEmpty": "لا توجد مصاريف مؤكدة لهذا الشهر على هذا الجهاز.",
+  "monthReportPrevious": "مصاريف الشهر السابق",
+  "monthReportChange": "الفرق عن الشهر السابق",
+  "monthReportCategories": "المصاريف حسب الفئة",
+  "monthReportUncategorized": "بدون فئة"
 }

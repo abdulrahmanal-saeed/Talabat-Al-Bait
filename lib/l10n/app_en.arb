@@ -762,5 +762,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "monthReportTitle": "Monthly finance report",
+  "monthReportUnavailable": "This household report is unavailable.",
+  "monthReportCache": "Uses confirmed records synced to this device. The month may be incomplete. Drafts are excluded.",
+  "monthReportEmpty": "No confirmed expenses for this month on this device.",
+  "monthReportPrevious": "Previous month spending",
+  "monthReportChange": "Change from previous month",
+  "monthReportCategories": "Spending by category",
+  "monthReportUncategorized": "Uncategorized"
 }
