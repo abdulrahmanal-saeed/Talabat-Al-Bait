@@ -1372,4 +1372,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String offersLastRecorded(String rate) {
     return 'أحدث شراء مسجّل: $rate';
   }
+
+  @override
+  String get receiptStockAdd => 'ضيف للمخزون';
+
+  @override
+  String get receiptStockConfirm =>
+      'اختار صنف من المخزون واكتب الكمية الفعلية بوحدته. الفاتورة والمصروف مش هيتغيروا. كل سطر يتضاف مرة واحدة.';
+
+  @override
+  String get receiptStockNoItems => 'ضيف الصنف المناسب في المخزون الأول.';
+
+  @override
+  String get receiptStockChoose => 'اختار صنف من المخزون';
+
+  @override
+  String get receiptStockDuplicate =>
+      'السطر ده اتضاف للمخزون قبل كده. مفيش كمية جديدة اتضافت.';
+
+  @override
+  String get receiptStockQueued =>
+      'الإضافة اتحفظت على الجهاز ومستنية مزامنة المخزون.';
+
+  @override
+  String receiptStockReference(String quantity) {
+    return 'الكمية المكتوبة في الفاتورة: $quantity';
+  }
 }

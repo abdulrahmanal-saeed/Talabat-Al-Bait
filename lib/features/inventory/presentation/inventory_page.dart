@@ -208,6 +208,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                             title: Text(switch (pending.rejection) {
                               null => l.inventoryPending,
                               'stale' => l.inventoryStale,
+                              'imported' => l.receiptStockDuplicate,
                               'duplicate' => l.inventoryDuplicate,
                               _ => l.inventoryRejected,
                             }),
@@ -264,6 +265,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
     final name = snapshot.items.where((i) => i.id == itemId).firstOrNull?.name;
     final action = switch (pending.action) {
       'add_inventory_batch' => l.inventoryAddBatch,
+      'import_receipt_line_stock' => l.receiptStockAdd,
       'consume_inventory' => l.inventoryUse,
       'discard_inventory_batch' => l.inventoryDiscard,
       _ => l.inventoryCorrect,

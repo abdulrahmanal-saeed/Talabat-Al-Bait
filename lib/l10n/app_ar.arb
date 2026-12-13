@@ -642,5 +642,19 @@
         "type": "String"
       }
     }
+  },
+  "receiptStockAdd": "ضيف للمخزون",
+  "receiptStockConfirm": "اختار صنف من المخزون واكتب الكمية الفعلية بوحدته. الفاتورة والمصروف مش هيتغيروا. كل سطر يتضاف مرة واحدة.",
+  "receiptStockNoItems": "ضيف الصنف المناسب في المخزون الأول.",
+  "receiptStockChoose": "اختار صنف من المخزون",
+  "receiptStockDuplicate": "السطر ده اتضاف للمخزون قبل كده. مفيش كمية جديدة اتضافت.",
+  "receiptStockQueued": "الإضافة اتحفظت على الجهاز ومستنية مزامنة المخزون.",
+  "receiptStockReference": "الكمية المكتوبة في الفاتورة: {quantity}",
+  "@receiptStockReference": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   }
 }

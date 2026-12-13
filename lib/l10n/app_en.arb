@@ -625,5 +625,19 @@
         "type": "String"
       }
     }
+  },
+  "receiptStockAdd": "Add to inventory",
+  "receiptStockConfirm": "Choose an inventory item and enter the actual quantity in its unit. The receipt and spending will not change. Each line can be imported once.",
+  "receiptStockNoItems": "Create the matching item in Inventory first.",
+  "receiptStockChoose": "Choose an inventory item",
+  "receiptStockDuplicate": "This receipt line is already in inventory. No stock was added.",
+  "receiptStockQueued": "Addition saved on this device and queued for inventory sync.",
+  "receiptStockReference": "Quantity shown on receipt: {quantity}",
+  "@receiptStockReference": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   }
 }

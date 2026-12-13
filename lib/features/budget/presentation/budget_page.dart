@@ -10,6 +10,9 @@ import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../household/data/household_providers.dart';
+import '../../inventory/data/inventory_providers.dart';
+import '../../inventory/domain/inventory_records.dart';
+import '../../inventory/presentation/receipt_stock_dialog.dart';
 import '../../prices/price_history.dart';
 import '../data/finance_providers.dart';
 import '../data/finance_repository.dart';
@@ -286,6 +289,50 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     }
   }
 
+  Future<void> _addReceiptStock(
+    FinanceRecord receipt,
+    FinanceJson line,
+    DigitStyle digits,
+  ) async {
+    final repo = ref.read(inventoryRepositoryProvider);
+    if (repo == null) return;
+    final draft = await showDialog<(InventoryItem, int, String?)>(
+      context: context,
+      builder: (_) => ReceiptStockDialog(
+        line['name'] as String,
+        formatDigits(line['quantity'] as String, digits),
+      ),
+    );
+    if (!mounted ||
+        draft == null ||
+        ref.read(inventoryRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await repo.importReceiptLine(
+        receipt.id,
+        line['line_number'] as int,
+        draft.$1,
+        draft.$2,
+        draft.$3,
+      );
+      unawaited(repo.sync());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).receiptStockQueued),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).errorGeneric)),
+        );
+      }
+    }
+  }
+
   Future<void> _details(
     FinanceRepository repo,
     FinanceSnapshot snapshot,
@@ -367,6 +414,13 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                             ? '${formatDigits(item['quantity'] as String, digits)} · ${l.priceLinkLine}'
                             : formatDigits(item['quantity'] as String, digits),
                       ),
+                      leading: IconButton(
+                        tooltip: l.receiptStockAdd,
+                        onPressed: () =>
+                            Navigator.of(context)
+                                .pop(('stock', item as FinanceJson)),
+                        icon: const Icon(Icons.inventory_2_outlined),
+                      ),
                       onTap: item['total_minor'] is int
                           ? () => Navigator.of(context).pop(item)
                           : null,
@@ -411,6 +465,9 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     }
     if (action is FinanceJson && receipt != null) {
       await _recordPrice(repo, receipt, action, currency, digits);
+    }
+    if (action case ('stock', final FinanceJson line) when receipt != null) {
+      await _addReceiptStock(receipt, line, digits);
     }
     if (action == 'receipt' && receipt != null) {
       await _correctReceipt(repo, receipt);
