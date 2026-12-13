@@ -1041,5 +1041,9 @@
   "recoveredSchedulesStart": "البدء من هذا الموعد",
   "recoveredSchedulesConfirm": "هل تريد تشغيل هذا الجدول من {stamp} ({timezone})؟ لن تُعاد المواعيد السابقة.",
   "@recoveredSchedulesConfirm": {"placeholders":{"stamp":{"type":"String"},"timezone":{"type":"String"}}},
-  "recoveredSchedulesInvalid": "اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى."
+  "recoveredSchedulesInvalid": "اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى.",
+  "shareRecipe": "مشاركة الوصفة",
+  "shareReceiptSummary": "مشاركة ملخص الإيصال",
+  "shareReceiptTotal": "إجمالي الإيصال",
+  "shareExactTextPrivacy": "راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا."
 }

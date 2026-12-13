@@ -8,6 +8,7 @@ import '../../../core/database/scoped_database.dart';
 import '../../../core/money/money.dart';
 import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
+import '../../../core/sharing/confirmed_text_share.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../household/data/household_providers.dart';
 import '../../inventory/data/inventory_providers.dart';
@@ -17,6 +18,7 @@ import '../../prices/price_history.dart';
 import '../data/finance_providers.dart';
 import '../data/finance_repository.dart';
 import '../domain/finance_records.dart';
+import '../domain/receipt_share.dart';
 import 'finance_editor.dart';
 import 'monthly_report_page.dart';
 import 'receipt_metadata_editor.dart';
@@ -402,6 +404,11 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                         subtitle: Text(correction['reason'] as String),
                       ),
                   ],
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.ios_share),
+                    onPressed: () => Navigator.of(context).pop('shareReceipt'),
+                    label: Text(l.shareReceiptSummary),
+                  ),
                   TextButton(
                     onPressed: () => Navigator.of(context).pop('receipt'),
                     child: Text(l.budgetEditReceipt),
@@ -472,8 +479,44 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
     if (action case ('stock', final FinanceJson line) when receipt != null) {
       await _addReceiptStock(receipt, line, digits);
     }
+    if (action == 'shareReceipt' && receipt != null) {
+      await _shareReceipt(repo, receipt, digits);
+    }
     if (action == 'receipt' && receipt != null) {
       await _correctReceipt(repo, receipt);
+    }
+  }
+
+  Future<void> _shareReceipt(
+    FinanceRepository repo,
+    FinanceRecord receipt,
+    DigitStyle digits,
+  ) async {
+    if (!mounted || ref.read(financeRepositoryProvider) != repo) return;
+    final l = AppLocalizations.of(context);
+    final text = confirmedReceiptShareText(
+      receipt,
+      digits,
+      title: l.budgetReceipt,
+      dateLabel: l.budgetReceiptDate,
+      totalLabel: l.shareReceiptTotal,
+    );
+    if (text == null) return;
+    final approved = await confirmTextShare(
+      context,
+      l.shareReceiptSummary,
+      text,
+    );
+    if (!mounted || !approved || ref.read(financeRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await ref.read(textShareProvider)(text);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+      }
     }
   }
 

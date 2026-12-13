@@ -2472,4 +2472,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recoveredSchedulesInvalid =>
       'اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى.';
+
+  @override
+  String get shareRecipe => 'مشاركة الوصفة';
+
+  @override
+  String get shareReceiptSummary => 'مشاركة ملخص الإيصال';
+
+  @override
+  String get shareReceiptTotal => 'إجمالي الإيصال';
+
+  @override
+  String get shareExactTextPrivacy =>
+      'راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا.';
 }

@@ -4423,6 +4423,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى.'**
   String get recoveredSchedulesInvalid;
+
+  /// No description provided for @shareRecipe.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الوصفة'**
+  String get shareRecipe;
+
+  /// No description provided for @shareReceiptSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملخص الإيصال'**
+  String get shareReceiptSummary;
+
+  /// No description provided for @shareReceiptTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الإيصال'**
+  String get shareReceiptTotal;
+
+  /// No description provided for @shareExactTextPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا.'**
+  String get shareExactTextPrivacy;
 }
 
 class _AppLocalizationsDelegate
