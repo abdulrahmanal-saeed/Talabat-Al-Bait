@@ -10,6 +10,7 @@ import '../core/notifications/notification_service.dart';
 import '../core/notifications/notification_hint.dart';
 import '../features/notifications/notification_inbox.dart';
 import '../core/settings/settings_controller.dart';
+import '../core/supabase/supabase_providers.dart';
 import '../features/household/data/household_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -127,6 +128,35 @@ class _TalabatAppState extends ConsumerState<TalabatApp> {
         _pendingOpen = null;
         _messenger.currentState?.clearSnackBars();
       }
+      if (AppEnv.firebaseEnabled && previous != next) {
+        final service = ref.read(notificationServiceProvider);
+        service.onTokenAvailable = null;
+        if (next != null) {
+          Future<void> register(String fid) => service.bind(() async {
+            if (!mounted ||
+                ref.read(inboxScopeProvider) != next ||
+                service.currentToken != fid) {
+              return;
+            }
+            await ref
+                .read(supabaseClientProvider)
+                .rpc<void>(
+                  'bind_notification_installation',
+                  params: {
+                    'p_household': next.household,
+                    'p_actor': next.actor,
+                    'p_fid': fid,
+                    'p_previous': service.previousToken,
+                    'p_platform': 'android',
+                  },
+                );
+          });
+          service.onTokenAvailable = register;
+          service.resumeDelivery();
+          final fid = service.currentToken;
+          if (fid != null) unawaited(register(fid));
+        }
+      }
       final hint = _pendingOpen;
       if (next != null && hint != null) {
         _pendingOpen = null;
@@ -143,25 +173,6 @@ class _TalabatAppState extends ConsumerState<TalabatApp> {
       final id = next.value?.id;
       if (ref.read(activeHouseholdIdProvider) != id) {
         ref.read(activeHouseholdIdProvider.notifier).set(id);
-      }
-      final service = ref.read(notificationServiceProvider);
-      if (id != null && AppEnv.firebaseEnabled) {
-        // Register/refresh this device's FCM token against the household.
-        Future<void> register(String token) async {
-          try {
-            await ref
-                .read(householdApiProvider)
-                ?.registerDeviceToken(token, 'android');
-          } catch (_) {
-            // Token registration retries on next launch/refresh.
-          }
-        }
-
-        service.onTokenAvailable = register;
-        final current = service.currentToken;
-        if (current != null) register(current);
-      } else {
-        service.onTokenAvailable = null;
       }
     });
 

@@ -242,7 +242,7 @@ export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: 
   // 3. Device tokens; without any, history alone carries the notification.
   const tokens = await rest(
     f, env,
-    `device_tokens?household_id=eq.${job.household_id}&user_id=eq.${job.user_id}&select=id,token`,
+    `device_tokens?household_id=eq.${job.household_id}&user_id=eq.${job.user_id}&select=id,token,target_kind`,
   );
   if (!Array.isArray(tokens) || tokens.length === 0) {
     await rpc(f, env, 'complete_notification_job', { p_id: job.id, p_success: true });
@@ -268,7 +268,7 @@ export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: 
         },
         body: JSON.stringify({
           message: {
-            token: t.token,
+            ...(t.target_kind === 'fid' ? { fid: t.token } : { token: t.token }),
             ...deliveryHint(job),
             android: { priority: 'HIGH' },
           },
@@ -285,7 +285,7 @@ export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: 
       failures.push(`token ${t.id}: unregistered, deleted`);
       continue;
     }
-    failures.push(`token ${t.id}: fcm ${res.status} ${errText.slice(0, 120)}`);
+    failures.push(`registration ${t.id}: fcm ${res.status}`);
   }
 
   if (sent > 0) {

@@ -167,12 +167,18 @@ Deno.test('partial delivery across tokens completes with recorded detail (review
   resetTokenCache();
   const env = await makeEnv();
   const { routes } = baseRoutes(
-    [{ id: 't1', token: 'tok-1' }, { id: 't2', token: 'tok-2' }],
+    [{ id: 't1', token: 'tok-1', target_kind: 'fid' }, { id: 't2', token: 'tok-2' }],
     [() => json({ name: 'messages/1' }), () => new Response('quota', { status: 500 })],
   );
   const { f, calls } = makeFetch(routes);
   const result = await processJob(f, env, JSON.parse(env.FIREBASE_SERVICE_ACCOUNT), JOB);
   assertStringIncludes(result, 'sent:1/2');
+  const sends = calls.filter((c) => c.url.includes('messages:send'));
+  const first = sends[0].body as {message: Record<string, unknown>};
+  const second = sends[1].body as {message: Record<string, unknown>};
+  assertEquals(first.message.fid, 'tok-1');
+  assertEquals(first.message.token, undefined);
+  assertEquals(second.message.token, 'tok-2');
   assertStringIncludes(result, 'partial');
   const complete = calls.find((c) => c.url.includes('/rpc/complete_notification_job'));
   const body = complete?.body as Record<string, unknown>;
