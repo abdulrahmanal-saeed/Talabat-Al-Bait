@@ -176,6 +176,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupExport,
               BackupGroup.budgets => l.budgetBackupExport,
               BackupGroup.expenses => l.expenseBackupExport,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
             })),
           );
           await tester.pump();
@@ -188,6 +189,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupPrivacy,
               BackupGroup.budgets => l.budgetBackupPrivacy,
               BackupGroup.expenses => l.expenseBackupPrivacy,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupPrivacy,
             })),
             findsOneWidget,
           );
@@ -204,6 +206,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupExport,
               BackupGroup.budgets => l.budgetBackupExport,
               BackupGroup.expenses => l.expenseBackupExport,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupExport,
             })),
           );
           await tester.pump();
@@ -224,6 +227,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupBlocked,
               BackupGroup.budgets => l.budgetBackupBlocked,
               BackupGroup.expenses => l.expenseBackupBlocked,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupBlocked,
             })),
             findsOneWidget,
           );
@@ -235,6 +239,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
             })),
             findsNothing,
           );
@@ -254,6 +259,7 @@ void main() {
                 BackupGroup.inventory => l.inventoryBackupMissing,
                 BackupGroup.budgets => l.budgetBackupMissing,
                 BackupGroup.expenses => l.expenseBackupMissing,
+                BackupGroup.receiptPurchases => l.receiptPurchaseBackupMissing,
               })(2),
             ),
             findsOneWidget,
@@ -282,6 +288,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
             })),
           );
           await tester.pump();
@@ -296,6 +303,7 @@ void main() {
                 BackupGroup.inventory => l.inventoryBackupRestored,
                 BackupGroup.budgets => l.budgetBackupRestored,
                 BackupGroup.expenses => l.expenseBackupRestored,
+                BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestored,
               })(2),
             ),
             findsOneWidget,
@@ -314,6 +322,7 @@ void main() {
               BackupGroup.inventory => l.inventoryBackupRestore,
               BackupGroup.budgets => l.budgetBackupRestore,
               BackupGroup.expenses => l.expenseBackupRestore,
+              BackupGroup.receiptPurchases => l.receiptPurchaseBackupRestore,
             })),
           );
           await tester.pump();

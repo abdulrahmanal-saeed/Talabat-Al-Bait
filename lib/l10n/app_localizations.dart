@@ -3985,6 +3985,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة المصروفات. تأكد من نوع الملف والبيت.'**
   String get expenseBackupInvalid;
+
+  /// No description provided for @receiptPurchaseBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ المشتريات بإيصالات'**
+  String get receiptPurchaseBackupOpen;
+
+  /// No description provided for @receiptPurchaseBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المشتريات بإيصالات'**
+  String get receiptPurchaseBackupTitle;
+
+  /// No description provided for @receiptPurchaseBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة المشتريات المؤكدة المرتبطة بإيصالات وبنودها وتعديلاتها المسجلة. لا تشمل الصور أو المشتريات المرتبطة بمشوار تسوق. يمكن استرجاع المشتريات الناقصة لنفس البيت. يلزم اتصال بالإنترنت.'**
+  String get receiptPurchaseBackupScope;
+
+  /// No description provided for @receiptPurchaseBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير المشتريات بإيصالات'**
+  String get receiptPurchaseBackupExport;
+
+  /// No description provided for @receiptPurchaseBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على تفاصيل الإيصالات والمبالغ والتعديلات ومعرّفات أصحابها. احفظه في مكان تثق به. لا يشمل صور الإيصالات.'**
+  String get receiptPurchaseBackupPrivacy;
+
+  /// No description provided for @receiptPurchaseBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع المشتريات بإيصالات'**
+  String get receiptPurchaseBackupPreview;
+
+  /// No description provided for @receiptPurchaseBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشتريات الناقصة: {count}'**
+  String receiptPurchaseBackupMissing(int count);
+
+  /// No description provided for @receiptPurchaseBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String receiptPurchaseBackupUnchanged(int count);
+
+  /// No description provided for @receiptPurchaseBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشتريات متعارضة: {count}'**
+  String receiptPurchaseBackupConflicts(int count);
+
+  /// No description provided for @receiptPurchaseBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يتم الاسترجاع إذا تعارضت مشتريات، أو تغيّرت السجلات المالية منذ النسخ، أو ارتبط إيصال بالمخزون أو بمشوار تسوق.'**
+  String get receiptPurchaseBackupBlocked;
+
+  /// No description provided for @receiptPurchaseBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع المشتريات الناقصة'**
+  String get receiptPurchaseBackupRestore;
+
+  /// No description provided for @receiptPurchaseBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشتريات المسترجعة: {count}'**
+  String receiptPurchaseBackupRestored(int count);
+
+  /// No description provided for @receiptPurchaseBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المشتريات بإيصالات غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.'**
+  String get receiptPurchaseBackupUnavailable;
+
+  /// No description provided for @receiptPurchaseBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت السجلات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get receiptPurchaseBackupStale;
+
+  /// No description provided for @receiptPurchaseBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة المشتريات بإيصالات. تأكد من نوع الملف والبيت.'**
+  String get receiptPurchaseBackupInvalid;
 }
 
 class _AppLocalizationsDelegate
