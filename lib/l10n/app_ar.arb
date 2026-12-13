@@ -1206,5 +1206,9 @@
   "notificationShoppingEdit": "اتعدل طلب في السوق",
   "notificationEventMealUpcoming": "وجبة مخططة لبكرة",
   "notificationEventTaskDue": "موعد مهمة قرب",
-  "notificationEventTaskOverdue": "مهمة فات موعدها"
+  "notificationEventTaskOverdue": "مهمة فات موعدها",
+  "notificationEventStockLow": "مخزون البيت قرب يخلص",
+  "notificationEventStockExpiring": "تذكير بصلاحية منتجات المخزون",
+  "notificationEventOfferExpiring": "تذكير بانتهاء عروض محفوظة",
+  "notificationEventMonthReport": "التقرير الشهري متاح"
 }

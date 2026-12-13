@@ -111,6 +111,25 @@ void main() {
       await tester.tap(find.text(l.notificationShoppingUrgent));
       await tester.scrollUntilVisible(find.text(l.notificationEventTrip), 150);
       await tester.tap(find.text(l.notificationEventTrip));
+      await tester.scrollUntilVisible(
+        find.text(l.notificationEventMonthReport),
+        145,
+      );
+      expect(find.text(l.notificationEventStockLow), findsOneWidget);
+      expect(find.text(l.notificationEventStockExpiring), findsOneWidget);
+      expect(find.text(l.notificationEventOfferExpiring), findsOneWidget);
+      if (dir != null) {
+        await tester.runAsync(() async {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final image = await boundary.toImage();
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          await File('$dir/talabat-summary-prefs-$lang.png')
+              .writeAsBytes(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
+      }
+      await tester.tap(find.text(l.notificationEventMonthReport));
       await tester.scrollUntilVisible(find.text(l.notificationPrefsClear), 150);
       expect(
         find.text(l.notificationPrefsZone('\u2066Asia/Dubai\u2069')),
@@ -126,6 +145,7 @@ void main() {
         'shopping_item_added',
         'shopping_urgent',
         'trip_completed',
+        'month_report',
       });
       expect(api.writes.single.revision, 'original');
       expect(api.writes.single.start, isNull);

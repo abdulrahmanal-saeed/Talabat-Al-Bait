@@ -36,5 +36,9 @@ String notificationDestination(String kind) => switch (kind) {
   'meal_upcoming' => '/food',
   'task_due' => '/tasks',
   'task_overdue' => '/tasks',
+  'stock_low' => '/inventory',
+  'stock_expiring' => '/inventory',
+  'offer_expiring' => '/market/offers',
+  'month_report' => '/budget',
   _ => '/notifications',
 };

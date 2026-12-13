@@ -5195,6 +5195,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مهمة فات موعدها'**
   String get notificationEventTaskOverdue;
+
+  /// No description provided for @notificationEventStockLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخزون البيت قرب يخلص'**
+  String get notificationEventStockLow;
+
+  /// No description provided for @notificationEventStockExpiring.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بصلاحية منتجات المخزون'**
+  String get notificationEventStockExpiring;
+
+  /// No description provided for @notificationEventOfferExpiring.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بانتهاء عروض محفوظة'**
+  String get notificationEventOfferExpiring;
+
+  /// No description provided for @notificationEventMonthReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقرير الشهري متاح'**
+  String get notificationEventMonthReport;
 }
 
 class _AppLocalizationsDelegate

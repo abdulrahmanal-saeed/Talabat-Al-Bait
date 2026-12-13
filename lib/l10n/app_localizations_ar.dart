@@ -2939,4 +2939,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationEventTaskOverdue => 'مهمة فات موعدها';
+
+  @override
+  String get notificationEventStockLow => 'مخزون البيت قرب يخلص';
+
+  @override
+  String get notificationEventStockExpiring => 'تذكير بصلاحية منتجات المخزون';
+
+  @override
+  String get notificationEventOfferExpiring => 'تذكير بانتهاء عروض محفوظة';
+
+  @override
+  String get notificationEventMonthReport => 'التقرير الشهري متاح';
 }
