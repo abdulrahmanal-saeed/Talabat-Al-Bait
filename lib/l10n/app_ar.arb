@@ -1049,5 +1049,9 @@
   "monthReportRecorders": "المصروفات حسب من سجّلها",
   "monthReportRecordersScope": "تُنسب المصروفات لمن سجّلها، وليس بالضرورة لمن دفعها. تُحسب المبالغ المستردة والتصحيحات مع المصروف الأصلي.",
   "monthReportRecorderUnknown": "عضو غير متاح أو غير مسجل",
-  "monthReportYou": "أنت"
+  "monthReportYou": "أنت",
+  "receiptFrequencyTitle": "الأكثر ظهورًا في الإيصالات",
+  "receiptFrequencyScope": "حتى خمسة أسماء في الشهر والعملة المحددين، حسب عدد الإيصالات. يُحسب الاسم مرة واحدة في كل إيصال. يعتمد العدّ على الاسم المسجل، وليس هوية المنتج أو الكميات أو زيارات المتجر.",
+  "receiptFrequencyProducts": "المنتجات حسب عدد الإيصالات",
+  "receiptFrequencyStores": "المتاجر حسب عدد الإيصالات"
 }

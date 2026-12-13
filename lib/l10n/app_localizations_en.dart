@@ -2509,4 +2509,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthReportYou => 'You';
+
+  @override
+  String get receiptFrequencyTitle => 'Most recorded on receipts';
+
+  @override
+  String get receiptFrequencyScope =>
+      'Up to five names in this month and currency, by number of receipts. Each name counts once per receipt. Matching uses the recorded name, not product identity, units bought, or store visits.';
+
+  @override
+  String get receiptFrequencyProducts => 'Products by receipt count';
+
+  @override
+  String get receiptFrequencyStores => 'Stores by receipt count';
 }

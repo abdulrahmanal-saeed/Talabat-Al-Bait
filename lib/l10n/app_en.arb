@@ -1032,5 +1032,9 @@
   "monthReportRecorders": "Spending by who recorded it",
   "monthReportRecordersScope": "These totals use the member who recorded each expense, not necessarily the person who paid. Refunds and corrections follow the original expense.",
   "monthReportRecorderUnknown": "Member unavailable or not recorded",
-  "monthReportYou": "You"
+  "monthReportYou": "You",
+  "receiptFrequencyTitle": "Most recorded on receipts",
+  "receiptFrequencyScope": "Up to five names in this month and currency, by number of receipts. Each name counts once per receipt. Matching uses the recorded name, not product identity, units bought, or store visits.",
+  "receiptFrequencyProducts": "Products by receipt count",
+  "receiptFrequencyStores": "Stores by receipt count"
 }

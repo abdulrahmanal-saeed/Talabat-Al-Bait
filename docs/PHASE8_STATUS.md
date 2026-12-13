@@ -242,3 +242,11 @@ not necessarily the payer. Adjustments follow the original expense, not the
 member who made the adjustment. Names come from the current household roster;
 unknown or unavailable members are combined rather than exposing IDs. Names
 and member totals do not enter CSV, Excel or PDF exports.
+
+## Product and store frequency from receipts
+
+The in-app receipt report lists up to five recorded product names and five
+recorded store names by receipt count for the selected month and currency.
+A product contributes at most once per receipt, not once per line or unit.
+Names are trimmed with whitespace normalized, with no inference of catalog
+identity, store visits, off-app purchases, or prices. Exports are unchanged.
