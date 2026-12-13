@@ -87,7 +87,14 @@ void main() {
                         result = await showDialog<TaskJson>(
                           context: context,
                           builder: (_) => TaskDetailsDialog(
-                            task: HouseholdTask('task', title, 1, false),
+                            task: HouseholdTask(
+                              'task',
+                              title,
+                              1,
+                              false,
+                              dueOn: '2026-12-14',
+                              dueTime: '19:30',
+                            ),
                             household: 'home',
                           ),
                         );
@@ -112,7 +119,9 @@ void main() {
         await tester.enterText(find.byType(TextField).at(2), note);
         await tester.ensureVisible(box.last);
         await tester.pumpAndSettle();
-        final path = Platform.environment['TALABAT_TASK_DETAILS_RENDER_DIR'];
+        await tester.ensureVisible(find.byTooltip(l.tasksClearDueTime));
+        await tester.pumpAndSettle();
+        final path = Platform.environment['TALABAT_TASK_DATES_RENDER_DIR'];
         if (path != null) {
           await tester.runAsync(() async {
             final render =
@@ -122,11 +131,14 @@ void main() {
             final data = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$path/talabat-task-details-$language.png')
+            await File('$path/talabat-task-dates-$language.png')
                 .writeAsBytes(data.buffer.asUint8List());
             image.dispose();
           });
         }
+        await tester.tap(find.byTooltip(l.tasksClearDueTime));
+        await tester.pumpAndSettle();
+        expect(find.byTooltip(l.tasksClearDueTime), findsNothing);
         await tester.tap(find.text(l.marketSave));
         await tester.pumpAndSettle();
         expect(result, {
@@ -136,6 +148,8 @@ void main() {
           'category': '',
           'priority': '',
           'assignees': ['a', 'b'],
+          'due_on': '2026-12-14',
+          'due_time': null,
         });
         expect(tester.takeException(), isNull);
       },

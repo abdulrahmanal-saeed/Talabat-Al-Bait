@@ -112,11 +112,12 @@ jobs:
           psql -f - < supabase/migrations/20261203230000_phase6_price_on_confirm.sql
           psql -f - < supabase/migrations/20261204090000_phase7_tasks.sql
           psql -f - < supabase/migrations/20261204100000_phase7_task_details.sql
+          psql -f - < supabase/migrations/20261204110000_phase7_task_dates.sql
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
           psql() { docker exec -i pg psql -XAt -v ON_ERROR_STOP=1 -U postgres -d talabat_test "$@"; }
-          for suite in phase2_identity phase3_shopping phase4_food phase5_finances phase5_budget_alerts phase6_inventory phase6_price_history phase6_manual_offers phase6_receipt_stock phase6_low_stock phase6_inventory_locations phase6_price_on_confirm phase7_tasks phase7_task_details; do
+          for suite in phase2_identity phase3_shopping phase4_food phase5_finances phase5_budget_alerts phase6_inventory phase6_price_history phase6_manual_offers phase6_receipt_stock phase6_low_stock phase6_inventory_locations phase6_price_on_confirm phase7_tasks phase7_task_details phase7_task_dates; do
             psql -f - < "supabase/tests/${suite}_tests.sql" > "$suite.out" 2>&1 || {
               cat "$suite.out"
               exit 1

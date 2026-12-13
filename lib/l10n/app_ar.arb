@@ -740,5 +740,20 @@
         "type": "int"
       }
     }
+  },
+  "tasksDueHeading": "الموعد (اختياري)",
+  "tasksDueHouseholdTime": "المواعيد بتوقيت البيت: {zone}",
+  "tasksDueDate": "يوم التسليم",
+  "tasksDueTime": "وقت التسليم (اختياري)",
+  "tasksClearDueDate": "شيل يوم ووقت التسليم",
+  "tasksClearDueTime": "شيل وقت التسليم",
+  "tasksScheduled": "المهام المفتوحة بمواعيد",
+  "tasksNoScheduled": "مفيش مهام مفتوحة ليها موعد.",
+  "@tasksDueHouseholdTime": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
   }
 }

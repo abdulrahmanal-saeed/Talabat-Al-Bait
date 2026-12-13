@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../household/data/household_api.dart';
 import '../household/data/household_providers.dart';
+import 'task_due.dart';
 import 'task_providers.dart';
 import 'task_repository.dart';
 
@@ -29,7 +30,31 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
   late final _category = TextEditingController(text: widget.task.category);
   late final _assigned = widget.task.assignees.toSet();
   late String _priority = widget.task.priority ?? '';
+  late DateTime? _due = widget.task.dueOn == null
+      ? null
+      : DateTime.parse(widget.task.dueOn!);
+  late TimeOfDay? _time = widget.task.dueTime == null
+      ? null
+      : readDueTime(widget.task.dueTime!);
   bool _invalid = false;
+
+  Future<void> _chooseDate() async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: _due ?? DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime(2200, 12, 31),
+    );
+    if (mounted && date != null) setState(() => _due = date);
+  }
+
+  Future<void> _chooseTime() async {
+    final value = await showTimePicker(
+      context: context,
+      initialTime: _time ?? TimeOfDay.now(),
+    );
+    if (mounted && value != null) setState(() => _time = value);
+  }
 
   @override
   void dispose() {
@@ -51,6 +76,12 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
       'notes': _notes.text.trim(),
       'category': _category.text.trim(),
       'priority': _priority,
+      if ((_due == null ? null : dueDateValue(_due!)) != widget.task.dueOn ||
+          (_time == null ? null : dueTimeValue(_time!)) !=
+              widget.task.dueTime) ...{
+        'due_on': _due == null ? null : dueDateValue(_due!),
+        'due_time': _time == null ? null : dueTimeValue(_time!),
+      },
       'assignees': _assigned.toList()..sort(),
     });
   }
@@ -118,6 +149,45 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
             ],
             onChanged: (value) => setState(() => _priority = value ?? ''),
           ),
+          const SizedBox(height: 16),
+          Text(
+            l.tasksDueHeading,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          if (current?.timezone case final zone?)
+            Text(l.tasksDueHouseholdTime(zone)),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.tasksDueDate),
+            subtitle: _due == null
+                ? null
+                : Text(dueLabel(context, dueDateValue(_due!), null)),
+            onTap: _chooseDate,
+            trailing: _due == null
+                ? const Icon(Icons.calendar_today_outlined)
+                : IconButton(
+                    tooltip: l.tasksClearDueDate,
+                    icon: const Icon(Icons.clear),
+                    onPressed: () => setState(() {
+                      _due = null;
+                      _time = null;
+                    }),
+                  ),
+          ),
+          if (_due != null)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.tasksDueTime),
+              subtitle: _time == null ? null : Text(_time!.format(context)),
+              onTap: _chooseTime,
+              trailing: _time == null
+                  ? const Icon(Icons.schedule)
+                  : IconButton(
+                      tooltip: l.tasksClearDueTime,
+                      icon: const Icon(Icons.clear),
+                      onPressed: () => setState(() => _time = null),
+                    ),
+            ),
           const SizedBox(height: 16),
           Text(l.tasksAssignees, style: Theme.of(context).textTheme.titleSmall),
           if (roster.isLoading)
