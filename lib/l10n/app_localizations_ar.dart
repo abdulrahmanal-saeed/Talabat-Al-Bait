@@ -1799,6 +1799,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tripReportTitle => 'جولات التسوق';
 
   @override
+  String get tripReportAverage => 'متوسط تكلفة الجولة المسجّلة';
+
+  @override
+  String tripReportAverageBasis(
+    String amount,
+    String priced,
+    String completed,
+  ) {
+    return '$amount، محسوب من $priced من أصل $completed جولات مكتملة';
+  }
+
+  @override
+  String tripReportNoCost(String currency) {
+    return 'لا توجد تكاليف مؤكدة للجولات بعملة $currency.';
+  }
+
+  @override
+  String get tripReportStores => 'المتاجر الأكثر زيارة';
+
+  @override
+  String get tripReportStoreScope =>
+      'حتى خمسة أسماء متاجر مسجّلة في جولات مكتملة. يُحسب كل اسم كما كُتب.';
+
+  @override
+  String get tripReportUnnamed => 'جولات دون متجر مسجّل';
+
+  @override
   String get tripReportScope =>
       'عدد جولات التسوق المؤكدة التي انتهت خلال الشهر المحدد بتوقيت البيت، بغض النظر عن العملة. لا يشمل التسوق خارج التطبيق.';
 

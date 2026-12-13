@@ -3380,6 +3380,42 @@ abstract class AppLocalizations {
   /// **'جولات التسوق'**
   String get tripReportTitle;
 
+  /// No description provided for @tripReportAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط تكلفة الجولة المسجّلة'**
+  String get tripReportAverage;
+
+  /// No description provided for @tripReportAverageBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount}، محسوب من {priced} من أصل {completed} جولات مكتملة'**
+  String tripReportAverageBasis(String amount, String priced, String completed);
+
+  /// No description provided for @tripReportNoCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تكاليف مؤكدة للجولات بعملة {currency}.'**
+  String tripReportNoCost(String currency);
+
+  /// No description provided for @tripReportStores.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاجر الأكثر زيارة'**
+  String get tripReportStores;
+
+  /// No description provided for @tripReportStoreScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى خمسة أسماء متاجر مسجّلة في جولات مكتملة. يُحسب كل اسم كما كُتب.'**
+  String get tripReportStoreScope;
+
+  /// No description provided for @tripReportUnnamed.
+  ///
+  /// In ar, this message translates to:
+  /// **'جولات دون متجر مسجّل'**
+  String get tripReportUnnamed;
+
   /// No description provided for @tripReportScope.
   ///
   /// In ar, this message translates to:

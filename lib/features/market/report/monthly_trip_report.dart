@@ -1,50 +1,78 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
-import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/money/money.dart';
 import '../../../core/settings/digits.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../household/data/household_providers.dart';
 
-final _findZone = (() {
-  tz_data.initializeTimeZones();
-  return tz.getLocation;
-})();
+typedef TripReportKey = ({
+  String household,
+  String actor,
+  int year,
+  int month,
+  String currency,
+});
 
-typedef TripReportKey = ({String household, String actor, int year, int month});
+class MonthlyTripAnalysis {
+  const MonthlyTripAnalysis({
+    required this.completed,
+    required this.unnamed,
+    required this.priced,
+    required this.averageMinor,
+    required this.stores,
+  });
 
-(DateTime, DateTime) tripReportWindow(int year, int month, String zone) {
-  final location = _findZone(zone);
-  return (
-    tz.TZDateTime(location, year, month).toUtc(),
-    tz.TZDateTime(location, year, month + 1).toUtc(),
-  );
+  factory MonthlyTripAnalysis.fromJson(Map<String, dynamic> json) {
+    final average = json['average_minor'] as String?;
+    return MonthlyTripAnalysis(
+      completed: json['completed'] as int,
+      unnamed: json['unnamed'] as int,
+      priced: json['priced'] as int,
+      averageMinor: average == null ? null : int.parse(average),
+      stores: List.unmodifiable([
+        for (final Map<String, dynamic> row in json['stores'] as List)
+          (name: row['name'] as String, trips: row['trips'] as int),
+      ]),
+    );
+  }
+
+  final int completed;
+  final int unnamed;
+  final int priced;
+  final int? averageMinor;
+  final List<({String name, int trips})> stores;
 }
 
-final monthlyTripCountProvider = FutureProvider.autoDispose
-    .family<int, TripReportKey>((ref, key) async {
+final monthlyTripAnalysisProvider = FutureProvider.autoDispose
+    .family<MonthlyTripAnalysis, TripReportKey>((ref, key) async {
       final who = ref.watch(authUserIdProvider);
       final membership = ref.watch(membershipProvider);
-      if (who.value != key.actor ||
+      if (who.isLoading ||
+          who.hasError ||
+          who.value != key.actor ||
+          membership.isLoading ||
+          membership.hasError ||
           membership.value?.id != key.household ||
           !ref.watch(backendEnabledProvider)) {
         throw StateError('Shopping report scope unavailable');
       }
-      final (from, until) = tripReportWindow(
+      final date = DateTime.utc(
         key.year,
         key.month,
-        membership.requireValue!.timezone,
-      );
-      return ref
+      ).toIso8601String().split('T').first;
+      final report = await ref
           .watch(supabaseClientProvider)
-          .from('shopping_sessions')
-          .count()
-          .eq('household_id', key.household)
-          .eq('status', 'completed')
-          .gte('ended_at', from.toIso8601String())
-          .lt('ended_at', until.toIso8601String());
+          .rpc<Map<String, dynamic>>(
+            'monthly_shopping_trip_analysis',
+            params: {
+              'p_household': key.household,
+              'p_month': date,
+              'p_currency': key.currency,
+            },
+          );
+      return MonthlyTripAnalysis.fromJson(report);
     });
 
 class MonthlyTripReportSection extends StatelessWidget {
@@ -60,14 +88,18 @@ class MonthlyTripReportSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    String number(int count) => formatDigits('$count', digits);
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text(l.tripReportTitle),
       children: [
         Consumer(
           builder: (context, ref, _) {
-            final report = monthlyTripCountProvider(reportKey);
-            final value = ref.watch(report);
+            final provider = monthlyTripAnalysisProvider(reportKey);
+            final value = ref.watch(provider);
+            final report = value.isLoading || value.hasError
+                ? null
+                : value.value;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -79,24 +111,60 @@ class MonthlyTripReportSection extends StatelessWidget {
                       child: CircularProgressIndicator(),
                     ),
                   )
-                else if (value.hasError || !value.hasValue)
+                else if (report == null)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(l.tripReportUnavailable),
                     trailing: IconButton(
-                      onPressed: () => ref.invalidate(report),
+                      onPressed: () => ref.invalidate(provider),
                       tooltip: l.retry,
                       icon: const Icon(Icons.refresh),
                     ),
                   )
-                else
+                else ...[
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(l.tripReportCompleted),
-                    trailing: Text(
-                      formatDigits('${value.requireValue}', digits),
-                    ),
+                    trailing: Text(number(report.completed)),
                   ),
+                  if (report.completed > 0) ...[
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l.tripReportAverage),
+                      subtitle: Text(switch (report.averageMinor) {
+                        final minor? => l.tripReportAverageBasis(
+                          formatDigits(
+                            Money.fromMinor(
+                              minor,
+                              currency: reportKey.currency,
+                            ).toString(),
+                            digits,
+                          ),
+                          number(report.priced),
+                          number(report.completed),
+                        ),
+                        null => l.tripReportNoCost(reportKey.currency),
+                      }),
+                    ),
+                    Text(
+                      l.tripReportStores,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text(l.tripReportStoreScope),
+                    for (final store in report.stores)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(store.name),
+                        trailing: Text(number(store.trips)),
+                      ),
+                    if (report.unnamed > 0)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l.tripReportUnnamed),
+                        trailing: Text(number(report.unnamed)),
+                      ),
+                  ],
+                ],
               ],
             );
           },
