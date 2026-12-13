@@ -696,5 +696,15 @@
   "priceSaveWithReceipt": "هيسجّل السعر مع حفظ الفاتورة",
   "priceSavedWithReceipt": "متسجّل في سجل الأسعار",
   "priceRemoveFromReceipt": "إلغاء ربط السعر",
-  "pricePaidLineRequired": "المدفوع للبند (مطلوب)"
+  "pricePaidLineRequired": "المدفوع للبند (مطلوب)",
+  "inventoryRestockShopping": "ضيف لقائمة التسوّق",
+  "inventoryShoppingListsUnavailable": "ما قدرناش نحمّل قوائم التسوّق. جرّب تاني.",
+  "inventoryRestockHint": "ضيف {item} كبند جديد. تقدر تحدد كمية الشرا من القائمة.",
+  "@inventoryRestockHint": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  }
 }

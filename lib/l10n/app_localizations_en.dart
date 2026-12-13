@@ -1482,4 +1482,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pricePaidLineRequired => 'Paid line total (required)';
+
+  @override
+  String get inventoryRestockShopping => 'Add to shopping list';
+
+  @override
+  String get inventoryShoppingListsUnavailable =>
+      'Could not load the shopping lists. Try again.';
+
+  @override
+  String inventoryRestockHint(String item) {
+    return 'Add $item as a new shopping item. You can set the amount to buy in the list.';
+  }
 }

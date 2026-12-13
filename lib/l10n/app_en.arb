@@ -679,5 +679,15 @@
   "priceSaveWithReceipt": "Record price when receipt is saved",
   "priceSavedWithReceipt": "Recorded in price history",
   "priceRemoveFromReceipt": "Remove price match",
-  "pricePaidLineRequired": "Paid line total (required)"
+  "pricePaidLineRequired": "Paid line total (required)",
+  "inventoryRestockShopping": "Add to shopping list",
+  "inventoryShoppingListsUnavailable": "Could not load the shopping lists. Try again.",
+  "inventoryRestockHint": "Add {item} as a new shopping item. You can set the amount to buy in the list.",
+  "@inventoryRestockHint": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  }
 }

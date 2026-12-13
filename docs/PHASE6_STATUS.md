@@ -129,3 +129,10 @@ record in the same transaction. Lines without a confirmed match remain valid
 receipt lines but do not create history. A retry cannot create a duplicate.
 Existing receipts retain the explicit price-link action; there is no historical
 backfill or price inference from estimates, basket totals or shopping-list items.
+
+## Restocking from inventory
+
+For an out-of-stock or low-stock item, a member can select an active list in
+that household and add it as a new shopping item. It uses the shopping list's
+normal editable starting quantity; it does not copy stock levels, package
+sizes, purchase prices, or estimates. The inventory ledger is unchanged.

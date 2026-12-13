@@ -17,6 +17,10 @@ import 'package:talabatalbeit/features/inventory/data/inventory_providers.dart';
 import 'package:talabatalbeit/features/inventory/data/inventory_repository.dart';
 import 'package:talabatalbeit/features/inventory/domain/inventory_records.dart';
 import 'package:talabatalbeit/features/inventory/presentation/inventory_page.dart';
+import 'package:talabatalbeit/core/supabase/supabase_providers.dart';
+import 'package:talabatalbeit/features/market/data/market_models.dart';
+import 'package:talabatalbeit/features/market/data/market_providers.dart';
+import 'package:talabatalbeit/features/market/data/market_repository.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
 
 class _Settings extends SettingsController {
@@ -67,7 +71,7 @@ void main() {
   });
   for (final language in ['ar', 'en']) {
     testWidgets(
-      'inventory keeps expired stock visible at phone width ($language)',
+      'inventory excludes expired stock and adds a missing item to a selected list ($language)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -77,10 +81,34 @@ void main() {
         final repo = InventoryRepository(db, _Api(), 'home', 'actor');
         final key = GlobalKey();
         final name = language == 'ar' ? 'حليب' : 'Milk';
+        final local = language == 'ar';
+        final lowName = local ? 'أرز' : 'Rice';
+        final now = DateTime(2026, 12, 1);
+        final lists = [
+          for (final (id, home, name, archived) in [
+            ('weekly', 'home', local ? 'الأسبوع' : 'Weekly', false),
+            ('archived', 'home', 'Archived groceries', true),
+            ('outside', 'other', 'Outside household', false),
+          ])
+            ShoppingList(
+              id: id,
+              householdId: home,
+              name: name,
+              isArchived: archived,
+              createdBy: 'actor',
+              createdAt: now,
+              updatedAt: now,
+            ),
+        ];
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
               settingsProvider.overrideWith(_Settings.new),
+              authUserIdProvider.overrideWith((_) => Stream.value('actor')),
+              shoppingListsProvider.overrideWith((_) => Stream.value(lists)),
+              marketRepositoryProvider.overrideWithValue(
+                MarketRepository(db, null),
+              ),
               membershipProvider.overrideWith(
                 (_) async => const HouseholdInfo(
                   id: 'home',
@@ -94,7 +122,10 @@ void main() {
               inventorySnapshotProvider.overrideWith(
                 (_) => Stream.value(
                   InventorySnapshot(
-                    [InventoryItem('milk', name, 'l')],
+                    [
+                      InventoryItem('milk', name, 'l'),
+                      InventoryItem('rice', lowName, 'kg'),
+                    ],
                     const [
                       InventoryBatch('old', 'milk', 1250, '2020-12-09', 1),
                       InventoryBatch('fresh', 'milk', 2500, null, 1),
@@ -145,6 +176,24 @@ void main() {
         expect(find.text(l.inventoryDiscardPrompt), findsOneWidget);
         await tester.tap(find.text(l.marketCancel));
         await tester.pumpAndSettle();
+        expect(find.text(l.inventoryRestockShopping), findsNothing);
+        await tester.tap(find.text(name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(lowName));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.inventoryRestockShopping));
+        await tester.pumpAndSettle();
+        expect(find.text('Archived groceries'), findsNothing);
+        expect(find.text('Outside household'), findsNothing);
+        expect(find.text(l.inventoryRestockHint(lowName)), findsOneWidget);
+        await _capture(tester, key, 'restock-$language');
+        await tester.tap(find.text(lists.first.name));
+        await tester.pumpAndSettle();
+        final item = await db.select(db.localShoppingItems).getSingle();
+        expect(item.name, lowName);
+        expect(item.listId, 'weekly');
+        expect(item.estimatedPrice, isNull);
+        expect(item.actualPrice, isNull);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.runAsync(db.close);
