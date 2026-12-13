@@ -1786,4 +1786,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskReportRepeating => 'متكررة';
+
+  @override
+  String get tripReportTitle => 'جولات التسوق';
+
+  @override
+  String get tripReportScope =>
+      'عدد جولات التسوق المؤكدة التي انتهت خلال الشهر المحدد بتوقيت البيت، بغض النظر عن العملة. لا يشمل التسوق خارج التطبيق.';
+
+  @override
+  String get tripReportUnavailable =>
+      'عدد الجولات غير متاح. اتصل بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get tripReportCompleted => 'اكتملت في التطبيق';
 }

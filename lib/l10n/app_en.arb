@@ -805,5 +805,9 @@
   "taskReportUnavailable": "Synced task records are unavailable.",
   "taskReportScope": "Shows the latest synced status of tasks due in the selected month. The repeating count can include open or completed tasks. Unscheduled tasks and pending changes are excluded.",
   "taskReportEmpty": "No synced tasks with a due date in this month.",
-  "taskReportRepeating": "Repeating"
+  "taskReportRepeating": "Repeating",
+  "tripReportTitle": "Shopping trips",
+  "tripReportScope": "Online count of confirmed sessions closed during the selected household month, regardless of currency. This does not include shopping outside the app.",
+  "tripReportUnavailable": "Trip count unavailable. Connect and try again.",
+  "tripReportCompleted": "Completed in the app"
 }

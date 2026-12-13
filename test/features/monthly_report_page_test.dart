@@ -21,6 +21,7 @@ import 'package:talabatalbeit/features/budget/presentation/monthly_report_page.d
 import 'package:talabatalbeit/features/food/data/food_providers.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
+import 'package:talabatalbeit/features/market/report/monthly_trip_report.dart';
 import 'package:talabatalbeit/features/tasks/task_providers.dart';
 import 'package:talabatalbeit/features/tasks/task_repository.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
@@ -69,6 +70,13 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            monthlyTripCountProvider((
+              household: 'home',
+              actor: 'm1',
+              year: 2027,
+              month: 1,
+            )).overrideWith((_) async => 7),
+
             taskRepositoryProvider.overrideWith(
               (ref) =>
                   TaskRepository(db, _TaskApi(), 'home', ref.watch(_actor)),
@@ -275,6 +283,14 @@ void main() {
         expect(find.text(l.tasksCompleted), findsOneWidget);
         expect(find.text(l.tasksOpen), findsOneWidget);
         expect(find.text('Unconfirmed'), findsNothing);
+        await tester.scrollUntilVisible(find.text(l.tripReportTitle), -100);
+        await tester.tap(find.text(l.tripReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text(l.tripReportCompleted), 120);
+        await tester.ensureVisible(find.text(l.tripReportCompleted));
+        await tester.pumpAndSettle();
+        expect(find.text(l.tripReportScope), findsOneWidget);
+        expect(find.text('7'), findsOneWidget);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
         if (renderDirectory != null) {
@@ -286,7 +302,7 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-task-report-$language.png')
+            await File('$renderDirectory/talabat-trip-report-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });

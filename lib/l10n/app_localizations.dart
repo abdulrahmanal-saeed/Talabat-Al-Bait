@@ -3361,6 +3361,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متكررة'**
   String get taskReportRepeating;
+
+  /// No description provided for @tripReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جولات التسوق'**
+  String get tripReportTitle;
+
+  /// No description provided for @tripReportScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد جولات التسوق المؤكدة التي انتهت خلال الشهر المحدد بتوقيت البيت، بغض النظر عن العملة. لا يشمل التسوق خارج التطبيق.'**
+  String get tripReportScope;
+
+  /// No description provided for @tripReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الجولات غير متاح. اتصل بالإنترنت وحاول مرة أخرى.'**
+  String get tripReportUnavailable;
+
+  /// No description provided for @tripReportCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت في التطبيق'**
+  String get tripReportCompleted;
 }
 
 class _AppLocalizationsDelegate

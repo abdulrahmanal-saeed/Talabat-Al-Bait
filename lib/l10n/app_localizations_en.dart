@@ -1798,4 +1798,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskReportRepeating => 'Repeating';
+
+  @override
+  String get tripReportTitle => 'Shopping trips';
+
+  @override
+  String get tripReportScope =>
+      'Online count of confirmed sessions closed during the selected household month, regardless of currency. This does not include shopping outside the app.';
+
+  @override
+  String get tripReportUnavailable =>
+      'Trip count unavailable. Connect and try again.';
+
+  @override
+  String get tripReportCompleted => 'Completed in the app';
 }
