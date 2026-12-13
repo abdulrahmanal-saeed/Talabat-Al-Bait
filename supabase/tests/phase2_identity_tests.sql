@@ -301,8 +301,8 @@ select ok(tests.throws_with_state(
   $$ update public.notifications set title = 'x' where dedupe_key = 'dk-1' $$,
   '42501'), 'the recipient cannot modify notification content');
 select lives_ok(
-  $$ update public.notifications set read_at = now() where dedupe_key = 'dk-1' $$,
-  'the recipient can set read_at');
+  $$ select public.mark_notification_read((select id from public.notifications where dedupe_key = 'dk-1')) $$,
+  'the recipient can set read_at using the checked RPC');
 
 -- E2. Migration 3: worker trigger config + informational notes ---------------
 select tests.as_service_role();

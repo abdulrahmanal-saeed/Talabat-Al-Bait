@@ -4979,6 +4979,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يُحسب المخزون الصالح حتى {date}.'**
   String mealEstimateWeekUsesThrough(Object date);
+
+  /// No description provided for @notificationInboxTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationInboxTitle;
+
+  /// No description provided for @notificationInboxUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول إلى بيتك لعرض الإشعارات.'**
+  String get notificationInboxUnavailable;
+
+  /// No description provided for @notificationInboxError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث الإشعارات. جرّب تحديث القائمة.'**
+  String get notificationInboxError;
+
+  /// No description provided for @notificationInboxRefresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get notificationInboxRefresh;
+
+  /// No description provided for @notificationInboxReadAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get notificationInboxReadAll;
+
+  /// No description provided for @notificationInboxReadOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد كمقروء'**
+  String get notificationInboxReadOne;
+
+  /// No description provided for @notificationInboxEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات بعد.'**
+  String get notificationInboxEmpty;
+
+  /// No description provided for @notificationInboxMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الإشعارات الأقدم'**
+  String get notificationInboxMore;
+
+  /// No description provided for @notificationInboxShopping.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث قائمة السوق'**
+  String get notificationInboxShopping;
+
+  /// No description provided for @notificationInboxRecurring.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بمشتريات متكررة'**
+  String get notificationInboxRecurring;
+
+  /// No description provided for @notificationInboxMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث خطة الأكل'**
+  String get notificationInboxMeal;
+
+  /// No description provided for @notificationInboxBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث الميزانية'**
+  String get notificationInboxBudget;
+
+  /// No description provided for @notificationInboxGeneric.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث في البيت'**
+  String get notificationInboxGeneric;
 }
 
 class _AppLocalizationsDelegate

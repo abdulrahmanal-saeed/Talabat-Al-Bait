@@ -13,9 +13,8 @@ grant usage on all sequences in schema public to anon, authenticated, service_ro
 
 -- worker_config is service-only (migration 20261202110000).
 revoke all on public.worker_config from public, anon, authenticated;
--- notifications: recipients update only read_at (migration 20261202090000).
-revoke update on public.notifications from authenticated;
-grant update (read_at) on public.notifications to authenticated;
+-- Notification read state moves through the household-scoped RPC.
+revoke insert,update,delete on public.notifications from anon, authenticated;
 
 -- The Phase 3 item operation ledger is server-only.
 revoke all on public.market_item_operations from public, anon, authenticated;

@@ -10,6 +10,7 @@ import '../features/inventory/presentation/inventory_page.dart';
 import '../features/market/presentation/market_page.dart';
 import '../features/market/presentation/recurring_page.dart';
 import '../features/market/presentation/shopping_mode_page.dart';
+import '../features/notifications/notification_inbox.dart';
 import '../features/offers/manual_offers_page.dart';
 import '../features/our_home/presentation/our_home_page.dart';
 import '../features/settings/presentation/settings_page.dart';
@@ -47,6 +48,11 @@ GoRouter buildRouter({String initialLocation = '/home'}) => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/notifications',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const NotificationInboxPage(),
     ),
     GoRoute(
       path: '/tasks',

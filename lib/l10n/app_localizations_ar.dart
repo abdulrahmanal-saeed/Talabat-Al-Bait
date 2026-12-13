@@ -2823,4 +2823,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String mealEstimateWeekUsesThrough(Object date) {
     return 'يُحسب المخزون الصالح حتى $date.';
   }
+
+  @override
+  String get notificationInboxTitle => 'الإشعارات';
+
+  @override
+  String get notificationInboxUnavailable =>
+      'سجّل الدخول إلى بيتك لعرض الإشعارات.';
+
+  @override
+  String get notificationInboxError =>
+      'تعذّر تحديث الإشعارات. جرّب تحديث القائمة.';
+
+  @override
+  String get notificationInboxRefresh => 'تحديث';
+
+  @override
+  String get notificationInboxReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationInboxReadOne => 'تحديد كمقروء';
+
+  @override
+  String get notificationInboxEmpty => 'لا توجد إشعارات بعد.';
+
+  @override
+  String get notificationInboxMore => 'عرض الإشعارات الأقدم';
+
+  @override
+  String get notificationInboxShopping => 'تحديث قائمة السوق';
+
+  @override
+  String get notificationInboxRecurring => 'تذكير بمشتريات متكررة';
+
+  @override
+  String get notificationInboxMeal => 'تحديث خطة الأكل';
+
+  @override
+  String get notificationInboxBudget => 'تحديث الميزانية';
+
+  @override
+  String get notificationInboxGeneric => 'تحديث في البيت';
 }
