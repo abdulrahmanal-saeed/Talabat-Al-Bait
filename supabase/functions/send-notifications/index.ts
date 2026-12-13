@@ -189,10 +189,20 @@ export interface Job {
   id: string;
   household_id: string;
   user_id: string;
+  notification_id?: string | null;
   type: string;
   title: string;
   body: string;
   data: Record<string, unknown>;
+}
+
+// Lock-screen text is deliberately generic. Never copy job text or entity IDs
+// from the queue into a transport payload.
+export function deliveryHint(job: Job) {
+  return {
+    notification: { title: 'طلبات البيت', body: 'افتح التطبيق لعرض الإشعار.' },
+    data: job.notification_id ? { notification_id: job.notification_id } : {},
+  };
 }
 
 export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: Job): Promise<string> {
@@ -259,10 +269,7 @@ export async function processJob(f: FetchFn, env: Env, sa: ServiceAccount, job: 
         body: JSON.stringify({
           message: {
             token: t.token,
-            notification: { title: job.title, body: job.body },
-            data: Object.fromEntries(
-              Object.entries(job.data ?? {}).map(([k, v]) => [k, String(v)]),
-            ),
+            ...deliveryHint(job),
             android: { priority: 'HIGH' },
           },
         }),

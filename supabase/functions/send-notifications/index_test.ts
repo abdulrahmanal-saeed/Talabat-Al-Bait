@@ -10,6 +10,7 @@ import {
 } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import {
   createHandler,
+  deliveryHint,
   processJob,
   quietUntil,
   resetTokenCache,
@@ -278,3 +279,10 @@ function zoneProbe() {
   }).formatToParts(new Date());
   return { h: Number(parts.find((p) => p.type === 'hour')!.value) % 24 };
 }
+
+Deno.test('push carries only the inbox ID and generic lock-screen text', () => {
+  const hint = deliveryHint({ ...JOB, notification_id: 'notice-id', title: 'Private title', body: 'Private body', data: { route: '/external', amount: 12 } });
+  assertEquals(hint.data, { notification_id: 'notice-id' });
+  assert(!JSON.stringify(hint).includes('Private'));
+  assertEquals(deliveryHint(JOB).data, {});
+});
