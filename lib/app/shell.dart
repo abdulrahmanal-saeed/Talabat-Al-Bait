@@ -7,6 +7,7 @@ import '../features/budget/data/finance_providers.dart';
 import '../features/food/data/food_providers.dart';
 import '../features/inventory/data/inventory_providers.dart';
 import '../features/market/data/market_providers.dart';
+import '../features/notifications/notification_inbox.dart';
 import '../features/tasks/task_providers.dart';
 import '../l10n/app_localizations.dart';
 
@@ -38,6 +39,7 @@ class AppShell extends ConsumerWidget {
       appBar: AppBar(
         title: Text(titles[shell.currentIndex]),
         actions: [
+          const NotificationBell(),
           IconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),

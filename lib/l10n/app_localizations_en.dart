@@ -2837,4 +2837,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String mealEstimateWeekUsesThrough(Object date) {
     return 'Stock must keep through $date.';
   }
+
+  @override
+  String get notificationInboxTitle => 'Notifications';
+
+  @override
+  String get notificationInboxUnavailable =>
+      'Sign in to your household to view notifications.';
+
+  @override
+  String get notificationInboxError =>
+      'Could not update notifications. Try refreshing.';
+
+  @override
+  String get notificationInboxRefresh => 'Refresh';
+
+  @override
+  String get notificationInboxReadAll => 'Mark all as read';
+
+  @override
+  String get notificationInboxReadOne => 'Mark as read';
+
+  @override
+  String get notificationInboxEmpty => 'No notifications yet.';
+
+  @override
+  String get notificationInboxMore => 'Load older notifications';
+
+  @override
+  String get notificationInboxShopping => 'Shopping list updated';
+
+  @override
+  String get notificationInboxRecurring => 'Recurring shopping reminder';
+
+  @override
+  String get notificationInboxMeal => 'Meal plan updated';
+
+  @override
+  String get notificationInboxBudget => 'Budget update';
+
+  @override
+  String get notificationInboxGeneric => 'Household update';
 }

@@ -1148,5 +1148,18 @@
     "placeholders": {
       "date": {}
     }
-  }
+  },
+  "notificationInboxTitle": "Notifications",
+  "notificationInboxUnavailable": "Sign in to your household to view notifications.",
+  "notificationInboxError": "Could not update notifications. Try refreshing.",
+  "notificationInboxRefresh": "Refresh",
+  "notificationInboxReadAll": "Mark all as read",
+  "notificationInboxReadOne": "Mark as read",
+  "notificationInboxEmpty": "No notifications yet.",
+  "notificationInboxMore": "Load older notifications",
+  "notificationInboxShopping": "Shopping list updated",
+  "notificationInboxRecurring": "Recurring shopping reminder",
+  "notificationInboxMeal": "Meal plan updated",
+  "notificationInboxBudget": "Budget update",
+  "notificationInboxGeneric": "Household update"
 }

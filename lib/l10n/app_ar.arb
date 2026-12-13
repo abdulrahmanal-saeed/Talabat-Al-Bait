@@ -1165,5 +1165,18 @@
     "placeholders": {
       "date": {}
     }
-  }
+  },
+  "notificationInboxTitle": "الإشعارات",
+  "notificationInboxUnavailable": "سجّل الدخول إلى بيتك لعرض الإشعارات.",
+  "notificationInboxError": "تعذّر تحديث الإشعارات. جرّب تحديث القائمة.",
+  "notificationInboxRefresh": "تحديث",
+  "notificationInboxReadAll": "تحديد الكل كمقروء",
+  "notificationInboxReadOne": "تحديد كمقروء",
+  "notificationInboxEmpty": "لا توجد إشعارات بعد.",
+  "notificationInboxMore": "عرض الإشعارات الأقدم",
+  "notificationInboxShopping": "تحديث قائمة السوق",
+  "notificationInboxRecurring": "تذكير بمشتريات متكررة",
+  "notificationInboxMeal": "تحديث خطة الأكل",
+  "notificationInboxBudget": "تحديث الميزانية",
+  "notificationInboxGeneric": "تحديث في البيت"
 }
