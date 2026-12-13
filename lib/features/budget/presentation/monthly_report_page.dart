@@ -20,6 +20,7 @@ import '../../tasks/monthly_task_report_section.dart';
 import '../../inventory/presentation/stock_report_section.dart';
 import '../../inventory/presentation/inventory_activity_section.dart';
 import '../../market/report/monthly_trip_report.dart';
+import '../../prices/monthly_price_report_section.dart';
 import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
@@ -375,6 +376,16 @@ class MonthlyReportPage extends ConsumerWidget {
                   ],
                 ),
                 MonthlyTripReportSection(
+                  reportKey: (
+                    household: household,
+                    actor: actor,
+                    year: month.year,
+                    month: month.month,
+                    currency: currency,
+                  ),
+                  digits: digits,
+                ),
+                MonthlyPriceReportSection(
                   reportKey: (
                     household: household,
                     actor: actor,

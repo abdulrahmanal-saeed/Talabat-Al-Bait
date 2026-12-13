@@ -116,6 +116,16 @@ currency, net of posted adjustments. The report shows its coverage, does not
 use estimates or assume missing costs are zero, and rounds to the nearest
 minor unit. Exports are unchanged.
 
+## Month-to-month recorded price changes
+
+The online report compares weighted average paid package prices on confirmed
+receipt lines from the selected month and the previous one. Comparisons
+require the same explicitly linked product, recorded store name, physical
+package size and currency. Corrected receipt dates and store names take
+precedence. The section shows the five largest changes of at least 10%, with
+both rates and receipt-line coverage. This display cutoff is not a warning
+threshold. It does not infer discounts, savings, offers or retailer prices.
+
 ## Stock expiry snapshot
 
 Shows positive-quantity synced batches due to expire today or within the next

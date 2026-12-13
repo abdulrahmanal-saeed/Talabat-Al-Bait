@@ -22,6 +22,7 @@ import 'package:talabatalbeit/features/food/data/food_providers.dart';
 import 'package:talabatalbeit/features/food/data/food_repository.dart';
 import 'package:talabatalbeit/features/food/domain/food_models.dart';
 import 'package:talabatalbeit/features/market/report/monthly_trip_report.dart';
+import 'package:talabatalbeit/features/prices/monthly_price_report_section.dart';
 import 'package:talabatalbeit/features/tasks/task_providers.dart';
 import 'package:talabatalbeit/features/tasks/task_repository.dart';
 import 'package:talabatalbeit/features/household/data/household_api.dart';
@@ -141,6 +142,30 @@ void main() {
               },
             ),
 
+            priceMovementProvider((
+              household: 'home',
+              actor: 'm1',
+              year: 2027,
+              month: 1,
+              currency: 'AED',
+            )).overrideWith(
+              (_) async => {
+                'comparable': 1,
+                'changes': [
+                  {
+                    'name': language == 'ar' ? 'أرز' : 'Rice',
+                    'store': language == 'ar' ? 'سوق الحي' : 'Corner store',
+                    'size': '0.5',
+                    'unit': 'kg',
+                    'before_minor': '933',
+                    'after_minor': '1200',
+                    'percent': '29',
+                    'before_lines': 2,
+                    'after_lines': 2,
+                  },
+                ],
+              },
+            ),
             monthlyTripAnalysisProvider((
               household: 'home',
               actor: 'm1',
@@ -520,6 +545,41 @@ void main() {
               format: ui.ImageByteFormat.png,
             );
             await File('$tripDir/talabat-trip-analysis-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.scrollUntilVisible(
+          find.text(l.monthPriceChangesTitle),
+          100,
+        );
+        await tester.tap(find.text(l.monthPriceChangesTitle));
+        await tester.pumpAndSettle();
+        final priceRates = find.text(
+          l.monthPriceChangesRates('9.33 AED', '12.00 AED'),
+        );
+        await tester.scrollUntilVisible(priceRates, 100);
+        expect(priceRates, findsOneWidget);
+        expect(
+          find.text(l.monthPriceChangesUp(l.monthReportPercent('29'))),
+          findsOneWidget,
+        );
+        final priceDir = Platform.environment['REPORT_PRICE_CAPTURE_DIR'];
+        if (priceDir != null) {
+          await Scrollable.ensureVisible(
+            tester.element(priceRates),
+            alignment: .60,
+          );
+          await tester.pumpAndSettle();
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$priceDir/talabat-price-movement-$language.png')
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
