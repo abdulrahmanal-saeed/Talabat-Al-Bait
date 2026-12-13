@@ -2761,6 +2761,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ملاحظات المخزون'**
   String get inventoryStockNote;
+
+  /// No description provided for @priceSaveWithReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيسجّل السعر مع حفظ الفاتورة'**
+  String get priceSaveWithReceipt;
+
+  /// No description provided for @priceSavedWithReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'متسجّل في سجل الأسعار'**
+  String get priceSavedWithReceipt;
+
+  /// No description provided for @priceRemoveFromReceipt.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء ربط السعر'**
+  String get priceRemoveFromReceipt;
 }
 
 class _AppLocalizationsDelegate

@@ -1470,4 +1470,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inventoryStockNote => 'Stock notes';
+
+  @override
+  String get priceSaveWithReceipt => 'Record price when receipt is saved';
+
+  @override
+  String get priceSavedWithReceipt => 'Recorded in price history';
+
+  @override
+  String get priceRemoveFromReceipt => 'Remove price match';
 }

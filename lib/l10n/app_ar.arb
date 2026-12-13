@@ -692,5 +692,8 @@
   "inventoryCustomLocationName": "اسم المكان",
   "inventoryCustomLocationRequired": "اكتب اسم المكان.",
   "inventoryNoLocation": "من غير مكان",
-  "inventoryStockNote": "ملاحظات المخزون"
+  "inventoryStockNote": "ملاحظات المخزون",
+  "priceSaveWithReceipt": "هيسجّل السعر مع حفظ الفاتورة",
+  "priceSavedWithReceipt": "متسجّل في سجل الأسعار",
+  "priceRemoveFromReceipt": "إلغاء ربط السعر"
 }
