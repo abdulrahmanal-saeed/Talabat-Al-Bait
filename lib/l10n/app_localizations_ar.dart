@@ -1471,4 +1471,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pricePaidLineRequired => 'المدفوع للبند (مطلوب)';
+
+  @override
+  String get inventoryRestockShopping => 'ضيف لقائمة التسوّق';
+
+  @override
+  String get inventoryShoppingListsUnavailable =>
+      'ما قدرناش نحمّل قوائم التسوّق. جرّب تاني.';
+
+  @override
+  String inventoryRestockHint(String item) {
+    return 'ضيف $item كبند جديد. تقدر تحدد كمية الشرا من القائمة.';
+  }
 }

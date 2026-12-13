@@ -2785,6 +2785,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المدفوع للبند (مطلوب)'**
   String get pricePaidLineRequired;
+
+  /// No description provided for @inventoryRestockShopping.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف لقائمة التسوّق'**
+  String get inventoryRestockShopping;
+
+  /// No description provided for @inventoryShoppingListsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرناش نحمّل قوائم التسوّق. جرّب تاني.'**
+  String get inventoryShoppingListsUnavailable;
+
+  /// No description provided for @inventoryRestockHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف {item} كبند جديد. تقدر تحدد كمية الشرا من القائمة.'**
+  String inventoryRestockHint(String item);
 }
 
 class _AppLocalizationsDelegate

@@ -6,10 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/ids.dart';
 import '../../../core/settings/digits.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../household/data/household_providers.dart';
+import '../../market/data/market_models.dart';
+import '../../market/data/market_providers.dart';
 import '../data/inventory_providers.dart';
 import '../data/inventory_repository.dart';
 import '../domain/inventory_records.dart';
@@ -175,6 +179,9 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final repo = ref.watch(inventoryRepositoryProvider);
+    if (repo != null && ref.watch(authUserIdProvider).value != null) {
+      ref.watch(shoppingListsProvider);
+    }
     final membership = ref.watch(membershipProvider);
     final digits = ref.watch(settingsProvider).digits;
     final (location, usesUtc) = _householdLocation(membership.value?.timezone);
@@ -378,6 +385,13 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
             title: Text(l.inventoryAddBatch),
             onTap: () => _editBatch(repo, item, today, _BatchMode.add),
           ),
+          if ((total == 0 || (threshold != null && total <= threshold)) &&
+              ref.watch(authUserIdProvider).value == repo.actor)
+            ListTile(
+              leading: const Icon(Icons.shopping_cart_outlined),
+              title: Text(l.inventoryRestockShopping),
+              onTap: () => _restock(repo, item),
+            ),
           ListTile(
             leading: const Icon(Icons.history),
             title: Text(l.inventoryMovements),
@@ -391,6 +405,93 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _restock(InventoryRepository repo, InventoryItem item) async {
+    if (ref.read(inventoryRepositoryProvider) != repo ||
+        ref.read(authUserIdProvider).value != repo.actor) {
+      return;
+    }
+    final l = AppLocalizations.of(context);
+    void notice(String message) =>
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
+    final available = ref.read(shoppingListsProvider);
+    final active = available.value
+        ?.where(
+          (list) => list.householdId == repo.household && !list.isArchived,
+        )
+        .toList();
+    if (active == null || available.hasError) {
+      notice(l.inventoryShoppingListsUnavailable);
+      return;
+    }
+    if (active.isEmpty) {
+      notice(l.offersNoList);
+      return;
+    }
+    final chosen = await showDialog<ShoppingList>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l.offersChooseList),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Text(l.inventoryRestockHint(item.name)),
+          ),
+          for (final list in active)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, list),
+              child: Text(list.name),
+            ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l.marketCancel),
+          ),
+        ],
+      ),
+    );
+    if (!mounted ||
+        chosen == null ||
+        ref.read(inventoryRepositoryProvider) != repo ||
+        ref.read(authUserIdProvider).value != repo.actor) {
+      return;
+    }
+    final current = ref.read(shoppingListsProvider);
+    if (current.hasError ||
+        current.value?.any(
+              (list) =>
+                  list.id == chosen.id &&
+                  list.householdId == repo.household &&
+                  !list.isArchived,
+            ) !=
+            true) {
+      notice(l.inventoryShoppingListsUnavailable);
+      return;
+    }
+    try {
+      final now = DateTime.now().toUtc();
+      await ref
+          .read(marketRepositoryProvider)
+          .addItem(
+            ShoppingItem(
+              id: newId(),
+              householdId: repo.household,
+              listId: chosen.id,
+              name: item.name,
+              requestedBy: repo.actor,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+      if (mounted && ref.read(inventoryRepositoryProvider) == repo) {
+        notice(l.offersListSaved);
+      }
+    } catch (_) {
+      if (mounted && ref.read(inventoryRepositoryProvider) == repo) {
+        notice(l.errorGeneric);
+      }
+    }
   }
 
   Future<void> _editItem(InventoryRepository repo, InventoryItem item) async {
