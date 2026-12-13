@@ -1648,4 +1648,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String tasksRepeatEveryDays(int count) {
     return 'كل $count يوم';
   }
+
+  @override
+  String get monthReportTitle => 'التقرير المالي الشهري';
+
+  @override
+  String get monthReportUnavailable => 'تقرير هذا البيت غير متاح.';
+
+  @override
+  String get monthReportCache =>
+      'يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.';
+
+  @override
+  String get monthReportEmpty =>
+      'لا توجد مصاريف مؤكدة لهذا الشهر على هذا الجهاز.';
+
+  @override
+  String get monthReportPrevious => 'مصاريف الشهر السابق';
+
+  @override
+  String get monthReportChange => 'الفرق عن الشهر السابق';
+
+  @override
+  String get monthReportCategories => 'المصاريف حسب الفئة';
+
+  @override
+  String get monthReportUncategorized => 'بدون فئة';
 }

@@ -66,3 +66,12 @@ functions. The owner-approved finance migration committed in production.
 The first two-device expense sync check is pending. The development PR
 records the exact build commit, CI and signing results.
 See the [Phase 5 status](../docs/PHASE5_STATUS.md) for the remaining work.
+
+## Revised completion plan
+
+Task recurrence [PR #37](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/pull/37)
+merged at `947ee0b569a3c83f635461fc25f28b3e23af59fc`. The exact main CI
+[passed](https://github.com/abdulrahmanal-saeed/Talabat-Al-Bait/actions/runs/49123493466)
+with debug APK and signed acceptance skipped. Begin Phase 8 from this verified
+base. Use [Phase 8 status](../docs/PHASE8_STATUS.md) for report scope; do not
+infer production deployment or signed acceptance from code merges.

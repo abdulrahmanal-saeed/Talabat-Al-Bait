@@ -1659,4 +1659,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasksRepeatEveryDays(int count) {
     return 'Every $count days';
   }
+
+  @override
+  String get monthReportTitle => 'Monthly finance report';
+
+  @override
+  String get monthReportUnavailable => 'This household report is unavailable.';
+
+  @override
+  String get monthReportCache =>
+      'Uses confirmed records synced to this device. The month may be incomplete. Drafts are excluded.';
+
+  @override
+  String get monthReportEmpty =>
+      'No confirmed expenses for this month on this device.';
+
+  @override
+  String get monthReportPrevious => 'Previous month spending';
+
+  @override
+  String get monthReportChange => 'Change from previous month';
+
+  @override
+  String get monthReportCategories => 'Spending by category';
+
+  @override
+  String get monthReportUncategorized => 'Uncategorized';
 }

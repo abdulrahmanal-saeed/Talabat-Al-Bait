@@ -1,0 +1,113 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/money/money.dart';
+import '../../../core/settings/digits.dart';
+import '../../../core/settings/settings_controller.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/finance_providers.dart';
+import '../domain/monthly_report.dart';
+
+class MonthlyReportPage extends ConsumerWidget {
+  const MonthlyReportPage({
+    super.key,
+    required this.month,
+    required this.currency,
+    required this.household,
+    required this.actor,
+  });
+
+  final DateTime month;
+  final String currency;
+  final String household;
+  final String actor;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final repository = ref.watch(financeRepositoryProvider);
+    final snapshot = ref.watch(financeSnapshotProvider);
+    final digits = ref.watch(settingsProvider).digits;
+    final date = DateFormat.yMMMM(Localizations.localeOf(context).languageCode);
+    String money(int amount) => formatDigits(
+      Money.fromMinor(amount, currency: currency).toString(),
+      digits,
+    );
+    final permitted =
+        repository?.household == household && repository?.actor == actor;
+    final report =
+        permitted &&
+            !snapshot.isLoading &&
+            !snapshot.hasError &&
+            snapshot.hasValue
+        ? MonthlyReport(snapshot.requireValue, month, currency)
+        : null;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.monthReportTitle)),
+      body: !permitted || snapshot.hasError
+          ? Center(child: Text(l.monthReportUnavailable))
+          : report == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+              children: [
+                Text(
+                  date.format(month),
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                Text(currency),
+                const SizedBox(height: 8),
+                Text(l.monthReportCache),
+                const Divider(),
+                if (report.expenseCount == 0)
+                  Text(l.monthReportEmpty)
+                else
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.budgetMonthlySpend),
+                    subtitle: Text(money(report.spentMinor)),
+                  ),
+                if (report.limitMinor case final int limit) ...[
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.budgetLimit),
+                    subtitle: Text(money(limit)),
+                  ),
+                  if (report.expenseCount > 0)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l.budgetRemaining),
+                      subtitle: Text(money(report.remainingMinor!)),
+                    ),
+                ],
+                if (report.previousMinor case final int previous)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.monthReportPrevious),
+                    subtitle: Text(money(previous)),
+                  ),
+                if (report.previousDifferenceMinor case final int difference)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.monthReportChange),
+                    subtitle: Text(money(difference)),
+                  ),
+                if (report.byCategory.isNotEmpty) ...[
+                  const Divider(),
+                  Text(
+                    l.monthReportCategories,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  for (final category in report.byCategory.entries)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(category.key ?? l.monthReportUncategorized),
+                      subtitle: Text(money(category.value)),
+                    ),
+                ],
+              ],
+            ),
+    );
+  }
+}

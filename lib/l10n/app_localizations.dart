@@ -3115,6 +3115,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كل {count} يوم'**
   String tasksRepeatEveryDays(int count);
+
+  /// No description provided for @monthReportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقرير المالي الشهري'**
+  String get monthReportTitle;
+
+  /// No description provided for @monthReportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير هذا البيت غير متاح.'**
+  String get monthReportUnavailable;
+
+  /// No description provided for @monthReportCache.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.'**
+  String get monthReportCache;
+
+  /// No description provided for @monthReportEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مصاريف مؤكدة لهذا الشهر على هذا الجهاز.'**
+  String get monthReportEmpty;
+
+  /// No description provided for @monthReportPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصاريف الشهر السابق'**
+  String get monthReportPrevious;
+
+  /// No description provided for @monthReportChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرق عن الشهر السابق'**
+  String get monthReportChange;
+
+  /// No description provided for @monthReportCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصاريف حسب الفئة'**
+  String get monthReportCategories;
+
+  /// No description provided for @monthReportUncategorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون فئة'**
+  String get monthReportUncategorized;
 }
 
 class _AppLocalizationsDelegate

@@ -18,6 +18,7 @@ import '../data/finance_providers.dart';
 import '../data/finance_repository.dart';
 import '../domain/finance_records.dart';
 import 'finance_editor.dart';
+import 'monthly_report_page.dart';
 import 'receipt_metadata_editor.dart';
 
 class BudgetPage extends ConsumerStatefulWidget {
@@ -567,6 +568,24 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => PriceHistoryPage(currency)),
           ),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.assessment_outlined),
+          title: Text(l.monthReportTitle),
+          onTap: () {
+            final selectedMonth = _month;
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => MonthlyReportPage(
+                  month: selectedMonth,
+                  currency: currency,
+                  household: repository.household,
+                  actor: repository.actor,
+                ),
+              ),
+            );
+          },
         ),
         for (final budget in ledger.budgets)
           Builder(

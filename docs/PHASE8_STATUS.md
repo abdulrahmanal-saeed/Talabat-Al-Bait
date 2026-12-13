@@ -1,0 +1,22 @@
+# Phase 8: Reports and sharing
+
+## Monthly finance report
+
+Open Budget, choose the month and currency, then open Monthly finance report.
+The report uses the active account and household's on-device finance ledger.
+Recent remote changes can be missing while the device is offline or catching
+up. Pending and rejected drafts never enter the report. Changing the active
+account or household closes access to the previous report data.
+
+Confirmed corrections and refunds are counted in the original purchase month.
+The report shows net spending, the saved overall budget and remaining amount,
+confirmed category totals, and the exact change against the entire previous
+month when both periods have records. It does not treat a month with no
+records as a confirmed zero or convert currencies. The current month may be
+partial. The view updates when the scoped ledger syncs, and doesn't save a
+new server-side report or send notifications.
+
+Shopping, food, tasks and inventory summaries, annual comparisons, exports,
+backup and restore, manual sharing, and deterministic suggestions are separate
+slices. Automatic monthly report notifications are in Step 9. The final
+signed two-phone acceptance, production migration and release are separate.
