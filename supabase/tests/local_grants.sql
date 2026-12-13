@@ -53,3 +53,5 @@ revoke all on public.task_backup_signing_key from public, anon, authenticated, s
 -- Shopping restore is guarded by internal non-client-writeable records.
 revoke all on public.shopping_recovery_marks, public.shopping_restore_inserts
   from public, anon, authenticated, service_role;
+
+revoke all on public.shopping_recurring_recovery from public,anon,authenticated,service_role;

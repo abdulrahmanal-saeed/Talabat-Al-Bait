@@ -4291,6 +4291,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة المشاوير. تأكد من نوع الملف والبيت.'**
   String get tripBackupInvalid;
+
+  /// No description provided for @recurringBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ الشراء المتكرر'**
+  String get recurringBackupOpen;
+
+  /// No description provided for @recurringBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الشراء المتكرر'**
+  String get recurringBackupTitle;
+
+  /// No description provided for @recurringBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة قواعد الشراء المتكرر المؤكدة وسجل مرات تشغيلها. تبقى القاعدة متوقفة بعد الاسترجاع ولا تعيد أي مرة سابقة. يمكن للمالك اختيار موعد مستقبلي من الجداول المسترجعة. لنفس البيت فقط.'**
+  String get recurringBackupScope;
+
+  /// No description provided for @recurringBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة الشراء المتكرر'**
+  String get recurringBackupExport;
+
+  /// No description provided for @recurringBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على جداول شراء وتكاليف ومعرّفات أعضاء خاصة. احفظه في مكان تثق به.'**
+  String get recurringBackupPrivacy;
+
+  /// No description provided for @recurringBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع جداول الشراء'**
+  String get recurringBackupPreview;
+
+  /// No description provided for @recurringBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجداول الناقصة: {count}'**
+  String recurringBackupMissing(int count);
+
+  /// No description provided for @recurringBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجداول المطابقة: {count}'**
+  String recurringBackupUnchanged(int count);
+
+  /// No description provided for @recurringBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجداول المتعارضة: {count}'**
+  String recurringBackupConflicts(int count);
+
+  /// No description provided for @recurringBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع الجداول إذا وُجدت روابط ناقصة أو سجلات أحدث أو تعارضات.'**
+  String get recurringBackupBlocked;
+
+  /// No description provided for @recurringBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع الجداول وهي متوقفة'**
+  String get recurringBackupRestore;
+
+  /// No description provided for @recurringBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجداول المسترجعة وهي متوقفة: {count}'**
+  String recurringBackupRestored(int count);
+
+  /// No description provided for @recurringBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ جداول الشراء غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.'**
+  String get recurringBackupUnavailable;
+
+  /// No description provided for @recurringBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت الجداول بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get recurringBackupStale;
+
+  /// No description provided for @recurringBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة الجداول. تأكد من نوع الملف والبيت.'**
+  String get recurringBackupInvalid;
+
+  /// No description provided for @recoveredSchedulesOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجداول المسترجعة'**
+  String get recoveredSchedulesOpen;
+
+  /// No description provided for @recoveredSchedulesScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تعمل الجداول المسترجعة حتى تختار وتؤكد موعدًا مستقبليًا بتوقيت البيت. لن تُعاد المواعيد السابقة.'**
+  String get recoveredSchedulesScope;
+
+  /// No description provided for @recoveredSchedulesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جداول مسترجعة نشطة بانتظار تحديد موعد بدء.'**
+  String get recoveredSchedulesEmpty;
+
+  /// No description provided for @recoveredSchedulesChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الموعد'**
+  String get recoveredSchedulesChoose;
+
+  /// No description provided for @recoveredSchedulesStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'البدء من هذا الموعد'**
+  String get recoveredSchedulesStart;
+
+  /// No description provided for @recoveredSchedulesConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد تشغيل هذا الجدول من {stamp} ({timezone})؟ لن تُعاد المواعيد السابقة.'**
+  String recoveredSchedulesConfirm(String stamp, String timezone);
+
+  /// No description provided for @recoveredSchedulesInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر موعدًا مستقبليًا يطابق القاعدة بتوقيت البيت الحالي، ثم حاول مرة أخرى.'**
+  String get recoveredSchedulesInvalid;
 }
 
 class _AppLocalizationsDelegate
