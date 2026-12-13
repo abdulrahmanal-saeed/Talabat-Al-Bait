@@ -30,6 +30,11 @@ class _Api implements InventoryApi {
   @override
   Future<List<InventoryChange>> changes(String household, int after) async =>
       [];
+  @override
+  Future<List<InventoryMovement>> movements(
+    String household,
+    String item,
+  ) async => [];
 }
 
 Future<void> _capture(

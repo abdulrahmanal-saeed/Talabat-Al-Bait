@@ -1,15 +1,52 @@
 typedef InventoryJson = Map<String, dynamic>;
 
 class InventoryItem {
-  const InventoryItem(this.id, this.name, this.unit);
+  const InventoryItem(this.id, this.name, this.unit, {this.lowStockThreshold});
   factory InventoryItem.fromJson(InventoryJson json) => InventoryItem(
     json['id'] as String,
     json['name'] as String,
     json['unit'] as String,
+    lowStockThreshold: json['low_stock_threshold'] != null
+        ? parseThousandths(json['low_stock_threshold'].toString())
+        : null,
   );
   final String id;
   final String name;
   final String unit;
+  final int? lowStockThreshold;
+}
+
+class InventoryMovement {
+  const InventoryMovement(
+    this.kind,
+    this.delta,
+    this.at,
+    this.reason, {
+    this.previousExpiry,
+    this.resultingExpiry,
+  });
+  factory InventoryMovement.fromJson(InventoryJson json) {
+    final raw = json['quantity_delta'] as String;
+    final negative = raw.startsWith('-');
+    final magnitude = parseThousandths(negative ? raw.substring(1) : raw);
+    if (magnitude == null) {
+      throw const FormatException('Invalid movement quantity');
+    }
+    return InventoryMovement(
+      json['kind'] as String,
+      negative ? -magnitude : magnitude,
+      DateTime.parse(json['recorded_at'] as String).toLocal(),
+      json['reason'] as String?,
+      previousExpiry: json['previous_expiry'] as String?,
+      resultingExpiry: json['resulting_expiry'] as String?,
+    );
+  }
+  final String kind;
+  final int delta;
+  final DateTime at;
+  final String? reason;
+  final String? previousExpiry;
+  final String? resultingExpiry;
 }
 
 class InventoryBatch {

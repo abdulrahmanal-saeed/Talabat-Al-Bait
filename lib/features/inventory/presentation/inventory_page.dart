@@ -77,12 +77,15 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
   }
 
   Future<void> _addItem(InventoryRepository repo) async {
-    final draft = await showDialog<(String, String)>(
+    final draft = await showDialog<(String, String, int?)>(
       context: context,
       builder: (_) => const _ItemEditor(),
     );
     if (draft != null) {
-      await _queue(repo, () => repo.addItem(draft.$1, draft.$2));
+      await _queue(
+        repo,
+        () => repo.addItem(draft.$1, draft.$2, lowStockThreshold: draft.$3),
+      );
     }
   }
 
@@ -287,9 +290,10 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
     final total = batches
         .where((b) => b.expiry == null || b.expiry!.compareTo(today) >= 0)
         .fold(0, (total, batch) => total + batch.quantity);
+    final threshold = item.lowStockThreshold;
     final stock = total == 0
         ? l.inventoryOut
-        : total <= 1000
+        : threshold != null && total <= threshold
         ? l.inventoryLow
         : l.inventoryHave;
     final quantity = l.inventoryBatchQuantity(
@@ -310,8 +314,107 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
             title: Text(l.inventoryAddBatch),
             onTap: () => _editBatch(repo, item, today, _BatchMode.add),
           ),
+          ListTile(
+            leading: const Icon(Icons.history),
+            title: Text(l.inventoryMovements),
+            onTap: () => _movements(item),
+          ),
+          ListTile(
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(l.inventoryEditItem),
+            onTap: () => _editItem(repo, item),
+          ),
         ],
       ),
+    );
+  }
+
+  Future<void> _editItem(InventoryRepository repo, InventoryItem item) async {
+    final draft = await showDialog<(String, String, int?)>(
+      context: context,
+      builder: (_) => _ItemEditor(item: item),
+    );
+    if (draft != null) {
+      await _queue(repo, () => repo.editItem(item, draft.$1, draft.$3));
+    }
+  }
+
+  Future<void> _movements(InventoryItem item) async {
+    final repo = ref.read(inventoryRepositoryProvider);
+    if (repo == null) return;
+    final history = repo.movements(item.id);
+    final digits = ref.read(settingsProvider).digits;
+    await showDialog<void>(
+      context: context,
+      builder: (context) {
+        final l = AppLocalizations.of(context);
+        String kindLabel(InventoryMovement m) => switch (m.kind) {
+          'add' => l.inventoryAddBatch,
+          'consume' => l.inventoryUse,
+          'discard' => l.inventoryDiscard,
+          _ => l.inventoryCorrect,
+        };
+        String displayExpiry(String? date) => date == null
+            ? l.inventoryNoExpiry
+            : formatDigits(
+                DateFormat.yMMMd(l.localeName).format(DateTime.parse(date)),
+                digits,
+              );
+        String movementDetails(InventoryMovement movement) => [
+          formatDigits(
+            DateFormat.yMMMd(l.localeName).add_Hm().format(movement.at),
+            digits,
+          ),
+          if (movement.kind == 'correct' &&
+              movement.previousExpiry != movement.resultingExpiry)
+            l.inventoryExpiryChanged(
+              displayExpiry(movement.previousExpiry),
+              displayExpiry(movement.resultingExpiry),
+            ),
+          ?movement.reason,
+        ].join('\n');
+        return AlertDialog(
+          scrollable: true,
+          title: Text('${l.inventoryMovements} · ${item.name}'),
+          content: FutureBuilder<List<InventoryMovement>?>(
+            future: history,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              final rows = snapshot.data;
+              if (rows == null) return Text(l.inventoryMovementsOffline);
+              if (rows.isEmpty) return Text(l.inventoryNoMovements);
+              return SizedBox(
+                width: 320,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.inventoryRecentMovements),
+                    for (final m in rows)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          '${kindLabel(m)} · ${l.inventoryBatchQuantity('\u2066${formatDigits(formatThousandths(m.delta), digits)}\u2069', _unit(l, item.unit))}',
+                        ),
+                        subtitle: Text(movementDetails(m)),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l.close),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -371,18 +474,26 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
 enum _BatchMode { add, use, correct, discard }
 
 class _ItemEditor extends StatefulWidget {
-  const _ItemEditor();
+  const _ItemEditor({this.item});
+  final InventoryItem? item;
   @override
   State<_ItemEditor> createState() => _ItemEditorState();
 }
 
 class _ItemEditorState extends State<_ItemEditor> {
-  final _name = TextEditingController();
-  String _selectedUnit = 'piece';
+  late final _name = TextEditingController(text: widget.item?.name ?? '');
+  late final _threshold = TextEditingController(
+    text: widget.item?.lowStockThreshold == null
+        ? ''
+        : formatThousandths(widget.item!.lowStockThreshold!),
+  );
+  late String _selectedUnit = widget.item?.unit ?? 'piece';
   bool _invalid = false;
+  bool _invalidThreshold = false;
   @override
   void dispose() {
     _name.dispose();
+    _threshold.dispose();
     super.dispose();
   }
 
@@ -391,7 +502,9 @@ class _ItemEditorState extends State<_ItemEditor> {
     final l = AppLocalizations.of(context);
     return AlertDialog(
       scrollable: true,
-      title: Text(l.inventoryAddItem),
+      title: Text(
+        widget.item == null ? l.inventoryAddItem : l.inventoryEditItem,
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -408,12 +521,31 @@ class _ItemEditorState extends State<_ItemEditor> {
             initialValue: _selectedUnit,
             decoration: InputDecoration(labelText: l.inventoryUnit),
             items: [
-              for (final unit in ['piece', 'kg', 'l'])
+              for (final unit
+                  in widget.item == null
+                      ? ['piece', 'kg', 'l']
+                      : [_selectedUnit])
                 DropdownMenuItem(value: unit, child: Text(_unit(l, unit))),
             ],
-            onChanged: (unit) {
-              if (unit != null) _selectedUnit = unit;
+            onChanged: widget.item == null
+                ? (unit) {
+                    if (unit != null) setState(() => _selectedUnit = unit);
+                  }
+                : null,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _threshold,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) {
+              if (_invalidThreshold) {
+                setState(() => _invalidThreshold = false);
+              }
             },
+            decoration: InputDecoration(
+              labelText: l.inventoryLowStockThreshold(_unit(l, _selectedUnit)),
+              errorText: _invalidThreshold ? l.inventoryInvalid : null,
+            ),
           ),
         ],
       ),
@@ -428,7 +560,17 @@ class _ItemEditorState extends State<_ItemEditor> {
               setState(() => _invalid = true);
               return;
             }
-            Navigator.pop(context, (_name.text.trim(), _selectedUnit));
+            final text = _threshold.text.trim();
+            final threshold = text.isEmpty ? null : parseThousandths(text);
+            if (text.isNotEmpty && (threshold == null || threshold <= 0)) {
+              setState(() => _invalidThreshold = true);
+              return;
+            }
+            Navigator.pop(context, (
+              _name.text.trim(),
+              _selectedUnit,
+              threshold,
+            ));
           },
           child: Text(l.marketSave),
         ),

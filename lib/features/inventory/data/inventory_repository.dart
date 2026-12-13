@@ -83,10 +83,42 @@ class InventoryRepository {
         );
       });
 
-  Future<void> addItem(String name, String unit) =>
+  Future<void> addItem(String name, String unit, {int? lowStockThreshold}) =>
       _enqueue('upsert_inventory_item', {
-        'p_item': {'id': newId(), 'name': name.trim(), 'unit': unit},
+        'p_item': {
+          'id': newId(),
+          'name': name.trim(),
+          'unit': unit,
+          'low_stock_threshold': lowStockThreshold == null
+              ? null
+              : formatThousandths(lowStockThreshold),
+        },
       });
+
+  Future<void> editItem(
+    InventoryItem item,
+    String name,
+    int? lowStockThreshold,
+  ) => _enqueue('upsert_inventory_item', {
+    'p_item': {
+      'id': item.id,
+      'name': name.trim(),
+      'unit': item.unit,
+      'low_stock_threshold': lowStockThreshold == null
+          ? null
+          : formatThousandths(lowStockThreshold),
+    },
+  });
+
+  Future<List<InventoryMovement>?> movements(String item) async {
+    if (_disposed) return null;
+    try {
+      final rows = await _api.movements(household, item);
+      return _disposed ? null : rows;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<void> addBatch(String itemId, int quantity, String? expiry) =>
       _enqueue('add_inventory_batch', {
