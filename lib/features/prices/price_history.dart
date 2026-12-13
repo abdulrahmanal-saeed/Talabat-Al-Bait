@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../inventory/domain/inventory_records.dart';
 import '../market/data/market_models.dart';
 import '../market/data/market_providers.dart';
+import 'price_summary.dart';
 
 final priceProductsProvider = StreamProvider.autoDispose<List<Product>>((ref) {
   final household = ref.watch(activeHouseholdIdProvider);
@@ -118,7 +119,13 @@ class _HistoryPageState extends ConsumerState<PriceHistoryPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (rows.isEmpty) Text(l.priceNoHistory),
-                        if (rows.length == 50) Text(l.priceMostRecent),
+                        if (PriceSummary.fromRows(rows) case final summary?)
+                          _PriceSummaryCard(
+                            summary,
+                            widget.currency,
+                            _unitCode,
+                            digits,
+                          ),
                         for (final row in rows)
                           Card(
                             child: Padding(
@@ -179,6 +186,51 @@ class _HistoryPageState extends ConsumerState<PriceHistoryPage> {
                     ),
                   ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PriceSummaryCard extends StatelessWidget {
+  const _PriceSummaryCard(this.summary, this.currency, this.unit, this.digits);
+  final PriceSummary summary;
+  final String currency;
+  final String unit;
+  final DigitStyle digits;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final unitLabel = unit == 'piece' ? l.priceOnePiece : _unit(l, unit);
+    String rate(BigInt amount) => l.priceNormalized(
+      formatDigits(_displayRate(amount.toString()), digits),
+      currency,
+      unitLabel,
+    );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.priceComparison,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(
+              l.priceComparisonSample(
+                formatDigits(summary.count.toString(), digits),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(l.priceComparisonLatest(rate(summary.latest))),
+            Text(l.priceComparisonLowest(rate(summary.low))),
+            Text(l.priceComparisonHighest(rate(summary.high))),
+            Text(l.priceComparisonAverage(rate(summary.average))),
+            if (summary.lowStore case final store?)
+              Text(l.priceComparisonLowStore(store)),
           ],
         ),
       ),

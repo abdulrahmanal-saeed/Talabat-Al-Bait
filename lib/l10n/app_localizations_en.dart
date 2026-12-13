@@ -1322,4 +1322,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offersPending =>
       'An offer is waiting to sync. It is not in the shared list yet.';
+
+  @override
+  String get priceComparison => 'Historical comparison';
+
+  @override
+  String priceComparisonSample(String count) {
+    return 'Based on the latest recorded receipt lines shown below ($count).';
+  }
+
+  @override
+  String priceComparisonLatest(String rate) {
+    return 'Most recent: $rate';
+  }
+
+  @override
+  String priceComparisonLowest(String rate) {
+    return 'Lowest: $rate';
+  }
+
+  @override
+  String priceComparisonHighest(String rate) {
+    return 'Highest: $rate';
+  }
+
+  @override
+  String priceComparisonAverage(String rate) {
+    return 'Average per recorded line: $rate';
+  }
+
+  @override
+  String priceComparisonLowStore(String store) {
+    return 'Store with the lowest recorded rate: $store';
+  }
 }

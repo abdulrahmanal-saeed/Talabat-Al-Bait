@@ -1313,4 +1313,37 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get offersPending =>
       'في عرض مستني المزامنة، لسه مش ظاهر في القائمة المشتركة.';
+
+  @override
+  String get priceComparison => 'مقارنة الأسعار المسجلة';
+
+  @override
+  String priceComparisonSample(String count) {
+    return 'الحساب من أحدث سطور الفواتير الظاهرة تحت ($count).';
+  }
+
+  @override
+  String priceComparisonLatest(String rate) {
+    return 'أحدث سعر: $rate';
+  }
+
+  @override
+  String priceComparisonLowest(String rate) {
+    return 'أقل سعر: $rate';
+  }
+
+  @override
+  String priceComparisonHighest(String rate) {
+    return 'أعلى سعر: $rate';
+  }
+
+  @override
+  String priceComparisonAverage(String rate) {
+    return 'متوسط السعر لكل سطر مسجّل: $rate';
+  }
+
+  @override
+  String priceComparisonLowStore(String store) {
+    return 'المحل اللي اتسجّل فيه أقل سعر: $store';
+  }
 }
