@@ -1699,4 +1699,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthReportUnknownStore => 'No receipt store on record';
+
+  @override
+  String get annualComparisonTitle => 'Same months last year';
+
+  @override
+  String get annualComparisonScope =>
+      'January through the selected month in each year. Figures use the records on this device; the selected month may still be in progress.';
+
+  @override
+  String get annualComparisonNoData => 'No records';
+
+  @override
+  String annualComparisonYearAmount(String year, String amount) {
+    return '$year: $amount';
+  }
 }

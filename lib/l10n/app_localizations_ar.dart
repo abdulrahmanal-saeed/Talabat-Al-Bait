@@ -1688,4 +1688,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthReportUnknownStore => 'المتجر غير مسجل في الفاتورة';
+
+  @override
+  String get annualComparisonTitle => 'نفس الشهور من السنة السابقة';
+
+  @override
+  String get annualComparisonScope =>
+      'من يناير حتى الشهر المحدد في كل سنة. الأرقام من سجلات هذا الجهاز، وقد لا يكون الشهر المحدد انتهى بعد.';
+
+  @override
+  String get annualComparisonNoData => 'لا توجد سجلات';
+
+  @override
+  String annualComparisonYearAmount(String year, String amount) {
+    return '$year: $amount';
+  }
 }

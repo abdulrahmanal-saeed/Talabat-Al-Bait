@@ -792,5 +792,10 @@
   "monthReportPercent": "{number}٪",
   "monthReportStores": "المصاريف حسب متجر الفاتورة",
   "monthReportUnknownStore": "المتجر غير مسجل في الفاتورة",
-  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}}
+  "@monthReportPercent": {"placeholders": {"number": {"type": "String"}}},
+  "annualComparisonTitle": "نفس الشهور من السنة السابقة",
+  "annualComparisonScope": "من يناير حتى الشهر المحدد في كل سنة. الأرقام من سجلات هذا الجهاز، وقد لا يكون الشهر المحدد انتهى بعد.",
+  "annualComparisonNoData": "لا توجد سجلات",
+  "annualComparisonYearAmount": "{year}: {amount}",
+  "@annualComparisonYearAmount": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}}
 }

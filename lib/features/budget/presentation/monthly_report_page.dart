@@ -7,6 +7,7 @@ import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/finance_providers.dart';
+import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
 
 class MonthlyReportPage extends ConsumerWidget {
@@ -101,6 +102,21 @@ class MonthlyReportPage extends ConsumerWidget {
                     title: Text(l.monthReportChange),
                     subtitle: Text(money(difference)),
                   ),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(l.annualComparisonTitle),
+                  children: [
+                    _AnnualRows(
+                      comparison: AnnualComparison(
+                        snapshot.requireValue,
+                        month,
+                        currency,
+                      ),
+                      through: month,
+                      money: money,
+                    ),
+                  ],
+                ),
                 if (report.byCategory.isNotEmpty) ...[
                   const Divider(),
                   Text(
@@ -129,6 +145,62 @@ class MonthlyReportPage extends ConsumerWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+class _AnnualRows extends StatelessWidget {
+  const _AnnualRows({
+    required this.comparison,
+    required this.through,
+    required this.money,
+  });
+
+  final AnnualComparison comparison;
+  final DateTime through;
+  final String Function(int) money;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final year = DateFormat.y(language);
+    final current = year.format(through);
+    final previous = year.format(DateTime(through.year - 1));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.annualComparisonScope),
+        for (final row in comparison.months)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              DateFormat.MMMM(language)
+                  .format(DateTime(through.year, row.month)),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.annualComparisonYearAmount(
+                    current,
+                    row.current == null
+                        ? l.annualComparisonNoData
+                        : money(row.current!),
+                  ),
+                ),
+                Text(
+                  l.annualComparisonYearAmount(
+                    previous,
+                    row.prior == null
+                        ? l.annualComparisonNoData
+                        : money(row.prior!),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
