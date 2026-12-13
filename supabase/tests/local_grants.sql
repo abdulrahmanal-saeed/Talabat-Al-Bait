@@ -43,3 +43,6 @@ revoke all on public.product_price_history from public, anon, authenticated;
 revoke all on public.household_offers from public, anon, authenticated;
 
 revoke all on public.inventory_receipt_imports from public, anon, authenticated;
+
+-- Task state and operation records are private; clients only read the checked feed.
+revoke all on public.household_tasks, public.household_task_operations from public, anon, authenticated;

@@ -706,5 +706,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tasksHome": "مهام البيت",
+  "tasksAdd": "ضيف مهمة",
+  "tasksTitle": "عنوان المهمة",
+  "tasksTitleRequired": "اكتب عنوان لحد ١٢٠ حرف.",
+  "tasksSetup": "سجّل دخولك وانضم لبيت عشان تستخدم المهام المشتركة.",
+  "tasksSyncNote": "دي آخر مهام اتزامنت. التغييرات بتظهر بعد المزامنة.",
+  "tasksSync": "زامن المهام",
+  "tasksChange": "تغيير في مهمة",
+  "tasksPending": "مستني المزامنة",
+  "tasksStale": "المهمة اتغيّرت. راجع حالتها الحالية.",
+  "tasksRejected": "ما قدرناش نحفظ التغيير ده.",
+  "tasksEmpty": "لسه مفيش مهام.",
+  "tasksFirstSync": "مستني أول مزامنة.",
+  "tasksCompleted": "خلصت",
+  "tasksOpen": "لسه مفتوحة"
 }

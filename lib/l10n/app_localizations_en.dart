@@ -1494,4 +1494,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String inventoryRestockHint(String item) {
     return 'Add $item as a new shopping item. You can set the amount to buy in the list.';
   }
+
+  @override
+  String get tasksHome => 'Household tasks';
+
+  @override
+  String get tasksAdd => 'Add task';
+
+  @override
+  String get tasksTitle => 'Task title';
+
+  @override
+  String get tasksTitleRequired => 'Enter a title (up to 120 characters).';
+
+  @override
+  String get tasksSetup => 'Sign in and join a household to use shared tasks.';
+
+  @override
+  String get tasksSyncNote =>
+      'Showing the last synced tasks. Changes appear after sync.';
+
+  @override
+  String get tasksSync => 'Sync tasks';
+
+  @override
+  String get tasksChange => 'Task change';
+
+  @override
+  String get tasksPending => 'Waiting to sync';
+
+  @override
+  String get tasksStale => 'This task changed. Check its latest status.';
+
+  @override
+  String get tasksRejected => 'Could not save this change.';
+
+  @override
+  String get tasksEmpty => 'No tasks yet.';
+
+  @override
+  String get tasksFirstSync => 'Waiting for the first sync.';
+
+  @override
+  String get tasksCompleted => 'Completed';
+
+  @override
+  String get tasksOpen => 'Open';
 }
