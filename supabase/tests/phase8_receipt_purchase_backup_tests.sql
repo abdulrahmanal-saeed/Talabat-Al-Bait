@@ -1,6 +1,6 @@
 begin;
 set local search_path=public,extensions,pg_catalog;
-select plan(18);
+select plan(22);
 insert into auth.users(id,email) values
  ('84000000-0000-4000-8000-000000000001','receipt-backup-owner@test.talabat.local'),
  ('84000000-0000-4000-8000-000000000002','receipt-backup-other@test.talabat.local');
@@ -25,7 +25,10 @@ update receipt_backup_fixture set expense_id=public.reconcile_purchase(home,'840
  'quantity','2.000','line_total','23.50','price_product',product_id,'price_package_size','450','price_package_unit','g'))));
 select public.correct_receipt_metadata(home,'84000000-0000-4000-8000-000000000011',receipt_id,0,'Corrected market','2026-12-02','Test correction') from receipt_backup_fixture;
 select public.record_expense_adjustment(home,'84000000-0000-4000-8000-000000000012',expense_id,'partial_refund','3.15','Test refund') from receipt_backup_fixture;
+select ok((select not ((public.export_household_receipt_purchase_backup(home)#>'{purchases,0}') ? 'discounts') from receipt_backup_fixture),'no history preserves the old signed row shape');
+select public.record_receipt_discount(home,receipt_id,0,'2.75') from receipt_backup_fixture;
 update receipt_backup_fixture set backup=public.export_household_receipt_purchase_backup(home);
+select is((select backup#>>'{purchases,0,discounts,0,amount}' from receipt_backup_fixture),'2.75','backup preserves exact recorded discount');
 select is((select jsonb_array_length(backup->'purchases') from receipt_backup_fixture),1,'exports one receipt-backed purchase bundle');
 select is((select backup#>'{purchases,0,receipt,total}' from receipt_backup_fixture),'"23.50"'::jsonb,'receipt total keeps exact scale');
 select is((select backup#>'{purchases,0,lines,0,quantity}' from receipt_backup_fixture),'"2.000"'::jsonb,'receipt quantity keeps exact scale');
@@ -36,6 +39,15 @@ select throws_ok($$select public.restore_household_receipt_purchase_backup(other
 select throws_ok($$select public.export_household_receipt_purchase_backup(home) from receipt_backup_fixture$$,'42501','receipt purchase backup owner required','unrelated owner cannot export');
 reset role;
 set local request.jwt.claims='{"sub":"84000000-0000-4000-8000-000000000001"}';
+savepoint newer_discount;
+set local role authenticated;
+select public.record_receipt_discount(home,receipt_id,1,null) from receipt_backup_fixture;
+reset role;
+delete from public.expenses e using receipt_backup_fixture f where e.id=f.expense_id;
+delete from public.receipts r using receipt_backup_fixture f where r.id=f.receipt_id;
+set local role authenticated;
+select is(pg_temp.preview()->>'unavailable','1','newer cleared discount blocks restoring an older amount even after receipt loss');
+rollback to savepoint newer_discount;
 savepoint newer_finance;
 set local role authenticated;
 select public.record_expense_adjustment(home,'84000000-0000-4000-8000-000000000013',expense_id,'correction','1.00','New adjustment') from receipt_backup_fixture;
@@ -68,6 +80,7 @@ select is((select count(*) from public.expenses e join receipt_backup_fixture f 
 set local role authenticated;
 select is(pg_temp.confirm()->>'restored','1','restores missing receipt graph atomically');
 select is(pg_temp.preview()->>'unchanged','1','entire graph matches original archive');
+select is((select public.read_receipt_discount(home,receipt_id)->>'amount_minor' from receipt_backup_fixture),'275','restored standalone receipt retains recorded discount');
 select throws_ok($$select pg_temp.confirm()$$,'40001','receipt purchase restore preview changed','stale preview blocked');
 select is((select payload#>>'{items,0,price_recorded}' from public.finance_changes where entity='receipt' and origin='restore'),'true','restored receipt sync preserves paid price link');
 select is((select payload->>'store' from public.finance_changes where entity='receipt' and origin='restore'),'Corrected market','restored receipt sync preserves latest verified correction');

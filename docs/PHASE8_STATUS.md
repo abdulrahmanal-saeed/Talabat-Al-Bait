@@ -75,6 +75,15 @@ otherwise the original receipt date, independently of the expense's ledger
 month. Lines can each cover multiple units; no quantity or shopping-trip
 count is inferred. Drafts are excluded. Export files remain finance summaries.
 
+A connected household member can transcribe a receipt-level discount after a
+receipt has been linked to a confirmed expense. Only explicit amounts count;
+a recorded zero differs from a blank field. A correction or clear creates
+another revision without changing the paid amount, expense, price history,
+or offers. The online monthly view sums the latest entries and shows how
+many confirmed receipts contributed. Other report exports do not include it.
+Same-household standalone receipt and completed-trip backups keep the signed
+discount history; preview stays read-only and restore never overwrites live data.
+
 ## Recipe suggestions from synced stock
 
 Food > Recipes can show matching saved recipes in the current filters. Every

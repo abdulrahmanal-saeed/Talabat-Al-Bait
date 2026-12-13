@@ -2724,4 +2724,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mealFrequencyUnavailable =>
       'بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز.';
+
+  @override
+  String get receiptDiscountTitle => 'الخصم المسجّل';
+
+  @override
+  String get receiptDiscountEdit => 'تعديل الخصم المسجّل';
+
+  @override
+  String get receiptDiscountScope =>
+      'قيمة الخصم كما هي مكتوبة في الإيصال. لا تغيّر الإجمالي المدفوع أو أي مصروف.';
+
+  @override
+  String get receiptDiscountInvalid =>
+      'اكتب مبلغًا صحيحًا أو اتركه فارغًا لحذف السجل.';
+
+  @override
+  String get receiptDiscountUnavailable => 'الخصم المسجّل غير متاح الآن.';
+
+  @override
+  String get receiptDiscountNotRecorded => 'لا يوجد خصم مسجّل على هذا الإيصال.';
+
+  @override
+  String get receiptDiscountCheckSave =>
+      'تعذّر حفظ الخصم. راجع الإيصال وحاول مرة أخرى.';
+
+  @override
+  String get receiptDiscountMonthTitle => 'خصومات الإيصالات المسجّلة';
+
+  @override
+  String receiptDiscountCoverage(
+    Object total,
+    Object recorded,
+    Object receipts,
+  ) {
+    return '$total مسجّلة على $recorded من $receipts إيصالات مؤكدة.';
+  }
+
+  @override
+  String get receiptDiscountMonthEmpty => 'لا توجد خصومات مسجّلة لهذا الشهر.';
 }

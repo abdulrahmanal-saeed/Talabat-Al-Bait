@@ -2736,4 +2736,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mealFrequencyUnavailable =>
       'Some or all meal names are not available on this device.';
+
+  @override
+  String get receiptDiscountTitle => 'Recorded discount';
+
+  @override
+  String get receiptDiscountEdit => 'Edit recorded discount';
+
+  @override
+  String get receiptDiscountScope =>
+      'The discount amount exactly as written on the receipt. It does not change the paid total or any expense.';
+
+  @override
+  String get receiptDiscountInvalid =>
+      'Enter a valid amount or leave it empty to remove the record.';
+
+  @override
+  String get receiptDiscountUnavailable =>
+      'The recorded discount is not available right now.';
+
+  @override
+  String get receiptDiscountNotRecorded =>
+      'No discount recorded on this receipt.';
+
+  @override
+  String get receiptDiscountCheckSave =>
+      'The discount could not be saved. Check the receipt and try again.';
+
+  @override
+  String get receiptDiscountMonthTitle => 'Recorded receipt discounts';
+
+  @override
+  String receiptDiscountCoverage(
+    Object total,
+    Object recorded,
+    Object receipts,
+  ) {
+    return '$total recorded on $recorded of $receipts confirmed receipts.';
+  }
+
+  @override
+  String get receiptDiscountMonthEmpty =>
+      'No discounts recorded for this month.';
 }

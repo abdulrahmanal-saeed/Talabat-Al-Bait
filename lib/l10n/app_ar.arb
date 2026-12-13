@@ -1121,5 +1121,22 @@
   "receiptFrequencyStores": "المتاجر حسب عدد الإيصالات",
   "mealFrequencyTitle": "الأكثر تسجيلًا كمطهو",
   "mealFrequencyScope": "حتى خمس وجبات محفوظة بحسب عدد مرات تسجيلها كمطهوة في الشهر المخطط لها. الأسماء من الوصفات والأفكار المتزامنة.",
-  "mealFrequencyUnavailable": "بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز."
+  "mealFrequencyUnavailable": "بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز.",
+  "receiptDiscountTitle": "الخصم المسجّل",
+  "receiptDiscountEdit": "تعديل الخصم المسجّل",
+  "receiptDiscountScope": "قيمة الخصم كما هي مكتوبة في الإيصال. لا تغيّر الإجمالي المدفوع أو أي مصروف.",
+  "receiptDiscountInvalid": "اكتب مبلغًا صحيحًا أو اتركه فارغًا لحذف السجل.",
+  "receiptDiscountUnavailable": "الخصم المسجّل غير متاح الآن.",
+  "receiptDiscountNotRecorded": "لا يوجد خصم مسجّل على هذا الإيصال.",
+  "receiptDiscountCheckSave": "تعذّر حفظ الخصم. راجع الإيصال وحاول مرة أخرى.",
+  "receiptDiscountMonthTitle": "خصومات الإيصالات المسجّلة",
+  "receiptDiscountCoverage": "{total} مسجّلة على {recorded} من {receipts} إيصالات مؤكدة.",
+  "@receiptDiscountCoverage": {
+    "placeholders": {
+      "total": {},
+      "recorded": {},
+      "receipts": {}
+    }
+  },
+  "receiptDiscountMonthEmpty": "لا توجد خصومات مسجّلة لهذا الشهر."
 }
