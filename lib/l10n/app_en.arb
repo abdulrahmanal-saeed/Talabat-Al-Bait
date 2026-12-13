@@ -678,5 +678,6 @@
   "inventoryStockNote": "Stock notes",
   "priceSaveWithReceipt": "Record price when receipt is saved",
   "priceSavedWithReceipt": "Recorded in price history",
-  "priceRemoveFromReceipt": "Remove price match"
+  "priceRemoveFromReceipt": "Remove price match",
+  "pricePaidLineRequired": "Paid line total (required)"
 }

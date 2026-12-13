@@ -1468,4 +1468,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get priceRemoveFromReceipt => 'إلغاء ربط السعر';
+
+  @override
+  String get pricePaidLineRequired => 'المدفوع للبند (مطلوب)';
 }

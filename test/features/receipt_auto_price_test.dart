@@ -113,6 +113,8 @@ void main() {
           find.descendant(of: dialog, matching: find.text(l.marketSave)),
         );
         expect(find.text(l.priceSaveWithReceipt), findsOneWidget);
+        expect(field(l.pricePaidLineRequired), findsOneWidget);
+        expect(field(l.budgetLineAmount), findsNothing);
         final path = Platform.environment['TALABAT_PRICE_CONFIRM_RENDER_DIR'];
         if (path != null) {
           await tester.runAsync(() async {

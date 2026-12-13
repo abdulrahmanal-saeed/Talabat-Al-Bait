@@ -2779,6 +2779,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إلغاء ربط السعر'**
   String get priceRemoveFromReceipt;
+
+  /// No description provided for @pricePaidLineRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدفوع للبند (مطلوب)'**
+  String get pricePaidLineRequired;
 }
 
 class _AppLocalizationsDelegate

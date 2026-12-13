@@ -695,5 +695,6 @@
   "inventoryStockNote": "ملاحظات المخزون",
   "priceSaveWithReceipt": "هيسجّل السعر مع حفظ الفاتورة",
   "priceSavedWithReceipt": "متسجّل في سجل الأسعار",
-  "priceRemoveFromReceipt": "إلغاء ربط السعر"
+  "priceRemoveFromReceipt": "إلغاء ربط السعر",
+  "pricePaidLineRequired": "المدفوع للبند (مطلوب)"
 }

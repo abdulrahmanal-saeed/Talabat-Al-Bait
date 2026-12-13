@@ -432,7 +432,9 @@ class _ReceiptItemDialogState extends State<_ReceiptItemDialog> {
             maxLength: 16,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
-              labelText: l.budgetLineAmount,
+              labelText: _price == null
+                  ? l.budgetLineAmount
+                  : l.pricePaidLineRequired,
               counterText: '',
             ),
           ),

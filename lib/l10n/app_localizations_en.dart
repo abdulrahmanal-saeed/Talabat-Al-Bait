@@ -1479,4 +1479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceRemoveFromReceipt => 'Remove price match';
+
+  @override
+  String get pricePaidLineRequired => 'Paid line total (required)';
 }
