@@ -170,3 +170,14 @@ A recently changed, linked or conflicting purchase blocks the restore. A
 recovered expense keeps its original identity and currency, and syncs without
 sending a retrospective notification. This is not a full finance backup;
 receipt-linked and shopping-session-linked expenses are not included.
+
+## Receipt-backed purchase backup
+
+A separate owner-only archive covers confirmed receipt-backed purchases with
+no linked shopping session. It keeps original receipt lines, price snapshots,
+receipt corrections, adjustment history and exact amounts. Photos are not
+included. A missing purchase and its whole missing receipt graph may be
+restored together. Partial or conflicting bundles, receipt-to-stock history,
+shopping links, changed or missing finance replay records and stale previews
+block restore. There must not be a newer finance operation since the archive.
+This does not overwrite live data or replay old budget alerts.

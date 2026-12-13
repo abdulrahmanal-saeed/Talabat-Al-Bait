@@ -2188,4 +2188,64 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expenseBackupInvalid =>
       'لا يمكن استخدام نسخة المصروفات. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get receiptPurchaseBackupOpen => 'إدارة نسخ المشتريات بإيصالات';
+
+  @override
+  String get receiptPurchaseBackupTitle => 'نسخ المشتريات بإيصالات';
+
+  @override
+  String get receiptPurchaseBackupScope =>
+      'تشمل النسخة المشتريات المؤكدة المرتبطة بإيصالات وبنودها وتعديلاتها المسجلة. لا تشمل الصور أو المشتريات المرتبطة بمشوار تسوق. يمكن استرجاع المشتريات الناقصة لنفس البيت. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get receiptPurchaseBackupExport => 'تصدير المشتريات بإيصالات';
+
+  @override
+  String get receiptPurchaseBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على تفاصيل الإيصالات والمبالغ والتعديلات ومعرّفات أصحابها. احفظه في مكان تثق به. لا يشمل صور الإيصالات.';
+
+  @override
+  String get receiptPurchaseBackupPreview =>
+      'معاينة استرجاع المشتريات بإيصالات';
+
+  @override
+  String receiptPurchaseBackupMissing(int count) {
+    return 'المشتريات الناقصة: $count';
+  }
+
+  @override
+  String receiptPurchaseBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String receiptPurchaseBackupConflicts(int count) {
+    return 'مشتريات متعارضة: $count';
+  }
+
+  @override
+  String get receiptPurchaseBackupBlocked =>
+      'لن يتم الاسترجاع إذا تعارضت مشتريات، أو تغيّرت السجلات المالية منذ النسخ، أو ارتبط إيصال بالمخزون أو بمشوار تسوق.';
+
+  @override
+  String get receiptPurchaseBackupRestore => 'استرجاع المشتريات الناقصة';
+
+  @override
+  String receiptPurchaseBackupRestored(int count) {
+    return 'المشتريات المسترجعة: $count';
+  }
+
+  @override
+  String get receiptPurchaseBackupUnavailable =>
+      'نسخ المشتريات بإيصالات غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.';
+
+  @override
+  String get receiptPurchaseBackupStale =>
+      'تغيّرت السجلات بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get receiptPurchaseBackupInvalid =>
+      'لا يمكن استخدام نسخة المشتريات بإيصالات. تأكد من نوع الملف والبيت.';
 }

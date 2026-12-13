@@ -2200,4 +2200,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expenseBackupInvalid =>
       'This expense backup cannot be used. Check its format and household.';
+
+  @override
+  String get receiptPurchaseBackupOpen => 'Manage receipt purchase backups';
+
+  @override
+  String get receiptPurchaseBackupTitle => 'Receipt purchase backup';
+
+  @override
+  String get receiptPurchaseBackupScope =>
+      'Includes confirmed receipt-backed purchases, receipt lines, and recorded changes. It excludes photos and purchases linked to a shopping trip. Restore can add missing purchases to this same household. Internet required.';
+
+  @override
+  String get receiptPurchaseBackupExport => 'Export receipt purchases';
+
+  @override
+  String get receiptPurchaseBackupPrivacy =>
+      'This unencrypted file contains receipt details, amounts, adjustments and creator IDs. Save it somewhere you trust. Receipt photos are not included.';
+
+  @override
+  String get receiptPurchaseBackupPreview => 'Receipt purchase restore preview';
+
+  @override
+  String receiptPurchaseBackupMissing(int count) {
+    return 'Missing purchases: $count';
+  }
+
+  @override
+  String receiptPurchaseBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String receiptPurchaseBackupConflicts(int count) {
+    return 'Conflicting purchases: $count';
+  }
+
+  @override
+  String get receiptPurchaseBackupBlocked =>
+      'Nothing will be restored if a purchase conflicts, finances changed since the backup, or a receipt is linked to stock or a trip.';
+
+  @override
+  String get receiptPurchaseBackupRestore => 'Restore missing purchases';
+
+  @override
+  String receiptPurchaseBackupRestored(int count) {
+    return 'Purchases restored: $count';
+  }
+
+  @override
+  String get receiptPurchaseBackupUnavailable =>
+      'Receipt purchase backup is unavailable. Check your connection, household access and file size.';
+
+  @override
+  String get receiptPurchaseBackupStale =>
+      'Records changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get receiptPurchaseBackupInvalid =>
+      'This receipt purchase backup cannot be used. Check its format and household.';
 }
