@@ -89,9 +89,11 @@ class MealEstimatePanel extends ConsumerStatefulWidget {
     required this.actor,
     required this.id,
     this.planId,
+    this.week,
   });
   final String household, actor, id;
   final String? planId;
+  final DateTime? week;
   @override
   ConsumerState<MealEstimatePanel> createState() => _MealEstimatePanelState();
 }
@@ -179,8 +181,10 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
     final stock = inventory.isLoading || inventory.hasError
         ? null
         : inventory.value;
-    if (recipe == null ||
-        recipe.ingredients.isEmpty ||
+    if ((widget.week == null &&
+            (recipe == null || recipe.ingredients.isEmpty)) ||
+        entries.isLoading ||
+        entries.hasError ||
         stock == null ||
         !stock.initialSyncComplete) {
       return Text(l.mealEstimateUnavailable);
@@ -196,6 +200,34 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
       );
     } on tz.LocationNotFoundException {
       return Text(l.mealEstimateUnavailable);
+    }
+    final week = widget.week;
+    var usableThrough = day;
+    final recipes = <FoodEntry>[];
+    if (week == null) {
+      recipes.add(recipe!);
+    } else {
+      final planned = ref.watch(confirmedMealsProvider);
+      if (planned.isLoading || planned.hasError || planned.value == null) {
+        return Text(l.mealEstimateUnavailable);
+      }
+      final end = week.add(const Duration(days: 7));
+      for (final meal in planned.requireValue) {
+        final date = foodCalendarDate(meal.day);
+        if (meal.day.isBefore(week) ||
+            !meal.day.isBefore(end) ||
+            meal.cookedAt != null ||
+            date.compareTo(day) < 0) {
+          continue;
+        }
+        final entry = entries.value?[meal.entryId];
+        if (entry == null || entry.ingredients.isEmpty) {
+          return Text(l.mealEstimateWeekIncomplete);
+        }
+        recipes.add(entry);
+        if (date.compareTo(usableThrough) > 0) usableThrough = date;
+      }
+      if (recipes.isEmpty) return Text(l.mealEstimateWeekEmpty);
     }
     final products = catalog.isLoading || catalog.hasError
         ? const <Product>[]
@@ -247,7 +279,7 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
       return '${number('$whole${fraction.isEmpty ? '' : '.$fraction'}')} ${foodUnitLabel(l, unit)}';
     }
 
-    for (final need in recipeNeeds(recipe, stock, day)) {
+    for (final need in combinedRecipeNeeds(recipes, stock, usableThrough)) {
       final missing = missingMilli(need);
       final key = (need.name, need.unit);
       final selected = products.any((p) => p.id == _choices[key])
@@ -352,7 +384,9 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.mealEstimateScope),
+        Text(week == null ? l.mealEstimateScope : l.mealEstimateWeekScope),
+        if (week != null)
+          Text(l.mealEstimateWeekUsesThrough(receiptDate(usableThrough))),
         ...lines,
         Text(
           allKnown && total.isValidInt

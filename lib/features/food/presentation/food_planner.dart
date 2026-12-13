@@ -133,7 +133,7 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
     }
   }
 
-  void _estimate(PlannedMeal meal) {
+  void _estimate({PlannedMeal? meal, DateTime? week}) {
     final repo = widget.repo;
     if (ref.read(foodRepositoryProvider) != repo) return;
     unawaited(
@@ -150,8 +150,9 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
                 MealEstimatePanel(
                   household: repo.household,
                   actor: repo.actor,
-                  id: meal.entryId,
-                  planId: meal.id,
+                  id: meal?.entryId ?? '',
+                  planId: meal?.id,
+                  week: week,
                 ),
               ],
             ),
@@ -248,6 +249,12 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
                 icon: const Icon(Icons.copy_outlined),
                 label: Text(l.foodReuseWeek),
               ),
+            if (meals.isNotEmpty && ref.watch(backendEnabledProvider))
+              TextButton.icon(
+                onPressed: () => _estimate(week: _week),
+                icon: const Icon(Icons.calculate_outlined),
+                label: Text(l.mealEstimateWeekOpen),
+              ),
             if (meals.isNotEmpty)
               TextButton.icon(
                 onPressed: _savingList ? null : () => _makeShoppingList(meals),
@@ -286,7 +293,7 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
                           : PopupMenuButton<String>(
                               onSelected: (value) {
                                 if (value == 'estimate') {
-                                  _estimate(meal);
+                                  _estimate(meal: meal);
                                 } else {
                                   unawaited(
                                     _write(

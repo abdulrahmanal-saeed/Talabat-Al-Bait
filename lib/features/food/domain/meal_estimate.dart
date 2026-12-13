@@ -18,12 +18,21 @@ List<RecipeNeed> recipeNeeds(
   InventorySnapshot inventory,
   String day,
 ) {
+  return combinedRecipeNeeds([recipe], inventory, day);
+}
+
+/// Pool the required quantities first, so the same stock is used only once.
+List<RecipeNeed> combinedRecipeNeeds(
+  Iterable<FoodEntry> recipes,
+  InventorySnapshot inventory,
+  String usableThrough,
+) {
   final byName = <String, List<InventoryItem>>{};
   for (final item in inventory.items) {
     byName.putIfAbsent(_key(item.name), () => []).add(item);
   }
   return [
-    for (final ingredient in combineMealIngredients([recipe]))
+    for (final ingredient in combineMealIngredients(recipes))
       (
         name: ingredient.name,
         unit: ingredient.unit,
@@ -34,7 +43,7 @@ List<RecipeNeed> recipeNeeds(
                 byName[_key(ingredient.name)] ?? const [],
                 inventory,
                 ingredient.unit,
-                day,
+                usableThrough,
               ),
       ),
   ];

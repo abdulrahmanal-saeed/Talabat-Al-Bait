@@ -49,9 +49,14 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
-  for (final lang in ['ar', 'en']) {
+  for (final (lang, weekly) in [
+    ('ar', false),
+    ('en', false),
+    ('ar', true),
+    ('en', true),
+  ]) {
     testWidgets(
-      'prices a confirmed shortage only after product selection ($lang)',
+      'prices a confirmed shortage and uses weekly stock once ($lang, weekly=$weekly)',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
@@ -80,6 +85,21 @@ void main() {
                     day: DateTime.utc(2026, 12, 14),
                     slot: 'dinner',
                   ),
+                  if (weekly) ...[
+                    PlannedMeal(
+                      id: 'second',
+                      entryId: 'r',
+                      day: DateTime.utc(2026, 12, 15),
+                      slot: 'dinner',
+                    ),
+                    PlannedMeal(
+                      id: 'cooked',
+                      entryId: 'r',
+                      day: DateTime.utc(2026, 12, 16),
+                      slot: 'dinner',
+                      cookedAt: time,
+                    ),
+                  ],
                 ]),
               ),
               mealEstimateSaveProvider.overrideWithValue((params) async {
@@ -166,13 +186,14 @@ void main() {
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: Scaffold(
                   appBar: AppBar(title: Text(l.mealEstimateTitle)),
-                  body: const Padding(
-                    padding: EdgeInsets.all(16),
+                  body: Padding(
+                    padding: const EdgeInsets.all(16),
                     child: MealEstimatePanel(
                       household: 'home',
                       actor: 'actor',
                       id: 'r',
-                      planId: 'meal',
+                      planId: weekly ? null : 'meal',
+                      week: weekly ? DateTime.utc(2026, 12, 14) : null,
                     ),
                   ),
                 ),
@@ -188,9 +209,15 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(product).last);
         await tester.pumpAndSettle();
-        expect(find.text(l.mealEstimateTotal('4.00 AED')), findsOneWidget);
+        expect(
+          find.text(l.mealEstimateTotal(weekly ? '10.66 AED' : '4.00 AED')),
+          findsOneWidget,
+        );
         expect(find.text(l.mealEstimateNoTotal), findsNothing);
-        final dir = Platform.environment['MEAL_ESTIMATE_CAPTURE_DIR'];
+        final dir =
+            Platform.environment[weekly
+                ? 'WEEKLY_ESTIMATE_CAPTURE_DIR'
+                : 'MEAL_ESTIMATE_CAPTURE_DIR'];
         if (dir != null) {
           await tester.runAsync(() async {
             final boundary =
@@ -202,6 +229,12 @@ void main() {
                 .writeAsBytes(bytes!.buffer.asUint8List());
             shot.dispose();
           });
+        }
+        if (weekly) {
+          expect(find.text(l.mealEstimateWeekScope), findsOneWidget);
+          expect(find.text(l.mealEstimateSave), findsNothing);
+          expect(writes, isEmpty);
+          return;
         }
         await tester.tap(find.text(l.mealEstimateSave));
         await tester.pumpAndSettle();

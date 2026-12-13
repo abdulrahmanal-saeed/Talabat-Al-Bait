@@ -1138,5 +1138,15 @@
   "mealEstimatePlanOpen": "Estimate this meal",
   "mealEstimateSave": "Save this estimate",
   "mealEstimateSaveDone": "Estimate saved.",
-  "mealEstimateSaveError": "Could not confirm the save. Check the current estimate before trying again."
+  "mealEstimateSaveError": "Could not confirm the save. Check the current estimate before trying again.",
+  "mealEstimateWeekOpen": "Estimate weekly groceries",
+  "mealEstimateWeekScope": "Combines the ingredients for this week’s synced meals that are still ahead and not marked cooked. Counts pantry stock once. Only stock that keeps through the last planned meal is counted. This is a prorated estimate for what is missing, not actual spending or full-pack prices.",
+  "mealEstimateWeekIncomplete": "One or more planned meals have no synced ingredients. No weekly estimate yet.",
+  "mealEstimateWeekEmpty": "No upcoming, uncooked meals in this week.",
+  "mealEstimateWeekUsesThrough": "Stock must keep through {date}.",
+  "@mealEstimateWeekUsesThrough": {
+    "placeholders": {
+      "date": {}
+    }
+  }
 }
