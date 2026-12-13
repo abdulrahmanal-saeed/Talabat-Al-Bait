@@ -2851,7 +2851,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationInboxMore => 'عرض الإشعارات الأقدم';
 
   @override
-  String get notificationInboxShopping => 'تحديث قائمة السوق';
+  String get notificationInboxShopping => 'طلب جديد في السوق';
 
   @override
   String get notificationInboxRecurring => 'تذكير بمشتريات متكررة';
@@ -2905,7 +2905,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPrefsGroupScope =>
-      'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.';
+      'اجمع إضافات وتعديلات السوق العادية في فترات من خمس دقائق. الطلبات العاجلة مش بتتجمع، وكل تحديث بيفضل في سجل الإشعارات.';
 
   @override
   String get notificationEventIdea => 'فكرة أكلة جديدة';
@@ -2924,4 +2924,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationEventTrip => 'اكتملت جولة السوق';
+
+  @override
+  String get notificationShoppingUrgent => 'طلب سوق عاجل';
+
+  @override
+  String get notificationShoppingEdit => 'اتعدل طلب في السوق';
 }

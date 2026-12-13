@@ -21,7 +21,9 @@ class NotificationHint {
 
 /// Only server-confirmed event types may enter this allowlist.
 String notificationDestination(String kind) => switch (kind) {
-  'shopping_item_added' => '/market',
+  'shopping_item_added' ||
+  'shopping_item_updated' ||
+  'shopping_urgent' => '/market',
   'recurring_reminder' => '/market/recurring',
   'meal_planned' => '/food',
   'budget_threshold' => '/budget',

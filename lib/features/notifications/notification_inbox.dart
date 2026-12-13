@@ -228,6 +228,8 @@ class _InboxBodyState extends ConsumerState<_InboxBody> {
   });
   String _label(AppLocalizations l, String kind) => switch (kind) {
     'shopping_item_added' => l.notificationInboxShopping,
+    'shopping_item_updated' => l.notificationShoppingEdit,
+    'shopping_urgent' => l.notificationShoppingUrgent,
     'recurring_reminder' => l.notificationInboxRecurring,
     'meal_planned' => l.notificationInboxMeal,
     'budget_threshold' ||

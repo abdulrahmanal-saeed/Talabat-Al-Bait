@@ -189,6 +189,8 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
         Text(l.notificationPrefsScope),
         for (final (kind, label) in [
           ('shopping_item_added', l.notificationInboxShopping),
+          ('shopping_item_updated', l.notificationShoppingEdit),
+          ('shopping_urgent', l.notificationShoppingUrgent),
           ('recurring_reminder', l.notificationInboxRecurring),
           ('meal_planned', l.notificationInboxMeal),
           ('budget_threshold', l.notificationInboxBudget),

@@ -108,6 +108,7 @@ void main() {
         });
       }
       await tester.tap(find.text(l.notificationInboxShopping));
+      await tester.tap(find.text(l.notificationShoppingUrgent));
       await tester.scrollUntilVisible(find.text(l.notificationEventTrip), 150);
       await tester.tap(find.text(l.notificationEventTrip));
       await tester.scrollUntilVisible(find.text(l.notificationPrefsClear), 150);
@@ -123,6 +124,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(api.writes.single.muted, {
         'shopping_item_added',
+        'shopping_urgent',
         'trip_completed',
       });
       expect(api.writes.single.revision, 'original');
