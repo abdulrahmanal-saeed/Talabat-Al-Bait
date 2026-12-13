@@ -13,6 +13,7 @@ import '../features/market/presentation/shopping_mode_page.dart';
 import '../features/offers/manual_offers_page.dart';
 import '../features/our_home/presentation/our_home_page.dart';
 import '../features/settings/presentation/settings_page.dart';
+import '../features/tasks/household_tasks_page.dart';
 import 'shell.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -46,6 +47,11 @@ GoRouter buildRouter({String initialLocation = '/home'}) => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/tasks',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const HouseholdTasksPage(),
     ),
     GoRoute(
       path: '/inventory',

@@ -1483,4 +1483,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String inventoryRestockHint(String item) {
     return 'ضيف $item كبند جديد. تقدر تحدد كمية الشرا من القائمة.';
   }
+
+  @override
+  String get tasksHome => 'مهام البيت';
+
+  @override
+  String get tasksAdd => 'ضيف مهمة';
+
+  @override
+  String get tasksTitle => 'عنوان المهمة';
+
+  @override
+  String get tasksTitleRequired => 'اكتب عنوان لحد ١٢٠ حرف.';
+
+  @override
+  String get tasksSetup => 'سجّل دخولك وانضم لبيت عشان تستخدم المهام المشتركة.';
+
+  @override
+  String get tasksSyncNote =>
+      'دي آخر مهام اتزامنت. التغييرات بتظهر بعد المزامنة.';
+
+  @override
+  String get tasksSync => 'زامن المهام';
+
+  @override
+  String get tasksChange => 'تغيير في مهمة';
+
+  @override
+  String get tasksPending => 'مستني المزامنة';
+
+  @override
+  String get tasksStale => 'المهمة اتغيّرت. راجع حالتها الحالية.';
+
+  @override
+  String get tasksRejected => 'ما قدرناش نحفظ التغيير ده.';
+
+  @override
+  String get tasksEmpty => 'لسه مفيش مهام.';
+
+  @override
+  String get tasksFirstSync => 'مستني أول مزامنة.';
+
+  @override
+  String get tasksCompleted => 'خلصت';
+
+  @override
+  String get tasksOpen => 'لسه مفتوحة';
 }

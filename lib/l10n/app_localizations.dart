@@ -2803,6 +2803,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ضيف {item} كبند جديد. تقدر تحدد كمية الشرا من القائمة.'**
   String inventoryRestockHint(String item);
+
+  /// No description provided for @tasksHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام البيت'**
+  String get tasksHome;
+
+  /// No description provided for @tasksAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف مهمة'**
+  String get tasksAdd;
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان المهمة'**
+  String get tasksTitle;
+
+  /// No description provided for @tasksTitleRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوان لحد ١٢٠ حرف.'**
+  String get tasksTitleRequired;
+
+  /// No description provided for @tasksSetup.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك وانضم لبيت عشان تستخدم المهام المشتركة.'**
+  String get tasksSetup;
+
+  /// No description provided for @tasksSyncNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'دي آخر مهام اتزامنت. التغييرات بتظهر بعد المزامنة.'**
+  String get tasksSyncNote;
+
+  /// No description provided for @tasksSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن المهام'**
+  String get tasksSync;
+
+  /// No description provided for @tasksChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير في مهمة'**
+  String get tasksChange;
+
+  /// No description provided for @tasksPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني المزامنة'**
+  String get tasksPending;
+
+  /// No description provided for @tasksStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة اتغيّرت. راجع حالتها الحالية.'**
+  String get tasksStale;
+
+  /// No description provided for @tasksRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرناش نحفظ التغيير ده.'**
+  String get tasksRejected;
+
+  /// No description provided for @tasksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش مهام.'**
+  String get tasksEmpty;
+
+  /// No description provided for @tasksFirstSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني أول مزامنة.'**
+  String get tasksFirstSync;
+
+  /// No description provided for @tasksCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت'**
+  String get tasksCompleted;
+
+  /// No description provided for @tasksOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفتوحة'**
+  String get tasksOpen;
 }
 
 class _AppLocalizationsDelegate

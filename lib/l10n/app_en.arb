@@ -689,5 +689,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tasksHome": "Household tasks",
+  "tasksAdd": "Add task",
+  "tasksTitle": "Task title",
+  "tasksTitleRequired": "Enter a title (up to 120 characters).",
+  "tasksSetup": "Sign in and join a household to use shared tasks.",
+  "tasksSyncNote": "Showing the last synced tasks. Changes appear after sync.",
+  "tasksSync": "Sync tasks",
+  "tasksChange": "Task change",
+  "tasksPending": "Waiting to sync",
+  "tasksStale": "This task changed. Check its latest status.",
+  "tasksRejected": "Could not save this change.",
+  "tasksEmpty": "No tasks yet.",
+  "tasksFirstSync": "Waiting for the first sync.",
+  "tasksCompleted": "Completed",
+  "tasksOpen": "Open"
 }

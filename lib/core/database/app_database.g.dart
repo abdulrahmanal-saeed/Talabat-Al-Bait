@@ -6675,6 +6675,280 @@ class LocalInventoryRecordsCompanion
   }
 }
 
+class $LocalTaskRecordsTable extends LocalTaskRecords
+    with TableInfo<$LocalTaskRecordsTable, LocalTaskRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalTaskRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [householdId, recordId, details];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_task_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalTaskRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_householdIdMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_detailsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {householdId, recordId};
+  @override
+  LocalTaskRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalTaskRecord(
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalTaskRecordsTable createAlias(String alias) {
+    return $LocalTaskRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalTaskRecord extends DataClass implements Insertable<LocalTaskRecord> {
+  final String householdId;
+  final String recordId;
+  final String details;
+  const LocalTaskRecord({
+    required this.householdId,
+    required this.recordId,
+    required this.details,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['household_id'] = Variable<String>(householdId);
+    map['record_id'] = Variable<String>(recordId);
+    map['details'] = Variable<String>(details);
+    return map;
+  }
+
+  LocalTaskRecordsCompanion toCompanion(bool nullToAbsent) {
+    return LocalTaskRecordsCompanion(
+      householdId: Value(householdId),
+      recordId: Value(recordId),
+      details: Value(details),
+    );
+  }
+
+  factory LocalTaskRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalTaskRecord(
+      householdId: serializer.fromJson<String>(json['householdId']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      details: serializer.fromJson<String>(json['details']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'householdId': serializer.toJson<String>(householdId),
+      'recordId': serializer.toJson<String>(recordId),
+      'details': serializer.toJson<String>(details),
+    };
+  }
+
+  LocalTaskRecord copyWith({
+    String? householdId,
+    String? recordId,
+    String? details,
+  }) => LocalTaskRecord(
+    householdId: householdId ?? this.householdId,
+    recordId: recordId ?? this.recordId,
+    details: details ?? this.details,
+  );
+  LocalTaskRecord copyWithCompanion(LocalTaskRecordsCompanion data) {
+    return LocalTaskRecord(
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      details: data.details.present ? data.details.value : this.details,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTaskRecord(')
+          ..write('householdId: $householdId, ')
+          ..write('recordId: $recordId, ')
+          ..write('details: $details')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(householdId, recordId, details);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalTaskRecord &&
+          other.householdId == this.householdId &&
+          other.recordId == this.recordId &&
+          other.details == this.details);
+}
+
+class LocalTaskRecordsCompanion extends UpdateCompanion<LocalTaskRecord> {
+  final Value<String> householdId;
+  final Value<String> recordId;
+  final Value<String> details;
+  final Value<int> rowid;
+  const LocalTaskRecordsCompanion({
+    this.householdId = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.details = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalTaskRecordsCompanion.insert({
+    required String householdId,
+    required String recordId,
+    required String details,
+    this.rowid = const Value.absent(),
+  }) : householdId = Value(householdId),
+       recordId = Value(recordId),
+       details = Value(details);
+  static Insertable<LocalTaskRecord> custom({
+    Expression<String>? householdId,
+    Expression<String>? recordId,
+    Expression<String>? details,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (householdId != null) 'household_id': householdId,
+      if (recordId != null) 'record_id': recordId,
+      if (details != null) 'details': details,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalTaskRecordsCompanion copyWith({
+    Value<String>? householdId,
+    Value<String>? recordId,
+    Value<String>? details,
+    Value<int>? rowid,
+  }) {
+    return LocalTaskRecordsCompanion(
+      householdId: householdId ?? this.householdId,
+      recordId: recordId ?? this.recordId,
+      details: details ?? this.details,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTaskRecordsCompanion(')
+          ..write('householdId: $householdId, ')
+          ..write('recordId: $recordId, ')
+          ..write('details: $details, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6697,6 +6971,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $LocalFinanceRecordsTable(this);
   late final $LocalInventoryRecordsTable localInventoryRecords =
       $LocalInventoryRecordsTable(this);
+  late final $LocalTaskRecordsTable localTaskRecords = $LocalTaskRecordsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6713,6 +6990,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localFoodRecords,
     localFinanceRecords,
     localInventoryRecords,
+    localTaskRecords,
   ];
 }
 
@@ -10173,6 +10451,185 @@ typedef $$LocalInventoryRecordsTableProcessedTableManager =
       LocalInventoryRecord,
       PrefetchHooks Function()
     >;
+typedef $$LocalTaskRecordsTableCreateCompanionBuilder =
+    LocalTaskRecordsCompanion Function({
+      required String householdId,
+      required String recordId,
+      required String details,
+      Value<int> rowid,
+    });
+typedef $$LocalTaskRecordsTableUpdateCompanionBuilder =
+    LocalTaskRecordsCompanion Function({
+      Value<String> householdId,
+      Value<String> recordId,
+      Value<String> details,
+      Value<int> rowid,
+    });
+
+class $$LocalTaskRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalTaskRecordsTable> {
+  $$LocalTaskRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalTaskRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalTaskRecordsTable> {
+  $$LocalTaskRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalTaskRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalTaskRecordsTable> {
+  $$LocalTaskRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+}
+
+class $$LocalTaskRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalTaskRecordsTable,
+          LocalTaskRecord,
+          $$LocalTaskRecordsTableFilterComposer,
+          $$LocalTaskRecordsTableOrderingComposer,
+          $$LocalTaskRecordsTableAnnotationComposer,
+          $$LocalTaskRecordsTableCreateCompanionBuilder,
+          $$LocalTaskRecordsTableUpdateCompanionBuilder,
+          (
+            LocalTaskRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalTaskRecordsTable,
+              LocalTaskRecord
+            >,
+          ),
+          LocalTaskRecord,
+          PrefetchHooks Function()
+        > {
+  $$LocalTaskRecordsTableTableManager(
+    _$AppDatabase db,
+    $LocalTaskRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalTaskRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalTaskRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalTaskRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> householdId = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> details = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalTaskRecordsCompanion(
+                householdId: householdId,
+                recordId: recordId,
+                details: details,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String householdId,
+                required String recordId,
+                required String details,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalTaskRecordsCompanion.insert(
+                householdId: householdId,
+                recordId: recordId,
+                details: details,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalTaskRecordsTable, LocalTaskRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalTaskRecordsTable,
+                    LocalTaskRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalTaskRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalTaskRecordsTable,
+      LocalTaskRecord,
+      $$LocalTaskRecordsTableFilterComposer,
+      $$LocalTaskRecordsTableOrderingComposer,
+      $$LocalTaskRecordsTableAnnotationComposer,
+      $$LocalTaskRecordsTableCreateCompanionBuilder,
+      $$LocalTaskRecordsTableUpdateCompanionBuilder,
+      (
+        LocalTaskRecord,
+        BaseReferences<_$AppDatabase, $LocalTaskRecordsTable, LocalTaskRecord>,
+      ),
+      LocalTaskRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10199,4 +10656,6 @@ class $AppDatabaseManager {
       $$LocalFinanceRecordsTableTableManager(_db, _db.localFinanceRecords);
   $$LocalInventoryRecordsTableTableManager get localInventoryRecords =>
       $$LocalInventoryRecordsTableTableManager(_db, _db.localInventoryRecords);
+  $$LocalTaskRecordsTableTableManager get localTaskRecords =>
+      $$LocalTaskRecordsTableTableManager(_db, _db.localTaskRecords);
 }
