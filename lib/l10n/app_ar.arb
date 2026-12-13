@@ -1139,5 +1139,21 @@
       "receipts": {}
     }
   },
-  "receiptDiscountMonthEmpty": "لا توجد خصومات مسجّلة لهذا الشهر."
+  "receiptDiscountMonthEmpty": "لا توجد خصومات مسجّلة لهذا الشهر.",
+  "mealEstimateHistoryTitle": "تقديرات الأكلات المحفوظة",
+  "mealEstimateHistoryScope": "تقديرات المكونات الناقصة المحفوظة فقط. لا تمثّل التكلفة الفعلية للوجبات.",
+  "mealEstimateHistoryEmpty": "لا توجد تقديرات محفوظة لهذا الشهر وهذه العملة.",
+  "mealEstimateHistoryUnavailable": "التقديرات المحفوظة غير متاحة الآن.",
+  "mealEstimateHistoryUnknown": "الوصفة غير متاحة على هذا الجهاز",
+  "mealEstimateSavedAt": "حُفظ {date} · {ingredients} مكونات تم التحقق منها",
+  "@mealEstimateSavedAt": {
+    "placeholders": {
+      "date": {},
+      "ingredients": {}
+    }
+  },
+  "mealEstimatePlanOpen": "تقدير هذه الوجبة",
+  "mealEstimateSave": "احفظ التقدير",
+  "mealEstimateSaveDone": "تم حفظ التقدير.",
+  "mealEstimateSaveError": "تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى."
 }

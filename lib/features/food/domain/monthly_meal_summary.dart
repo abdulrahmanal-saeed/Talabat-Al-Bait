@@ -7,6 +7,7 @@ class MonthlyMealSummary {
     );
     plannedCount = planned.length;
     plannedEntries = Set.unmodifiable(planned.map((meal) => meal.entryId));
+    plannedMeals = List.unmodifiable(planned);
     final cooked = planned.where((meal) => meal.cookedAt != null);
     cookedCount = cooked.length;
     final counts = <String, int>{};
@@ -18,6 +19,7 @@ class MonthlyMealSummary {
 
   late final int plannedCount;
   late final Set<String> plannedEntries;
+  late final List<PlannedMeal> plannedMeals;
   late final int cookedCount;
   late final Map<String, int> cookedByEntry;
 

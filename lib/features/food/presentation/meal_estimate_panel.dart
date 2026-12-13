@@ -1,3 +1,4 @@
+import 'package:uuid/uuid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,7 @@ import '../data/food_providers.dart';
 import '../domain/food_models.dart';
 import '../domain/meal_estimate.dart';
 import 'food_starters.dart';
+import 'meal_estimate_history.dart';
 
 final _lookup = (() {
   tz_data.initializeTimeZones();
@@ -71,20 +73,86 @@ final recipeCatalogProvider = StreamProvider.autoDispose
       (ref, home) => ref.watch(marketRepositoryProvider).watchProducts(home),
     );
 
+typedef MealEstimateSave = Future<void> Function(Map<String, dynamic> params);
+final mealEstimateSaveProvider = Provider<MealEstimateSave>(
+  (ref) => (params) async {
+    await ref
+        .read(supabaseClientProvider)
+        .rpc<int>('record_meal_estimate_snapshot', params: params);
+  },
+);
+
 class MealEstimatePanel extends ConsumerStatefulWidget {
   const MealEstimatePanel({
     super.key,
     required this.household,
     required this.actor,
     required this.id,
+    this.planId,
   });
   final String household, actor, id;
+  final String? planId;
   @override
   ConsumerState<MealEstimatePanel> createState() => _MealEstimatePanelState();
 }
 
 class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
   final _choices = <(String, IngredientUnit), String>{};
+  bool _saving = false;
+  bool _saved = false;
+  (String, String)? _attempt;
+
+  Future<void> _save(
+    List<String?> products,
+    List<Map<String, dynamic>> sources,
+    int minor,
+    String day,
+  ) async {
+    final plan = widget.planId;
+    final auth = ref.read(authUserIdProvider);
+    final member = ref.read(membershipProvider);
+    if (_saving ||
+        _saved ||
+        plan == null ||
+        auth.isLoading ||
+        auth.hasError ||
+        auth.value != widget.actor ||
+        member.isLoading ||
+        member.hasError ||
+        member.value?.id != widget.household ||
+        !ref.read(backendEnabledProvider)) {
+      return;
+    }
+    final key = '$day/$minor/${products.join(',')}/$sources';
+    final op = _attempt?.$1 == key ? _attempt!.$2 : const Uuid().v4();
+    _attempt = (key, op);
+    setState(() => _saving = true);
+    try {
+      await ref.read(mealEstimateSaveProvider)({
+        'p_household': widget.household,
+        'p_meal': plan,
+        'p_operation': op,
+        'p_products': products,
+        'p_expected_sources': sources,
+        'p_expected_minor': minor,
+        'p_expected_day': day,
+      });
+      if (mounted) {
+        ref.invalidate(monthlyMealEstimateProvider);
+        setState(() => _saved = true);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).mealEstimateSaveError),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +205,31 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
     BigInt total = BigInt.zero;
     var allKnown = true;
     final lines = <Widget>[];
+    final choices = <String?>[];
+    final sources = <Map<String, dynamic>>[];
+    final meals = widget.planId == null
+        ? null
+        : ref.watch(confirmedMealsProvider);
+    final currentActor = widget.planId == null
+        ? null
+        : ref.watch(authUserIdProvider);
+    final canSave =
+        ref.watch(backendEnabledProvider) &&
+        currentActor != null &&
+        !currentActor.isLoading &&
+        !currentActor.hasError &&
+        currentActor.value == widget.actor &&
+        meals != null &&
+        !meals.isLoading &&
+        !meals.hasError &&
+        (meals.value?.any(
+              (m) =>
+                  m.id == widget.planId &&
+                  m.entryId == widget.id &&
+                  m.cookedAt == null &&
+                  foodCalendarDate(m.day).compareTo(day) >= 0,
+            ) ??
+            false);
     String number(String value) => formatDigits(value, digits);
     String receiptDate(String iso) => number(
       (DateFormat.yMMMd(
@@ -161,6 +254,7 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
           ? _choices[key]
           : null;
       final needsPrice = missing != null && missing > BigInt.zero;
+      choices.add(needsPrice ? selected : null);
       final price = !needsPrice || selected == null
           ? null
           : ref.watch(
@@ -187,6 +281,17 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
           : confirmedLine == null
           ? null
           : proratedMissingCost(missing, need.unit, confirmedLine);
+      sources.add({
+        'unit': need.unit.name,
+        'required_milli': need.requiredMilli.toString(),
+        'missing_milli': missing?.toString(),
+        if (cost != null && needsPrice) ...{
+          'receipt': confirmedLine!['receipt_id'],
+          'line': confirmedLine['line_number'],
+          'date': confirmedLine['purchased_on'],
+          'minor': cost,
+        },
+      });
       if (cost == null) {
         allKnown = false;
       } else {
@@ -225,7 +330,9 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
                       ),
                   ],
                   onChanged: (value) {
-                    if (value != null) setState(() => _choices[key] = value);
+                    if (value != null && !_saving && !_saved) {
+                      setState(() => _choices[key] = value);
+                    }
                   },
                 ),
               if (needsPrice)
@@ -253,6 +360,18 @@ class _MealEstimatePanelState extends ConsumerState<MealEstimatePanel> {
               : l.mealEstimateNoTotal,
           style: Theme.of(context).textTheme.titleSmall,
         ),
+        if (_saved)
+          Text(l.mealEstimateSaveDone)
+        else if (canSave &&
+            allKnown &&
+            total.isValidInt &&
+            total.toInt() <= 99999999999999)
+          FilledButton(
+            onPressed: _saving
+                ? null
+                : () => _save(choices, sources, total.toInt(), day),
+            child: Text(l.mealEstimateSave),
+          ),
       ],
     );
   }

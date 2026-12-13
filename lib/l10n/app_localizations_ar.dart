@@ -2767,4 +2767,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptDiscountMonthEmpty => 'لا توجد خصومات مسجّلة لهذا الشهر.';
+
+  @override
+  String get mealEstimateHistoryTitle => 'تقديرات الأكلات المحفوظة';
+
+  @override
+  String get mealEstimateHistoryScope =>
+      'تقديرات المكونات الناقصة المحفوظة فقط. لا تمثّل التكلفة الفعلية للوجبات.';
+
+  @override
+  String get mealEstimateHistoryEmpty =>
+      'لا توجد تقديرات محفوظة لهذا الشهر وهذه العملة.';
+
+  @override
+  String get mealEstimateHistoryUnavailable =>
+      'التقديرات المحفوظة غير متاحة الآن.';
+
+  @override
+  String get mealEstimateHistoryUnknown => 'الوصفة غير متاحة على هذا الجهاز';
+
+  @override
+  String mealEstimateSavedAt(Object date, Object ingredients) {
+    return 'حُفظ $date · $ingredients مكونات تم التحقق منها';
+  }
+
+  @override
+  String get mealEstimatePlanOpen => 'تقدير هذه الوجبة';
+
+  @override
+  String get mealEstimateSave => 'احفظ التقدير';
+
+  @override
+  String get mealEstimateSaveDone => 'تم حفظ التقدير.';
+
+  @override
+  String get mealEstimateSaveError =>
+      'تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى.';
 }

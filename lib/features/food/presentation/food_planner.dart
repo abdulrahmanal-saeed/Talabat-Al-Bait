@@ -10,6 +10,8 @@ import '../data/food_repository.dart';
 import '../data/meal_shopping_list.dart';
 import '../domain/food_models.dart';
 import 'food_starters.dart';
+import 'meal_estimate_panel.dart';
+import '../../../core/supabase/supabase_providers.dart';
 
 class FoodPlanner extends ConsumerStatefulWidget {
   const FoodPlanner({super.key, required this.food, required this.repo});
@@ -129,6 +131,34 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
     } finally {
       if (mounted) setState(() => _savingList = false);
     }
+  }
+
+  void _estimate(PlannedMeal meal) {
+    final repo = widget.repo;
+    if (ref.read(foodRepositoryProvider) != repo) return;
+    unawaited(
+      showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (_) => SafeArea(
+          child: FractionallySizedBox(
+            heightFactor: .85,
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 24),
+              children: [
+                MealEstimatePanel(
+                  household: repo.household,
+                  actor: repo.actor,
+                  id: meal.entryId,
+                  planId: meal.id,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _history() {
@@ -254,12 +284,25 @@ class _FoodPlannerState extends ConsumerState<FoodPlanner> {
                       trailing: meal.cookedAt != null
                           ? null
                           : PopupMenuButton<String>(
-                              onSelected: (value) => _write(
-                                (repo) => value == 'cook'
-                                    ? repo.markCooked(meal.id)
-                                    : repo.removeMeal(meal.id),
-                              ),
+                              onSelected: (value) {
+                                if (value == 'estimate') {
+                                  _estimate(meal);
+                                } else {
+                                  unawaited(
+                                    _write(
+                                      (repo) => value == 'cook'
+                                          ? repo.markCooked(meal.id)
+                                          : repo.removeMeal(meal.id),
+                                    ),
+                                  );
+                                }
+                              },
                               itemBuilder: (_) => [
+                                if (ref.read(backendEnabledProvider))
+                                  PopupMenuItem(
+                                    value: 'estimate',
+                                    child: Text(l.mealEstimatePlanOpen),
+                                  ),
                                 PopupMenuItem(
                                   value: 'cook',
                                   child: Text(l.foodMarkCooked),

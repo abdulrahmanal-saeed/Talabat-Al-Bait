@@ -1122,5 +1122,21 @@
       "receipts": {}
     }
   },
-  "receiptDiscountMonthEmpty": "No discounts recorded for this month."
+  "receiptDiscountMonthEmpty": "No discounts recorded for this month.",
+  "mealEstimateHistoryTitle": "Saved meal estimates",
+  "mealEstimateHistoryScope": "Only saved estimates for missing ingredients. These are not the actual costs of the meals.",
+  "mealEstimateHistoryEmpty": "No saved estimates for this month and currency.",
+  "mealEstimateHistoryUnavailable": "Saved estimates are not available right now.",
+  "mealEstimateHistoryUnknown": "Recipe unavailable on this device",
+  "mealEstimateSavedAt": "Saved {date} · {ingredients} ingredients checked",
+  "@mealEstimateSavedAt": {
+    "placeholders": {
+      "date": {},
+      "ingredients": {}
+    }
+  },
+  "mealEstimatePlanOpen": "Estimate this meal",
+  "mealEstimateSave": "Save this estimate",
+  "mealEstimateSaveDone": "Estimate saved.",
+  "mealEstimateSaveError": "Could not confirm the save. Check the current estimate before trying again."
 }
