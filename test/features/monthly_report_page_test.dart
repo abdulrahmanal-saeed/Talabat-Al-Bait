@@ -15,6 +15,7 @@ import 'package:talabatalbeit/core/settings/settings_controller.dart';
 import 'package:talabatalbeit/features/budget/data/finance_providers.dart';
 import 'package:talabatalbeit/features/budget/data/finance_repository.dart';
 import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
+import 'package:talabatalbeit/features/budget/domain/monthly_report_csv.dart';
 import 'package:talabatalbeit/features/budget/presentation/monthly_report_page.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
 
@@ -49,9 +50,13 @@ void main() {
         final category = language == 'ar'
             ? 'مشتريات البيت'
             : 'Household groceries';
+        final shares = <MonthlyReportCsv>[];
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            monthlyReportShareProvider.overrideWithValue(
+              (csv) async => shares.add(csv),
+            ),
             financeRepositoryProvider.overrideWith(
               (ref) => FinanceRepository(db, null, 'home', ref.watch(_actor)),
             ),
@@ -123,6 +128,36 @@ void main() {
         expect(find.text(category), findsOneWidget);
         expect(find.textContaining('98765'), findsNothing);
         expect(find.text(l.monthReportLimitUse), findsOneWidget);
+        await tester.tap(find.text(l.reportCsvShare));
+        await tester.pumpAndSettle();
+        expect(find.text(l.reportCsvShareWarning), findsOneWidget);
+        expect(shares, isEmpty);
+        final renderDirectory =
+            Platform.environment['TALABAT_REPORT_RENDER_DIR'];
+        if (renderDirectory != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final byteData = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$renderDirectory/talabat-report-csv-$language.png')
+                .writeAsBytes(byteData.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.tap(find.text(l.marketCancel));
+        await tester.pumpAndSettle();
+        expect(shares, isEmpty);
+        await tester.tap(find.text(l.reportCsvShare));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.reportCsvChooseApp));
+        await tester.pumpAndSettle();
+        expect(shares.single.filename, 'talabat-finance-2027-01-AED.csv');
+        expect(shares.single.text, contains('151.05'));
+        expect(shares.single.text, isNot(contains('Private draft')));
         await tester.scrollUntilVisible(
           find.text(l.annualComparisonTitle),
           200,
@@ -135,23 +170,6 @@ void main() {
         expect(comparison, findsOneWidget);
         expect(find.textContaining(l.annualComparisonNoData), findsOneWidget);
         expect(tester.takeException(), isNull);
-        final renderDirectory =
-            Platform.environment['TALABAT_REPORT_RENDER_DIR'];
-        if (renderDirectory != null) {
-          await tester.runAsync(() async {
-            final boundary =
-                key.currentContext!.findRenderObject()!
-                    as RenderRepaintBoundary;
-            final image = await boundary.toImage();
-            final byteData = (await image.toByteData(
-              format: ui.ImageByteFormat.png,
-            ))!;
-            await File(
-              '$renderDirectory/talabat-annual-comparison-$language.png',
-            ).writeAsBytes(byteData.buffer.asUint8List());
-            image.dispose();
-          });
-        }
         await tester.scrollUntilVisible(find.text(l.monthReportStores), 150);
         await tester.tap(find.text(l.monthReportStores));
         await tester.pumpAndSettle();
@@ -165,7 +183,15 @@ void main() {
           140,
         );
         expect(find.text(l.monthReportUnknownStore), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.reportCsvShare), -200);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.reportCsvShare));
+        await tester.pumpAndSettle();
         container.read(_actor.notifier).state = 'm2';
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.reportCsvChooseApp));
+        await tester.pumpAndSettle();
+        expect(shares, hasLength(1));
         await tester.pumpAndSettle();
         expect(find.text(l.monthReportUnavailable), findsOneWidget);
         expect(find.text(category), findsNothing);

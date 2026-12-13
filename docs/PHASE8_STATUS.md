@@ -16,8 +16,8 @@ records as a confirmed zero or convert currencies. The current month may be
 partial. The view updates when the scoped ledger syncs, and doesn't save a
 new server-side report or send notifications.
 
-Shopping, food, tasks and inventory summaries, exports,
-backup and restore, manual sharing, and deterministic suggestions are separate
+Shopping, food, tasks and inventory summaries, PDF and XLSX export,
+backup and restore, and deterministic suggestions are separate
 slices. Automatic monthly report notifications are in Step 9. The final
 signed two-phone acceptance, production migration and release are separate.
 
@@ -31,3 +31,14 @@ same months in the prior year. It separates recorded zero from missing local
 records. It does not present an incomplete year as a full-year total or infer
 any missing data. The amounts use the selected currency and confirmed net
 spending, with corrections applied to the original purchase month.
+
+## CSV and manual sharing
+
+Share CSV from a monthly finance report with confirmed expenses. Review the
+privacy warning, then choose the app and recipient yourself via Android's
+share sheet; WhatsApp is an option only when the device offers it. There is
+no automatic send or service integration. The UTF-8 file contains this
+month/currency's synced finance summary, category and receipt-store totals.
+It omits member names, IDs, line items, and drafts. It is not a backup or a
+complete ledger and cannot be imported. Share sheets and recipients may keep
+copies of the file. Other export formats are separate work.

@@ -1714,4 +1714,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String annualComparisonYearAmount(String year, String amount) {
     return '$year: $amount';
   }
+
+  @override
+  String get reportCsvShare => 'Share CSV';
+
+  @override
+  String get reportCsvShareWarning =>
+      'This file contains private household spending totals, budget, categories and receipt store names. Choose an app and recipient yourself. Only choose an app you trust with this file.';
+
+  @override
+  String get reportCsvChooseApp => 'Choose app';
 }
