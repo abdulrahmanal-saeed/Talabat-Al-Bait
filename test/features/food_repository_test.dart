@@ -130,6 +130,42 @@ void main() {
     },
   );
 
+  test(
+    'monthly favorites use only confirmed flags for this member and household',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final api = _FoodServer();
+      final repo = FoodRepository(db, api, 'home', 'actor');
+      final otherHouse = FoodRepository(db, null, 'other', 'actor');
+      api.feed.addAll(const [
+        FoodChange(1, 'preference', 'rice:actor', {
+          'entry_id': 'rice',
+          'user_id': 'actor',
+          'favorite': true,
+          'voted': false,
+        }),
+        FoodChange(2, 'preference', 'bread:actor', {
+          'entry_id': 'bread',
+          'user_id': 'actor',
+          'favorite': false,
+          'voted': true,
+        }),
+        FoodChange(3, 'preference', 'fish:other', {
+          'entry_id': 'fish',
+          'user_id': 'other',
+          'favorite': true,
+          'voted': false,
+        }),
+      ]);
+      expect(await repo.sync(), isTrue);
+      expect(await repo.watchConfirmedFavoriteIds().first, {'rice'});
+      expect(await otherHouse.watchConfirmedFavoriteIds().first, isEmpty);
+      await repo.setFavorite('rice', false);
+      expect(await repo.watchConfirmedFavoriteIds().first, {'rice'});
+    },
+  );
+
   test('supports Arabic quantities and separates mass, volume and count', () {
     expect(parseIngredientAmount('١٫٢٥'), 125);
     expect(parseIngredientAmount('0,05'), 5);

@@ -527,6 +527,50 @@ class _MealSummaryRows extends ConsumerWidget {
             title: Text(l.mealReportCooked),
             trailing: Text(formatDigits('${summary.cookedCount}', digits)),
           ),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(l.mealFavoritesReportTitle),
+            children: [
+              Consumer(
+                builder: (context, ref, _) {
+                  final preferences = ref.watch(confirmedFavoriteIdsProvider);
+                  final entries = ref.watch(confirmedFoodEntriesProvider);
+                  final prefs = preferences.isLoading || preferences.hasError
+                      ? null
+                      : preferences.value;
+                  final names = entries.isLoading || entries.hasError
+                      ? null
+                      : entries.value;
+                  final favorites = prefs == null || names == null
+                      ? null
+                      : summary.favoritePlannedNames(prefs, names);
+                  final unresolved =
+                      prefs != null &&
+                      names != null &&
+                      summary.plannedEntries.any(
+                        (id) => prefs.contains(id) && !names.containsKey(id),
+                      );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(l.mealFavoritesReportScope),
+                      if (favorites == null || unresolved)
+                        Text(l.mealFavoritesReportUnavailable),
+                      if (favorites != null && favorites.isEmpty && !unresolved)
+                        Text(l.mealFavoritesReportEmpty),
+                      for (final name in (favorites ?? const <String>[]).take(
+                        10,
+                      ))
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(name),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
           if (summary.cookedCount > 0)
             Consumer(
               builder: (context, ref, _) {

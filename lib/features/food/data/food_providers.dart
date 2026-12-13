@@ -48,6 +48,13 @@ final confirmedFoodEntriesProvider =
           const Stream.empty();
     });
 
+final confirmedFavoriteIdsProvider = StreamProvider.autoDispose<Set<String>>((
+  ref,
+) {
+  final repo = ref.watch(foodRepositoryProvider);
+  return repo?.watchConfirmedFavoriteIds() ?? const Stream.empty();
+});
+
 final foodAutoSyncProvider = Provider<void>((ref) {
   if (!ref.watch(backendEnabledProvider)) return;
   final repo = ref.watch(foodRepositoryProvider);
