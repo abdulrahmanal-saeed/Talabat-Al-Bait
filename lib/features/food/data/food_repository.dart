@@ -44,6 +44,23 @@ class FoodRepository {
 
   Stream<FoodSnapshot> watch() => _view().watch().map(_snapshot);
 
+  /// Server-confirmed meal records only. Do not apply local draft projections.
+  Stream<List<PlannedMeal>> watchConfirmedMeals() => _db
+      .customSelect(
+        "select payload from local_food_records where household_id = ? and entity = 'meal'",
+        variables: [Variable.withString(household)],
+        readsFrom: {_db.localFoodRecords},
+      )
+      .watch()
+      .map(
+        (rows) => [
+          for (final row in rows)
+            PlannedMeal.fromJson(
+              jsonDecode(row.read<String>('payload')) as FoodJson,
+            ),
+        ],
+      );
+
   FoodSnapshot _snapshot(List<QueryRow> rows) {
     final state = <(String, String), FoodJson>{};
     var pending = 0;

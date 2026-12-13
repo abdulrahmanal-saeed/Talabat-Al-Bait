@@ -794,5 +794,11 @@
   "pantrySuggestionTitle": "Recipes that match your stock",
   "pantrySuggestionScope": "Checks exact ingredient names, compatible units and quantities in synced stock. Excludes batches past their recorded expiry date. Check what you have before cooking.",
   "pantrySuggestionEmpty": "No matching saved recipes in this view.",
-  "pantrySuggestionUnavailable": "Stock or household date is unavailable."
+  "pantrySuggestionUnavailable": "Stock or household date is unavailable.",
+  "mealReportTitle": "Recorded meals",
+  "mealReportUnavailable": "Meal records are unavailable.",
+  "mealReportScope": "Uses synced entries by their planned day. The cooked count includes those marked cooked, even if cooked on a different day. Currency does not affect these counts.",
+  "mealReportEmpty": "No synced planned meals for this month on this device.",
+  "mealReportPlanned": "Planned meals",
+  "mealReportCooked": "Marked cooked"
 }

@@ -10,6 +10,8 @@ import '../../../core/money/money.dart';
 import '../../../core/settings/digits.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../food/data/food_providers.dart';
+import '../../food/domain/monthly_meal_summary.dart';
 import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
@@ -290,6 +292,18 @@ class MonthlyReportPage extends ConsumerWidget {
                     ),
                   ],
                 ),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(l.mealReportTitle),
+                  children: [
+                    _MealSummaryRows(
+                      household: household,
+                      actor: actor,
+                      month: month,
+                      digits: digits,
+                    ),
+                  ],
+                ),
                 if (report.byStore.isNotEmpty)
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
@@ -305,6 +319,65 @@ class MonthlyReportPage extends ConsumerWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+class _MealSummaryRows extends ConsumerWidget {
+  const _MealSummaryRows({
+    required this.household,
+    required this.actor,
+    required this.month,
+    required this.digits,
+  });
+  final String household;
+  final String actor;
+  final DateTime month;
+  final DigitStyle digits;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final repo = ref.watch(foodRepositoryProvider);
+    if (repo?.household != household || repo?.actor != actor) {
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(l.mealReportUnavailable),
+      );
+    }
+    final meals = ref.watch(confirmedMealsProvider);
+    if (meals.hasError) {
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(l.mealReportUnavailable),
+      );
+    }
+    if (meals.isLoading || !meals.hasValue) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final summary = MonthlyMealSummary(meals.requireValue, month);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.mealReportScope),
+        if (summary.plannedCount == 0)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(l.mealReportEmpty),
+          )
+        else ...[
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.mealReportPlanned),
+            trailing: Text(formatDigits('${summary.plannedCount}', digits)),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.mealReportCooked),
+            trailing: Text(formatDigits('${summary.cookedCount}', digits)),
+          ),
+        ],
+      ],
     );
   }
 }

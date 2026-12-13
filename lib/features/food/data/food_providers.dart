@@ -35,6 +35,13 @@ final foodSnapshotProvider = StreamProvider<FoodSnapshot>((ref) {
   return const Stream.empty();
 });
 
+final confirmedMealsProvider = StreamProvider.autoDispose<List<PlannedMeal>>((
+  ref,
+) {
+  final repo = ref.watch(foodRepositoryProvider);
+  return repo?.watchConfirmedMeals() ?? const Stream.empty();
+});
+
 final foodAutoSyncProvider = Provider<void>((ref) {
   if (!ref.watch(backendEnabledProvider)) return;
   final repo = ref.watch(foodRepositoryProvider);

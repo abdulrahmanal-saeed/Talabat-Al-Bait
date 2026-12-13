@@ -18,6 +18,9 @@ import 'package:talabatalbeit/features/budget/domain/finance_records.dart';
 import 'package:talabatalbeit/features/budget/domain/monthly_report_csv.dart';
 import 'package:talabatalbeit/features/budget/domain/monthly_report_xlsx.dart';
 import 'package:talabatalbeit/features/budget/presentation/monthly_report_page.dart';
+import 'package:talabatalbeit/features/food/data/food_providers.dart';
+import 'package:talabatalbeit/features/food/data/food_repository.dart';
+import 'package:talabatalbeit/features/food/domain/food_models.dart';
 import 'package:talabatalbeit/l10n/app_localizations.dart';
 
 final _actor = StateProvider<String>((_) => 'm1');
@@ -56,6 +59,27 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            foodRepositoryProvider.overrideWith(
+              (ref) => FoodRepository(db, null, 'home', ref.watch(_actor)),
+            ),
+            confirmedMealsProvider.overrideWith(
+              (ref) => Stream.value([
+                PlannedMeal(
+                  id: 'planned',
+                  entryId: 'food',
+                  day: DateTime.utc(2027, 1, 1),
+                  slot: 'Lunch',
+                ),
+                PlannedMeal(
+                  id: 'done',
+                  entryId: 'food',
+                  day: DateTime.utc(2027, 1, 2),
+                  slot: 'Lunch',
+                  cookedAt: DateTime.utc(2027, 1, 3),
+                ),
+              ]),
+            ),
+
             monthlyReportWorkbookShareProvider.overrideWithValue(
               (file) async => workbookShares.add(file),
             ),
@@ -192,6 +216,15 @@ void main() {
         expect(find.text(l.receiptReportScope), findsOneWidget);
         expect(find.text(l.receiptReportCount), findsOneWidget);
         expect(find.text(l.receiptReportLineCount), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.mealReportTitle), 150);
+        await tester.tap(find.text(l.mealReportTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text(l.mealReportCooked), 120);
+        await tester.ensureVisible(find.text(l.mealReportCooked));
+        await tester.pumpAndSettle();
+        expect(find.text(l.mealReportScope), findsOneWidget);
+        expect(find.text(l.mealReportPlanned), findsOneWidget);
+        expect(find.text(l.mealReportCooked), findsOneWidget);
         final renderDirectory =
             Platform.environment['TALABAT_REPORT_RENDER_DIR'];
         if (renderDirectory != null) {
@@ -203,7 +236,7 @@ void main() {
             final byteData = (await image.toByteData(
               format: ui.ImageByteFormat.png,
             ))!;
-            await File('$renderDirectory/talabat-receipt-summary-$language.png')
+            await File('$renderDirectory/talabat-meal-report-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
             image.dispose();
           });

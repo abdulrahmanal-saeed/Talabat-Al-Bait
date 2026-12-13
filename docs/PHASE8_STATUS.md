@@ -70,3 +70,11 @@ expiry date in the household timezone. Unknown expiry does not prove a batch
 is usable; check stock before cooking. No account, internet feed, AI service,
 recipe creation or stock movement is triggered by a suggestion. This is not a
 missing-ingredient shopping flow or a recommendation based on dietary needs.
+
+## Recorded meals
+
+The report shows confirmed meal plan entries in the selected month, grouped
+by scheduled day. Of those, it counts how many are marked cooked, even if
+cooking happened on a different day. Currency, local pending edits, and drafts
+are excluded. This view does not infer favorite meals or actual meal costs.
+Export files are still scoped to the finance summary.
