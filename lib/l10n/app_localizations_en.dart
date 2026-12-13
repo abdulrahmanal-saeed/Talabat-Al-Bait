@@ -2018,4 +2018,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mealBackupInvalid =>
       'The meal backup cannot be used. Check its format and household.';
+
+  @override
+  String get inventoryBackupOpen => 'Manage stock backups';
+
+  @override
+  String get inventoryBackupTitle => 'Stock backup and restore';
+
+  @override
+  String get inventoryBackupScope =>
+      'Includes confirmed stock items, batches and their movement history. Only the owner can restore missing records in this same household, and only if no stock changes have been recorded since the backup. Internet required.';
+
+  @override
+  String get inventoryBackupExport => 'Export stock backup';
+
+  @override
+  String get inventoryBackupPrivacy =>
+      'This unencrypted file contains private stock records and links to receipt lines, not receipt totals or images. Save it somewhere you trust.';
+
+  @override
+  String get inventoryBackupPreview => 'Stock restore preview';
+
+  @override
+  String inventoryBackupMissing(int count) {
+    return 'Missing items or batches: $count';
+  }
+
+  @override
+  String inventoryBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String inventoryBackupConflicts(int count) {
+    return 'Conflicting items or batches: $count';
+  }
+
+  @override
+  String inventoryBackupUnresolved(int count) {
+    return 'Missing links or newer stock activity: $count';
+  }
+
+  @override
+  String get inventoryBackupBlocked =>
+      'No stock will be restored from this file. Stock activity may have changed, or required records may be missing or in conflict.';
+
+  @override
+  String get inventoryBackupRestore => 'Restore missing stock records';
+
+  @override
+  String inventoryBackupRestored(int count) {
+    return 'Stock records restored: $count';
+  }
+
+  @override
+  String get inventoryBackupUnavailable =>
+      'Stock backup is unavailable. Check your connection, household access, and export size.';
+
+  @override
+  String get inventoryBackupStale =>
+      'Stock changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get inventoryBackupInvalid =>
+      'The stock backup cannot be used. Check its format, household, and size.';
 }

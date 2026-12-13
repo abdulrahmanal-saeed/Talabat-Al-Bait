@@ -3709,6 +3709,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة الوجبات. تأكد من نوع الملف والبيت.'**
   String get mealBackupInvalid;
+
+  /// No description provided for @inventoryBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ المخزون'**
+  String get inventoryBackupOpen;
+
+  /// No description provided for @inventoryBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المخزون واسترجاعه'**
+  String get inventoryBackupTitle;
+
+  /// No description provided for @inventoryBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة أصناف المخزون المؤكدة ودفعاتها وسجل حركتها. يمكن للمالك استرجاع السجلات الناقصة لنفس البيت فقط إذا لم تُسجّل تغييرات في المخزون منذ النسخ. يلزم اتصال بالإنترنت.'**
+  String get inventoryBackupScope;
+
+  /// No description provided for @inventoryBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة المخزون'**
+  String get inventoryBackupExport;
+
+  /// No description provided for @inventoryBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على سجلات مخزون خاصة وروابط لبنود الإيصالات، دون مبالغها أو صورها. احفظه في مكان تثق به.'**
+  String get inventoryBackupPrivacy;
+
+  /// No description provided for @inventoryBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع المخزون'**
+  String get inventoryBackupPreview;
+
+  /// No description provided for @inventoryBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصناف أو الدفعات الناقصة: {count}'**
+  String inventoryBackupMissing(int count);
+
+  /// No description provided for @inventoryBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String inventoryBackupUnchanged(int count);
+
+  /// No description provided for @inventoryBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصناف أو الدفعات المتعارضة: {count}'**
+  String inventoryBackupConflicts(int count);
+
+  /// No description provided for @inventoryBackupUnresolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'روابط ناقصة أو حركة مخزون أحدث: {count}'**
+  String inventoryBackupUnresolved(int count);
+
+  /// No description provided for @inventoryBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يُسترجع المخزون من هذا الملف. قد تكون حركة المخزون تغيّرت، أو توجد سجلات مطلوبة ناقصة أو متعارضة.'**
+  String get inventoryBackupBlocked;
+
+  /// No description provided for @inventoryBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع سجلات المخزون الناقصة'**
+  String get inventoryBackupRestore;
+
+  /// No description provided for @inventoryBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات المخزون المسترجعة: {count}'**
+  String inventoryBackupRestored(int count);
+
+  /// No description provided for @inventoryBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المخزون غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.'**
+  String get inventoryBackupUnavailable;
+
+  /// No description provided for @inventoryBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر المخزون بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get inventoryBackupStale;
+
+  /// No description provided for @inventoryBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة المخزون. تأكد من نوع الملف والبيت وحجمه.'**
+  String get inventoryBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

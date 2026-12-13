@@ -99,6 +99,7 @@ class SettingsPage extends ConsumerWidget {
                     (BackupGroup.tasks, l.taskBackupOpen),
                     (BackupGroup.recipes, l.recipeBackupOpen),
                     (BackupGroup.meals, l.mealBackupOpen),
+                    (BackupGroup.inventory, l.inventoryBackupOpen),
                   ])
                     ListTile(
                       title: Text(title),

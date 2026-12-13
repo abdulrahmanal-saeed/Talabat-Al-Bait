@@ -81,6 +81,37 @@ void main() {
       );
     },
   );
+  test('stock backup needs both sections and preserves exact decimal text', () {
+    final archive = <String, dynamic>{
+      'format': 'talabat-household-inventory',
+      'version': 1,
+      'household_id': 'home',
+      'signature': 'a' * 64,
+      'items': [
+        {'low_stock_threshold': '1.230'},
+      ],
+    };
+    expect(
+      () => parseTaskBackup(
+        jsonEncode(archive),
+        'home',
+        group: BackupGroup.inventory,
+      ),
+      throwsFormatException,
+    );
+    archive['batches'] = [
+      {
+        'batch': {'quantity': '2.530'},
+      },
+    ];
+    final parsed = parseTaskBackup(
+      jsonEncode(archive),
+      'home',
+      group: BackupGroup.inventory,
+    );
+    expect((parsed['items'] as List).single['low_stock_threshold'], '1.230');
+    expect((parsed['batches'] as List).single['batch']['quantity'], '2.530');
+  });
   for (final group in BackupGroup.values) {
     for (final language in ['ar', 'en']) {
       testWidgets(
@@ -95,6 +126,7 @@ void main() {
             ..._fixture,
             'format': 'talabat-household-${group.code}',
             group.records: [],
+            if (group == BackupGroup.inventory) 'batches': [],
           };
           final api = _Tasks(library);
           final shared = <TaskBackupJson>[];
@@ -141,6 +173,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupExport,
               BackupGroup.recipes => l.recipeBackupExport,
               BackupGroup.meals => l.mealBackupExport,
+              BackupGroup.inventory => l.inventoryBackupExport,
             })),
           );
           await tester.pump();
@@ -150,6 +183,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupPrivacy,
               BackupGroup.recipes => l.recipeBackupPrivacy,
               BackupGroup.meals => l.mealBackupPrivacy,
+              BackupGroup.inventory => l.inventoryBackupPrivacy,
             })),
             findsOneWidget,
           );
@@ -163,6 +197,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupExport,
               BackupGroup.recipes => l.recipeBackupExport,
               BackupGroup.meals => l.mealBackupExport,
+              BackupGroup.inventory => l.inventoryBackupExport,
             })),
           );
           await tester.pump();
@@ -180,6 +215,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupBlocked,
               BackupGroup.recipes => l.recipeBackupBlocked,
               BackupGroup.meals => l.mealBackupBlocked,
+              BackupGroup.inventory => l.inventoryBackupBlocked,
             })),
             findsOneWidget,
           );
@@ -188,6 +224,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupRestoreConfirm,
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
+              BackupGroup.inventory => l.inventoryBackupRestore,
             })),
             findsNothing,
           );
@@ -204,6 +241,7 @@ void main() {
                 BackupGroup.tasks => l.taskBackupPreviewMissing,
                 BackupGroup.recipes => l.recipeBackupMissing,
                 BackupGroup.meals => l.mealBackupMissing,
+                BackupGroup.inventory => l.inventoryBackupMissing,
               })(2),
             ),
             findsOneWidget,
@@ -229,6 +267,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupRestoreConfirm,
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
+              BackupGroup.inventory => l.inventoryBackupRestore,
             })),
           );
           await tester.pump();
@@ -240,6 +279,7 @@ void main() {
                 BackupGroup.tasks => l.taskBackupRestored,
                 BackupGroup.recipes => l.recipeBackupRestored,
                 BackupGroup.meals => l.mealBackupRestored,
+                BackupGroup.inventory => l.inventoryBackupRestored,
               })(2),
             ),
             findsOneWidget,
@@ -255,6 +295,7 @@ void main() {
               BackupGroup.tasks => l.taskBackupRestoreConfirm,
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
+              BackupGroup.inventory => l.inventoryBackupRestore,
             })),
           );
           await tester.pump();
