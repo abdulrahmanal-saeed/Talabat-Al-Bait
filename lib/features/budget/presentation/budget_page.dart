@@ -20,6 +20,7 @@ import '../data/finance_repository.dart';
 import '../domain/finance_records.dart';
 import '../domain/receipt_share.dart';
 import 'finance_editor.dart';
+import 'recorded_receipt_discount.dart';
 import 'monthly_report_page.dart';
 import 'receipt_metadata_editor.dart';
 
@@ -404,6 +405,15 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                         subtitle: Text(correction['reason'] as String),
                       ),
                   ],
+                  RecordedReceiptDiscount(
+                    receipt: (
+                      home: repo.household,
+                      actor: repo.actor,
+                      id: receipt.id,
+                    ),
+                    currency: currency,
+                    digits: digits,
+                  ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.ios_share),
                     onPressed: () => Navigator.of(context).pop('shareReceipt'),

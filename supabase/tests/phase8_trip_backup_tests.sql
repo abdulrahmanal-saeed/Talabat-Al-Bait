@@ -1,6 +1,6 @@
 begin;
 set local search_path=public,extensions,pg_catalog;
-select plan(19);
+select plan(22);
 insert into auth.users(id,email) values
  ('87000000-0000-4000-8000-000000000001','trip-backup-owner@test.talabat.local'),
  ('87000000-0000-4000-8000-000000000002','trip-backup-other@test.talabat.local');
@@ -24,7 +24,11 @@ update trip_backup_fixture set expense=public.reconcile_purchase(home,'87000000-
  jsonb_build_object('id',receipt,'items','[{"name":"Test item","line_total":"23.50"}]'::jsonb),trip,true);
 select public.record_expense_adjustment(home,'87000000-0000-4000-8000-000000000011',expense,'partial_refund','3.15','Test refund') from trip_backup_fixture;
 insert into public.shopping_sessions(household_id,id,started_by) select home,active,auth.uid() from trip_backup_fixture;
+select public.record_receipt_discount(home,receipt,0,'1.02') from trip_backup_fixture;
+select public.record_receipt_discount(home,receipt,1,'3.25') from trip_backup_fixture;
 update trip_backup_fixture set archive=public.export_household_trip_backup(home);
+select is((select jsonb_array_length(archive#>'{trips,0,discounts}') from trip_backup_fixture),2,'trip backup preserves the full discount history');
+select is((select archive#>>'{trips,0,discounts,0,amount}' from trip_backup_fixture),'1.02','first recorded amount stays exact');
 select is((select jsonb_array_length(archive->'trips') from trip_backup_fixture),1,'active trip excluded');
 select is((select archive#>>'{trips,0,session,actual_total}' from trip_backup_fixture),'23.50','original trip total preserved exactly');
 select is(pg_temp.preview()->>'unchanged','1','completed exact trip group skipped');
@@ -61,6 +65,7 @@ select is(pg_temp.preview()->>'missing','1','whole missing trip identified');
 select is((select count(*) from public.shopping_sessions t join trip_backup_fixture f on t.id=f.trip),0::bigint,'preview creates no trip');
 select is(pg_temp.confirm_restore()->>'restored','1','whole completed group restores atomically');
 select is(pg_temp.preview()->>'unchanged','1','restored trip and original checkout match the signed file');
+select is((select public.read_receipt_discount(home,receipt)->>'amount_minor' from trip_backup_fixture),'325','restored completed trip retains latest recorded discount');
 select throws_ok($$select pg_temp.confirm_restore()$$,'40001','trip restore preview changed','stale preview cannot be reused');
 select is((select count(*) from public.shopping_sessions t join trip_backup_fixture f on t.id=f.active and t.status='active'),1::bigint,'recovering history never touches an active trip');
 reset role;

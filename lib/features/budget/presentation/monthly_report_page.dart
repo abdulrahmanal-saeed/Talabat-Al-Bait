@@ -26,6 +26,7 @@ import 'finance_date_range_page.dart';
 import '../domain/annual_comparison.dart';
 import '../domain/monthly_report.dart';
 import '../domain/monthly_receipt_summary.dart';
+import 'recorded_receipt_discount.dart';
 import '../domain/monthly_report_csv.dart';
 import '../domain/monthly_report_xlsx.dart';
 import '../domain/monthly_report_pdf.dart';
@@ -374,6 +375,16 @@ class MonthlyReportPage extends ConsumerWidget {
                         snapshot.requireValue,
                         month,
                         currency,
+                      ),
+                      digits: digits,
+                    ),
+                    MonthlyReceiptDiscounts(
+                      reportKey: (
+                        home: household,
+                        actor: actor,
+                        month:
+                            '${month.year.toString().padLeft(4, '0')}-${month.month.toString().padLeft(2, '0')}-01',
+                        currency: currency,
                       ),
                       digits: digits,
                     ),

@@ -4819,6 +4819,70 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز.'**
   String get mealFrequencyUnavailable;
+
+  /// No description provided for @receiptDiscountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصم المسجّل'**
+  String get receiptDiscountTitle;
+
+  /// No description provided for @receiptDiscountEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الخصم المسجّل'**
+  String get receiptDiscountEdit;
+
+  /// No description provided for @receiptDiscountScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة الخصم كما هي مكتوبة في الإيصال. لا تغيّر الإجمالي المدفوع أو أي مصروف.'**
+  String get receiptDiscountScope;
+
+  /// No description provided for @receiptDiscountInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مبلغًا صحيحًا أو اتركه فارغًا لحذف السجل.'**
+  String get receiptDiscountInvalid;
+
+  /// No description provided for @receiptDiscountUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصم المسجّل غير متاح الآن.'**
+  String get receiptDiscountUnavailable;
+
+  /// No description provided for @receiptDiscountNotRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد خصم مسجّل على هذا الإيصال.'**
+  String get receiptDiscountNotRecorded;
+
+  /// No description provided for @receiptDiscountCheckSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الخصم. راجع الإيصال وحاول مرة أخرى.'**
+  String get receiptDiscountCheckSave;
+
+  /// No description provided for @receiptDiscountMonthTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصومات الإيصالات المسجّلة'**
+  String get receiptDiscountMonthTitle;
+
+  /// No description provided for @receiptDiscountCoverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'{total} مسجّلة على {recorded} من {receipts} إيصالات مؤكدة.'**
+  String receiptDiscountCoverage(
+    Object total,
+    Object recorded,
+    Object receipts,
+  );
+
+  /// No description provided for @receiptDiscountMonthEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خصومات مسجّلة لهذا الشهر.'**
+  String get receiptDiscountMonthEmpty;
 }
 
 class _AppLocalizationsDelegate

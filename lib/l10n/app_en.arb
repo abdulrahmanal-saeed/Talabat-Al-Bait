@@ -1104,5 +1104,22 @@
   "receiptFrequencyStores": "Stores by receipt count",
   "mealFrequencyTitle": "Most often marked cooked",
   "mealFrequencyScope": "Up to five saved meals, counted by entries marked cooked in this planned month. Names come from synced recipes and ideas.",
-  "mealFrequencyUnavailable": "Some or all meal names are not available on this device."
+  "mealFrequencyUnavailable": "Some or all meal names are not available on this device.",
+  "receiptDiscountTitle": "Recorded discount",
+  "receiptDiscountEdit": "Edit recorded discount",
+  "receiptDiscountScope": "The discount amount exactly as written on the receipt. It does not change the paid total or any expense.",
+  "receiptDiscountInvalid": "Enter a valid amount or leave it empty to remove the record.",
+  "receiptDiscountUnavailable": "The recorded discount is not available right now.",
+  "receiptDiscountNotRecorded": "No discount recorded on this receipt.",
+  "receiptDiscountCheckSave": "The discount could not be saved. Check the receipt and try again.",
+  "receiptDiscountMonthTitle": "Recorded receipt discounts",
+  "receiptDiscountCoverage": "{total} recorded on {recorded} of {receipts} confirmed receipts.",
+  "@receiptDiscountCoverage": {
+    "placeholders": {
+      "total": {},
+      "recorded": {},
+      "receipts": {}
+    }
+  },
+  "receiptDiscountMonthEmpty": "No discounts recorded for this month."
 }
