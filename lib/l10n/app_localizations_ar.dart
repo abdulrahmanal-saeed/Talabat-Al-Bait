@@ -1148,4 +1148,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inventoryFirstSync => 'المخزون مستني أول مزامنة.';
+
+  @override
+  String get priceHistory => 'سجل الأسعار';
+
+  @override
+  String get priceHistoricalOnly =>
+      'ده سجل مشتريات البيت بس، مش أسعار المحلات الحالية.';
+
+  @override
+  String get pricePickProduct => 'اختار صنف';
+
+  @override
+  String get priceNoProducts => 'ضيف صنف في السوق الأول.';
+
+  @override
+  String get priceNoHistory =>
+      'مفيش مشتريات مسجلة للصنف ده بالعملة والوحدة دي.';
+
+  @override
+  String get priceMostRecent => 'ظاهر أحدث ٥٠ سعر بحد أقصى.';
+
+  @override
+  String get priceUnknownStore => 'المحل مش متسجل';
+
+  @override
+  String priceNormalized(String amount, String currency, String unit) {
+    return '$amount $currency لكل $unit';
+  }
+
+  @override
+  String get priceLinkLine => 'سجّل في سجل الأسعار';
+
+  @override
+  String get pricePackageHint =>
+      'اكتب حجم العبوة الواحدة. لو الوحدة قطع، اكتب عدد القطع في العبوة، مش عدد العبوات اللي اشتريتها.';
+
+  @override
+  String get pricePackageSize => 'حجم العبوة الواحدة';
+
+  @override
+  String get priceGrams => 'جم';
+
+  @override
+  String get priceMilliliters => 'مل';
+
+  @override
+  String get priceDraftQueued => 'السعر اتحفظ على الجهاز ومستني المزامنة.';
+
+  @override
+  String get priceDraftConflict => 'السطر ده مربوط بصنف أو حجم عبوة مختلف.';
+
+  @override
+  String get priceRefresh => 'حدّث السجل';
+
+  @override
+  String priceLinePaid(String amount) {
+    return 'المدفوع في السطر ده: $amount';
+  }
+
+  @override
+  String get priceOnePiece => 'قطعة';
 }

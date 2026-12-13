@@ -476,5 +476,43 @@
       }
     }
   },
-  "inventoryFirstSync": "المخزون مستني أول مزامنة."
+  "inventoryFirstSync": "المخزون مستني أول مزامنة.",
+  "priceHistory": "سجل الأسعار",
+  "priceHistoricalOnly": "ده سجل مشتريات البيت بس، مش أسعار المحلات الحالية.",
+  "pricePickProduct": "اختار صنف",
+  "priceNoProducts": "ضيف صنف في السوق الأول.",
+  "priceNoHistory": "مفيش مشتريات مسجلة للصنف ده بالعملة والوحدة دي.",
+  "priceMostRecent": "ظاهر أحدث ٥٠ سعر بحد أقصى.",
+  "priceUnknownStore": "المحل مش متسجل",
+  "priceNormalized": "{amount} {currency} لكل {unit}",
+  "priceLinkLine": "سجّل في سجل الأسعار",
+  "pricePackageHint": "اكتب حجم العبوة الواحدة. لو الوحدة قطع، اكتب عدد القطع في العبوة، مش عدد العبوات اللي اشتريتها.",
+  "pricePackageSize": "حجم العبوة الواحدة",
+  "priceGrams": "جم",
+  "priceMilliliters": "مل",
+  "priceDraftQueued": "السعر اتحفظ على الجهاز ومستني المزامنة.",
+  "priceDraftConflict": "السطر ده مربوط بصنف أو حجم عبوة مختلف.",
+  "@priceNormalized": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "priceRefresh": "حدّث السجل",
+  "priceLinePaid": "المدفوع في السطر ده: {amount}",
+  "priceOnePiece": "قطعة",
+  "@priceLinePaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

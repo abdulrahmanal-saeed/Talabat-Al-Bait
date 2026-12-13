@@ -2233,6 +2233,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المخزون مستني أول مزامنة.'**
   String get inventoryFirstSync;
+
+  /// No description provided for @priceHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الأسعار'**
+  String get priceHistory;
+
+  /// No description provided for @priceHistoricalOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'ده سجل مشتريات البيت بس، مش أسعار المحلات الحالية.'**
+  String get priceHistoricalOnly;
+
+  /// No description provided for @pricePickProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار صنف'**
+  String get pricePickProduct;
+
+  /// No description provided for @priceNoProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف صنف في السوق الأول.'**
+  String get priceNoProducts;
+
+  /// No description provided for @priceNoHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مشتريات مسجلة للصنف ده بالعملة والوحدة دي.'**
+  String get priceNoHistory;
+
+  /// No description provided for @priceMostRecent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهر أحدث ٥٠ سعر بحد أقصى.'**
+  String get priceMostRecent;
+
+  /// No description provided for @priceUnknownStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحل مش متسجل'**
+  String get priceUnknownStore;
+
+  /// No description provided for @priceNormalized.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} {currency} لكل {unit}'**
+  String priceNormalized(String amount, String currency, String unit);
+
+  /// No description provided for @priceLinkLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل في سجل الأسعار'**
+  String get priceLinkLine;
+
+  /// No description provided for @pricePackageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب حجم العبوة الواحدة. لو الوحدة قطع، اكتب عدد القطع في العبوة، مش عدد العبوات اللي اشتريتها.'**
+  String get pricePackageHint;
+
+  /// No description provided for @pricePackageSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم العبوة الواحدة'**
+  String get pricePackageSize;
+
+  /// No description provided for @priceGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'جم'**
+  String get priceGrams;
+
+  /// No description provided for @priceMilliliters.
+  ///
+  /// In ar, this message translates to:
+  /// **'مل'**
+  String get priceMilliliters;
+
+  /// No description provided for @priceDraftQueued.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر اتحفظ على الجهاز ومستني المزامنة.'**
+  String get priceDraftQueued;
+
+  /// No description provided for @priceDraftConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'السطر ده مربوط بصنف أو حجم عبوة مختلف.'**
+  String get priceDraftConflict;
+
+  /// No description provided for @priceRefresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث السجل'**
+  String get priceRefresh;
+
+  /// No description provided for @priceLinePaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدفوع في السطر ده: {amount}'**
+  String priceLinePaid(String amount);
+
+  /// No description provided for @priceOnePiece.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطعة'**
+  String get priceOnePiece;
 }
 
 class _AppLocalizationsDelegate
