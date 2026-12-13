@@ -89,3 +89,12 @@ count, mass or volume and queries the same currency and dimension; it does not
 infer a match from a name or fetch or verify the offer. The offer and historical
 purchase are separately labeled with dated receipt context. The comparison
 never changes the offer, receipt, stock or shopping list.
+
+## Receipt to inventory
+
+A member can explicitly add a confirmed receipt line to an existing inventory
+item. They type the actual quantity in that item's unit and may choose an expiry
+calendar date. The receipt quantity is a reference, not a suggested stock value.
+One line can create one batch, even across members or devices. The stable retry
+ID is kept in the inventory outbox, and the operation writes stock and a movement
+record atomically without changing the receipt, recorded prices or expenses.

@@ -2605,6 +2605,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أحدث شراء مسجّل: {rate}'**
   String offersLastRecorded(String rate);
+
+  /// No description provided for @receiptStockAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف للمخزون'**
+  String get receiptStockAdd;
+
+  /// No description provided for @receiptStockConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار صنف من المخزون واكتب الكمية الفعلية بوحدته. الفاتورة والمصروف مش هيتغيروا. كل سطر يتضاف مرة واحدة.'**
+  String get receiptStockConfirm;
+
+  /// No description provided for @receiptStockNoItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف الصنف المناسب في المخزون الأول.'**
+  String get receiptStockNoItems;
+
+  /// No description provided for @receiptStockChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار صنف من المخزون'**
+  String get receiptStockChoose;
+
+  /// No description provided for @receiptStockDuplicate.
+  ///
+  /// In ar, this message translates to:
+  /// **'السطر ده اتضاف للمخزون قبل كده. مفيش كمية جديدة اتضافت.'**
+  String get receiptStockDuplicate;
+
+  /// No description provided for @receiptStockQueued.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإضافة اتحفظت على الجهاز ومستنية مزامنة المخزون.'**
+  String get receiptStockQueued;
+
+  /// No description provided for @receiptStockReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المكتوبة في الفاتورة: {quantity}'**
+  String receiptStockReference(String quantity);
 }
 
 class _AppLocalizationsDelegate

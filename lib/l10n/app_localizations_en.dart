@@ -1381,4 +1381,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String offersLastRecorded(String rate) {
     return 'Most recent recorded purchase: $rate';
   }
+
+  @override
+  String get receiptStockAdd => 'Add to inventory';
+
+  @override
+  String get receiptStockConfirm =>
+      'Choose an inventory item and enter the actual quantity in its unit. The receipt and spending will not change. Each line can be imported once.';
+
+  @override
+  String get receiptStockNoItems =>
+      'Create the matching item in Inventory first.';
+
+  @override
+  String get receiptStockChoose => 'Choose an inventory item';
+
+  @override
+  String get receiptStockDuplicate =>
+      'This receipt line is already in inventory. No stock was added.';
+
+  @override
+  String get receiptStockQueued =>
+      'Addition saved on this device and queued for inventory sync.';
+
+  @override
+  String receiptStockReference(String quantity) {
+    return 'Quantity shown on receipt: $quantity';
+  }
 }

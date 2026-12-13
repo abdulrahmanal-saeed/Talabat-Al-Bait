@@ -98,6 +98,21 @@ class InventoryRepository {
         },
       });
 
+  Future<void> importReceiptLine(
+    String receipt,
+    int line,
+    InventoryItem item,
+    int quantity,
+    String? expiry,
+  ) => _enqueue('import_receipt_line_stock', {
+    'p_receipt': receipt,
+    'p_line': line,
+    'p_item': item.id,
+    'p_unit': item.unit,
+    'p_quantity': formatThousandths(quantity),
+    'p_expires_on': expiry,
+  });
+
   Future<void> consume(InventoryBatch batch, int quantity) =>
       _enqueue('consume_inventory', {
         'p_item': batch.item,

@@ -27,6 +27,7 @@ class SupabaseInventoryApi implements InventoryApi {
     } on PostgrestException catch (error) {
       final reason = switch ((error.code, error.message)) {
         ('40001', 'stock has changed; review the current batch') => 'stale',
+        ('23505', 'receipt_inventory_already_imported') => 'imported',
         ('23505', _) => 'duplicate',
         ('22023' || '22P02' || '23502' || '23514' || '22007' || '22008', _) =>
           'invalid',
