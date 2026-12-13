@@ -1660,6 +1660,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.';
 
   @override
+  String get reportDailySpendTitle => 'متوسط الإنفاق اليومي المسجّل';
+
+  @override
+  String reportDailySpendValue(String amount, String days) {
+    return '$amount يوميًا على مدى $days يومًا تقويميًا';
+  }
+
+  @override
   String get monthReportEmpty =>
       'لا توجد مصاريف مؤكدة لهذا الشهر على هذا الجهاز.';
 

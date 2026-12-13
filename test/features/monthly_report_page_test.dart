@@ -90,6 +90,9 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
+            reportClockProvider.overrideWithValue(
+              () => DateTime.utc(2027, 1, 11, 20, 30),
+            ),
             membershipProvider.overrideWith(
               (ref) async => const HouseholdInfo(
                 id: 'home',
@@ -273,9 +276,34 @@ void main() {
         expect(find.text(l.monthReportTitle), findsOneWidget);
         expect(find.text(l.monthReportCache), findsOneWidget);
         expect(find.text(l.monthReportPrevious), findsOneWidget);
-        expect(find.text(category), findsOneWidget);
         expect(find.textContaining('98765'), findsNothing);
         expect(find.text(l.monthReportLimitUse), findsOneWidget);
+        expect(find.text(l.reportDailySpendTitle), findsOneWidget);
+        final dailyTile = tester.widget<ListTile>(
+          find.ancestor(
+            of: find.text(l.reportDailySpendTitle),
+            matching: find.byType(ListTile),
+          ),
+        );
+        expect(
+          (dailyTile.subtitle! as Text).data,
+          l.reportDailySpendValue('12.59 AED', '12'),
+        );
+        final dailyDir = Platform.environment['REPORT_DAILY_CAPTURE_DIR'];
+        if (dailyDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$dailyDir/talabat-daily-spending-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.tap(find.text(l.reportXlsxShare));
         await tester.pumpAndSettle();
         expect(find.text(l.reportCsvShareWarning), findsOneWidget);
@@ -318,6 +346,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(comparison, findsOneWidget);
         expect(find.textContaining(l.annualComparisonNoData), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(category), 120);
+        expect(find.text(category), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.scrollUntilVisible(find.text(l.receiptReportTitle), 150);
         await tester.tap(find.text(l.receiptReportTitle));

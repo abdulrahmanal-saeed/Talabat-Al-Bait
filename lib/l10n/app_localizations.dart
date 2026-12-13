@@ -3134,6 +3134,18 @@ abstract class AppLocalizations {
   /// **'يعتمد على السجلات المؤكدة التي تمت مزامنتها مع هذا الجهاز. قد تكون بيانات الشهر غير مكتملة. المسودات غير مشمولة.'**
   String get monthReportCache;
 
+  /// No description provided for @reportDailySpendTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الإنفاق اليومي المسجّل'**
+  String get reportDailySpendTitle;
+
+  /// No description provided for @reportDailySpendValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} يوميًا على مدى {days} يومًا تقويميًا'**
+  String reportDailySpendValue(String amount, String days);
+
   /// No description provided for @monthReportEmpty.
   ///
   /// In ar, this message translates to:

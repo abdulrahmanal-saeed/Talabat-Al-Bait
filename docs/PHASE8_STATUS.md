@@ -32,6 +32,13 @@ records. It does not present an incomplete year as a full-year total or infer
 any missing data. The amounts use the selected currency and confirmed net
 spending, with corrections applied to the original purchase month.
 
+Average daily recorded spending divides confirmed net expenses by calendar
+days: the whole selected past month or through the current household day,
+inclusive. Future-dated expenses are excluded from this metric. A month with
+no qualifying records, a future month, or unavailable household date has no
+average. Display rounds to the nearest minor unit, ties away from zero.
+The figure is in-app only and measures synced records, not off-app spending.
+
 ## CSV, Excel, PDF, and manual sharing
 
 Share CSV from a monthly finance report with confirmed expenses. Review the

@@ -59,6 +59,55 @@ void main() {
     },
   );
 
+  test(
+    'daily average counts calendar days, not purchases, using scoped net money',
+    () {
+      final records = FinanceSnapshot(
+        records: [
+          expense('one', 1100, '2028-02-01'),
+          expense('two', 200, '2028-02-08'),
+          expense('later', 1700, '2028-02-29'),
+          expense('earlier', 5000, '2028-01-31'),
+          expense('different', 6000, '2028-02-08', currency: 'USD'),
+          const FinanceRecord(FinanceEntity.adjustment, 'refund', -100, {
+            'expense_id': 'one',
+          }),
+        ],
+      );
+      final month = DateTime(2028, 2);
+      MonthlyReport report(DateTime? today) =>
+          MonthlyReport(records, month, 'AED', householdToday: today);
+      expect(report(DateTime(2028, 2, 8)).dailyAverage, (minor: 150, days: 8));
+      expect(report(DateTime(2028, 3, 1)).dailyAverage, (minor: 100, days: 29));
+      expect(report(DateTime(2028, 1, 31)).dailyAverage, isNull);
+      expect(report(null).dailyAverage, isNull);
+    },
+  );
+
+  test('distinguishes no records from zero and rounds half a minor unit', () {
+    final month = DateTime(2028, 1);
+    final today = DateTime(2028, 1, 2);
+    MonthlyReport report(List<FinanceRecord> records) => MonthlyReport(
+      FinanceSnapshot(records: records),
+      month,
+      'AED',
+      householdToday: today,
+    );
+    expect(report([expense('later', 1, '2028-01-03')]).dailyAverage, isNull);
+    expect(report([expense('one', 0, '2028-01-01')]).dailyAverage, (
+      minor: 0,
+      days: 2,
+    ));
+    expect(report([expense('one', 1, '2028-01-01')]).dailyAverage, (
+      minor: 1,
+      days: 2,
+    ));
+    expect(report([expense('one', -1, '2028-01-01')]).dailyAverage, (
+      minor: -1,
+      days: 2,
+    ));
+  });
+
   test('keeps missing data separate from a confirmed zero', () {
     final date = DateTime(2027, 1);
     final empty = MonthlyReport(const FinanceSnapshot(), date, 'AED');
