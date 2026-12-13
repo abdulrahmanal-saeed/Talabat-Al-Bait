@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../household/data/household_providers.dart';
+import 'task_details_dialog.dart';
 import 'task_providers.dart';
 import 'task_repository.dart';
 
@@ -45,6 +46,14 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
       builder: (_) => const _TaskTitleDialog(),
     );
     if (title != null) await _write(repo, () => repo.create(title));
+  }
+
+  Future<void> _edit(TaskRepository repo, HouseholdTask task) async {
+    final details = await showDialog<TaskJson>(
+      context: context,
+      builder: (_) => TaskDetailsDialog(task: task, household: repo.household),
+    );
+    if (details != null) await _write(repo, () => repo.edit(task, details));
   }
 
   @override
@@ -135,17 +144,45 @@ class _HouseholdTasksPageState extends ConsumerState<HouseholdTasksPage> {
                           ),
                         for (final task in state.tasks)
                           Card(
-                            child: CheckboxListTile(
-                              key: ValueKey(task.id),
-                              value: task.completed,
-                              title: Text(task.title),
-                              subtitle: Text(
-                                task.completed ? l.tasksCompleted : l.tasksOpen,
-                              ),
-                              onChanged: _working || inQueue.contains(task.id)
-                                  ? null
-                                  : (_) =>
-                                        _write(repo, () => repo.toggle(task)),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: CheckboxListTile(
+                                    key: ValueKey(task.id),
+                                    value: task.completed,
+                                    title: Text(task.title),
+                                    subtitle: Text(
+                                      [
+                                        task.completed
+                                            ? l.tasksCompleted
+                                            : l.tasksOpen,
+                                        ?task.category,
+                                        if (task.priority == 'high')
+                                          l.tasksHighPriority,
+                                        if (task.assignees.isNotEmpty)
+                                          l.tasksAssignedCount(
+                                            task.assignees.length,
+                                          ),
+                                      ].join(' · '),
+                                    ),
+                                    onChanged:
+                                        _working || inQueue.contains(task.id)
+                                        ? null
+                                        : (_) => _write(
+                                            repo,
+                                            () => repo.toggle(task),
+                                          ),
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l.tasksEdit,
+                                  icon: const Icon(Icons.edit_outlined),
+                                  onPressed:
+                                      _working || inQueue.contains(task.id)
+                                      ? null
+                                      : () => _edit(repo, task),
+                                ),
+                              ],
                             ),
                           ),
                       ],

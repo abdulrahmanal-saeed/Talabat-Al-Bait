@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/database/scoped_database.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../core/sync/household_feed_sync.dart';
+import '../household/data/household_api.dart';
+import '../household/data/household_providers.dart';
 import 'task_repository.dart';
 
 final taskRepositoryProvider = Provider<TaskRepository?>((ref) {
@@ -39,3 +41,12 @@ final taskAutoSyncProvider = Provider<void>((ref) {
     sync: repo.sync,
   );
 });
+
+final taskMembersProvider = FutureProvider.autoDispose
+    .family<List<HouseholdMember>, String>((ref, household) async {
+      final api = ref.watch(householdApiProvider);
+      if (ref.watch(membershipProvider).value?.id != household || api == null) {
+        throw StateError('Task membership unavailable');
+      }
+      return api.fetchMembers(household);
+    });

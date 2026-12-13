@@ -1529,4 +1529,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasksOpen => 'لسه مفتوحة';
+
+  @override
+  String get tasksEdit => 'تعديل المهمة';
+
+  @override
+  String get tasksDescription => 'وصف (اختياري)';
+
+  @override
+  String get tasksNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get tasksCategory => 'الفئة (اختياري)';
+
+  @override
+  String get tasksPriority => 'الأولوية';
+
+  @override
+  String get tasksNoPriority => 'من غير أولوية';
+
+  @override
+  String get tasksNormalPriority => 'عادية';
+
+  @override
+  String get tasksHighPriority => 'أولوية عالية';
+
+  @override
+  String get tasksAssignees => 'الأعضاء المكلّفين (اختياري)';
+
+  @override
+  String get tasksMembersUnavailable => 'ما قدرناش نحمّل قائمة الأعضاء.';
+
+  @override
+  String get tasksRemoveUnavailable =>
+      'شيل الأعضاء اللي خرجوا من البيت من المهمة';
+
+  @override
+  String tasksAssignedCount(int count) {
+    return 'المكلّفين: $count';
+  }
 }

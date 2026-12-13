@@ -721,5 +721,24 @@
   "tasksEmpty": "لسه مفيش مهام.",
   "tasksFirstSync": "مستني أول مزامنة.",
   "tasksCompleted": "خلصت",
-  "tasksOpen": "لسه مفتوحة"
+  "tasksOpen": "لسه مفتوحة",
+  "tasksEdit": "تعديل المهمة",
+  "tasksDescription": "وصف (اختياري)",
+  "tasksNotes": "ملاحظات (اختياري)",
+  "tasksCategory": "الفئة (اختياري)",
+  "tasksPriority": "الأولوية",
+  "tasksNoPriority": "من غير أولوية",
+  "tasksNormalPriority": "عادية",
+  "tasksHighPriority": "أولوية عالية",
+  "tasksAssignees": "الأعضاء المكلّفين (اختياري)",
+  "tasksMembersUnavailable": "ما قدرناش نحمّل قائمة الأعضاء.",
+  "tasksRemoveUnavailable": "شيل الأعضاء اللي خرجوا من البيت من المهمة",
+  "tasksAssignedCount": "المكلّفين: {count}",
+  "@tasksAssignedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

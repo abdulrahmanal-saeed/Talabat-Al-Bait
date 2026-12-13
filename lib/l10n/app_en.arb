@@ -704,5 +704,24 @@
   "tasksEmpty": "No tasks yet.",
   "tasksFirstSync": "Waiting for the first sync.",
   "tasksCompleted": "Completed",
-  "tasksOpen": "Open"
+  "tasksOpen": "Open",
+  "tasksEdit": "Edit task",
+  "tasksDescription": "Description (optional)",
+  "tasksNotes": "Notes (optional)",
+  "tasksCategory": "Category (optional)",
+  "tasksPriority": "Priority",
+  "tasksNoPriority": "No priority set",
+  "tasksNormalPriority": "Normal",
+  "tasksHighPriority": "High priority",
+  "tasksAssignees": "Assigned members (optional)",
+  "tasksMembersUnavailable": "Could not load the member list.",
+  "tasksRemoveUnavailable": "Remove former members from this task",
+  "tasksAssignedCount": "{count} assigned",
+  "@tasksAssignedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

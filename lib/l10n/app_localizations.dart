@@ -2893,6 +2893,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لسه مفتوحة'**
   String get tasksOpen;
+
+  /// No description provided for @tasksEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المهمة'**
+  String get tasksEdit;
+
+  /// No description provided for @tasksDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف (اختياري)'**
+  String get tasksDescription;
+
+  /// No description provided for @tasksNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات (اختياري)'**
+  String get tasksNotes;
+
+  /// No description provided for @tasksCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفئة (اختياري)'**
+  String get tasksCategory;
+
+  /// No description provided for @tasksPriority.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأولوية'**
+  String get tasksPriority;
+
+  /// No description provided for @tasksNoPriority.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير أولوية'**
+  String get tasksNoPriority;
+
+  /// No description provided for @tasksNormalPriority.
+  ///
+  /// In ar, this message translates to:
+  /// **'عادية'**
+  String get tasksNormalPriority;
+
+  /// No description provided for @tasksHighPriority.
+  ///
+  /// In ar, this message translates to:
+  /// **'أولوية عالية'**
+  String get tasksHighPriority;
+
+  /// No description provided for @tasksAssignees.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعضاء المكلّفين (اختياري)'**
+  String get tasksAssignees;
+
+  /// No description provided for @tasksMembersUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرناش نحمّل قائمة الأعضاء.'**
+  String get tasksMembersUnavailable;
+
+  /// No description provided for @tasksRemoveUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل الأعضاء اللي خرجوا من البيت من المهمة'**
+  String get tasksRemoveUnavailable;
+
+  /// No description provided for @tasksAssignedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكلّفين: {count}'**
+  String tasksAssignedCount(int count);
 }
 
 class _AppLocalizationsDelegate
