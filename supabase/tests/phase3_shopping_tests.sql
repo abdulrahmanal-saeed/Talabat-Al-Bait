@@ -180,9 +180,8 @@ select is((select user_id::text from public.notification_queue
 
 -- Muted preferences stop the notification.
 select tests.authenticate_as('alice');
-insert into public.notification_preferences (household_id, user_id, muted_types)
-values ((select v from ctx where k='household_a')::uuid,
-        (select v from ctx where k='alice')::uuid, '{shopping_item_added}');
+select public.save_notification_preferences((select v from ctx where k='household_a')::uuid,
+        auth.uid(), null, '{shopping_item_added}', null, null);
 select tests.authenticate_as('bob');
 insert into public.shopping_items (household_id, list_id, name, requested_by)
 values ((select v from ctx where k='household_a')::uuid,

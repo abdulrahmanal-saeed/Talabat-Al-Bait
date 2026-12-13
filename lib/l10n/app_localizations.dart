@@ -5057,6 +5057,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تحديث في البيت'**
   String get notificationInboxGeneric;
+
+  /// No description provided for @notificationPrefsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الإشعارات'**
+  String get notificationPrefsTitle;
+
+  /// No description provided for @notificationPrefsScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختَر التحديثات التي تريد استقبالها. التغييرات لا تمسح سجل الإشعارات.'**
+  String get notificationPrefsScope;
+
+  /// No description provided for @notificationPrefsQuiet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الهدوء'**
+  String get notificationPrefsQuiet;
+
+  /// No description provided for @notificationPrefsZone.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتأجل إرسال الإشعارات في ساعات الهدوء حسب توقيت {zone}.'**
+  String notificationPrefsZone(Object zone);
+
+  /// No description provided for @notificationPrefsStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبدأ'**
+  String get notificationPrefsStart;
+
+  /// No description provided for @notificationPrefsEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي'**
+  String get notificationPrefsEnd;
+
+  /// No description provided for @notificationPrefsUnset.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير محدد'**
+  String get notificationPrefsUnset;
+
+  /// No description provided for @notificationPrefsClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف ساعات الهدوء'**
+  String get notificationPrefsClear;
+
+  /// No description provided for @notificationPrefsInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر وقتين مختلفين أو أوقف ساعات الهدوء.'**
+  String get notificationPrefsInvalid;
+
+  /// No description provided for @notificationPrefsConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تأكيد الحفظ. حدّث الصفحة للتحقق من أي تغييرات من الهاتف الآخر.'**
+  String get notificationPrefsConflict;
 }
 
 class _AppLocalizationsDelegate

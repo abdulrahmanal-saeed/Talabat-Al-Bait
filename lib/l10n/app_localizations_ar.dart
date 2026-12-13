@@ -2864,4 +2864,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationInboxGeneric => 'تحديث في البيت';
+
+  @override
+  String get notificationPrefsTitle => 'إعدادات الإشعارات';
+
+  @override
+  String get notificationPrefsScope =>
+      'اختَر التحديثات التي تريد استقبالها. التغييرات لا تمسح سجل الإشعارات.';
+
+  @override
+  String get notificationPrefsQuiet => 'ساعات الهدوء';
+
+  @override
+  String notificationPrefsZone(Object zone) {
+    return 'يتأجل إرسال الإشعارات في ساعات الهدوء حسب توقيت $zone.';
+  }
+
+  @override
+  String get notificationPrefsStart => 'تبدأ';
+
+  @override
+  String get notificationPrefsEnd => 'تنتهي';
+
+  @override
+  String get notificationPrefsUnset => 'غير محدد';
+
+  @override
+  String get notificationPrefsClear => 'إيقاف ساعات الهدوء';
+
+  @override
+  String get notificationPrefsInvalid =>
+      'اختر وقتين مختلفين أو أوقف ساعات الهدوء.';
+
+  @override
+  String get notificationPrefsConflict =>
+      'تعذّر تأكيد الحفظ. حدّث الصفحة للتحقق من أي تغييرات من الهاتف الآخر.';
 }

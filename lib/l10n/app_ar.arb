@@ -1178,5 +1178,20 @@
   "notificationInboxRecurring": "تذكير بمشتريات متكررة",
   "notificationInboxMeal": "تحديث خطة الأكل",
   "notificationInboxBudget": "تحديث الميزانية",
-  "notificationInboxGeneric": "تحديث في البيت"
+  "notificationInboxGeneric": "تحديث في البيت",
+  "notificationPrefsTitle": "إعدادات الإشعارات",
+  "notificationPrefsScope": "اختَر التحديثات التي تريد استقبالها. التغييرات لا تمسح سجل الإشعارات.",
+  "notificationPrefsQuiet": "ساعات الهدوء",
+  "notificationPrefsZone": "يتأجل إرسال الإشعارات في ساعات الهدوء حسب توقيت {zone}.",
+  "notificationPrefsStart": "تبدأ",
+  "notificationPrefsEnd": "تنتهي",
+  "notificationPrefsUnset": "غير محدد",
+  "notificationPrefsClear": "إيقاف ساعات الهدوء",
+  "notificationPrefsInvalid": "اختر وقتين مختلفين أو أوقف ساعات الهدوء.",
+  "notificationPrefsConflict": "تعذّر تأكيد الحفظ. حدّث الصفحة للتحقق من أي تغييرات من الهاتف الآخر.",
+  "@notificationPrefsZone": {
+    "placeholders": {
+      "zone": {}
+    }
+  }
 }

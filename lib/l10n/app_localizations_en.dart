@@ -2878,4 +2878,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationInboxGeneric => 'Household update';
+
+  @override
+  String get notificationPrefsTitle => 'Notification settings';
+
+  @override
+  String get notificationPrefsScope =>
+      'Choose which updates to receive. Changes apply to future delivery and do not erase the inbox.';
+
+  @override
+  String get notificationPrefsQuiet => 'Quiet hours';
+
+  @override
+  String notificationPrefsZone(Object zone) {
+    return 'Push is deferred during quiet hours in $zone.';
+  }
+
+  @override
+  String get notificationPrefsStart => 'Starts';
+
+  @override
+  String get notificationPrefsEnd => 'Ends';
+
+  @override
+  String get notificationPrefsUnset => 'Not set';
+
+  @override
+  String get notificationPrefsClear => 'Turn off quiet hours';
+
+  @override
+  String get notificationPrefsInvalid =>
+      'Set two different times, or turn quiet hours off.';
+
+  @override
+  String get notificationPrefsConflict =>
+      'Could not confirm the save. Refresh to check for changes from another phone.';
 }
