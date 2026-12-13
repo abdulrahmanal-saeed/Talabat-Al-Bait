@@ -158,3 +158,15 @@ matches the archive. A live conflicting limit, newer edit, or missing
 reference blocks the whole restore. Restore emits a sync update without
 replaying historical budget alerts. It does not restore purchases, receipts,
 refunds, or other spending records.
+
+## Standalone expense backup
+
+A separate owner-only unencrypted JSON file includes confirmed expenses
+without a receipt or shopping-session link, with their original adjustments
+and refunds. Amounts use exact decimal strings. Recovery only adds missing
+whole expense bundles after checking the preserved purchase and adjustment
+replay records, latest ordinary finance projections, and unique purchase key.
+A recently changed, linked or conflicting purchase blocks the restore. A
+recovered expense keeps its original identity and currency, and syncs without
+sending a retrospective notification. This is not a full finance backup;
+receipt-linked and shopping-session-linked expenses are not included.

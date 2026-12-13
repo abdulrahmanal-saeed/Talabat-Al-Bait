@@ -2141,4 +2141,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get budgetBackupInvalid =>
       'The budget backup cannot be used. Check its format and household.';
+
+  @override
+  String get expenseBackupOpen => 'Manage standalone expense backups';
+
+  @override
+  String get expenseBackupTitle => 'Standalone expense backup';
+
+  @override
+  String get expenseBackupScope =>
+      'Includes confirmed expenses that are not linked to a receipt or shopping trip, plus their refunds and adjustments. Only the owner can add missing expenses to this same household. Internet required.';
+
+  @override
+  String get expenseBackupExport => 'Export standalone expenses';
+
+  @override
+  String get expenseBackupPrivacy =>
+      'This unencrypted file contains private amounts, expense labels and notes. Save it somewhere you trust. It excludes receipts and shopping trips.';
+
+  @override
+  String get expenseBackupPreview => 'Expense restore preview';
+
+  @override
+  String expenseBackupMissing(int count) {
+    return 'Missing expenses: $count';
+  }
+
+  @override
+  String expenseBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String expenseBackupConflicts(int count) {
+    return 'Conflicting purchases: $count';
+  }
+
+  @override
+  String get expenseBackupBlocked =>
+      'No expenses will be restored when a purchase conflicts, has newer changes, or its original records cannot be verified.';
+
+  @override
+  String get expenseBackupRestore => 'Restore missing expenses';
+
+  @override
+  String expenseBackupRestored(int count) {
+    return 'Expenses restored: $count';
+  }
+
+  @override
+  String get expenseBackupUnavailable =>
+      'Standalone expense backup is unavailable. Check your connection, household access, and export size.';
+
+  @override
+  String get expenseBackupStale =>
+      'Expenses changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get expenseBackupInvalid =>
+      'This expense backup cannot be used. Check its format and household.';
 }
