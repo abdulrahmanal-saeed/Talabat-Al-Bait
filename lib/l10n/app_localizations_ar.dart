@@ -1890,4 +1890,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskBackupOpen => 'إدارة نسخ المهام';
+
+  @override
+  String get backupSettingsSection => 'نسخ البيت الاحتياطية';
+
+  @override
+  String get recipeBackupOpen => 'إدارة نسخ الوصفات والأفكار';
+
+  @override
+  String get recipeBackupTitle => 'نسخ الوصفات والأفكار';
+
+  @override
+  String get recipeBackupScope =>
+      'لمالك هذا البيت. تشمل النسخة الوصفات وأفكار الأكل المؤكدة، وليس خطط الوجبات أو المفضلة أو التصويت. يمكن استرجاع الناقص لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get recipeBackupExport => 'تصدير الوصفات والأفكار';
+
+  @override
+  String get recipeBackupPrivacy =>
+      'يحتوي الملف على وصفات وأفكار أكل وملاحظات ومعرّفات أصحابها. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.';
+
+  @override
+  String get recipeBackupPreview => 'معاينة استرجاع الوصفات والأفكار';
+
+  @override
+  String recipeBackupMissing(int count) {
+    return 'الوصفات والأفكار الناقصة: $count';
+  }
+
+  @override
+  String recipeBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String get recipeBackupBlocked =>
+      'لن تُسترجع أي وصفات أو أفكار ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة.';
+
+  @override
+  String get recipeBackupRestore => 'استرجاع الوصفات والأفكار الناقصة';
+
+  @override
+  String recipeBackupRestored(int count) {
+    return 'السجلات المسترجعة: $count';
+  }
+
+  @override
+  String get recipeBackupUnavailable =>
+      'نسخ الوصفات غير متاح. تحقق من الاتصال وصلاحيتك في البيت.';
+
+  @override
+  String get recipeBackupStale =>
+      'تغيّرت الوصفات أو الأفكار بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get recipeBackupInvalid =>
+      'لا يمكن استخدام نسخة الوصفات. تأكد من نوع الملف والبيت.';
 }

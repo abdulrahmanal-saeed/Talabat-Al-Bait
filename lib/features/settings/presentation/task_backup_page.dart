@@ -6,36 +6,44 @@ import '../../../l10n/app_localizations.dart';
 import '../data/task_backup.dart';
 
 class TaskBackupPage extends ConsumerStatefulWidget {
-  const TaskBackupPage({super.key, required this.scope});
+  const TaskBackupPage({
+    super.key,
+    required this.scope,
+    this.group = BackupGroup.tasks,
+  });
   final TaskBackupScope scope;
+  final BackupGroup group;
   @override
   ConsumerState<TaskBackupPage> createState() => _TaskBackupPageState();
 }
 
 class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
   bool _busy = false;
+  bool get _recipes => widget.group == BackupGroup.recipes;
   bool get _current =>
       mounted && ref.read(taskBackupScopeProvider) == widget.scope;
 
   Future<void> _run(
     Future<void> Function(TaskBackupApi, AppLocalizations) action,
   ) async {
-    final api = ref.read(taskBackupApiProvider);
+    final api = ref.read(taskBackupApiProvider(widget.group));
     if (!_current || api == null || _busy) return;
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       await action(api, l);
     } on FormatException {
-      _message(l.taskBackupInvalid);
+      _message((_recipes ? l.recipeBackupInvalid : l.taskBackupInvalid));
     } on PostgrestException catch (error) {
       _message(switch (error.code) {
-        '22023' => l.taskBackupInvalid,
-        '40001' => l.taskBackupStale,
-        _ => l.taskBackupUnavailable,
+        '22023' => (_recipes ? l.recipeBackupInvalid : l.taskBackupInvalid),
+        '40001' => (_recipes ? l.recipeBackupStale : l.taskBackupStale),
+        _ => (_recipes ? l.recipeBackupUnavailable : l.taskBackupUnavailable),
       });
     } catch (_) {
-      _message(l.taskBackupUnavailable);
+      _message(
+        (_recipes ? l.recipeBackupUnavailable : l.taskBackupUnavailable),
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -72,8 +80,8 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
 
   void _export() => _run((api, l) async {
     final approve = await _confirm(
-      l.taskBackupExport,
-      Text(l.taskBackupPrivacy),
+      (_recipes ? l.recipeBackupExport : l.taskBackupExport),
+      Text((_recipes ? l.recipeBackupPrivacy : l.taskBackupPrivacy)),
       l.reportCsvChooseApp,
     );
     if (!approve || !_current) return;
@@ -84,31 +92,49 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
   void _restore() => _run((api, l) async {
     final data = await ref.read(taskBackupPickProvider)();
     if (data == null || !_current) return;
-    final backup = parseTaskBackup(data, widget.scope.household);
+    final backup = parseTaskBackup(
+      data,
+      widget.scope.household,
+      group: widget.group,
+    );
     final check = await api.inspect(widget.scope, backup);
     if (!_current) return;
     final approve = await _confirm(
-      l.taskBackupPreview,
+      (_recipes ? l.recipeBackupPreview : l.taskBackupPreview),
       Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l.taskBackupPreviewScope),
           const SizedBox(height: 8),
-          Text(l.taskBackupPreviewMissing(check.missing)),
-          Text(l.taskBackupPreviewUnchanged(check.unchanged)),
+          Text(
+            (_recipes ? l.recipeBackupMissing : l.taskBackupPreviewMissing)(
+              check.missing,
+            ),
+          ),
+          Text(
+            (_recipes ? l.recipeBackupUnchanged : l.taskBackupPreviewUnchanged)(
+              check.unchanged,
+            ),
+          ),
           Text(l.taskBackupPreviewConflicts(check.conflicts)),
           Text(l.taskBackupPreviewUnavailable(check.unavailable)),
           if (check.conflicts > 0 || check.unavailable > 0)
-            Text(l.taskBackupBlocked),
+            Text((_recipes ? l.recipeBackupBlocked : l.taskBackupBlocked)),
         ],
       ),
-      check.canRestore ? l.taskBackupRestoreConfirm : null,
+      check.canRestore
+          ? (_recipes ? l.recipeBackupRestore : l.taskBackupRestoreConfirm)
+          : null,
     );
     if (!approve || !_current) return;
     final result = await api.inspect(widget.scope, backup, token: check.token);
     if (!_current) return;
-    _message(l.taskBackupRestored(result.restored));
+    _message(
+      (_recipes ? l.recipeBackupRestored : l.taskBackupRestored)(
+        result.restored,
+      ),
+    );
   });
 
   @override
@@ -116,19 +142,29 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
     final l = AppLocalizations.of(context);
     final permitted = ref.watch(taskBackupScopeProvider) == widget.scope;
     return Scaffold(
-      appBar: AppBar(title: Text(l.taskBackupTitle)),
+      appBar: AppBar(
+        title: Text((_recipes ? l.recipeBackupTitle : l.taskBackupTitle)),
+      ),
       body: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
         child: !permitted
-            ? Text(l.taskBackupUnavailable)
+            ? Text(
+                (_recipes
+                    ? l.recipeBackupUnavailable
+                    : l.taskBackupUnavailable),
+              )
             : ListView(
                 children: [
-                  Text(l.taskBackupScopeLabel),
+                  Text(
+                    (_recipes ? l.recipeBackupScope : l.taskBackupScopeLabel),
+                  ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: _busy ? null : _export,
                     icon: const Icon(Icons.ios_share),
-                    label: Text(l.taskBackupExport),
+                    label: Text(
+                      (_recipes ? l.recipeBackupExport : l.taskBackupExport),
+                    ),
                   ),
                   OutlinedButton.icon(
                     onPressed: _busy ? null : _restore,

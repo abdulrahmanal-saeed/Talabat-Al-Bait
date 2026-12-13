@@ -3529,6 +3529,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إدارة نسخ المهام'**
   String get taskBackupOpen;
+
+  /// No description provided for @backupSettingsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ البيت الاحتياطية'**
+  String get backupSettingsSection;
+
+  /// No description provided for @recipeBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ الوصفات والأفكار'**
+  String get recipeBackupOpen;
+
+  /// No description provided for @recipeBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الوصفات والأفكار'**
+  String get recipeBackupTitle;
+
+  /// No description provided for @recipeBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمالك هذا البيت. تشمل النسخة الوصفات وأفكار الأكل المؤكدة، وليس خطط الوجبات أو المفضلة أو التصويت. يمكن استرجاع الناقص لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.'**
+  String get recipeBackupScope;
+
+  /// No description provided for @recipeBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير الوصفات والأفكار'**
+  String get recipeBackupExport;
+
+  /// No description provided for @recipeBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي الملف على وصفات وأفكار أكل وملاحظات ومعرّفات أصحابها. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.'**
+  String get recipeBackupPrivacy;
+
+  /// No description provided for @recipeBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع الوصفات والأفكار'**
+  String get recipeBackupPreview;
+
+  /// No description provided for @recipeBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصفات والأفكار الناقصة: {count}'**
+  String recipeBackupMissing(int count);
+
+  /// No description provided for @recipeBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String recipeBackupUnchanged(int count);
+
+  /// No description provided for @recipeBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع أي وصفات أو أفكار ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة.'**
+  String get recipeBackupBlocked;
+
+  /// No description provided for @recipeBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع الوصفات والأفكار الناقصة'**
+  String get recipeBackupRestore;
+
+  /// No description provided for @recipeBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المسترجعة: {count}'**
+  String recipeBackupRestored(int count);
+
+  /// No description provided for @recipeBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الوصفات غير متاح. تحقق من الاتصال وصلاحيتك في البيت.'**
+  String get recipeBackupUnavailable;
+
+  /// No description provided for @recipeBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت الوصفات أو الأفكار بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get recipeBackupStale;
+
+  /// No description provided for @recipeBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة الوصفات. تأكد من نوع الملف والبيت.'**
+  String get recipeBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -1902,4 +1902,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskBackupOpen => 'Manage task backups';
+
+  @override
+  String get backupSettingsSection => 'Household backups';
+
+  @override
+  String get recipeBackupOpen => 'Manage recipe and idea backups';
+
+  @override
+  String get recipeBackupTitle => 'Recipe and idea backup';
+
+  @override
+  String get recipeBackupScope =>
+      'For the owner of this household. Includes confirmed recipes and food ideas, not meal plans, favorites or votes. Restore adds missing entries to this same household without replacing existing entries. Internet required.';
+
+  @override
+  String get recipeBackupExport => 'Export recipes and ideas';
+
+  @override
+  String get recipeBackupPrivacy =>
+      'This file contains private recipes, food ideas, notes and creator IDs. It is not encrypted. Only save it somewhere you trust. It can be restored only to this household on this service.';
+
+  @override
+  String get recipeBackupPreview => 'Recipe and idea restore preview';
+
+  @override
+  String recipeBackupMissing(int count) {
+    return 'Missing entries: $count';
+  }
+
+  @override
+  String recipeBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String get recipeBackupBlocked =>
+      'No recipes or ideas will be restored while this file has conflicts or missing links.';
+
+  @override
+  String get recipeBackupRestore => 'Restore missing recipes and ideas';
+
+  @override
+  String recipeBackupRestored(int count) {
+    return 'Entries restored: $count';
+  }
+
+  @override
+  String get recipeBackupUnavailable =>
+      'Recipe backup is unavailable. Check your connection and household access.';
+
+  @override
+  String get recipeBackupStale =>
+      'Entries changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get recipeBackupInvalid =>
+      'The recipe backup cannot be used. Check its format and household.';
 }

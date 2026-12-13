@@ -11,17 +11,29 @@ typedef TaskBackupScope = ({String household, String actor});
 typedef TaskBackupJson = Map<String, dynamic>;
 const maxTaskBackupBytes = 1500000;
 
-TaskBackupJson parseTaskBackup(String data, String household) {
+enum BackupGroup {
+  tasks('tasks', 'tasks', 'task'),
+  recipes('food', 'entries', 'food');
+
+  const BackupGroup(this.code, this.records, this.rpc);
+  final String code, records, rpc;
+}
+
+TaskBackupJson parseTaskBackup(
+  String data,
+  String household, {
+  BackupGroup group = BackupGroup.tasks,
+}) {
   final parsed = jsonDecode(data);
   if (parsed is! TaskBackupJson ||
-      parsed['format'] != 'talabat-household-tasks' ||
+      parsed['format'] != 'talabat-household-${group.code}' ||
       parsed['version'] != 1 ||
       parsed['household_id'] != household ||
-      parsed['tasks'] is! List ||
-      (parsed['tasks'] as List).length > 500 ||
+      parsed[group.records] is! List ||
+      (parsed[group.records] as List).length > 500 ||
       parsed['signature'] is! String ||
       !RegExp(r'^[0-9a-f]{64}$').hasMatch(parsed['signature'] as String)) {
-    throw const FormatException('Invalid task backup');
+    throw const FormatException('Invalid household backup');
   }
   return parsed;
 }
@@ -65,17 +77,20 @@ abstract interface class TaskBackupApi {
   });
 }
 
-final taskBackupApiProvider = Provider<TaskBackupApi?>((ref) {
+final taskBackupApiProvider = Provider.family<TaskBackupApi?, BackupGroup>((
+  ref,
+  group,
+) {
   if (ref.watch(taskBackupScopeProvider) == null) return null;
   final client = ref.watch(supabaseClientProvider);
   return _TaskBackupApi(
     (scope) => client.rpc<TaskBackupJson>(
-      'export_household_task_backup',
+      'export_household_${group.rpc}_backup',
       params: {'p_household': scope.household},
     ),
     (scope, backup, token) async => TaskBackupPreview(
       await client.rpc<TaskBackupJson>(
-        'restore_household_task_backup',
+        'restore_household_${group.rpc}_backup',
         params: {
           'p_household': scope.household,
           'p_backup': backup,
@@ -141,7 +156,11 @@ final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
             mimeType: 'application/json',
           ),
         ],
-        fileNameOverrides: ['talabat-task-backup.json'],
+        fileNameOverrides: [
+          backup['format'] == 'talabat-household-food'
+              ? 'talabat-recipe-backup.json'
+              : 'talabat-task-backup.json',
+        ],
       ),
     );
   },
