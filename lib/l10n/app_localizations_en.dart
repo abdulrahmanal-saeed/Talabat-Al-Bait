@@ -2339,4 +2339,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingBackupInvalid =>
       'This shopping backup cannot be used. Check its format and household.';
+
+  @override
+  String get tripBackupOpen => 'Manage completed trip backups';
+
+  @override
+  String get tripBackupTitle => 'Completed trip backup';
+
+  @override
+  String get tripBackupScope =>
+      'Includes completed shopping trips and their confirmed checkout records, if present. Does not include active or paused trips or receipt photos. Recovery adds missing history to this household without running checkout. Internet required.';
+
+  @override
+  String get tripBackupExport => 'Export completed trips';
+
+  @override
+  String get tripBackupPrivacy =>
+      'This unencrypted file contains shopping history, receipt details, amounts and member IDs. Keep it somewhere you trust.';
+
+  @override
+  String get tripBackupPreview => 'Completed trip restore preview';
+
+  @override
+  String tripBackupMissing(int count) {
+    return 'Missing trip records: $count';
+  }
+
+  @override
+  String tripBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String tripBackupConflicts(int count) {
+    return 'Conflicting trip records: $count';
+  }
+
+  @override
+  String get tripBackupBlocked =>
+      'No trips will be restored if confirmation records are missing, if a receipt was used for stock, or if newer or conflicting data exists.';
+
+  @override
+  String get tripBackupRestore => 'Restore missing trip records';
+
+  @override
+  String tripBackupRestored(int count) {
+    return 'Trip records restored: $count';
+  }
+
+  @override
+  String get tripBackupUnavailable =>
+      'Trip backup is unavailable. Check your connection, household access and export size.';
+
+  @override
+  String get tripBackupStale =>
+      'Trip records changed after the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get tripBackupInvalid =>
+      'This trip backup cannot be used. Check its format and household.';
 }

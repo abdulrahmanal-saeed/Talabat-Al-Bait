@@ -4201,6 +4201,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة التسوق. تأكد من نوع الملف والبيت.'**
   String get shoppingBackupInvalid;
+
+  /// No description provided for @tripBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ مشاوير التسوق المكتملة'**
+  String get tripBackupOpen;
+
+  /// No description provided for @tripBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المشاوير المكتملة'**
+  String get tripBackupTitle;
+
+  /// No description provided for @tripBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة مشاوير التسوق المكتملة وسجلات الدفع المؤكدة إن وُجدت. لا تشمل المشاوير الجارية أو المتوقفة مؤقتًا أو صور الإيصالات. يسترجع السجل الناقص لنفس البيت دون إعادة الدفع. يلزم اتصال بالإنترنت.'**
+  String get tripBackupScope;
+
+  /// No description provided for @tripBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير المشاوير المكتملة'**
+  String get tripBackupExport;
+
+  /// No description provided for @tripBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي هذا الملف غير المشفّر على سجل التسوق وتفاصيل الإيصالات والمبالغ ومعرّفات الأعضاء. احفظه في مكان تثق به.'**
+  String get tripBackupPrivacy;
+
+  /// No description provided for @tripBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع المشاوير المكتملة'**
+  String get tripBackupPreview;
+
+  /// No description provided for @tripBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات المشاوير الناقصة: {count}'**
+  String tripBackupMissing(int count);
+
+  /// No description provided for @tripBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجلات المطابقة: {count}'**
+  String tripBackupUnchanged(int count);
+
+  /// No description provided for @tripBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات مشاوير متعارضة: {count}'**
+  String tripBackupConflicts(int count);
+
+  /// No description provided for @tripBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع المشاوير إذا نقصت سجلات التأكيد، أو استُخدم إيصال للمخزون، أو وُجدت بيانات أحدث أو متعارضة.'**
+  String get tripBackupBlocked;
+
+  /// No description provided for @tripBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع سجلات المشاوير الناقصة'**
+  String get tripBackupRestore;
+
+  /// No description provided for @tripBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات المشاوير المسترجعة: {count}'**
+  String tripBackupRestored(int count);
+
+  /// No description provided for @tripBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ المشاوير غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.'**
+  String get tripBackupUnavailable;
+
+  /// No description provided for @tripBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت سجلات المشاوير بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get tripBackupStale;
+
+  /// No description provided for @tripBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة المشاوير. تأكد من نوع الملف والبيت.'**
+  String get tripBackupInvalid;
 }
 
 class _AppLocalizationsDelegate
