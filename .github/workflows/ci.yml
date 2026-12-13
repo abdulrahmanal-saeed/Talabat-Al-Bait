@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with: { distribution: temurin, java-version: '17', cache: gradle }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: '3.50.1', cache: true }
       - run: flutter --version
@@ -53,7 +53,23 @@ jobs:
             DEFINES="$DEFINES --dart-define FIREBASE_ENABLED=true"
           fi
           echo "DART_DEFINES=$DEFINES" >> "$GITHUB_ENV"
-      - run: flutter build apk --debug $DART_DEFINES
+      - name: Build debug APK
+        shell: bash
+        run: |
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          set +e
+          flutter build apk --debug $DART_DEFINES 2>&1 | tee "$log"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          if (( result[1] != 0 )); then exit "${result[1]}"; fi
+          if (( result[0] == 0 )); then exit 0; fi
+          if ! grep -Eq 'Could not GET .*https://repo\.maven\.apache\.org/.*Received status code 429' "$log"; then
+            exit "${result[0]}"
+          fi
+          echo 'Maven Central rate-limited the download. Retrying once after 60 seconds.'
+          sleep 60
+          flutter build apk --debug $DART_DEFINES
       - uses: actions/upload-artifact@v4
         with:
           name: talabat-debug-apk
