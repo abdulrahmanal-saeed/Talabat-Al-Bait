@@ -40,3 +40,12 @@ previous known FID for that actor. Signing out attempts both scoped backend
 removal and native FCM unregistration before ending the session. Offline
 cleanup is best effort, so the generic lock-screen copy and verified inbox
 lookup remain required even when an old registration still exists.
+
+## Notification settings
+
+The recipient can save mute choices for the currently covered shopping-list,
+recurring-shopping, meal-plan and budget thresholds, and set or remove quiet
+hours in the active household's timezone. The worker rechecks preferences at
+delivery; existing history is not rewritten. Saves are checked against the
+last-read revision to avoid overwriting an edit made on the other phone.
+Grouping and additional producer categories are separate work.

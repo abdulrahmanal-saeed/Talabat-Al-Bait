@@ -1161,5 +1161,20 @@
   "notificationInboxRecurring": "Recurring shopping reminder",
   "notificationInboxMeal": "Meal plan updated",
   "notificationInboxBudget": "Budget update",
-  "notificationInboxGeneric": "Household update"
+  "notificationInboxGeneric": "Household update",
+  "notificationPrefsTitle": "Notification settings",
+  "notificationPrefsScope": "Choose which updates to receive. Changes apply to future delivery and do not erase the inbox.",
+  "notificationPrefsQuiet": "Quiet hours",
+  "notificationPrefsZone": "Push is deferred during quiet hours in {zone}.",
+  "notificationPrefsStart": "Starts",
+  "notificationPrefsEnd": "Ends",
+  "notificationPrefsUnset": "Not set",
+  "notificationPrefsClear": "Turn off quiet hours",
+  "notificationPrefsInvalid": "Set two different times, or turn quiet hours off.",
+  "notificationPrefsConflict": "Could not confirm the save. Refresh to check for changes from another phone.",
+  "@notificationPrefsZone": {
+    "placeholders": {
+      "zone": {}
+    }
+  }
 }

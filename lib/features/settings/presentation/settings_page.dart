@@ -6,6 +6,8 @@ import '../../../core/settings/digits.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../auth/data/auth_api.dart';
+import '../../notifications/notification_inbox.dart';
+import '../../notifications/notification_preferences.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/sync_status_badge.dart';
@@ -91,6 +93,17 @@ class SettingsPage extends ConsumerWidget {
           ),
           if (backendEnabled)
             section(l.accountSection, const _AccountSection()),
+          if (ref.watch(inboxScopeProvider) != null)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.notificationPrefsTitle),
+              leading: const Icon(Icons.notifications_outlined),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationPreferencesPage(),
+                ),
+              ),
+            ),
           if (ref.watch(taskBackupScopeProvider) case final scope?)
             section(
               l.backupSettingsSection,
