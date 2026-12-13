@@ -5031,7 +5031,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationInboxShopping.
   ///
   /// In ar, this message translates to:
-  /// **'تحديث قائمة السوق'**
+  /// **'طلب جديد في السوق'**
   String get notificationInboxShopping;
 
   /// No description provided for @notificationInboxRecurring.
@@ -5127,7 +5127,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPrefsGroupScope.
   ///
   /// In ar, this message translates to:
-  /// **'اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.'**
+  /// **'اجمع إضافات وتعديلات السوق العادية في فترات من خمس دقائق. الطلبات العاجلة مش بتتجمع، وكل تحديث بيفضل في سجل الإشعارات.'**
   String get notificationPrefsGroupScope;
 
   /// No description provided for @notificationEventIdea.
@@ -5165,6 +5165,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتملت جولة السوق'**
   String get notificationEventTrip;
+
+  /// No description provided for @notificationShoppingUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب سوق عاجل'**
+  String get notificationShoppingUrgent;
+
+  /// No description provided for @notificationShoppingEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعدل طلب في السوق'**
+  String get notificationShoppingEdit;
 }
 
 class _AppLocalizationsDelegate

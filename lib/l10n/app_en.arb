@@ -1157,7 +1157,7 @@
   "notificationInboxReadOne": "Mark as read",
   "notificationInboxEmpty": "No notifications yet.",
   "notificationInboxMore": "Load older notifications",
-  "notificationInboxShopping": "Shopping list updated",
+  "notificationInboxShopping": "New shopping item",
   "notificationInboxRecurring": "Recurring shopping reminder",
   "notificationInboxMeal": "Meal plan updated",
   "notificationInboxBudget": "Budget update",
@@ -1178,11 +1178,13 @@
     }
   },
   "notificationPrefsGroup": "Group shopping updates",
-  "notificationPrefsGroupScope": "Combine routine shopping additions in five-minute windows. Each update remains in the inbox.",
+  "notificationPrefsGroupScope": "Combine routine shopping additions and edits in five-minute windows. Urgent requests are not grouped. Each update remains in the inbox.",
   "notificationEventIdea": "New meal idea",
   "notificationEventVote": "Meal vote",
   "notificationEventReceipt": "New receipt",
   "notificationEventExpense": "New expense",
   "notificationEventTask": "Task assigned to you",
-  "notificationEventTrip": "Shopping trip completed"
+  "notificationEventTrip": "Shopping trip completed",
+  "notificationShoppingUrgent": "Urgent shopping request",
+  "notificationShoppingEdit": "Shopping item updated"
 }

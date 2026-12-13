@@ -25,6 +25,8 @@ void main() {
   });
   test('routes only known server-confirmed event types', () {
     expect(notificationDestination('shopping_item_added'), '/market');
+    expect(notificationDestination('shopping_urgent'), '/market');
+    expect(notificationDestination('shopping_item_updated'), '/market');
     expect(notificationDestination('meal_planned'), '/food');
     expect(notificationDestination('budget_threshold'), '/budget');
     expect(notificationDestination('recurring_reminder'), '/market/recurring');

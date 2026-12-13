@@ -171,10 +171,10 @@ select ok(tests.throws_with_state(
 -- counts run as service_role.
 select tests.as_service_role();
 select is((select count(*) from public.notification_queue
-  where type = 'shopping_item_added')::int, 1,
+  where type = 'shopping_urgent')::int, 1,
   'exactly one member is notified of the new item');                            -- 9
 select is((select user_id::text from public.notification_queue
-  where type = 'shopping_item_added'),
+  where type = 'shopping_urgent'),
   (select v from ctx where k='alice'),
   'the notification goes to the other member');                                 -- 10
 
@@ -189,7 +189,7 @@ values ((select v from ctx where k='household_a')::uuid,
         (select v from ctx where k='bob')::uuid);
 select tests.as_service_role();
 select is((select count(*) from public.notification_queue
-  where type = 'shopping_item_added')::int, 1,
+  where type = 'shopping_item_added')::int, 0,
   'a muted member is not notified');                                            -- 11
 
 -- C. Recurring engine --------------------------------------------------------

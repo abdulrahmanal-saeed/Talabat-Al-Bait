@@ -2865,7 +2865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationInboxMore => 'Load older notifications';
 
   @override
-  String get notificationInboxShopping => 'Shopping list updated';
+  String get notificationInboxShopping => 'New shopping item';
 
   @override
   String get notificationInboxRecurring => 'Recurring shopping reminder';
@@ -2919,7 +2919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPrefsGroupScope =>
-      'Combine routine shopping additions in five-minute windows. Each update remains in the inbox.';
+      'Combine routine shopping additions and edits in five-minute windows. Urgent requests are not grouped. Each update remains in the inbox.';
 
   @override
   String get notificationEventIdea => 'New meal idea';
@@ -2938,4 +2938,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationEventTrip => 'Shopping trip completed';
+
+  @override
+  String get notificationShoppingUrgent => 'Urgent shopping request';
+
+  @override
+  String get notificationShoppingEdit => 'Shopping item updated';
 }

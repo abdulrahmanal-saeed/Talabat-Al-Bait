@@ -1174,7 +1174,7 @@
   "notificationInboxReadOne": "تحديد كمقروء",
   "notificationInboxEmpty": "لا توجد إشعارات بعد.",
   "notificationInboxMore": "عرض الإشعارات الأقدم",
-  "notificationInboxShopping": "تحديث قائمة السوق",
+  "notificationInboxShopping": "طلب جديد في السوق",
   "notificationInboxRecurring": "تذكير بمشتريات متكررة",
   "notificationInboxMeal": "تحديث خطة الأكل",
   "notificationInboxBudget": "تحديث الميزانية",
@@ -1195,11 +1195,13 @@
     }
   },
   "notificationPrefsGroup": "تجميع تحديثات السوق",
-  "notificationPrefsGroupScope": "اجمع إضافات السوق العادية في فترات من خمس دقائق. كل تحديث يفضل موجود في سجل الإشعارات.",
+  "notificationPrefsGroupScope": "اجمع إضافات وتعديلات السوق العادية في فترات من خمس دقائق. الطلبات العاجلة مش بتتجمع، وكل تحديث بيفضل في سجل الإشعارات.",
   "notificationEventIdea": "فكرة أكلة جديدة",
   "notificationEventVote": "تصويت على وجبة",
   "notificationEventReceipt": "إيصال جديد",
   "notificationEventExpense": "مصروف جديد",
   "notificationEventTask": "تم تعيين مهمة لك",
-  "notificationEventTrip": "اكتملت جولة السوق"
+  "notificationEventTrip": "اكتملت جولة السوق",
+  "notificationShoppingUrgent": "طلب سوق عاجل",
+  "notificationShoppingEdit": "اتعدل طلب في السوق"
 }
