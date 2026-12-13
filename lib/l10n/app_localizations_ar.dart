@@ -1459,4 +1459,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inventoryStockNote => 'ملاحظات المخزون';
+
+  @override
+  String get priceSaveWithReceipt => 'هيسجّل السعر مع حفظ الفاتورة';
+
+  @override
+  String get priceSavedWithReceipt => 'متسجّل في سجل الأسعار';
+
+  @override
+  String get priceRemoveFromReceipt => 'إلغاء ربط السعر';
+
+  @override
+  String get pricePaidLineRequired => 'المدفوع للبند (مطلوب)';
 }

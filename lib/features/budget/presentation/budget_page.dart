@@ -411,7 +411,7 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                       title: Text(item['name'] as String),
                       subtitle: Text(
                         item['total_minor'] is int
-                            ? '${formatDigits(item['quantity'] as String, digits)} · ${l.priceLinkLine}'
+                            ? '${formatDigits(item['quantity'] as String, digits)} · ${item['price_recorded'] == true ? l.priceSavedWithReceipt : l.priceLinkLine}'
                             : formatDigits(item['quantity'] as String, digits),
                       ),
                       leading: IconButton(
@@ -421,7 +421,9 @@ class _BudgetPageState extends ConsumerState<BudgetPage> {
                                 .pop(('stock', item as FinanceJson)),
                         icon: const Icon(Icons.inventory_2_outlined),
                       ),
-                      onTap: item['total_minor'] is int
+                      onTap:
+                          item['total_minor'] is int &&
+                              item['price_recorded'] != true
                           ? () => Navigator.of(context).pop(item)
                           : null,
                       trailing: switch (item['total_minor']) {

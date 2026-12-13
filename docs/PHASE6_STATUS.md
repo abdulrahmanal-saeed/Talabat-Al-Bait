@@ -119,3 +119,13 @@ cleaning supplies or a household-entered location name. Unassigned items stay
 visible in their own group. Location and the optional item note sync through
 the existing household inventory feed. Changing them does not move quantities
 between batches or change expiry dates, receipts, or recorded expenses.
+
+## Price capture at receipt confirmation
+
+For a receipt line with an explicitly entered quantity and paid line total,
+choose a matching household catalog product, the size of one package and its
+unit while entering the receipt. Confirming the purchase then saves the price
+record in the same transaction. Lines without a confirmed match remain valid
+receipt lines but do not create history. A retry cannot create a duplicate.
+Existing receipts retain the explicit price-link action; there is no historical
+backfill or price inference from estimates, basket totals or shopping-list items.

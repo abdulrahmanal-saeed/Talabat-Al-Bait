@@ -675,5 +675,9 @@
   "inventoryCustomLocationName": "Location name",
   "inventoryCustomLocationRequired": "Enter a location name.",
   "inventoryNoLocation": "No location",
-  "inventoryStockNote": "Stock notes"
+  "inventoryStockNote": "Stock notes",
+  "priceSaveWithReceipt": "Record price when receipt is saved",
+  "priceSavedWithReceipt": "Recorded in price history",
+  "priceRemoveFromReceipt": "Remove price match",
+  "pricePaidLineRequired": "Paid line total (required)"
 }
