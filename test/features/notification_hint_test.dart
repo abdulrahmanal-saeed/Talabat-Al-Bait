@@ -36,6 +36,9 @@ void main() {
     expect(notificationDestination('expense_added'), '/budget');
     expect(notificationDestination('task_assigned'), '/tasks');
     expect(notificationDestination('trip_completed'), '/market');
+    expect(notificationDestination('meal_upcoming'), '/food');
+    expect(notificationDestination('task_due'), '/tasks');
+    expect(notificationDestination('task_overdue'), '/tasks');
     expect(notificationDestination('/settings'), '/notifications');
   });
 }

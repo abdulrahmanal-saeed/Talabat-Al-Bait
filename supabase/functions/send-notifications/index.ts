@@ -352,7 +352,20 @@ export function createHandler(f: FetchFn, env: Env) {
       } catch (e) {
         results.push(`recurring error: ${e}`);
       }
+      // Only the recovery clock runs the calendar scan. Queue-triggered
+      // wake calls continue to deliver without starting another scan.
+      let calendarProcessed: number | undefined;
+      const request = await req.json().catch(() => null);
+      if (request?.run_calendar_reminders === true) {
+        try {
+          calendarProcessed = (await rpc(f, env, 'process_calendar_reminders', { p_batch: 100 })) ?? 0;
+        } catch (e) {
+          calendarProcessed = -1;
+          results.push(`calendar reminder error: ${e}`);
+        }
+      }
       return Response.json({
+        calendar_processed: calendarProcessed,
         claimed: jobs.length,
         results,
         recurring_processed: recurringProcessed,

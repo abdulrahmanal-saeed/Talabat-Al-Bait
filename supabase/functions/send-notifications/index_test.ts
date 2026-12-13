@@ -267,6 +267,27 @@ Deno.test('a recurring-scheduler failure never blocks notification delivery', as
   assertStringIncludes(String(body.results[0]), 'recurring error');
 });
 
+Deno.test('only a recovery-clock request runs calendar reminders', async () => {
+  resetTokenCache();
+  const env = await makeEnv();
+  const { f, calls } = makeFetch([
+    { match: (u) => u.includes('/rpc/claim_notification_batch'), respond: () => json([]) },
+    { match: (u) => u.includes('/rpc/process_recurring_due'), respond: () => json(0) },
+    { match: (u) => u.includes('/rpc/process_calendar_reminders'), respond: () => json(3) },
+  ]);
+  const handler = createHandler(f, env);
+  const call = (body: string) => handler(new Request('https://fn', {
+    method: 'POST', headers: { authorization: `Bearer ${ENV.WORKER_SECRET}` }, body,
+  }));
+  const wake = await call('{}');
+  assertEquals(wake.status, 200);
+  assertEquals(calls.filter((c) => c.url.includes('/rpc/process_calendar_reminders')).length, 0);
+  const recovery = await call('{"run_calendar_reminders":true}');
+  assertEquals(recovery.status, 200);
+  assertEquals((await recovery.json()).calendar_processed, 3);
+  assertEquals(calls.filter((c) => c.url.includes('/rpc/process_calendar_reminders')).length, 1);
+});
+
 Deno.test('quietUntil: inside and outside the window', () => {
   const p = zoneProbe();
   const start = `${String((p.h + 23) % 24).padStart(2, '0')}:00`;

@@ -30,4 +30,4 @@ jobs:
           curl -sf -X POST "$FUNCTION_URL" \
             -H "Authorization: Bearer $WORKER_SECRET" \
             -H "Content-Type: application/json" \
-            -d '{}'
+            -d '{"run_calendar_reminders":true}'
