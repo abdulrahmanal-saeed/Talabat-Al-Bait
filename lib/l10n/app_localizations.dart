@@ -2581,6 +2581,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المشتريات دي كلها في نفس اليوم.'**
   String get priceTrendOneDay;
+
+  /// No description provided for @offersCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن بسجل المشتريات'**
+  String get offersCompare;
+
+  /// No description provided for @offersCompareHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار نفس الصنف واكتب إجمالي الكمية اللي سعر العرض بيغطيها. المقارنة مش هتغيّر العرض المحفوظ.'**
+  String get offersCompareHint;
+
+  /// No description provided for @offersCompareBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفس الصنف والعملة والوحدة. العرض مش متحقق منه، والسعر التاني من مشتريات سابقة.'**
+  String get offersCompareBasis;
+
+  /// No description provided for @offersLastRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحدث شراء مسجّل: {rate}'**
+  String offersLastRecorded(String rate);
 }
 
 class _AppLocalizationsDelegate

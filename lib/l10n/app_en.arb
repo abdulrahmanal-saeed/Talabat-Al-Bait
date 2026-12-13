@@ -614,5 +614,16 @@
   },
   "priceTrendTitle": "Recorded price trend",
   "priceTrendBasis": "Each dot is one recorded unit price on its purchase date. Exact prices are listed below.",
-  "priceTrendOneDay": "These purchases are all from the same date."
+  "priceTrendOneDay": "These purchases are all from the same date.",
+  "offersCompare": "Compare with purchase history",
+  "offersCompareHint": "Choose the matching product and enter the total quantity covered by this offer price. This comparison does not change the saved offer.",
+  "offersCompareBasis": "Same product, currency and unit. The offer is unverified; the purchase below is historical.",
+  "offersLastRecorded": "Most recent recorded purchase: {rate}",
+  "@offersLastRecorded": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  }
 }

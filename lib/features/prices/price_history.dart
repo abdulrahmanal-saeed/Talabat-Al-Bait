@@ -170,7 +170,7 @@ class _HistoryPageState extends ConsumerState<PriceHistoryPage> {
                                   Text(
                                     l.priceNormalized(
                                       formatDigits(
-                                        _displayRate(
+                                        displayUnitRate(
                                           row['normalized_minor'] as String,
                                         ),
                                         digits,
@@ -208,7 +208,7 @@ class _PriceSummaryCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final unitLabel = unit == 'piece' ? l.priceOnePiece : _unit(l, unit);
     String rate(BigInt amount) => l.priceNormalized(
-      formatDigits(_displayRate(amount.toString()), digits),
+      formatDigits(displayUnitRate(amount.toString()), digits),
       currency,
       unitLabel,
     );
@@ -243,17 +243,24 @@ class _PriceSummaryCard extends StatelessWidget {
 
 // The server rounds the exact rate once to whole minor units. BigInt
 // preserves the result for unusually small package sizes.
-String _displayRate(String minor) {
+String displayUnitRate(String minor) {
   final rounded = BigInt.parse(minor);
   final hundred = BigInt.from(100);
   return '${rounded ~/ hundred}.${(rounded % hundred).toString().padLeft(2, '0')}';
 }
 
 class LinkPriceDialog extends ConsumerStatefulWidget {
-  const LinkPriceDialog(this.lineName, this.paid, this.quantity, {super.key});
+  const LinkPriceDialog(
+    this.lineName,
+    this.paid,
+    this.quantity, {
+    this.offer = false,
+    super.key,
+  });
   final String lineName;
   final String paid;
   final String quantity;
+  final bool offer;
   @override
   ConsumerState<LinkPriceDialog> createState() => _LinkPriceDialogState();
 }
@@ -278,14 +285,14 @@ class _LinkPriceDialogState extends ConsumerState<LinkPriceDialog> {
     final product = products.any((p) => p.id == _product) ? _product : null;
     return AlertDialog(
       scrollable: true,
-      title: Text(l.priceLinkLine),
+      title: Text(widget.offer ? l.offersCompare : l.priceLinkLine),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${widget.lineName} · ${widget.paid}'),
-          Text('${l.inventoryQuantity}: ${widget.quantity}'),
-          Text(l.pricePackageHint),
+          if (!widget.offer) Text('${l.inventoryQuantity}: ${widget.quantity}'),
+          Text(widget.offer ? l.offersCompareHint : l.pricePackageHint),
           if (catalog.isLoading) const LinearProgressIndicator(),
           if (catalog.hasError) Text(l.errorGeneric),
           if (catalog.hasValue && products.isEmpty) Text(l.priceNoProducts),
@@ -306,7 +313,9 @@ class _LinkPriceDialogState extends ConsumerState<LinkPriceDialog> {
             TextField(
               controller: _size,
               decoration: InputDecoration(
-                labelText: l.pricePackageSize,
+                labelText: widget.offer
+                    ? l.inventoryQuantity
+                    : l.pricePackageSize,
                 errorText: _invalid ? l.inventoryInvalid : null,
               ),
               keyboardType: const TextInputType.numberWithOptions(
@@ -348,7 +357,7 @@ class _LinkPriceDialogState extends ConsumerState<LinkPriceDialog> {
                     _unitCode,
                   ));
                 },
-          child: Text(l.marketSave),
+          child: Text(widget.offer ? l.offersCompare : l.marketSave),
         ),
       ],
     );

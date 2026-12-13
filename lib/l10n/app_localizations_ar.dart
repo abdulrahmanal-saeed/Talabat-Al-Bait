@@ -1356,4 +1356,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get priceTrendOneDay => 'المشتريات دي كلها في نفس اليوم.';
+
+  @override
+  String get offersCompare => 'قارن بسجل المشتريات';
+
+  @override
+  String get offersCompareHint =>
+      'اختار نفس الصنف واكتب إجمالي الكمية اللي سعر العرض بيغطيها. المقارنة مش هتغيّر العرض المحفوظ.';
+
+  @override
+  String get offersCompareBasis =>
+      'نفس الصنف والعملة والوحدة. العرض مش متحقق منه، والسعر التاني من مشتريات سابقة.';
+
+  @override
+  String offersLastRecorded(String rate) {
+    return 'أحدث شراء مسجّل: $rate';
+  }
 }
