@@ -402,5 +402,62 @@
     }
   },
   "shoppingModeNoSession": "Start a shopping trip for a focused run: a simple screen, big checkboxes and a live total.",
-  "shoppingModeFinalizeFailed": "No connection. We will finish the trip as soon as it is back."
+  "shoppingModeFinalizeFailed": "No connection. We will finish the trip as soon as it is back.",
+  "inventory": "Inventory",
+  "inventorySetup": "Sign in and join a household to use shared inventory.",
+  "inventoryEmpty": "No items yet. Add an item, then record its first batch.",
+  "inventoryAddItem": "Add item",
+  "inventoryItemName": "Item name",
+  "inventoryUnit": "Unit",
+  "inventoryPieces": "Pieces",
+  "inventoryKg": "kg",
+  "inventoryL": "L",
+  "inventoryAddBatch": "Add batch",
+  "inventoryQuantity": "Quantity",
+  "inventoryExpiry": "Expiry date",
+  "inventoryNoExpiry": "No expiry date",
+  "inventoryExpired": "Past expiry date",
+  "inventoryToday": "Expires today",
+  "inventorySoon": "Expires within 7 days",
+  "inventoryHave": "In stock",
+  "inventoryLow": "Running low",
+  "inventoryOut": "Out of stock",
+  "inventoryUse": "Record use",
+  "inventoryCorrect": "Correct batch",
+  "inventoryDiscard": "Discard batch",
+  "inventoryDiscardPrompt": "Confirm that you discarded the remaining stock in this batch.",
+  "inventoryPending": "Saved on this device. Waiting to sync.",
+  "inventoryRejected": "Change not saved. Check the current stock and try again.",
+  "inventoryStale": "Someone already changed this batch. Check the current stock before trying again.",
+  "inventoryDuplicate": "This item may already exist. Check the list before adding it again.",
+  "inventoryRemoveDraft": "Remove rejected draft",
+  "inventoryRetry": "Sync now",
+  "inventoryInvalid": "Check the name or quantity and try again.",
+  "inventoryLastKnown": "Showing the last synced stock. Changes appear after sync.",
+  "inventoryClearExpiry": "Clear expiry date",
+  "inventoryDetails": "Show quantities",
+  "inventorySummary": "Hide quantities",
+  "inventoryNoBatches": "No remaining batches.",
+  "inventoryStockNeeded": "Available stock excludes batches past their expiry date.",
+  "inventoryUtcDates": "Expiry dates are shown using UTC because the household time zone is unavailable.",
+  "inventoryExpiryDateValue": "Expiry: {date}",
+  "inventoryBatchQuantity": "{quantity} {unit}",
+  "@inventoryExpiryDateValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@inventoryBatchQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryFirstSync": "Waiting for the first inventory sync."
 }

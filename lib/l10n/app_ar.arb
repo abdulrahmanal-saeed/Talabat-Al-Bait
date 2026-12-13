@@ -419,5 +419,62 @@
     }
   },
   "shoppingModeNoSession": "ابدأ جولة تسوق عشان تشتري بتركيز: شاشة بسيطة، مربعات كبيرة، ومجموع مباشر.",
-  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع."
+  "shoppingModeFinalizeFailed": "مفيش نت. هنكمل الإنهاء أول ما يرجع.",
+  "inventory": "المخزون",
+  "inventorySetup": "سجّل الدخول وانضم لبيت علشان تستخدم المخزون المشترك.",
+  "inventoryEmpty": "المخزون فاضي. ضيف صنف وبعدين سجّل أول دفعة.",
+  "inventoryAddItem": "إضافة صنف",
+  "inventoryItemName": "اسم الصنف",
+  "inventoryUnit": "الوحدة",
+  "inventoryPieces": "قطع",
+  "inventoryKg": "كجم",
+  "inventoryL": "لتر",
+  "inventoryAddBatch": "إضافة دفعة",
+  "inventoryQuantity": "الكمية",
+  "inventoryExpiry": "تاريخ الصلاحية",
+  "inventoryNoExpiry": "من غير تاريخ صلاحية",
+  "inventoryExpired": "عدّى تاريخ الصلاحية",
+  "inventoryToday": "تنتهي الصلاحية النهارده",
+  "inventorySoon": "الصلاحية تنتهي خلال ٧ أيام",
+  "inventoryHave": "موجود",
+  "inventoryLow": "قرب يخلص",
+  "inventoryOut": "خلص",
+  "inventoryUse": "تسجيل استخدام",
+  "inventoryCorrect": "تصحيح الدفعة",
+  "inventoryDiscard": "التخلص من الدفعة",
+  "inventoryDiscardPrompt": "أكد إنك تخلّصت من الكمية الباقية في الدفعة دي.",
+  "inventoryPending": "اتحفظ على الجهاز ومستني المزامنة.",
+  "inventoryRejected": "التغيير ما اتحفظش. راجع المخزون الحالي وجرّب تاني.",
+  "inventoryStale": "في حد غيّر الدفعة دي. راجع المخزون الحالي قبل ما تحاول تاني.",
+  "inventoryDuplicate": "الصنف ده ممكن يكون موجود. راجع القائمة قبل ما تضيفه تاني.",
+  "inventoryRemoveDraft": "إلغاء المسودة المرفوضة",
+  "inventoryRetry": "زامن دلوقتي",
+  "inventoryInvalid": "راجع الاسم أو الكمية وجرّب تاني.",
+  "inventoryLastKnown": "ده آخر مخزون متزامن. التغييرات بتظهر بعد المزامنة.",
+  "inventoryClearExpiry": "مسح تاريخ الصلاحية",
+  "inventoryDetails": "عرض الكميات",
+  "inventorySummary": "إخفاء الكميات",
+  "inventoryNoBatches": "مفيش دفعات متبقية.",
+  "inventoryStockNeeded": "المخزون المتاح ما بيحسبش الدفعات اللي عدّى تاريخ صلاحيتها.",
+  "inventoryUtcDates": "تواريخ الصلاحية معروضة بتوقيت UTC لأن توقيت البيت مش متاح.",
+  "inventoryExpiryDateValue": "الصلاحية: {date}",
+  "inventoryBatchQuantity": "{quantity} {unit}",
+  "@inventoryExpiryDateValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@inventoryBatchQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryFirstSync": "المخزون مستني أول مزامنة."
 }

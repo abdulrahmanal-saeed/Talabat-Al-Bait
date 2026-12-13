@@ -1021,4 +1021,137 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingModeFinalizeFailed =>
       'No connection. We will finish the trip as soon as it is back.';
+
+  @override
+  String get inventory => 'Inventory';
+
+  @override
+  String get inventorySetup =>
+      'Sign in and join a household to use shared inventory.';
+
+  @override
+  String get inventoryEmpty =>
+      'No items yet. Add an item, then record its first batch.';
+
+  @override
+  String get inventoryAddItem => 'Add item';
+
+  @override
+  String get inventoryItemName => 'Item name';
+
+  @override
+  String get inventoryUnit => 'Unit';
+
+  @override
+  String get inventoryPieces => 'Pieces';
+
+  @override
+  String get inventoryKg => 'kg';
+
+  @override
+  String get inventoryL => 'L';
+
+  @override
+  String get inventoryAddBatch => 'Add batch';
+
+  @override
+  String get inventoryQuantity => 'Quantity';
+
+  @override
+  String get inventoryExpiry => 'Expiry date';
+
+  @override
+  String get inventoryNoExpiry => 'No expiry date';
+
+  @override
+  String get inventoryExpired => 'Past expiry date';
+
+  @override
+  String get inventoryToday => 'Expires today';
+
+  @override
+  String get inventorySoon => 'Expires within 7 days';
+
+  @override
+  String get inventoryHave => 'In stock';
+
+  @override
+  String get inventoryLow => 'Running low';
+
+  @override
+  String get inventoryOut => 'Out of stock';
+
+  @override
+  String get inventoryUse => 'Record use';
+
+  @override
+  String get inventoryCorrect => 'Correct batch';
+
+  @override
+  String get inventoryDiscard => 'Discard batch';
+
+  @override
+  String get inventoryDiscardPrompt =>
+      'Confirm that you discarded the remaining stock in this batch.';
+
+  @override
+  String get inventoryPending => 'Saved on this device. Waiting to sync.';
+
+  @override
+  String get inventoryRejected =>
+      'Change not saved. Check the current stock and try again.';
+
+  @override
+  String get inventoryStale =>
+      'Someone already changed this batch. Check the current stock before trying again.';
+
+  @override
+  String get inventoryDuplicate =>
+      'This item may already exist. Check the list before adding it again.';
+
+  @override
+  String get inventoryRemoveDraft => 'Remove rejected draft';
+
+  @override
+  String get inventoryRetry => 'Sync now';
+
+  @override
+  String get inventoryInvalid => 'Check the name or quantity and try again.';
+
+  @override
+  String get inventoryLastKnown =>
+      'Showing the last synced stock. Changes appear after sync.';
+
+  @override
+  String get inventoryClearExpiry => 'Clear expiry date';
+
+  @override
+  String get inventoryDetails => 'Show quantities';
+
+  @override
+  String get inventorySummary => 'Hide quantities';
+
+  @override
+  String get inventoryNoBatches => 'No remaining batches.';
+
+  @override
+  String get inventoryStockNeeded =>
+      'Available stock excludes batches past their expiry date.';
+
+  @override
+  String get inventoryUtcDates =>
+      'Expiry dates are shown using UTC because the household time zone is unavailable.';
+
+  @override
+  String inventoryExpiryDateValue(String date) {
+    return 'Expiry: $date';
+  }
+
+  @override
+  String inventoryBatchQuantity(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String get inventoryFirstSync => 'Waiting for the first inventory sync.';
 }

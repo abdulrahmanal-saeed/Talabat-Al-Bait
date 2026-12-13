@@ -6,6 +6,7 @@ import '../features/budget/presentation/budget_page.dart';
 import '../features/food/presentation/food_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/household/presentation/household_page.dart';
+import '../features/inventory/presentation/inventory_page.dart';
 import '../features/market/presentation/market_page.dart';
 import '../features/market/presentation/recurring_page.dart';
 import '../features/market/presentation/shopping_mode_page.dart';
@@ -44,6 +45,11 @@ GoRouter buildRouter({String initialLocation = '/home'}) => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/inventory',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, _) => const InventoryPage(),
     ),
     GoRoute(
       path: '/settings',
