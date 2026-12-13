@@ -14,7 +14,8 @@ const maxTaskBackupBytes = 1500000;
 enum BackupGroup {
   tasks('tasks', 'tasks', 'task'),
   recipes('food', 'entries', 'food'),
-  meals('meals', 'meals', 'meal');
+  meals('meals', 'meals', 'meal'),
+  inventory('inventory', 'items', 'inventory');
 
   const BackupGroup(this.code, this.records, this.rpc);
   final String code, records, rpc;
@@ -32,6 +33,9 @@ TaskBackupJson parseTaskBackup(
       parsed['household_id'] != household ||
       parsed[group.records] is! List ||
       (parsed[group.records] as List).length > 500 ||
+      (group == BackupGroup.inventory &&
+          (parsed['batches'] is! List ||
+              (parsed['batches'] as List).length > 500)) ||
       parsed['signature'] is! String ||
       !RegExp(r'^[0-9a-f]{64}$').hasMatch(parsed['signature'] as String)) {
     throw const FormatException('Invalid household backup');
@@ -161,6 +165,7 @@ final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
           switch (backup['format']) {
             'talabat-household-food' => 'talabat-recipe-backup.json',
             'talabat-household-meals' => 'talabat-meal-backup.json',
+            'talabat-household-inventory' => 'talabat-inventory-backup.json',
             _ => 'talabat-task-backup.json',
           },
         ],

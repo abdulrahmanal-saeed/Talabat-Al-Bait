@@ -2006,4 +2006,68 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mealBackupInvalid =>
       'لا يمكن استخدام نسخة الوجبات. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get inventoryBackupOpen => 'إدارة نسخ المخزون';
+
+  @override
+  String get inventoryBackupTitle => 'نسخ المخزون واسترجاعه';
+
+  @override
+  String get inventoryBackupScope =>
+      'تشمل النسخة أصناف المخزون المؤكدة ودفعاتها وسجل حركتها. يمكن للمالك استرجاع السجلات الناقصة لنفس البيت فقط إذا لم تُسجّل تغييرات في المخزون منذ النسخ. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get inventoryBackupExport => 'تصدير نسخة المخزون';
+
+  @override
+  String get inventoryBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على سجلات مخزون خاصة وروابط لبنود الإيصالات، دون مبالغها أو صورها. احفظه في مكان تثق به.';
+
+  @override
+  String get inventoryBackupPreview => 'معاينة استرجاع المخزون';
+
+  @override
+  String inventoryBackupMissing(int count) {
+    return 'الأصناف أو الدفعات الناقصة: $count';
+  }
+
+  @override
+  String inventoryBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String inventoryBackupConflicts(int count) {
+    return 'الأصناف أو الدفعات المتعارضة: $count';
+  }
+
+  @override
+  String inventoryBackupUnresolved(int count) {
+    return 'روابط ناقصة أو حركة مخزون أحدث: $count';
+  }
+
+  @override
+  String get inventoryBackupBlocked =>
+      'لن يُسترجع المخزون من هذا الملف. قد تكون حركة المخزون تغيّرت، أو توجد سجلات مطلوبة ناقصة أو متعارضة.';
+
+  @override
+  String get inventoryBackupRestore => 'استرجاع سجلات المخزون الناقصة';
+
+  @override
+  String inventoryBackupRestored(int count) {
+    return 'سجلات المخزون المسترجعة: $count';
+  }
+
+  @override
+  String get inventoryBackupUnavailable =>
+      'نسخ المخزون غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم النسخة.';
+
+  @override
+  String get inventoryBackupStale =>
+      'تغيّر المخزون بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get inventoryBackupInvalid =>
+      'لا يمكن استخدام نسخة المخزون. تأكد من نوع الملف والبيت وحجمه.';
 }

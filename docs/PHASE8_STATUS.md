@@ -135,3 +135,16 @@ if needed. Restore only adds missing meals; a changed record, an occupied slot,
 or a missing reference blocks the whole import. Restore syncs the meal state
 without notifying anyone about old meals. This does not recover previous
 versions of meal plans or personal votes and favorites.
+
+## Stock backup
+
+The owner can export confirmed stock items, batches, movement history, and
+receipt-line links. Exact stock amounts are stored as decimal text. The
+unencrypted archive contains no receipts, totals, photos, client drafts or
+operation requests. Preview and confirmation only add missing items or batches
+with their original signed movement records. A conflicting item name or ID,
+occupied receipt line, missing link, changed or missing stock replay state,
+or changed preview blocks the entire restore. There must have been no newer
+confirmed stock operation since the archive. This is not a database replacement.
+Receipt totals, transaction records and membership are not changed, and
+recovery does not replay notifications.
