@@ -809,5 +809,11 @@
   "tripReportTitle": "Shopping trips",
   "tripReportScope": "Online count of confirmed sessions closed during the selected household month, regardless of currency. This does not include shopping outside the app.",
   "tripReportUnavailable": "Trip count unavailable. Connect and try again.",
-  "tripReportCompleted": "Completed in the app"
+  "tripReportCompleted": "Completed in the app",
+  "stockReportTitle": "Current stock expiry",
+  "stockReportUnavailable": "Synced inventory is unavailable.",
+  "stockReportScope": "Counts batches with stock on this device as of today in the household timezone, regardless of the selected report month. These are recorded dates, not food safety or waste estimates.",
+  "stockReportSoon": "Expiry today or within 7 days",
+  "stockReportPast": "Past recorded expiry",
+  "stockReportUnknown": "No expiry date recorded"
 }

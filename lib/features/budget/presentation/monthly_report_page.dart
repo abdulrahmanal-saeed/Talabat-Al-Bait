@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../food/data/food_providers.dart';
 import '../../food/domain/monthly_meal_summary.dart';
 import '../../tasks/monthly_task_report_section.dart';
+import '../../inventory/presentation/stock_report_section.dart';
 import '../../market/report/monthly_trip_report.dart';
 import '../data/finance_providers.dart';
 import '../domain/annual_comparison.dart';
@@ -319,6 +320,11 @@ class MonthlyReportPage extends ConsumerWidget {
                   household: household,
                   actor: actor,
                   month: month,
+                  digits: digits,
+                ),
+                StockReportSection(
+                  household: household,
+                  actor: actor,
                   digits: digits,
                 ),
                 if (report.byStore.isNotEmpty)

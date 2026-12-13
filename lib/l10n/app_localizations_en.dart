@@ -1812,4 +1812,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripReportCompleted => 'Completed in the app';
+
+  @override
+  String get stockReportTitle => 'Current stock expiry';
+
+  @override
+  String get stockReportUnavailable => 'Synced inventory is unavailable.';
+
+  @override
+  String get stockReportScope =>
+      'Counts batches with stock on this device as of today in the household timezone, regardless of the selected report month. These are recorded dates, not food safety or waste estimates.';
+
+  @override
+  String get stockReportSoon => 'Expiry today or within 7 days';
+
+  @override
+  String get stockReportPast => 'Past recorded expiry';
+
+  @override
+  String get stockReportUnknown => 'No expiry date recorded';
 }
