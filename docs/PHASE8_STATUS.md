@@ -191,3 +191,14 @@ receipt details, and pending device operations. Amounts and quantities are
 exact decimal text. It does not send to a recipient automatically. This
 export is for reference and cannot be used to import or restart a shopping
 schedule. Shopping restore is not implemented in this slice.
+
+## Shopping list backup and restore
+
+A distinct signed archive can recover missing confirmed catalog entries,
+shopping lists and items not linked to recurring schedules. It is unencrypted
+and omits media and barcodes. It does not recover trips or checkouts, recurring
+rules or run history. The owner can only add missing rows whose latest private
+integrity record matches the signed archive. An ordinary removal writes a
+separate marker and cannot be undone by restore. Existing rows and recorded
+buyer attribution are preserved. Conflicting data blocks the whole restore.
+Restored records sync without replaying original shopping notifications.

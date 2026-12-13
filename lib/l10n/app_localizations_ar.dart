@@ -2269,4 +2269,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingExportUnavailable =>
       'تصدير التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.';
+
+  @override
+  String get shoppingBackupOpen => 'إدارة نسخ قوائم التسوق';
+
+  @override
+  String get shoppingBackupTitle => 'نسخ قوائم التسوق';
+
+  @override
+  String get shoppingBackupScope =>
+      'تشمل النسخة المنتجات والقوائم المؤكدة والعناصر غير المرتبطة بجدول شراء متكرر. لا تشمل المشاوير أو الإيصالات المرتبطة أو الصور أو الباركود. يمكن استرجاع السجلات الناقصة لنفس البيت دون التراجع عن الحذف. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get shoppingBackupExport => 'تصدير نسخة قوائم التسوق';
+
+  @override
+  String get shoppingBackupPrivacy =>
+      'يحتوي هذا الملف غير المشفّر على أسماء قوائم وملاحظات وأسعار ومعرّفات أعضاء خاصة. احفظه في مكان تثق به.';
+
+  @override
+  String get shoppingBackupPreview => 'معاينة استرجاع قوائم التسوق';
+
+  @override
+  String shoppingBackupMissing(int count) {
+    return 'سجلات التسوق الناقصة: $count';
+  }
+
+  @override
+  String shoppingBackupUnchanged(int count) {
+    return 'السجلات المطابقة: $count';
+  }
+
+  @override
+  String shoppingBackupConflicts(int count) {
+    return 'سجلات التسوق المتعارضة: $count';
+  }
+
+  @override
+  String get shoppingBackupBlocked =>
+      'لن تُسترجع سجلات ما دامت هناك تعارضات أو سجلات محذوفة أو أحدث أو روابط ناقصة.';
+
+  @override
+  String get shoppingBackupRestore => 'استرجاع سجلات التسوق الناقصة';
+
+  @override
+  String shoppingBackupRestored(int count) {
+    return 'سجلات التسوق المسترجعة: $count';
+  }
+
+  @override
+  String get shoppingBackupUnavailable =>
+      'نسخ التسوق غير متاح. تحقق من الاتصال وصلاحيتك في البيت وحجم الملف.';
+
+  @override
+  String get shoppingBackupStale =>
+      'تغيّرت سجلات التسوق بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get shoppingBackupInvalid =>
+      'لا يمكن استخدام نسخة التسوق. تأكد من نوع الملف والبيت.';
 }
