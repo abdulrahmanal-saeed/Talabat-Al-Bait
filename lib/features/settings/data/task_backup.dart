@@ -1,0 +1,148 @@
+import 'dart:convert';
+
+import 'package:file_selector/file_selector.dart' as picker;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../../core/supabase/supabase_providers.dart';
+import '../../household/data/household_providers.dart';
+
+typedef TaskBackupScope = ({String household, String actor});
+typedef TaskBackupJson = Map<String, dynamic>;
+const maxTaskBackupBytes = 1500000;
+
+TaskBackupJson parseTaskBackup(String data, String household) {
+  final parsed = jsonDecode(data);
+  if (parsed is! TaskBackupJson ||
+      parsed['format'] != 'talabat-household-tasks' ||
+      parsed['version'] != 1 ||
+      parsed['household_id'] != household ||
+      parsed['tasks'] is! List ||
+      (parsed['tasks'] as List).length > 500 ||
+      parsed['signature'] is! String ||
+      !RegExp(r'^[0-9a-f]{64}$').hasMatch(parsed['signature'] as String)) {
+    throw const FormatException('Invalid task backup');
+  }
+  return parsed;
+}
+
+class TaskBackupPreview {
+  TaskBackupPreview(TaskBackupJson data)
+    : missing = data['missing'] as int,
+      unchanged = data['unchanged'] as int,
+      conflicts = data['conflicts'] as int,
+      unavailable = data['unavailable'] as int,
+      restored = data['restored'] as int,
+      token = data['preview'] as String;
+
+  final int missing, unchanged, conflicts, unavailable, restored;
+  final String token;
+  bool get canRestore => missing > 0 && conflicts == 0 && unavailable == 0;
+}
+
+final taskBackupScopeProvider = Provider<TaskBackupScope?>((ref) {
+  if (!ref.watch(backendEnabledProvider)) return null;
+  final user = ref.watch(authUserIdProvider);
+  final membership = ref.watch(membershipProvider);
+  final member = membership.value;
+  if (user.isLoading ||
+      user.hasError ||
+      membership.isLoading ||
+      membership.hasError ||
+      member?.role != 'owner' ||
+      user.value == null) {
+    return null;
+  }
+  return (household: member!.id, actor: user.requireValue!);
+});
+
+abstract interface class TaskBackupApi {
+  Future<TaskBackupJson> export(TaskBackupScope scope);
+  Future<TaskBackupPreview> inspect(
+    TaskBackupScope scope,
+    TaskBackupJson backup, {
+    String? token,
+  });
+}
+
+final taskBackupApiProvider = Provider<TaskBackupApi?>((ref) {
+  if (ref.watch(taskBackupScopeProvider) == null) return null;
+  final client = ref.watch(supabaseClientProvider);
+  return _TaskBackupApi(
+    (scope) => client.rpc<TaskBackupJson>(
+      'export_household_task_backup',
+      params: {'p_household': scope.household},
+    ),
+    (scope, backup, token) async => TaskBackupPreview(
+      await client.rpc<TaskBackupJson>(
+        'restore_household_task_backup',
+        params: {
+          'p_household': scope.household,
+          'p_backup': backup,
+          'p_preview': token,
+        },
+      ),
+    ),
+  );
+});
+
+class _TaskBackupApi implements TaskBackupApi {
+  const _TaskBackupApi(this._export, this._inspect);
+  final Future<TaskBackupJson> Function(TaskBackupScope) _export;
+  final Future<TaskBackupPreview> Function(
+    TaskBackupScope,
+    TaskBackupJson,
+    String?,
+  )
+  _inspect;
+  @override
+  Future<TaskBackupJson> export(TaskBackupScope scope) => _export(scope);
+  @override
+  Future<TaskBackupPreview> inspect(
+    TaskBackupScope scope,
+    TaskBackupJson backup, {
+    String? token,
+  }) => _inspect(scope, backup, token);
+}
+
+final taskBackupPickProvider = Provider<Future<String?> Function()>(
+  (ref) => () async {
+    final file = await picker.openFile(
+      acceptedTypeGroups: const [
+        picker.XTypeGroup(
+          label: 'JSON',
+          extensions: ['json'],
+          mimeTypes: ['application/json'],
+        ),
+      ],
+    );
+    if (file == null) return null;
+    if (await file.length() > maxTaskBackupBytes) {
+      throw const FormatException('Task backup too large');
+    }
+    final data = <int>[];
+    await for (final bytes in file.openRead()) {
+      if (data.length + bytes.length > maxTaskBackupBytes) {
+        throw const FormatException('Task backup too large');
+      }
+      data.addAll(bytes);
+    }
+    return utf8.decode(data);
+  },
+);
+
+final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
+  (ref) => (backup) async {
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [
+          XFile.fromData(
+            utf8.encode(jsonEncode(backup)),
+            mimeType: 'application/json',
+          ),
+        ],
+        fileNameOverrides: ['talabat-task-backup.json'],
+      ),
+    );
+  },
+);

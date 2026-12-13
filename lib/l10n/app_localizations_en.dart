@@ -1831,4 +1831,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReportUnknown => 'No expiry date recorded';
+
+  @override
+  String get taskBackupTitle => 'Task backup and restore';
+
+  @override
+  String get taskBackupScopeLabel =>
+      'For the owner of this household. Backs up confirmed tasks only, not finances, inventory, or task history. Restore can add missing tasks to this same household without replacing existing tasks. Internet required.';
+
+  @override
+  String get taskBackupExport => 'Export task backup';
+
+  @override
+  String get taskBackupPrivacy =>
+      'This file includes private task titles, notes and member IDs. It is not encrypted. Only save it somewhere you trust. It can be restored only to this household on this service.';
+
+  @override
+  String get taskBackupPick => 'Choose backup to preview';
+
+  @override
+  String get taskBackupPreview => 'Task restore preview';
+
+  @override
+  String get taskBackupPreviewScope =>
+      'Nothing has been changed. Review the counts before restoring.';
+
+  @override
+  String taskBackupPreviewMissing(int count) {
+    return 'Missing tasks: $count';
+  }
+
+  @override
+  String taskBackupPreviewUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String taskBackupPreviewConflicts(int count) {
+    return 'Changed since backup: $count';
+  }
+
+  @override
+  String taskBackupPreviewUnavailable(int count) {
+    return 'Missing required links: $count';
+  }
+
+  @override
+  String get taskBackupBlocked =>
+      'No tasks will be restored from this file while it has conflicts or missing links.';
+
+  @override
+  String get taskBackupRestoreConfirm => 'Restore missing tasks';
+
+  @override
+  String get taskBackupInvalid =>
+      'The task backup cannot be used. Check its format and household.';
+
+  @override
+  String get taskBackupStale =>
+      'Tasks changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get taskBackupUnavailable =>
+      'Task backup is unavailable. Check your connection and household access.';
+
+  @override
+  String taskBackupRestored(int count) {
+    return 'Tasks restored: $count';
+  }
+
+  @override
+  String get taskBackupOpen => 'Manage task backups';
 }

@@ -9,6 +9,8 @@ import '../../auth/data/auth_api.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/sync_status_badge.dart';
+import '../data/task_backup.dart';
+import 'task_backup_page.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -88,6 +90,18 @@ class SettingsPage extends ConsumerWidget {
           ),
           if (backendEnabled)
             section(l.accountSection, const _AccountSection()),
+          if (ref.watch(taskBackupScopeProvider) case final scope?)
+            section(
+              l.taskBackupTitle,
+              ListTile(
+                title: Text(l.taskBackupOpen),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => TaskBackupPage(scope: scope),
+                  ),
+                ),
+              ),
+            ),
           section(
             l.syncStatus,
             Column(

@@ -1819,4 +1819,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stockReportUnknown => 'بلا تاريخ صلاحية مسجل';
+
+  @override
+  String get taskBackupTitle => 'نسخ المهام واسترجاعها';
+
+  @override
+  String get taskBackupScopeLabel =>
+      'لمالك هذا البيت. تشمل النسخة المهام المؤكدة فقط، وليس المصاريف أو المخزون أو سجل المهام. يمكن إضافة المهام الناقصة لنفس البيت دون استبدال الموجود. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get taskBackupExport => 'تصدير نسخة المهام';
+
+  @override
+  String get taskBackupPrivacy =>
+      'يحتوي الملف على عناوين المهام وملاحظاتها ومعرّفات الأعضاء. الملف غير مشفّر، فاحفظه في مكان تثق به. يمكن استرجاعه لنفس البيت على هذه الخدمة فقط.';
+
+  @override
+  String get taskBackupPick => 'اختيار نسخة لمعاينة الاسترجاع';
+
+  @override
+  String get taskBackupPreview => 'معاينة استرجاع المهام';
+
+  @override
+  String get taskBackupPreviewScope =>
+      'لم يتغيّر شيء. راجع الأعداد قبل الاسترجاع.';
+
+  @override
+  String taskBackupPreviewMissing(int count) {
+    return 'المهام الناقصة: $count';
+  }
+
+  @override
+  String taskBackupPreviewUnchanged(int count) {
+    return 'المهام المطابقة: $count';
+  }
+
+  @override
+  String taskBackupPreviewConflicts(int count) {
+    return 'تغيّرت منذ النسخ: $count';
+  }
+
+  @override
+  String taskBackupPreviewUnavailable(int count) {
+    return 'بيانات مرتبطة غير متاحة: $count';
+  }
+
+  @override
+  String get taskBackupBlocked =>
+      'لن تُسترجع أي مهام من هذا الملف ما دامت هناك تعارضات أو بيانات مرتبطة ناقصة.';
+
+  @override
+  String get taskBackupRestoreConfirm => 'استرجاع المهام الناقصة';
+
+  @override
+  String get taskBackupInvalid =>
+      'لا يمكن استخدام نسخة المهام. تأكد من نوع الملف والبيت.';
+
+  @override
+  String get taskBackupStale =>
+      'تغيّرت المهام بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get taskBackupUnavailable =>
+      'نسخ المهام غير متاح. تحقق من الاتصال وصلاحيتك في البيت.';
+
+  @override
+  String taskBackupRestored(int count) {
+    return 'المهام المسترجعة: $count';
+  }
+
+  @override
+  String get taskBackupOpen => 'إدارة نسخ المهام';
 }

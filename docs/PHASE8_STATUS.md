@@ -102,3 +102,18 @@ seven calendar days (the existing Inventory display window), past their
 recorded dates, or without a date. It uses today's household date, not a
 snapshot of the selected report month. It neither estimates waste nor treats
 a recorded date as proof of safety. No change to alert settings or delivery.
+
+## Task backup and restore (first recovery slice)
+
+The household owner can export up to 500 confirmed task records from Settings.
+The portable JSON file is not encrypted; choose a trusted destination. No
+credentials, pending operations, task history, or other features are in the
+file. Server integrity checks bind it to the original database and household.
+Preview shows missing, identical, changed, and unresolvable records without
+writing. Restore requires confirmation, re-checks scope and preview, and adds
+only missing tasks. Any conflict or unresolved link blocks the whole import.
+Repeat preview after a successful import shows no additions. Restore does not
+emit notifications. It does not recover a lost household or database; keeping
+its signing key is necessary for project-level recovery. No production restore
+has been run. Finance, shopping, food, inventory and media are not backed up
+by this slice.
