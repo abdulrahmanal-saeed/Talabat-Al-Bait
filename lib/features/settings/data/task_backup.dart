@@ -15,7 +15,8 @@ enum BackupGroup {
   tasks('tasks', 'tasks', 'task'),
   recipes('food', 'entries', 'food'),
   meals('meals', 'meals', 'meal'),
-  inventory('inventory', 'items', 'inventory');
+  inventory('inventory', 'items', 'inventory'),
+  budgets('budgets', 'budgets', 'budget');
 
   const BackupGroup(this.code, this.records, this.rpc);
   final String code, records, rpc;
@@ -166,6 +167,7 @@ final taskBackupShareProvider = Provider<Future<void> Function(TaskBackupJson)>(
             'talabat-household-food' => 'talabat-recipe-backup.json',
             'talabat-household-meals' => 'talabat-meal-backup.json',
             'talabat-household-inventory' => 'talabat-inventory-backup.json',
+            'talabat-household-budgets' => 'talabat-budget-backup.json',
             _ => 'talabat-task-backup.json',
           },
         ],

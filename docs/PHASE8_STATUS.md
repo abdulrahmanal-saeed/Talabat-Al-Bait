@@ -148,3 +148,13 @@ or changed preview blocks the entire restore. There must have been no newer
 confirmed stock operation since the archive. This is not a database replacement.
 Receipt totals, transaction records and membership are not changed, and
 recovery does not replay notifications.
+
+## Budget limit backup
+
+The owner can export confirmed monthly budget limits and categories, with
+exact decimal amounts, in a separate unencrypted JSON file. Restore can add
+only a missing limit whose latest ordinary finance update still exactly
+matches the archive. A live conflicting limit, newer edit, or missing
+reference blocks the whole restore. Restore emits a sync update without
+replaying historical budget alerts. It does not restore purchases, receipts,
+refunds, or other spending records.

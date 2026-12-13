@@ -2082,4 +2082,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inventoryBackupInvalid =>
       'The stock backup cannot be used. Check its format, household, and size.';
+
+  @override
+  String get budgetBackupOpen => 'Manage budget backups';
+
+  @override
+  String get budgetBackupTitle => 'Budget backup and restore';
+
+  @override
+  String get budgetBackupScope =>
+      'Includes confirmed monthly limits, not spending, receipts, or refunds. Only the owner can restore missing limits in this same household. A limit changed since backup will not be restored. Internet required.';
+
+  @override
+  String get budgetBackupExport => 'Export budget limits';
+
+  @override
+  String get budgetBackupPrivacy =>
+      'This file contains private budget limits, categories, and creator IDs. It is not encrypted. Only save it somewhere you trust.';
+
+  @override
+  String get budgetBackupPreview => 'Budget restore preview';
+
+  @override
+  String budgetBackupMissing(int count) {
+    return 'Missing budget limits: $count';
+  }
+
+  @override
+  String budgetBackupUnchanged(int count) {
+    return 'Already identical: $count';
+  }
+
+  @override
+  String budgetBackupConflicts(int count) {
+    return 'Conflicting budget limits: $count';
+  }
+
+  @override
+  String get budgetBackupBlocked =>
+      'No limits will be restored while this file has conflicts, missing links, or newer edits.';
+
+  @override
+  String get budgetBackupRestore => 'Restore missing limits';
+
+  @override
+  String budgetBackupRestored(int count) {
+    return 'Budget limits restored: $count';
+  }
+
+  @override
+  String get budgetBackupUnavailable =>
+      'Budget backup is unavailable. Check your connection and household access.';
+
+  @override
+  String get budgetBackupStale =>
+      'Budget limits changed since the preview. Open the file again and review the updated counts.';
+
+  @override
+  String get budgetBackupInvalid =>
+      'The budget backup cannot be used. Check its format and household.';
 }

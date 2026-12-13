@@ -37,6 +37,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.recipes => l.recipeBackupInvalid,
         BackupGroup.meals => l.mealBackupInvalid,
         BackupGroup.inventory => l.inventoryBackupInvalid,
+        BackupGroup.budgets => l.budgetBackupInvalid,
       }));
     } on PostgrestException catch (error) {
       _message(switch (error.code) {
@@ -45,18 +46,21 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.recipes => l.recipeBackupInvalid,
           BackupGroup.meals => l.mealBackupInvalid,
           BackupGroup.inventory => l.inventoryBackupInvalid,
+          BackupGroup.budgets => l.budgetBackupInvalid,
         }),
         '40001' => (switch (widget.group) {
           BackupGroup.tasks => l.taskBackupStale,
           BackupGroup.recipes => l.recipeBackupStale,
           BackupGroup.meals => l.mealBackupStale,
           BackupGroup.inventory => l.inventoryBackupStale,
+          BackupGroup.budgets => l.budgetBackupStale,
         }),
         _ => (switch (widget.group) {
           BackupGroup.tasks => l.taskBackupUnavailable,
           BackupGroup.recipes => l.recipeBackupUnavailable,
           BackupGroup.meals => l.mealBackupUnavailable,
           BackupGroup.inventory => l.inventoryBackupUnavailable,
+          BackupGroup.budgets => l.budgetBackupUnavailable,
         }),
       });
     } catch (_) {
@@ -65,6 +69,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.recipes => l.recipeBackupUnavailable,
         BackupGroup.meals => l.mealBackupUnavailable,
         BackupGroup.inventory => l.inventoryBackupUnavailable,
+        BackupGroup.budgets => l.budgetBackupUnavailable,
       }));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -107,12 +112,14 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.recipes => l.recipeBackupExport,
         BackupGroup.meals => l.mealBackupExport,
         BackupGroup.inventory => l.inventoryBackupExport,
+        BackupGroup.budgets => l.budgetBackupExport,
       }),
       Text((switch (widget.group) {
         BackupGroup.tasks => l.taskBackupPrivacy,
         BackupGroup.recipes => l.recipeBackupPrivacy,
         BackupGroup.meals => l.mealBackupPrivacy,
         BackupGroup.inventory => l.inventoryBackupPrivacy,
+        BackupGroup.budgets => l.budgetBackupPrivacy,
       })),
       l.reportCsvChooseApp,
     );
@@ -137,6 +144,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.recipes => l.recipeBackupPreview,
         BackupGroup.meals => l.mealBackupPreview,
         BackupGroup.inventory => l.inventoryBackupPreview,
+        BackupGroup.budgets => l.budgetBackupPreview,
       }),
       Column(
         mainAxisSize: MainAxisSize.min,
@@ -150,6 +158,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.recipes => l.recipeBackupMissing,
               BackupGroup.meals => l.mealBackupMissing,
               BackupGroup.inventory => l.inventoryBackupMissing,
+              BackupGroup.budgets => l.budgetBackupMissing,
             })(check.missing),
           ),
           Text(
@@ -158,12 +167,14 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.recipes => l.recipeBackupUnchanged,
               BackupGroup.meals => l.mealBackupUnchanged,
               BackupGroup.inventory => l.inventoryBackupUnchanged,
+              BackupGroup.budgets => l.budgetBackupUnchanged,
             })(check.unchanged),
           ),
           Text(
             (switch (widget.group) {
               BackupGroup.meals => l.mealBackupConflicts,
               BackupGroup.inventory => l.inventoryBackupConflicts,
+              BackupGroup.budgets => l.budgetBackupConflicts,
               _ => l.taskBackupPreviewConflicts,
             })(check.conflicts),
           ),
@@ -178,6 +189,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.recipes => l.recipeBackupBlocked,
               BackupGroup.meals => l.mealBackupBlocked,
               BackupGroup.inventory => l.inventoryBackupBlocked,
+              BackupGroup.budgets => l.budgetBackupBlocked,
             })),
         ],
       ),
@@ -187,6 +199,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
+              BackupGroup.budgets => l.budgetBackupRestore,
             })
           : null,
     );
@@ -199,6 +212,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
         BackupGroup.recipes => l.recipeBackupRestored,
         BackupGroup.meals => l.mealBackupRestored,
         BackupGroup.inventory => l.inventoryBackupRestored,
+        BackupGroup.budgets => l.budgetBackupRestored,
       })(result.restored),
     );
   });
@@ -214,6 +228,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
           BackupGroup.recipes => l.recipeBackupTitle,
           BackupGroup.meals => l.mealBackupTitle,
           BackupGroup.inventory => l.inventoryBackupTitle,
+          BackupGroup.budgets => l.budgetBackupTitle,
         })),
       ),
       body: Padding(
@@ -224,6 +239,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                 BackupGroup.recipes => l.recipeBackupUnavailable,
                 BackupGroup.meals => l.mealBackupUnavailable,
                 BackupGroup.inventory => l.inventoryBackupUnavailable,
+                BackupGroup.budgets => l.budgetBackupUnavailable,
               }))
             : ListView(
                 children: [
@@ -232,6 +248,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                     BackupGroup.recipes => l.recipeBackupScope,
                     BackupGroup.meals => l.mealBackupScope,
                     BackupGroup.inventory => l.inventoryBackupScope,
+                    BackupGroup.budgets => l.budgetBackupScope,
                   })),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -242,6 +259,7 @@ class _TaskBackupPageState extends ConsumerState<TaskBackupPage> {
                       BackupGroup.recipes => l.recipeBackupExport,
                       BackupGroup.meals => l.mealBackupExport,
                       BackupGroup.inventory => l.inventoryBackupExport,
+                      BackupGroup.budgets => l.budgetBackupExport,
                     })),
                   ),
                   OutlinedButton.icon(

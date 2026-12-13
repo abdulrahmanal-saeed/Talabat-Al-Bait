@@ -3805,6 +3805,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن استخدام نسخة المخزون. تأكد من نوع الملف والبيت وحجمه.'**
   String get inventoryBackupInvalid;
+
+  /// No description provided for @budgetBackupOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة نسخ حدود الميزانية'**
+  String get budgetBackupOpen;
+
+  /// No description provided for @budgetBackupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ حدود الميزانية واسترجاعها'**
+  String get budgetBackupTitle;
+
+  /// No description provided for @budgetBackupScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل النسخة حدود الميزانية الشهرية المؤكدة، دون المصروفات أو الإيصالات أو المبالغ المستردة. يمكن للمالك استرجاع الحدود الناقصة لنفس البيت فقط. لن يُسترجع حدّ تغيّر منذ النسخ. يلزم اتصال بالإنترنت.'**
+  String get budgetBackupScope;
+
+  /// No description provided for @budgetBackupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير حدود الميزانية'**
+  String get budgetBackupExport;
+
+  /// No description provided for @budgetBackupPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي الملف على حدود ميزانية وفئات ومعرّفات خاصة. الملف غير مشفّر، فاحفظه في مكان تثق به.'**
+  String get budgetBackupPrivacy;
+
+  /// No description provided for @budgetBackupPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة استرجاع حدود الميزانية'**
+  String get budgetBackupPreview;
+
+  /// No description provided for @budgetBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود الناقصة: {count}'**
+  String budgetBackupMissing(int count);
+
+  /// No description provided for @budgetBackupUnchanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود المطابقة: {count}'**
+  String budgetBackupUnchanged(int count);
+
+  /// No description provided for @budgetBackupConflicts.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدود ميزانية متعارضة: {count}'**
+  String budgetBackupConflicts(int count);
+
+  /// No description provided for @budgetBackupBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسترجع حدود الميزانية ما دامت هناك تعارضات أو روابط ناقصة أو تعديلات أحدث.'**
+  String get budgetBackupBlocked;
+
+  /// No description provided for @budgetBackupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع الحدود الناقصة'**
+  String get budgetBackupRestore;
+
+  /// No description provided for @budgetBackupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود المسترجعة: {count}'**
+  String budgetBackupRestored(int count);
+
+  /// No description provided for @budgetBackupUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ حدود الميزانية غير متاح. تحقق من الاتصال وصلاحيتك في البيت.'**
+  String get budgetBackupUnavailable;
+
+  /// No description provided for @budgetBackupStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت حدود الميزانية بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.'**
+  String get budgetBackupStale;
+
+  /// No description provided for @budgetBackupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استخدام نسخة حدود الميزانية. تأكد من نوع الملف والبيت.'**
+  String get budgetBackupInvalid;
 }
 
 class _AppLocalizationsDelegate

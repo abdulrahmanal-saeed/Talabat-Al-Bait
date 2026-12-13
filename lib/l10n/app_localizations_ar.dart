@@ -2070,4 +2070,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get inventoryBackupInvalid =>
       'لا يمكن استخدام نسخة المخزون. تأكد من نوع الملف والبيت وحجمه.';
+
+  @override
+  String get budgetBackupOpen => 'إدارة نسخ حدود الميزانية';
+
+  @override
+  String get budgetBackupTitle => 'نسخ حدود الميزانية واسترجاعها';
+
+  @override
+  String get budgetBackupScope =>
+      'تشمل النسخة حدود الميزانية الشهرية المؤكدة، دون المصروفات أو الإيصالات أو المبالغ المستردة. يمكن للمالك استرجاع الحدود الناقصة لنفس البيت فقط. لن يُسترجع حدّ تغيّر منذ النسخ. يلزم اتصال بالإنترنت.';
+
+  @override
+  String get budgetBackupExport => 'تصدير حدود الميزانية';
+
+  @override
+  String get budgetBackupPrivacy =>
+      'يحتوي الملف على حدود ميزانية وفئات ومعرّفات خاصة. الملف غير مشفّر، فاحفظه في مكان تثق به.';
+
+  @override
+  String get budgetBackupPreview => 'معاينة استرجاع حدود الميزانية';
+
+  @override
+  String budgetBackupMissing(int count) {
+    return 'الحدود الناقصة: $count';
+  }
+
+  @override
+  String budgetBackupUnchanged(int count) {
+    return 'الحدود المطابقة: $count';
+  }
+
+  @override
+  String budgetBackupConflicts(int count) {
+    return 'حدود ميزانية متعارضة: $count';
+  }
+
+  @override
+  String get budgetBackupBlocked =>
+      'لن تُسترجع حدود الميزانية ما دامت هناك تعارضات أو روابط ناقصة أو تعديلات أحدث.';
+
+  @override
+  String get budgetBackupRestore => 'استرجاع الحدود الناقصة';
+
+  @override
+  String budgetBackupRestored(int count) {
+    return 'الحدود المسترجعة: $count';
+  }
+
+  @override
+  String get budgetBackupUnavailable =>
+      'نسخ حدود الميزانية غير متاح. تحقق من الاتصال وصلاحيتك في البيت.';
+
+  @override
+  String get budgetBackupStale =>
+      'تغيّرت حدود الميزانية بعد المعاينة. افتح الملف وراجع الأعداد الجديدة.';
+
+  @override
+  String get budgetBackupInvalid =>
+      'لا يمكن استخدام نسخة حدود الميزانية. تأكد من نوع الملف والبيت.';
 }

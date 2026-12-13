@@ -174,6 +174,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupExport,
               BackupGroup.meals => l.mealBackupExport,
               BackupGroup.inventory => l.inventoryBackupExport,
+              BackupGroup.budgets => l.budgetBackupExport,
             })),
           );
           await tester.pump();
@@ -184,6 +185,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupPrivacy,
               BackupGroup.meals => l.mealBackupPrivacy,
               BackupGroup.inventory => l.inventoryBackupPrivacy,
+              BackupGroup.budgets => l.budgetBackupPrivacy,
             })),
             findsOneWidget,
           );
@@ -198,6 +200,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupExport,
               BackupGroup.meals => l.mealBackupExport,
               BackupGroup.inventory => l.inventoryBackupExport,
+              BackupGroup.budgets => l.budgetBackupExport,
             })),
           );
           await tester.pump();
@@ -216,6 +219,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupBlocked,
               BackupGroup.meals => l.mealBackupBlocked,
               BackupGroup.inventory => l.inventoryBackupBlocked,
+              BackupGroup.budgets => l.budgetBackupBlocked,
             })),
             findsOneWidget,
           );
@@ -225,6 +229,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
+              BackupGroup.budgets => l.budgetBackupRestore,
             })),
             findsNothing,
           );
@@ -242,6 +247,7 @@ void main() {
                 BackupGroup.recipes => l.recipeBackupMissing,
                 BackupGroup.meals => l.mealBackupMissing,
                 BackupGroup.inventory => l.inventoryBackupMissing,
+                BackupGroup.budgets => l.budgetBackupMissing,
               })(2),
             ),
             findsOneWidget,
@@ -268,6 +274,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
+              BackupGroup.budgets => l.budgetBackupRestore,
             })),
           );
           await tester.pump();
@@ -280,6 +287,7 @@ void main() {
                 BackupGroup.recipes => l.recipeBackupRestored,
                 BackupGroup.meals => l.mealBackupRestored,
                 BackupGroup.inventory => l.inventoryBackupRestored,
+                BackupGroup.budgets => l.budgetBackupRestored,
               })(2),
             ),
             findsOneWidget,
@@ -296,6 +304,7 @@ void main() {
               BackupGroup.recipes => l.recipeBackupRestore,
               BackupGroup.meals => l.mealBackupRestore,
               BackupGroup.inventory => l.inventoryBackupRestore,
+              BackupGroup.budgets => l.budgetBackupRestore,
             })),
           );
           await tester.pump();
