@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../inventory/domain/inventory_records.dart';
 import '../household/data/household_api.dart';
 import '../household/data/household_providers.dart';
 import 'task_due.dart';
@@ -36,6 +37,11 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
   late TimeOfDay? _time = widget.task.dueTime == null
       ? null
       : readDueTime(widget.task.dueTime!);
+  late String _repeat = widget.task.repeatRule ?? '';
+  late final _repeatDays = TextEditingController(
+    text: widget.task.repeatDays?.toString(),
+  );
+  bool _invalidRepeat = false;
   bool _invalid = false;
 
   Future<void> _chooseDate() async {
@@ -58,7 +64,13 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
 
   @override
   void dispose() {
-    for (final controller in [_title, _description, _notes, _category]) {
+    for (final controller in [
+      _title,
+      _description,
+      _notes,
+      _category,
+      _repeatDays,
+    ]) {
       controller.dispose();
     }
     super.dispose();
@@ -68,6 +80,12 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
     final title = _title.text.trim();
     if (title.isEmpty || title.runes.length > 120) {
       setState(() => _invalid = true);
+      return;
+    }
+    final parsed = parseThousandths(_repeatDays.text);
+    final days = parsed == null || parsed % 1000 != 0 ? null : parsed ~/ 1000;
+    if (_repeat == 'custom' && (days == null || days < 1 || days > 365)) {
+      setState(() => _invalidRepeat = true);
       return;
     }
     Navigator.pop(context, <String, dynamic>{
@@ -81,6 +99,11 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
               widget.task.dueTime) ...{
         'due_on': _due == null ? null : dueDateValue(_due!),
         'due_time': _time == null ? null : dueTimeValue(_time!),
+      },
+      if (_repeat != (widget.task.repeatRule ?? '') ||
+          (_repeat == 'custom' && days != widget.task.repeatDays)) ...{
+        'repeat_rule': _repeat.isEmpty ? null : _repeat,
+        'repeat_days': _repeat == 'custom' ? days : null,
       },
       'assignees': _assigned.toList()..sort(),
     });
@@ -171,6 +194,8 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
                     onPressed: () => setState(() {
                       _due = null;
                       _time = null;
+                      _repeat = '';
+                      _invalidRepeat = false;
                     }),
                   ),
           ),
@@ -188,6 +213,44 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
                       onPressed: () => setState(() => _time = null),
                     ),
             ),
+          if (_due != null) ...[
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: _repeat,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.tasksRepeat),
+              items: [
+                for (final rule in ['', 'daily', 'weekly', 'monthly', 'custom'])
+                  DropdownMenuItem(
+                    value: rule,
+                    child: Text(repeatLabel(l, rule, null)),
+                  ),
+              ],
+              onChanged: (value) => setState(() {
+                _repeat = value ?? '';
+                _invalidRepeat = false;
+              }),
+            ),
+            if (_repeat == 'custom') ...[
+              const SizedBox(height: 12),
+              TextField(
+                controller: _repeatDays,
+                keyboardType: TextInputType.number,
+                onChanged: (_) {
+                  if (_invalidRepeat) setState(() => _invalidRepeat = false);
+                },
+                decoration: InputDecoration(
+                  labelText: l.tasksRepeatDays,
+                  errorText: _invalidRepeat ? l.tasksRepeatDaysError : null,
+                ),
+              ),
+            ],
+            if (_repeat.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(l.tasksRepeatHint),
+              ),
+          ],
           const SizedBox(height: 16),
           Text(l.tasksAssignees, style: Theme.of(context).textTheme.titleSmall),
           if (roster.isLoading)

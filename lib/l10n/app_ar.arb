@@ -762,5 +762,22 @@
   "tasksHistoryUnavailable": "ما قدرناش نحمّل سجل إكمال المهمة.",
   "tasksHistoryLimit": "آخر ٥٠ تغيير · بتوقيت الجهاز ده",
   "tasksReopened": "اتفتحت تاني",
-  "tasksMemberUnavailable": "اسم العضو مش متاح"
+  "tasksMemberUnavailable": "اسم العضو مش متاح",
+  "tasksRepeat": "التكرار (اختياري)",
+  "tasksRepeatDaily": "يومي",
+  "tasksRepeatWeekly": "أسبوعي",
+  "tasksRepeatMonthly": "شهري",
+  "tasksRepeatCustom": "فترة تكرار مخصّصة",
+  "tasksRepeatNone": "من غير تكرار",
+  "tasksRepeatDays": "عدد الأيام بين كل مرة",
+  "tasksRepeatDaysError": "اكتب عدد صحيح من ١ لحد ٣٦٥.",
+  "tasksRepeatHint": "لما تكمّل المهمة، المرة الجاية بتتحسب من موعدها الحالي.",
+  "tasksRepeatEveryDays": "كل {count} يوم",
+  "@tasksRepeatEveryDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -40,3 +40,16 @@ changes, newest first. This is an online household-only read. It shows each
 change in the viewing device's local time and the current roster name when
 known. Missing names are shown as unavailable, and a failed history read is
 not shown as an empty history. No scores or rankings are calculated.
+
+## Optional recurrence
+
+A task with a due date can repeat daily, weekly, monthly, or every 1 to 365
+calendar days. Confirmed completion creates one next occurrence, calculated
+from the prior due date, with the same optional wall-clock time and current
+assignees. It does not skip missed periods automatically. Monthly recurrence
+uses the original day of month where possible, otherwise the final day of the
+shorter month. Reopening and completing again does not duplicate a successor.
+Changing or clearing recurrence on one occurrence does not rewrite an already
+created successor. Reopening an occurrence does not remove its successor. A
+next due date outside the supported range is skipped. No reminders or pushes
+are sent by this slice.

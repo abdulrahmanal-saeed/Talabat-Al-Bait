@@ -1626,4 +1626,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasksMemberUnavailable => 'Member name unavailable';
+
+  @override
+  String get tasksRepeat => 'Repeat (optional)';
+
+  @override
+  String get tasksRepeatDaily => 'Daily';
+
+  @override
+  String get tasksRepeatWeekly => 'Weekly';
+
+  @override
+  String get tasksRepeatMonthly => 'Monthly';
+
+  @override
+  String get tasksRepeatCustom => 'Custom interval';
+
+  @override
+  String get tasksRepeatNone => 'Does not repeat';
+
+  @override
+  String get tasksRepeatDays => 'Days between occurrences';
+
+  @override
+  String get tasksRepeatDaysError => 'Enter a whole number from 1 to 365.';
+
+  @override
+  String get tasksRepeatHint =>
+      'Completing this task creates the next occurrence from its due date.';
+
+  @override
+  String tasksRepeatEveryDays(int count) {
+    return 'Every $count days';
+  }
 }

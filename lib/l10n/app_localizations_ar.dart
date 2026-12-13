@@ -1615,4 +1615,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasksMemberUnavailable => 'اسم العضو مش متاح';
+
+  @override
+  String get tasksRepeat => 'التكرار (اختياري)';
+
+  @override
+  String get tasksRepeatDaily => 'يومي';
+
+  @override
+  String get tasksRepeatWeekly => 'أسبوعي';
+
+  @override
+  String get tasksRepeatMonthly => 'شهري';
+
+  @override
+  String get tasksRepeatCustom => 'فترة تكرار مخصّصة';
+
+  @override
+  String get tasksRepeatNone => 'من غير تكرار';
+
+  @override
+  String get tasksRepeatDays => 'عدد الأيام بين كل مرة';
+
+  @override
+  String get tasksRepeatDaysError => 'اكتب عدد صحيح من ١ لحد ٣٦٥.';
+
+  @override
+  String get tasksRepeatHint =>
+      'لما تكمّل المهمة، المرة الجاية بتتحسب من موعدها الحالي.';
+
+  @override
+  String tasksRepeatEveryDays(int count) {
+    return 'كل $count يوم';
+  }
 }

@@ -21,6 +21,8 @@ class HouseholdTask {
     this.assignees = const [],
     this.dueOn,
     this.dueTime,
+    this.repeatRule,
+    this.repeatDays,
   });
   factory HouseholdTask.fromJson(TaskJson json) => HouseholdTask(
     json['id'] as String,
@@ -32,6 +34,8 @@ class HouseholdTask {
     category: json['category'] as String?,
     priority: json['priority'] as String?,
     dueOn: json['due_on'] as String?,
+    repeatRule: json['repeat_rule'] as String?,
+    repeatDays: json['repeat_days'] as int?,
     dueTime: (json['due_time'] as String?)?.substring(0, 5),
     assignees: (json['assignees'] as List?)?.cast<String>() ?? const [],
   );
@@ -41,7 +45,8 @@ class HouseholdTask {
   final bool completed;
   final String? description, notes, category, priority;
   final List<String> assignees;
-  final String? dueOn, dueTime;
+  final String? dueOn, dueTime, repeatRule;
+  final int? repeatDays;
 }
 
 typedef PendingTask = ({

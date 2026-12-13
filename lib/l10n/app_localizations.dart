@@ -3055,6 +3055,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اسم العضو مش متاح'**
   String get tasksMemberUnavailable;
+
+  /// No description provided for @tasksRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار (اختياري)'**
+  String get tasksRepeat;
+
+  /// No description provided for @tasksRepeatDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي'**
+  String get tasksRepeatDaily;
+
+  /// No description provided for @tasksRepeatWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get tasksRepeatWeekly;
+
+  /// No description provided for @tasksRepeatMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهري'**
+  String get tasksRepeatMonthly;
+
+  /// No description provided for @tasksRepeatCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة تكرار مخصّصة'**
+  String get tasksRepeatCustom;
+
+  /// No description provided for @tasksRepeatNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير تكرار'**
+  String get tasksRepeatNone;
+
+  /// No description provided for @tasksRepeatDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأيام بين كل مرة'**
+  String get tasksRepeatDays;
+
+  /// No description provided for @tasksRepeatDaysError.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عدد صحيح من ١ لحد ٣٦٥.'**
+  String get tasksRepeatDaysError;
+
+  /// No description provided for @tasksRepeatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لما تكمّل المهمة، المرة الجاية بتتحسب من موعدها الحالي.'**
+  String get tasksRepeatHint;
+
+  /// No description provided for @tasksRepeatEveryDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل {count} يوم'**
+  String tasksRepeatEveryDays(int count);
 }
 
 class _AppLocalizationsDelegate
