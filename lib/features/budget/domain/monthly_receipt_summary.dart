@@ -59,4 +59,7 @@ class MonthlyReceiptSummary {
   late final List<MapEntry<String, int>> productFrequency;
   late final int receiptCount;
   late final int lineCount;
+
+  /// Distinct recorded labels, not catalog identities or quantities.
+  int get namedProductCount => productFrequency.length;
 }

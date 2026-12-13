@@ -450,6 +450,24 @@ void main() {
         expect(find.text(l.receiptReportScope), findsOneWidget);
         expect(find.text(l.receiptReportCount), findsOneWidget);
         expect(find.text(l.receiptReportLineCount), findsOneWidget);
+        await tester.ensureVisible(find.text(l.receiptReportDistinctNames));
+        await tester.pumpAndSettle();
+        expect(find.text(l.receiptReportDistinctNames), findsOneWidget);
+        final namesDir = Platform.environment['RECEIPT_NAME_COUNT_CAPTURE_DIR'];
+        if (namesDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$namesDir/talabat-receipt-name-count-$language.png')
+                .writeAsBytes(bytes.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.scrollUntilVisible(
           find.text(l.receiptFrequencyTitle),
           150,

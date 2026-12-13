@@ -73,7 +73,9 @@ The report counts synced receipts and their recorded line count in the selected
 month and currency. It uses the corrected receipt date when present and
 otherwise the original receipt date, independently of the expense's ledger
 month. Lines can each cover multiple units; no quantity or shopping-trip
-count is inferred. Drafts are excluded. Export files remain finance summaries.
+count is inferred. Drafts are excluded. The separate named-product count deduplicates trimmed
+receipt labels across the month, not units or verified catalog identities.
+Export files remain finance summaries.
 
 A connected household member can transcribe a receipt-level discount after a
 receipt has been linked to a confirmed expense. Only explicit amounts count;
