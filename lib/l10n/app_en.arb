@@ -1024,5 +1024,9 @@
   "recoveredSchedulesStart": "Start from this time",
   "recoveredSchedulesConfirm": "Restart this schedule at {stamp} ({timezone})? No past occurrences will run.",
   "@recoveredSchedulesConfirm": {"placeholders":{"stamp":{"type":"String"},"timezone":{"type":"String"}}},
-  "recoveredSchedulesInvalid": "Choose a future time that matches the rule in the current household timezone, and try again."
+  "recoveredSchedulesInvalid": "Choose a future time that matches the rule in the current household timezone, and try again.",
+  "shareRecipe": "Share recipe",
+  "shareReceiptSummary": "Share receipt summary",
+  "shareReceiptTotal": "Total on receipt",
+  "shareExactTextPrivacy": "Review the exact text before sharing. Choose an app and recipient on your device. Nothing is sent automatically."
 }

@@ -2483,4 +2483,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoveredSchedulesInvalid =>
       'Choose a future time that matches the rule in the current household timezone, and try again.';
+
+  @override
+  String get shareRecipe => 'Share recipe';
+
+  @override
+  String get shareReceiptSummary => 'Share receipt summary';
+
+  @override
+  String get shareReceiptTotal => 'Total on receipt';
+
+  @override
+  String get shareExactTextPrivacy =>
+      'Review the exact text before sharing. Choose an app and recipient on your device. Nothing is sent automatically.';
 }

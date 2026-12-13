@@ -5,10 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/scoped_database.dart';
+import '../../../core/settings/settings_controller.dart';
+import '../../../core/sharing/confirmed_text_share.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_providers.dart';
 import '../data/food_repository.dart';
 import '../domain/food_models.dart';
+import '../domain/recipe_share.dart';
 import 'food_editor.dart';
 import 'food_planner.dart';
 import 'food_starters.dart';
@@ -100,7 +103,7 @@ class _FoodPageState extends ConsumerState<FoodPage> {
     FoodEntry entry, {
     bool starter = false,
   }) async {
-    final edit = await showModalBottomSheet<bool>(
+    final action = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -164,8 +167,14 @@ class _FoodPageState extends ConsumerState<FoodPage> {
                   Text(steps),
                 ],
                 const SizedBox(height: 16),
+                if (!starter && entry.kind == FoodKind.recipe)
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pop('share'),
+                    icon: const Icon(Icons.ios_share),
+                    label: Text(l.shareRecipe),
+                  ),
                 FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
+                  onPressed: () => Navigator.of(context).pop('edit'),
                   child: Text(starter ? l.foodSaveStarter : l.foodEdit),
                 ),
               ],
@@ -174,8 +183,34 @@ class _FoodPageState extends ConsumerState<FoodPage> {
         );
       },
     );
-    if (mounted && edit == true && ref.read(foodRepositoryProvider) == repo) {
+    if (!mounted || ref.read(foodRepositoryProvider) != repo) return;
+    if (action == 'edit') {
       await _edit(repo, entry.kind, entry: entry, copy: starter);
+    }
+    if (action == 'share') await _shareRecipe(repo, entry);
+  }
+
+  Future<void> _shareRecipe(FoodRepository repo, FoodEntry entry) async {
+    final l = AppLocalizations.of(context);
+    final digits = ref.read(settingsProvider).digits;
+    final text = recipeShareText(
+      entry,
+      digits,
+      ingredientsTitle: l.foodIngredients,
+      stepsTitle: l.foodSteps,
+      unitLabel: (unit) => foodUnitLabel(l, unit),
+    );
+    final approved = await confirmTextShare(context, l.shareRecipe, text);
+    if (!mounted || !approved || ref.read(foodRepositoryProvider) != repo) {
+      return;
+    }
+    try {
+      await ref.read(textShareProvider)(text);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+      }
     }
   }
 

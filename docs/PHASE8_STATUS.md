@@ -225,3 +225,12 @@ The owner can select and confirm a future date and time in the household
 zone through Recovered schedules. A stale schedule or timezone, a mismatched
 recurrence date and already-recorded occurrences are rejected. Recovery never
 runs an old occurrence, creates a new shopping item or sends an old alert.
+
+## Manual recipe and receipt sharing
+
+Saved recipes can share exact ingredient quantities and instructions without
+private notes, member IDs or preferences. Confirmed receipt summaries contain
+the recorded store/date, original paid total and available line amounts, not
+images, refunds, correction reasons or entire expense history. Both show the
+exact text before opening the device share sheet. The device owner selects
+the destination; no automatic WhatsApp send or third-party account access.
