@@ -2803,4 +2803,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mealEstimateSaveError =>
       'تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى.';
+
+  @override
+  String get mealEstimateWeekOpen => 'تقدير مشتريات الأسبوع';
+
+  @override
+  String get mealEstimateWeekScope =>
+      'يجمع مكونات وجبات الأسبوع المتزامنة المقررة من اليوم ولم تُعلّم كمطبوخة. يُحسب المخزون مرة واحدة، ويُستبعد ما تنتهي صلاحيته قبل آخر وجبة. هذا تقدير للكميات الناقصة، وليس مصروفًا فعليًا أو سعر العبوات الكاملة.';
+
+  @override
+  String get mealEstimateWeekIncomplete =>
+      'بعض الوجبات المخططة ليس لها مكونات متزامنة. لا يوجد تقدير للأسبوع بعد.';
+
+  @override
+  String get mealEstimateWeekEmpty =>
+      'لا توجد وجبات قادمة غير مطبوخة في هذا الأسبوع.';
+
+  @override
+  String mealEstimateWeekUsesThrough(Object date) {
+    return 'يُحسب المخزون الصالح حتى $date.';
+  }
 }

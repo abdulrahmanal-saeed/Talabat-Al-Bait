@@ -4949,6 +4949,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى.'**
   String get mealEstimateSaveError;
+
+  /// No description provided for @mealEstimateWeekOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدير مشتريات الأسبوع'**
+  String get mealEstimateWeekOpen;
+
+  /// No description provided for @mealEstimateWeekScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجمع مكونات وجبات الأسبوع المتزامنة المقررة من اليوم ولم تُعلّم كمطبوخة. يُحسب المخزون مرة واحدة، ويُستبعد ما تنتهي صلاحيته قبل آخر وجبة. هذا تقدير للكميات الناقصة، وليس مصروفًا فعليًا أو سعر العبوات الكاملة.'**
+  String get mealEstimateWeekScope;
+
+  /// No description provided for @mealEstimateWeekIncomplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض الوجبات المخططة ليس لها مكونات متزامنة. لا يوجد تقدير للأسبوع بعد.'**
+  String get mealEstimateWeekIncomplete;
+
+  /// No description provided for @mealEstimateWeekEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وجبات قادمة غير مطبوخة في هذا الأسبوع.'**
+  String get mealEstimateWeekEmpty;
+
+  /// No description provided for @mealEstimateWeekUsesThrough.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحسب المخزون الصالح حتى {date}.'**
+  String mealEstimateWeekUsesThrough(Object date);
 }
 
 class _AppLocalizationsDelegate

@@ -1155,5 +1155,15 @@
   "mealEstimatePlanOpen": "تقدير هذه الوجبة",
   "mealEstimateSave": "احفظ التقدير",
   "mealEstimateSaveDone": "تم حفظ التقدير.",
-  "mealEstimateSaveError": "تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى."
+  "mealEstimateSaveError": "تعذّر تأكيد الحفظ. راجع التقدير الحالي قبل المحاولة مرة أخرى.",
+  "mealEstimateWeekOpen": "تقدير مشتريات الأسبوع",
+  "mealEstimateWeekScope": "يجمع مكونات وجبات الأسبوع المتزامنة المقررة من اليوم ولم تُعلّم كمطبوخة. يُحسب المخزون مرة واحدة، ويُستبعد ما تنتهي صلاحيته قبل آخر وجبة. هذا تقدير للكميات الناقصة، وليس مصروفًا فعليًا أو سعر العبوات الكاملة.",
+  "mealEstimateWeekIncomplete": "بعض الوجبات المخططة ليس لها مكونات متزامنة. لا يوجد تقدير للأسبوع بعد.",
+  "mealEstimateWeekEmpty": "لا توجد وجبات قادمة غير مطبوخة في هذا الأسبوع.",
+  "mealEstimateWeekUsesThrough": "يُحسب المخزون الصالح حتى {date}.",
+  "@mealEstimateWeekUsesThrough": {
+    "placeholders": {
+      "date": {}
+    }
+  }
 }

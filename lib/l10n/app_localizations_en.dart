@@ -2817,4 +2817,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mealEstimateSaveError =>
       'Could not confirm the save. Check the current estimate before trying again.';
+
+  @override
+  String get mealEstimateWeekOpen => 'Estimate weekly groceries';
+
+  @override
+  String get mealEstimateWeekScope =>
+      'Combines the ingredients for this week’s synced meals that are still ahead and not marked cooked. Counts pantry stock once. Only stock that keeps through the last planned meal is counted. This is a prorated estimate for what is missing, not actual spending or full-pack prices.';
+
+  @override
+  String get mealEstimateWeekIncomplete =>
+      'One or more planned meals have no synced ingredients. No weekly estimate yet.';
+
+  @override
+  String get mealEstimateWeekEmpty =>
+      'No upcoming, uncooked meals in this week.';
+
+  @override
+  String mealEstimateWeekUsesThrough(Object date) {
+    return 'Stock must keep through $date.';
+  }
 }

@@ -50,6 +50,13 @@ several meals may have used the same pantry snapshot. The signed same-household
 meal backup includes estimate history and can restore it with a missing meal
 on the originating database, without overwriting existing meals or estimates.
 
+The weekly planner can estimate groceries for the remaining confirmed uncooked
+meals in the selected week. It pools ingredient requirements before comparing
+with stock, so the same stock is only counted once. Only batches recorded as
+usable through the last included meal are counted. Incomplete recipes or
+unpriced requirements suppress the total. The estimate is read-only, prorated,
+and does not claim actual spending or full-pack checkout prices.
+
 The separate date-range view reads confirmed net spending from the same
 scoped ledger for any selected inclusive range and currency. It groups by
 original purchase date and keeps posted adjustments with their purchase.
