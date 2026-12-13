@@ -111,3 +111,11 @@ Movement history lists the latest 50 confirmed adds, uses, discards and
 corrections for the selected item, newest first. It shows the signed change,
 time, any recorded reason and changes to expiry. Loading requires a connection;
 a failed load is not shown as an empty history.
+
+## Stock location and notes
+
+Items can be grouped by refrigerator, freezer, kitchen, pantry, bathroom,
+cleaning supplies or a household-entered location name. Unassigned items stay
+visible in their own group. Location and the optional item note sync through
+the existing household inventory feed. Changing them does not move quantities
+between batches or change expiry dates, receipts, or recorded expenses.

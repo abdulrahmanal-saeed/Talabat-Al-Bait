@@ -680,5 +680,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "inventoryStorageLocation": "مكان التخزين",
+  "inventoryFridge": "التلاجة",
+  "inventoryFreezer": "الفريزر",
+  "inventoryKitchen": "المطبخ",
+  "inventoryPantry": "خزانة الأكل",
+  "inventoryBathroom": "الحمّام",
+  "inventoryCleaning": "أدوات التنظيف",
+  "inventoryCustomLocation": "مكان تاني",
+  "inventoryCustomLocationName": "اسم المكان",
+  "inventoryCustomLocationRequired": "اكتب اسم المكان.",
+  "inventoryNoLocation": "من غير مكان",
+  "inventoryStockNote": "ملاحظات المخزون"
 }

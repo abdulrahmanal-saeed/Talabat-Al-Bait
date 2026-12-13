@@ -83,27 +83,44 @@ class InventoryRepository {
         );
       });
 
-  Future<void> addItem(String name, String unit, {int? lowStockThreshold}) =>
-      _enqueue('upsert_inventory_item', {
-        'p_item': {
-          'id': newId(),
-          'name': name.trim(),
-          'unit': unit,
-          'low_stock_threshold': lowStockThreshold == null
-              ? null
-              : formatThousandths(lowStockThreshold),
-        },
-      });
+  Future<void> addItem(
+    String name,
+    String unit, {
+    int? lowStockThreshold,
+    String? storagePlace,
+    String? customPlace,
+    String? stockNote,
+  }) => _enqueue('upsert_inventory_item', {
+    'p_item': {
+      'id': newId(),
+      'name': name.trim(),
+      'unit': unit,
+      'storage_place': ?storagePlace,
+      'custom_place': ?customPlace,
+      'stock_note': ?stockNote,
+      'low_stock_threshold': lowStockThreshold == null
+          ? null
+          : formatThousandths(lowStockThreshold),
+    },
+  });
 
   Future<void> editItem(
     InventoryItem item,
     String name,
-    int? lowStockThreshold,
-  ) => _enqueue('upsert_inventory_item', {
+    int? lowStockThreshold, {
+    (String?, String?)? location,
+    String? stockNote,
+  }) => _enqueue('upsert_inventory_item', {
     'p_item': {
       'id': item.id,
       'name': name.trim(),
       'unit': item.unit,
+      if (location != null && location != item.location) ...{
+        'storage_place': location.$1,
+        'custom_place': location.$2,
+      },
+      if (stockNote != null && stockNote != (item.stockNote ?? ''))
+        'stock_note': stockNote,
       'low_stock_threshold': lowStockThreshold == null
           ? null
           : formatThousandths(lowStockThreshold),

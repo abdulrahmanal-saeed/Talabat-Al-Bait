@@ -1423,4 +1423,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String inventoryExpiryChanged(String before, String after) {
     return 'الصلاحية: $before ← $after';
   }
+
+  @override
+  String get inventoryStorageLocation => 'مكان التخزين';
+
+  @override
+  String get inventoryFridge => 'التلاجة';
+
+  @override
+  String get inventoryFreezer => 'الفريزر';
+
+  @override
+  String get inventoryKitchen => 'المطبخ';
+
+  @override
+  String get inventoryPantry => 'خزانة الأكل';
+
+  @override
+  String get inventoryBathroom => 'الحمّام';
+
+  @override
+  String get inventoryCleaning => 'أدوات التنظيف';
+
+  @override
+  String get inventoryCustomLocation => 'مكان تاني';
+
+  @override
+  String get inventoryCustomLocationName => 'اسم المكان';
+
+  @override
+  String get inventoryCustomLocationRequired => 'اكتب اسم المكان.';
+
+  @override
+  String get inventoryNoLocation => 'من غير مكان';
+
+  @override
+  String get inventoryStockNote => 'ملاحظات المخزون';
 }
