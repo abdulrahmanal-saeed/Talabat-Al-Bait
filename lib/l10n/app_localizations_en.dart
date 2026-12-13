@@ -1811,6 +1811,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripReportTitle => 'Shopping trips';
 
   @override
+  String get tripReportAverage => 'Average recorded trip cost';
+
+  @override
+  String tripReportAverageBasis(
+    String amount,
+    String priced,
+    String completed,
+  ) {
+    return '$amount, based on $priced of $completed completed trips';
+  }
+
+  @override
+  String tripReportNoCost(String currency) {
+    return 'No confirmed trip costs in $currency.';
+  }
+
+  @override
+  String get tripReportStores => 'Most visited stores';
+
+  @override
+  String get tripReportStoreScope =>
+      'Up to five store names recorded on completed trips. Different spellings are counted separately.';
+
+  @override
+  String get tripReportUnnamed => 'Trips without a recorded store';
+
+  @override
   String get tripReportScope =>
       'Online count of confirmed sessions closed during the selected household month, regardless of currency. This does not include shopping outside the app.';
 

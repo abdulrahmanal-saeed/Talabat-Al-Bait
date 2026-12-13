@@ -102,6 +102,14 @@ session end timestamp; the count is not filtered by currency. Local drafts,
 unfinished sessions, and off-app shopping do not count. The device needs an
 online read for this section; an unavailable value is not shown as zero.
 
+The same read ranks up to five exact trimmed store names attached to those
+completed trips and shows how many trips had no store. It never substitutes a
+receipt store or guesses whether two spellings mean the same place. Average
+trip cost uses only those trips linked to a confirmed expense in the selected
+currency, net of posted adjustments. The report shows its coverage, does not
+use estimates or assume missing costs are zero, and rounds to the nearest
+minor unit. Exports are unchanged.
+
 ## Stock expiry snapshot
 
 Shows positive-quantity synced batches due to expire today or within the next

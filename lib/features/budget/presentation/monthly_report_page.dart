@@ -379,6 +379,7 @@ class MonthlyReportPage extends ConsumerWidget {
                     actor: actor,
                     year: month.year,
                     month: month.month,
+                    currency: currency,
                   ),
                   digits: digits,
                 ),

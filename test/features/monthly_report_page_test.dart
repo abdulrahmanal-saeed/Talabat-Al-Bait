@@ -124,12 +124,21 @@ void main() {
               ),
             ),
 
-            monthlyTripCountProvider((
+            monthlyTripAnalysisProvider((
               household: 'home',
               actor: 'm1',
               year: 2027,
               month: 1,
-            )).overrideWith((_) async => 7),
+              currency: 'AED',
+            )).overrideWith(
+              (_) async => const MonthlyTripAnalysis(
+                completed: 7,
+                unnamed: 1,
+                priced: 2,
+                averageMinor: 2250,
+                stores: [(name: 'Trip store', trips: 6)],
+              ),
+            ),
 
             taskRepositoryProvider.overrideWith(
               (ref) =>
@@ -435,6 +444,28 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(l.tripReportScope), findsOneWidget);
         expect(find.text('7'), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.tripReportAverage), 100);
+        expect(
+          find.text(l.tripReportAverageBasis('22.50 AED', '2', '7')),
+          findsOneWidget,
+        );
+        await tester.scrollUntilVisible(find.text('Trip store'), 120);
+        expect(find.text('Trip store'), findsOneWidget);
+        final tripDir = Platform.environment['REPORT_TRIP_CAPTURE_DIR'];
+        if (tripDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            await File('$tripDir/talabat-trip-analysis-$language.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.scrollUntilVisible(find.text(l.stockReportTitle), 150);
         await tester.tap(find.text(l.stockReportTitle));
         await tester.pumpAndSettle();
