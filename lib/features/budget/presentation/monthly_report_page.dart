@@ -475,6 +475,40 @@ class _MealSummaryRows extends ConsumerWidget {
             title: Text(l.mealReportCooked),
             trailing: Text(formatDigits('${summary.cookedCount}', digits)),
           ),
+          if (summary.cookedCount > 0)
+            Consumer(
+              builder: (context, ref, _) {
+                final entries = ref.watch(confirmedFoodEntriesProvider);
+                final names = entries.isLoading || entries.hasError
+                    ? null
+                    : entries.value;
+                final named = names == null
+                    ? null
+                    : summary.namedCookingFrequency(names);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l.mealFrequencyTitle,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text(l.mealFrequencyScope),
+                    if (named == null || named.isEmpty)
+                      Text(l.mealFrequencyUnavailable)
+                    else ...[
+                      for (final row in named.take(5))
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(row.key),
+                          trailing: Text(formatDigits('${row.value}', digits)),
+                        ),
+                      if (named.length != summary.cookedByEntry.length)
+                        Text(l.mealFrequencyUnavailable),
+                    ],
+                  ],
+                );
+              },
+            ),
         ],
       ],
     );

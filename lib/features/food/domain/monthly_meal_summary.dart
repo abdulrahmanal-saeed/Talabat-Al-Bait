@@ -6,9 +6,28 @@ class MonthlyMealSummary {
       (meal) => meal.day.year == month.year && meal.day.month == month.month,
     );
     plannedCount = planned.length;
-    cookedCount = planned.where((meal) => meal.cookedAt != null).length;
+    final cooked = planned.where((meal) => meal.cookedAt != null);
+    cookedCount = cooked.length;
+    final counts = <String, int>{};
+    for (final meal in cooked) {
+      counts.update(meal.entryId, (count) => count + 1, ifAbsent: () => 1);
+    }
+    cookedByEntry = Map.unmodifiable(counts);
   }
 
   late final int plannedCount;
   late final int cookedCount;
+  late final Map<String, int> cookedByEntry;
+
+  List<MapEntry<String, int>> namedCookingFrequency(
+    Map<String, FoodEntry> entries,
+  ) =>
+      [
+        for (final row in cookedByEntry.entries)
+          if (entries[row.key] case final entry?)
+            MapEntry(entry.name, row.value),
+      ]..sort((a, b) {
+        final count = b.value.compareTo(a.value);
+        return count != 0 ? count : a.key.compareTo(b.key);
+      });
 }

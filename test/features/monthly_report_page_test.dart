@@ -161,6 +161,15 @@ void main() {
             foodRepositoryProvider.overrideWith(
               (ref) => FoodRepository(db, null, 'home', ref.watch(_actor)),
             ),
+            confirmedFoodEntriesProvider.overrideWith(
+              (_) => Stream.value({
+                'food': FoodEntry(
+                  id: 'food',
+                  kind: FoodKind.recipe,
+                  name: language == 'ar' ? 'أرز مطهو' : 'Cooked rice',
+                ),
+              }),
+            ),
             confirmedMealsProvider.overrideWith(
               (ref) => Stream.value([
                 PlannedMeal(
@@ -356,6 +365,28 @@ void main() {
         expect(find.text(l.mealReportScope), findsOneWidget);
         expect(find.text(l.mealReportPlanned), findsOneWidget);
         expect(find.text(l.mealReportCooked), findsOneWidget);
+        final cookedName = find.text(
+          language == 'ar' ? 'أرز مطهو' : 'Cooked rice',
+        );
+        await tester.scrollUntilVisible(cookedName, 100);
+        expect(cookedName, findsOneWidget);
+        await tester.drag(find.byType(ListView).first, const Offset(0, -230));
+        await tester.pumpAndSettle();
+        final mealsDir = Platform.environment['TALABAT_REPORT_RENDER_DIR'];
+        if (mealsDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$mealsDir/talabat-cooked-frequency-$language.png')
+                .writeAsBytes(bytes.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.scrollUntilVisible(find.text(l.taskReportTitle), 150);
         await tester.tap(find.text(l.taskReportTitle));
         await tester.pumpAndSettle();

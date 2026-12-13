@@ -250,3 +250,11 @@ recorded store names by receipt count for the selected month and currency.
 A product contributes at most once per receipt, not once per line or unit.
 Names are trimmed with whitespace normalized, with no inference of catalog
 identity, store visits, off-app purchases, or prices. Exports are unchanged.
+
+## Most frequently marked-cooked meals
+
+The meal section shows up to five synced recipes or ideas, counted by confirmed
+meal occurrences marked cooked and grouped by planned month. The grouping uses
+stable saved entry identity, not name similarity, and displays current synced
+names. It distinguishes missing names, excludes pending edits and does not
+infer a preference, meal cost, or consumption.

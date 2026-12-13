@@ -4495,6 +4495,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المتاجر حسب عدد الإيصالات'**
   String get receiptFrequencyStores;
+
+  /// No description provided for @mealFrequencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكثر تسجيلًا كمطهو'**
+  String get mealFrequencyTitle;
+
+  /// No description provided for @mealFrequencyScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى خمس وجبات محفوظة بحسب عدد مرات تسجيلها كمطهوة في الشهر المخطط لها. الأسماء من الوصفات والأفكار المتزامنة.'**
+  String get mealFrequencyScope;
+
+  /// No description provided for @mealFrequencyUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز.'**
+  String get mealFrequencyUnavailable;
 }
 
 class _AppLocalizationsDelegate

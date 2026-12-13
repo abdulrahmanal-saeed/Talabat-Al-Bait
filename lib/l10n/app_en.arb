@@ -1036,5 +1036,8 @@
   "receiptFrequencyTitle": "Most recorded on receipts",
   "receiptFrequencyScope": "Up to five names in this month and currency, by number of receipts. Each name counts once per receipt. Matching uses the recorded name, not product identity, units bought, or store visits.",
   "receiptFrequencyProducts": "Products by receipt count",
-  "receiptFrequencyStores": "Stores by receipt count"
+  "receiptFrequencyStores": "Stores by receipt count",
+  "mealFrequencyTitle": "Most often marked cooked",
+  "mealFrequencyScope": "Up to five saved meals, counted by entries marked cooked in this planned month. Names come from synced recipes and ideas.",
+  "mealFrequencyUnavailable": "Some or all meal names are not available on this device."
 }

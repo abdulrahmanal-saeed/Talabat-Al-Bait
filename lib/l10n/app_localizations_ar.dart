@@ -2511,4 +2511,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptFrequencyStores => 'المتاجر حسب عدد الإيصالات';
+
+  @override
+  String get mealFrequencyTitle => 'الأكثر تسجيلًا كمطهو';
+
+  @override
+  String get mealFrequencyScope =>
+      'حتى خمس وجبات محفوظة بحسب عدد مرات تسجيلها كمطهوة في الشهر المخطط لها. الأسماء من الوصفات والأفكار المتزامنة.';
+
+  @override
+  String get mealFrequencyUnavailable =>
+      'بعض أسماء الوجبات أو كلها غير متاحة على هذا الجهاز.';
 }
