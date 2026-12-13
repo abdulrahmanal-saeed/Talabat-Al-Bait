@@ -509,6 +509,42 @@ class _ReceiptSummaryRows extends StatelessWidget {
             title: Text(l.receiptReportLineCount),
             trailing: Text(formatDigits('${summary.lineCount}', digits)),
           ),
+          if (summary.productFrequency.isNotEmpty ||
+              summary.storeFrequency.isNotEmpty)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(l.receiptFrequencyTitle),
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(l.receiptFrequencyScope),
+                ),
+                if (summary.productFrequency.isNotEmpty) ...[
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(l.receiptFrequencyProducts),
+                  ),
+                  for (final row in summary.productFrequency.take(5))
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(row.key),
+                      trailing: Text(formatDigits('${row.value}', digits)),
+                    ),
+                ],
+                if (summary.storeFrequency.isNotEmpty) ...[
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(l.receiptFrequencyStores),
+                  ),
+                  for (final row in summary.storeFrequency.take(5))
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(row.key),
+                      trailing: Text(formatDigits('${row.value}', digits)),
+                    ),
+                ],
+              ],
+            ),
         ],
       ],
     );

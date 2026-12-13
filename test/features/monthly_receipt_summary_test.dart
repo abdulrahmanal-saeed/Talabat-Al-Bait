@@ -60,4 +60,58 @@ void main() {
     expect(dec.receiptCount, 0);
     expect(dec.lineCount, 0);
   });
+  test('counts distinct names per confirmed receipt and never sums units', () {
+    final summary = MonthlyReceiptSummary(
+      const FinanceSnapshot(
+        records: [
+          FinanceRecord(FinanceEntity.receipt, '1', 100, {
+            'purchased_on': '2027-01-01',
+            'currency': 'AED',
+            'store': ' Store A  ',
+            'items': [
+              {'name': '  Rice  bag', 'quantity': '10'},
+              {'name': 'Rice bag', 'quantity': '1'},
+              {'name': 'Tea'},
+              {'name': ' '},
+            ],
+          }),
+          FinanceRecord(FinanceEntity.receipt, '2', 100, {
+            'purchased_on': '2027-01-02',
+            'currency': 'AED',
+            'store': 'Store A',
+            'items': [
+              {'name': 'Rice bag'},
+            ],
+          }),
+          FinanceRecord(FinanceEntity.receipt, '3', 100, {
+            'purchased_on': '2027-01-03',
+            'currency': 'USD',
+            'store': 'Other',
+            'items': [
+              {'name': 'USD rice'},
+            ],
+          }),
+          FinanceRecord(FinanceEntity.receipt, '4', 100, {
+            'purchased_on': '2027-01-03',
+            'receipt_date': '2027-02-03',
+            'currency': 'AED',
+            'store': 'Later',
+            'items': [
+              {'name': 'February rice'},
+            ],
+          }),
+        ],
+      ),
+      DateTime(2027, 1),
+      'AED',
+    );
+    expect(summary.productFrequency.map((row) => (row.key, row.value)), [
+      ('Rice bag', 2),
+      ('Tea', 1),
+    ]);
+    expect(summary.storeFrequency.map((row) => (row.key, row.value)), [
+      ('Store A', 2),
+    ]);
+    expect(summary.lineCount, 5);
+  });
 }

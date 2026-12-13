@@ -2498,4 +2498,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthReportYou => 'أنت';
+
+  @override
+  String get receiptFrequencyTitle => 'الأكثر ظهورًا في الإيصالات';
+
+  @override
+  String get receiptFrequencyScope =>
+      'حتى خمسة أسماء في الشهر والعملة المحددين، حسب عدد الإيصالات. يُحسب الاسم مرة واحدة في كل إيصال. يعتمد العدّ على الاسم المسجل، وليس هوية المنتج أو الكميات أو زيارات المتجر.';
+
+  @override
+  String get receiptFrequencyProducts => 'المنتجات حسب عدد الإيصالات';
+
+  @override
+  String get receiptFrequencyStores => 'المتاجر حسب عدد الإيصالات';
 }

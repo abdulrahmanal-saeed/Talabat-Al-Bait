@@ -4471,6 +4471,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أنت'**
   String get monthReportYou;
+
+  /// No description provided for @receiptFrequencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكثر ظهورًا في الإيصالات'**
+  String get receiptFrequencyTitle;
+
+  /// No description provided for @receiptFrequencyScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى خمسة أسماء في الشهر والعملة المحددين، حسب عدد الإيصالات. يُحسب الاسم مرة واحدة في كل إيصال. يعتمد العدّ على الاسم المسجل، وليس هوية المنتج أو الكميات أو زيارات المتجر.'**
+  String get receiptFrequencyScope;
+
+  /// No description provided for @receiptFrequencyProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنتجات حسب عدد الإيصالات'**
+  String get receiptFrequencyProducts;
+
+  /// No description provided for @receiptFrequencyStores.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاجر حسب عدد الإيصالات'**
+  String get receiptFrequencyStores;
 }
 
 class _AppLocalizationsDelegate

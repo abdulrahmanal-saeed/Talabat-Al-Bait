@@ -218,7 +218,7 @@ void main() {
                       'store': language == 'ar' ? 'سوق الحي' : 'Corner store',
                       'purchased_on': '2027-01-12',
                       'items': const [
-                        {'quantity': '10'},
+                        {'quantity': '10', 'name': 'Rice sample'},
                       ],
                     }),
                     const FinanceRecord(FinanceEntity.budget, 'limit', 30000, {
@@ -322,6 +322,31 @@ void main() {
         expect(find.text(l.receiptReportScope), findsOneWidget);
         expect(find.text(l.receiptReportCount), findsOneWidget);
         expect(find.text(l.receiptReportLineCount), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(l.receiptFrequencyTitle),
+          150,
+        );
+        await tester.tap(find.text(l.receiptFrequencyTitle));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text('Rice sample'), 100);
+        expect(find.text('Rice sample'), findsOneWidget);
+        await tester.drag(find.byType(ListView).first, const Offset(0, -220));
+        await tester.pumpAndSettle();
+        final frequencyDir = Platform.environment['TALABAT_REPORT_RENDER_DIR'];
+        if (frequencyDir != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$frequencyDir/talabat-receipt-frequency-$language.png')
+                .writeAsBytes(bytes.buffer.asUint8List());
+            image.dispose();
+          });
+        }
         await tester.scrollUntilVisible(find.text(l.mealReportTitle), 150);
         await tester.tap(find.text(l.mealReportTitle));
         await tester.pumpAndSettle();
