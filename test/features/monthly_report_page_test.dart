@@ -179,6 +179,12 @@ void main() {
               ]),
             ),
 
+            reportMemberNamesProvider((household: 'home', actor: 'm1'))
+                .overrideWith(
+                  (_) async => {
+                    'member-other': language == 'ar' ? 'سارة' : 'Sarah',
+                  },
+                ),
             monthlyReportWorkbookShareProvider.overrideWithValue(
               (file) async => workbookShares.add(file),
             ),
@@ -197,6 +203,7 @@ void main() {
                       'receipt_id': 'receipt',
                       'currency': 'AED',
                       'category': category,
+                      'created_by': 'member-other',
                     }),
                     const FinanceRecord(FinanceEntity.expense, 'b', 2500, {
                       'purchased_on': '2027-01-01',
@@ -364,6 +371,34 @@ void main() {
             ))!;
             await File('$renderDirectory/talabat-stock-report-$language.png')
                 .writeAsBytes(byteData.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.scrollUntilVisible(find.text(l.monthReportRecorders), 150);
+        await tester.tap(find.text(l.monthReportRecorders));
+        await tester.pumpAndSettle();
+        final memberName = find.text(language == 'ar' ? 'سارة' : 'Sarah');
+        await tester.scrollUntilVisible(memberName, 140);
+        expect(memberName, findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text(l.monthReportRecorderUnknown),
+          140,
+        );
+        expect(find.text(l.monthReportRecorderUnknown), findsOneWidget);
+        expect(find.text('member-other'), findsNothing);
+        await tester.drag(find.byType(ListView).first, const Offset(0, -230));
+        await tester.pumpAndSettle();
+        if (renderDirectory != null) {
+          await tester.runAsync(() async {
+            final boundary =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await boundary.toImage();
+            final bytes = (await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            ))!;
+            await File('$renderDirectory/talabat-member-report-$language.png')
+                .writeAsBytes(bytes.buffer.asUint8List());
             image.dispose();
           });
         }

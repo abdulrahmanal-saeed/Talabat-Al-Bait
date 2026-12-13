@@ -2485,4 +2485,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shareExactTextPrivacy =>
       'راجع النص قبل مشاركته. اختر التطبيق والمستلم على جهازك. لن يُرسل شيء تلقائيًا.';
+
+  @override
+  String get monthReportRecorders => 'المصروفات حسب من سجّلها';
+
+  @override
+  String get monthReportRecordersScope =>
+      'تُنسب المصروفات لمن سجّلها، وليس بالضرورة لمن دفعها. تُحسب المبالغ المستردة والتصحيحات مع المصروف الأصلي.';
+
+  @override
+  String get monthReportRecorderUnknown => 'عضو غير متاح أو غير مسجل';
+
+  @override
+  String get monthReportYou => 'أنت';
 }

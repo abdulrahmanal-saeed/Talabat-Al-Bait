@@ -1028,5 +1028,9 @@
   "shareRecipe": "Share recipe",
   "shareReceiptSummary": "Share receipt summary",
   "shareReceiptTotal": "Total on receipt",
-  "shareExactTextPrivacy": "Review the exact text before sharing. Choose an app and recipient on your device. Nothing is sent automatically."
+  "shareExactTextPrivacy": "Review the exact text before sharing. Choose an app and recipient on your device. Nothing is sent automatically.",
+  "monthReportRecorders": "Spending by who recorded it",
+  "monthReportRecordersScope": "These totals use the member who recorded each expense, not necessarily the person who paid. Refunds and corrections follow the original expense.",
+  "monthReportRecorderUnknown": "Member unavailable or not recorded",
+  "monthReportYou": "You"
 }

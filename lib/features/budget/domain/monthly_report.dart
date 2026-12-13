@@ -20,6 +20,7 @@ class MonthlyReport {
         ?.amountMinor;
     final stores = <String?, int>{};
     final categories = <String?, int>{};
+    final recorders = <String?, int>{};
     final storeByReceipt = {
       for (final record in snapshot.records)
         if (record.entity == FinanceEntity.receipt &&
@@ -30,9 +31,11 @@ class MonthlyReport {
       final net = ledger.effectiveMinor(expense);
       _add(categories, _nonempty(expense.details['category']), net);
       _add(stores, storeByReceipt[expense.details['receipt_id']], net);
+      _add(recorders, _nonempty(expense.details['created_by']), net);
     }
     byCategory = _sorted(categories);
     byStore = _sorted(stores);
+    byRecorder = _sorted(recorders);
   }
 
   static String? _nonempty(Object? value) =>
@@ -61,6 +64,7 @@ class MonthlyReport {
   late final int? limitMinor;
   late final Map<String?, int> byCategory;
   late final Map<String?, int> byStore;
+  late final Map<String?, int> byRecorder;
 
   /// Integer percent, rounded to nearest whole percent, ties away from zero.
   /// Do not turn a missing ledger or absent limit into 0%.

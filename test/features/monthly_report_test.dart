@@ -86,6 +86,39 @@ void main() {
   });
 
   test(
+    'attributes net amount to original recorder, never to refund writer',
+    () {
+      final report = MonthlyReport(
+        const FinanceSnapshot(
+          records: [
+            FinanceRecord(FinanceEntity.expense, 'one', 1200, {
+              'currency': 'AED',
+              'purchased_on': '2027-01-04',
+              'created_by': 'recorder',
+            }),
+            FinanceRecord(FinanceEntity.expense, 'two', 750, {
+              'currency': 'AED',
+              'purchased_on': '2027-01-10',
+              'created_by': null,
+            }),
+            FinanceRecord(FinanceEntity.adjustment, 'three', -200, {
+              'expense_id': 'one',
+              'created_by': 'adjuster',
+            }),
+            FinanceRecord(FinanceEntity.expense, 'foreign', 500, {
+              'currency': 'USD',
+              'purchased_on': '2027-01-10',
+              'created_by': 'another',
+            }),
+          ],
+        ),
+        DateTime(2027, 1),
+        'AED',
+      );
+      expect(report.byRecorder, {'recorder': 1000, null: 750});
+    },
+  );
+  test(
     'groups by confirmed receipt store without guessing, and rounds budget use',
     () {
       final report = MonthlyReport(
