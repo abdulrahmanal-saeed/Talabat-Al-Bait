@@ -86,3 +86,11 @@ month: open, completed, and those with a repeat rule (a subset, not a separate
 status). Pending operations and unscheduled tasks do not count. This is not
 an activity total for actions taken during that month; finance exports are
 unchanged.
+
+## Completed shopping trips
+
+The report counts completed shopping sessions via the existing authenticated
+household read. Month boundaries use the household timezone and the confirmed
+session end timestamp; the count is not filtered by currency. Local drafts,
+unfinished sessions, and off-app shopping do not count. The device needs an
+online read for this section; an unavailable value is not shown as zero.
