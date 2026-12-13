@@ -3235,6 +3235,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مشاركة Excel'**
   String get reportXlsxShare;
+
+  /// No description provided for @reportPdfShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة PDF'**
+  String get reportPdfShare;
 }
 
 class _AppLocalizationsDelegate

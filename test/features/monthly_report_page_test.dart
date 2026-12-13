@@ -173,6 +173,12 @@ void main() {
           'talabat-finance-2027-01-AED.xlsx',
         );
         expect(workbookShares.single.bytes.take(2), [0x50, 0x4b]);
+        await tester.tap(find.text(l.reportPdfShare));
+        await tester.pumpAndSettle();
+        expect(find.text(l.reportPdfShare).hitTestable(), findsOneWidget);
+        expect(find.text(l.reportCsvShareWarning), findsOneWidget);
+        await tester.tap(find.text(l.marketCancel));
+        await tester.pumpAndSettle();
 
         await tester.scrollUntilVisible(
           find.text(l.annualComparisonTitle),

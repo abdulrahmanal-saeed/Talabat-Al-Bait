@@ -1727,4 +1727,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportXlsxShare => 'Share Excel';
+
+  @override
+  String get reportPdfShare => 'Share PDF';
 }
