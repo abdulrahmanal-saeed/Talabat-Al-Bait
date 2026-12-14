@@ -200,6 +200,9 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
           ('expense_added', l.notificationEventExpense),
           ('task_assigned', l.notificationEventTask),
           ('trip_completed', l.notificationEventTrip),
+          ('meal_upcoming', l.notificationEventMealUpcoming),
+          ('task_due', l.notificationEventTaskDue),
+          ('task_overdue', l.notificationEventTaskOverdue),
         ])
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

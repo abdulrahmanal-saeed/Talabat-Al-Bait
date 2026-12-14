@@ -2944,4 +2944,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationShoppingEdit => 'Shopping item updated';
+
+  @override
+  String get notificationEventMealUpcoming => 'Meal planned for tomorrow';
+
+  @override
+  String get notificationEventTaskDue => 'Task deadline approaching';
+
+  @override
+  String get notificationEventTaskOverdue => 'Task overdue';
 }

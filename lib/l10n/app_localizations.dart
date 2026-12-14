@@ -5177,6 +5177,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتعدل طلب في السوق'**
   String get notificationShoppingEdit;
+
+  /// No description provided for @notificationEventMealUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبة مخططة لبكرة'**
+  String get notificationEventMealUpcoming;
+
+  /// No description provided for @notificationEventTaskDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد مهمة قرب'**
+  String get notificationEventTaskDue;
+
+  /// No description provided for @notificationEventTaskOverdue.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة فات موعدها'**
+  String get notificationEventTaskOverdue;
 }
 
 class _AppLocalizationsDelegate

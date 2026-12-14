@@ -1203,5 +1203,8 @@
   "notificationEventTask": "تم تعيين مهمة لك",
   "notificationEventTrip": "اكتملت جولة السوق",
   "notificationShoppingUrgent": "طلب سوق عاجل",
-  "notificationShoppingEdit": "اتعدل طلب في السوق"
+  "notificationShoppingEdit": "اتعدل طلب في السوق",
+  "notificationEventMealUpcoming": "وجبة مخططة لبكرة",
+  "notificationEventTaskDue": "موعد مهمة قرب",
+  "notificationEventTaskOverdue": "مهمة فات موعدها"
 }

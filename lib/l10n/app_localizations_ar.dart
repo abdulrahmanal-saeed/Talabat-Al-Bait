@@ -2930,4 +2930,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationShoppingEdit => 'اتعدل طلب في السوق';
+
+  @override
+  String get notificationEventMealUpcoming => 'وجبة مخططة لبكرة';
+
+  @override
+  String get notificationEventTaskDue => 'موعد مهمة قرب';
+
+  @override
+  String get notificationEventTaskOverdue => 'مهمة فات موعدها';
 }

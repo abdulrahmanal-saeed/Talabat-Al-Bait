@@ -33,5 +33,8 @@ String notificationDestination(String kind) => switch (kind) {
   'expense_added' => '/budget',
   'task_assigned' => '/tasks',
   'trip_completed' => '/market',
+  'meal_upcoming' => '/food',
+  'task_due' => '/tasks',
+  'task_overdue' => '/tasks',
   _ => '/notifications',
 };

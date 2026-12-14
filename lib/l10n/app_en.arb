@@ -1186,5 +1186,8 @@
   "notificationEventTask": "Task assigned to you",
   "notificationEventTrip": "Shopping trip completed",
   "notificationShoppingUrgent": "Urgent shopping request",
-  "notificationShoppingEdit": "Shopping item updated"
+  "notificationShoppingEdit": "Shopping item updated",
+  "notificationEventMealUpcoming": "Meal planned for tomorrow",
+  "notificationEventTaskDue": "Task deadline approaching",
+  "notificationEventTaskOverdue": "Task overdue"
 }
