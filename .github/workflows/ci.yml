@@ -141,6 +141,13 @@ jobs:
           psql -f - < supabase/migrations/20261206160000_phase9_calendar_reminders.sql
           psql -f - < supabase/migrations/20261206170000_phase9_stock_offer_report.sql
           psql -f - < supabase/migrations/20261206180000_phase9_invitation_acceptance.sql
+          psql -f - < supabase/migrations/20261206190000_explicit_data_api_grants.sql
+          # Check the new-project privilege model before local fixture grants can mask it.
+          psql -c 'alter role service_role bypassrls; grant usage on schema public,auth,extensions to anon,authenticated,service_role;'
+          psql -XAt -f - < supabase/tests/fresh_project_api_grants.sql > fresh-grants.out
+          cat fresh-grants.out
+          test "$(grep -c '^ok ' fresh-grants.out)" = "$(sed -n 's/^1\.\.//p' fresh-grants.out)"
+          ! grep -Eq '^not ok|Looks like' fresh-grants.out
           psql -f - < supabase/tests/local_grants.sql
       - name: Run pgTAP suites
         run: |
