@@ -43,6 +43,7 @@ void main() {
     expect(notificationDestination('stock_expiring'), '/inventory');
     expect(notificationDestination('offer_expiring'), '/market/offers');
     expect(notificationDestination('month_report'), '/budget');
+    expect(notificationDestination('invitation_accepted'), '/household');
     expect(notificationDestination('/settings'), '/notifications');
   });
 }

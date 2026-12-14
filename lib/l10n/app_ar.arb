@@ -1210,5 +1210,6 @@
   "notificationEventStockLow": "مخزون البيت قرب يخلص",
   "notificationEventStockExpiring": "تذكير بصلاحية منتجات المخزون",
   "notificationEventOfferExpiring": "تذكير بانتهاء عروض محفوظة",
-  "notificationEventMonthReport": "التقرير الشهري متاح"
+  "notificationEventMonthReport": "التقرير الشهري متاح",
+  "notificationEventInvitation": "تم قبول دعوة البيت"
 }

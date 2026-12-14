@@ -1193,5 +1193,6 @@
   "notificationEventStockLow": "Household stock is low",
   "notificationEventStockExpiring": "Pantry expiry reminder",
   "notificationEventOfferExpiring": "Saved offer expiry reminder",
-  "notificationEventMonthReport": "Monthly report available"
+  "notificationEventMonthReport": "Monthly report available",
+  "notificationEventInvitation": "Household invitation accepted"
 }

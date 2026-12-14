@@ -40,5 +40,6 @@ String notificationDestination(String kind) => switch (kind) {
   'stock_expiring' => '/inventory',
   'offer_expiring' => '/market/offers',
   'month_report' => '/budget',
+  'invitation_accepted' => '/household',
   _ => '/notifications',
 };

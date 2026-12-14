@@ -130,6 +130,7 @@ void main() {
         });
       }
       await tester.tap(find.text(l.notificationEventMonthReport));
+      await tester.tap(find.text(l.notificationEventInvitation));
       await tester.scrollUntilVisible(find.text(l.notificationPrefsClear), 150);
       expect(
         find.text(l.notificationPrefsZone('\u2066Asia/Dubai\u2069')),
@@ -146,6 +147,7 @@ void main() {
         'shopping_urgent',
         'trip_completed',
         'month_report',
+        'invitation_accepted',
       });
       expect(api.writes.single.revision, 'original');
       expect(api.writes.single.start, isNull);
