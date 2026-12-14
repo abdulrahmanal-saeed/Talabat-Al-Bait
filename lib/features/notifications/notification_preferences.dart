@@ -207,6 +207,7 @@ class _PreferencesEditorState extends ConsumerState<_PreferencesEditor> {
           ('stock_expiring', l.notificationEventStockExpiring),
           ('offer_expiring', l.notificationEventOfferExpiring),
           ('month_report', l.notificationEventMonthReport),
+          ('invitation_accepted', l.notificationEventInvitation),
         ])
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

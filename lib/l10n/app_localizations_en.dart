@@ -2965,4 +2965,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationEventMonthReport => 'Monthly report available';
+
+  @override
+  String get notificationEventInvitation => 'Household invitation accepted';
 }

@@ -2951,4 +2951,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationEventMonthReport => 'التقرير الشهري متاح';
+
+  @override
+  String get notificationEventInvitation => 'تم قبول دعوة البيت';
 }

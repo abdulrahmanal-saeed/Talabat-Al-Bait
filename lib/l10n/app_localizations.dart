@@ -5219,6 +5219,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التقرير الشهري متاح'**
   String get notificationEventMonthReport;
+
+  /// No description provided for @notificationEventInvitation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول دعوة البيت'**
+  String get notificationEventInvitation;
 }
 
 class _AppLocalizationsDelegate

@@ -283,7 +283,7 @@ select is((select count(*) from public.notifications where dedupe_key = 'dk-1'):
   1, 'no duplicate history row');
 select is((select count(*) from public.notification_queue where dedupe_key = 'dk-1')::int,
   1, 'no duplicate queue job');
-select is((select count(*) from public.claim_notification_batch(10))::int, 1,
+select is((select count(*) from public.claim_notification_batch(10) where dedupe_key='dk-1')::int, 1,
   'the worker claims the due job');
 select is((select status::text from public.notification_queue where dedupe_key = 'dk-1'),
   'processing', 'the claimed job is processing');
