@@ -2953,4 +2953,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationEventTaskOverdue => 'Task overdue';
+
+  @override
+  String get notificationEventStockLow => 'Household stock is low';
+
+  @override
+  String get notificationEventStockExpiring => 'Pantry expiry reminder';
+
+  @override
+  String get notificationEventOfferExpiring => 'Saved offer expiry reminder';
+
+  @override
+  String get notificationEventMonthReport => 'Monthly report available';
 }

@@ -1189,5 +1189,9 @@
   "notificationShoppingEdit": "Shopping item updated",
   "notificationEventMealUpcoming": "Meal planned for tomorrow",
   "notificationEventTaskDue": "Task deadline approaching",
-  "notificationEventTaskOverdue": "Task overdue"
+  "notificationEventTaskOverdue": "Task overdue",
+  "notificationEventStockLow": "Household stock is low",
+  "notificationEventStockExpiring": "Pantry expiry reminder",
+  "notificationEventOfferExpiring": "Saved offer expiry reminder",
+  "notificationEventMonthReport": "Monthly report available"
 }

@@ -39,6 +39,10 @@ void main() {
     expect(notificationDestination('meal_upcoming'), '/food');
     expect(notificationDestination('task_due'), '/tasks');
     expect(notificationDestination('task_overdue'), '/tasks');
+    expect(notificationDestination('stock_low'), '/inventory');
+    expect(notificationDestination('stock_expiring'), '/inventory');
+    expect(notificationDestination('offer_expiring'), '/market/offers');
+    expect(notificationDestination('month_report'), '/budget');
     expect(notificationDestination('/settings'), '/notifications');
   });
 }

@@ -274,6 +274,7 @@ Deno.test('only a recovery-clock request runs calendar reminders', async () => {
     { match: (u) => u.includes('/rpc/claim_notification_batch'), respond: () => json([]) },
     { match: (u) => u.includes('/rpc/process_recurring_due'), respond: () => json(0) },
     { match: (u) => u.includes('/rpc/process_calendar_reminders'), respond: () => json(3) },
+    { match: (u) => u.includes('/rpc/process_household_summary_reminders'), respond: () => json(4) },
   ]);
   const handler = createHandler(f, env);
   const call = (body: string) => handler(new Request('https://fn', {
@@ -284,7 +285,9 @@ Deno.test('only a recovery-clock request runs calendar reminders', async () => {
   assertEquals(calls.filter((c) => c.url.includes('/rpc/process_calendar_reminders')).length, 0);
   const recovery = await call('{"run_calendar_reminders":true}');
   assertEquals(recovery.status, 200);
-  assertEquals((await recovery.json()).calendar_processed, 3);
+  const body = await recovery.json();
+  assertEquals(body.calendar_processed, 3);
+  assertEquals(body.summary_processed, 4);
   assertEquals(calls.filter((c) => c.url.includes('/rpc/process_calendar_reminders')).length, 1);
 });
 

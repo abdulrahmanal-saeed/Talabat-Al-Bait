@@ -244,6 +244,10 @@ class _InboxBodyState extends ConsumerState<_InboxBody> {
     'meal_upcoming' => l.notificationEventMealUpcoming,
     'task_due' => l.notificationEventTaskDue,
     'task_overdue' => l.notificationEventTaskOverdue,
+    'stock_low' => l.notificationEventStockLow,
+    'stock_expiring' => l.notificationEventStockExpiring,
+    'offer_expiring' => l.notificationEventOfferExpiring,
+    'month_report' => l.notificationEventMonthReport,
     _ => l.notificationInboxGeneric,
   };
   @override
