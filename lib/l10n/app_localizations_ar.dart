@@ -2954,4 +2954,86 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationEventInvitation => 'تم قبول دعوة البيت';
+
+  @override
+  String get homeAttention => 'محتاج انتباه';
+
+  @override
+  String get homeAllGood => 'كل حاجة تمام النهارده';
+
+  @override
+  String homeTasksOverdue(String count) {
+    return '$count مهام متأخرة';
+  }
+
+  @override
+  String homeTasksToday(String count) {
+    return '$count مهام النهارده';
+  }
+
+  @override
+  String homeStockOut(String count) {
+    return '$count أصناف خلصت من المخزون';
+  }
+
+  @override
+  String homeStockLow(String count) {
+    return '$count أصناف قرب تخلص';
+  }
+
+  @override
+  String homeStockExpiring(String count) {
+    return '$count أصناف صلاحيتها قربت تنتهي';
+  }
+
+  @override
+  String homeStockExpired(String count) {
+    return '$count أصناف منتهية الصلاحية';
+  }
+
+  @override
+  String homeShoppingPending(String count) {
+    return '$count أصناف مستنية في قوائم التسوق';
+  }
+
+  @override
+  String homeShoppingUrgent(String count) {
+    return '$count منهم عاجل';
+  }
+
+  @override
+  String get homeMealsTitle => 'وجبات النهارده';
+
+  @override
+  String get homeNoMeals => 'مفيش وجبة متخططة النهارده';
+
+  @override
+  String get homePlanMeal => 'خطط وجبة';
+
+  @override
+  String get homeMealCooked => 'اتطبخت';
+
+  @override
+  String get homeBudgetTitle => 'ميزانية الشهر';
+
+  @override
+  String homeBudgetSpent(String amount) {
+    return 'صرفتوا $amount';
+  }
+
+  @override
+  String homeBudgetOfLimit(String limit) {
+    return 'من حد $limit';
+  }
+
+  @override
+  String get homeBudgetNoSpend => 'لسه مفيش مصروفات الشهر ده';
+
+  @override
+  String homeBudgetOver(String amount) {
+    return 'عدّيتوا الحد بـ $amount';
+  }
+
+  @override
+  String get homeManageHousehold => 'إدارة البيت';
 }

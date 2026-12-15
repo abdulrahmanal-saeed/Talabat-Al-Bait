@@ -1211,5 +1211,102 @@
   "notificationEventStockExpiring": "تذكير بصلاحية منتجات المخزون",
   "notificationEventOfferExpiring": "تذكير بانتهاء عروض محفوظة",
   "notificationEventMonthReport": "التقرير الشهري متاح",
-  "notificationEventInvitation": "تم قبول دعوة البيت"
+  "notificationEventInvitation": "تم قبول دعوة البيت",
+  "homeAttention": "محتاج انتباه",
+  "homeAllGood": "كل حاجة تمام النهارده",
+  "homeTasksOverdue": "{count} مهام متأخرة",
+  "@homeTasksOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTasksToday": "{count} مهام النهارده",
+  "@homeTasksToday": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStockOut": "{count} أصناف خلصت من المخزون",
+  "@homeStockOut": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStockLow": "{count} أصناف قرب تخلص",
+  "@homeStockLow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStockExpiring": "{count} أصناف صلاحيتها قربت تنتهي",
+  "@homeStockExpiring": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStockExpired": "{count} أصناف منتهية الصلاحية",
+  "@homeStockExpired": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeShoppingPending": "{count} أصناف مستنية في قوائم التسوق",
+  "@homeShoppingPending": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeShoppingUrgent": "{count} منهم عاجل",
+  "@homeShoppingUrgent": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMealsTitle": "وجبات النهارده",
+  "homeNoMeals": "مفيش وجبة متخططة النهارده",
+  "homePlanMeal": "خطط وجبة",
+  "homeMealCooked": "اتطبخت",
+  "homeBudgetTitle": "ميزانية الشهر",
+  "homeBudgetSpent": "صرفتوا {amount}",
+  "@homeBudgetSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetOfLimit": "من حد {limit}",
+  "@homeBudgetOfLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetNoSpend": "لسه مفيش مصروفات الشهر ده",
+  "homeBudgetOver": "عدّيتوا الحد بـ {amount}",
+  "@homeBudgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeManageHousehold": "إدارة البيت"
 }

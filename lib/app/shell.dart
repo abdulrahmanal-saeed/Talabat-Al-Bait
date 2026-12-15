@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/budget/data/finance_providers.dart';
 import '../features/food/data/food_providers.dart';
+import '../core/supabase/supabase_providers.dart';
 import '../features/inventory/data/inventory_providers.dart';
 import '../features/market/data/market_providers.dart';
 import '../features/notifications/notification_inbox.dart';
@@ -15,9 +16,9 @@ class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
-  /// Tabs with a working quick-add action. Empty until a module ships
-  /// (Phase 2+); the FAB stays hidden while nothing can be added.
-  static const Set<int> _quickAddBranches = {};
+  /// Tabs with a working quick-add action: only Home, and only when the app
+  /// is connected to a backend (the targets need a household).
+  static const Set<int> _quickAddBranches = {0};
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,7 +49,9 @@ class AppShell extends ConsumerWidget {
         ],
       ),
       body: shell,
-      floatingActionButton: _quickAddBranches.contains(shell.currentIndex)
+      floatingActionButton:
+          _quickAddBranches.contains(shell.currentIndex) &&
+              ref.watch(backendEnabledProvider)
           ? FloatingActionButton(
               tooltip: l.quickAdd,
               onPressed: () => _showQuickAdd(context),
@@ -92,13 +95,18 @@ class AppShell extends ConsumerWidget {
 
   void _showQuickAdd(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final items = <(IconData, String, String)>[
-      (Icons.shopping_basket_outlined, l.quickAddShoppingItem, l.phase3),
-      (Icons.restaurant_menu_outlined, l.quickAddFoodIdea, l.phase4),
-      (Icons.task_alt_outlined, l.quickAddTask, l.phase7),
-      (Icons.receipt_long_outlined, l.quickAddReceipt, l.phase5),
-      (Icons.payments_outlined, l.quickAddExpense, l.phase5),
-      (Icons.kitchen_outlined, l.quickAddInventory, l.phase3),
+    final items = <(IconData, String, String, bool)>[
+      (
+        Icons.shopping_basket_outlined,
+        l.quickAddShoppingItem,
+        '/market',
+        false,
+      ),
+      (Icons.restaurant_menu_outlined, l.quickAddFoodIdea, '/food', false),
+      (Icons.task_alt_outlined, l.quickAddTask, '/tasks', true),
+      (Icons.receipt_long_outlined, l.quickAddReceipt, '/budget', false),
+      (Icons.payments_outlined, l.quickAddExpense, '/budget', false),
+      (Icons.kitchen_outlined, l.quickAddInventory, '/inventory', true),
     ];
     showModalBottomSheet<void>(
       context: context,
@@ -109,13 +117,14 @@ class AppShell extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final (icon, label, phase) in items)
-                // Disabled on purpose: these modules are not implemented yet.
+              for (final (icon, label, route, push) in items)
                 ListTile(
-                  enabled: false,
                   leading: Icon(icon),
                   title: Text(label),
-                  subtitle: Text(l.comingSoonBody(phase)),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    push ? context.push(route) : context.go(route);
+                  },
                 ),
             ],
           ),

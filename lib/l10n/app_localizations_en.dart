@@ -2968,4 +2968,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationEventInvitation => 'Household invitation accepted';
+
+  @override
+  String get homeAttention => 'Needs attention';
+
+  @override
+  String get homeAllGood => 'Everything is on track today';
+
+  @override
+  String homeTasksOverdue(String count) {
+    return '$count overdue tasks';
+  }
+
+  @override
+  String homeTasksToday(String count) {
+    return '$count tasks due today';
+  }
+
+  @override
+  String homeStockOut(String count) {
+    return '$count items out of stock';
+  }
+
+  @override
+  String homeStockLow(String count) {
+    return '$count items running low';
+  }
+
+  @override
+  String homeStockExpiring(String count) {
+    return '$count items expiring soon';
+  }
+
+  @override
+  String homeStockExpired(String count) {
+    return '$count expired items';
+  }
+
+  @override
+  String homeShoppingPending(String count) {
+    return '$count items waiting on shopping lists';
+  }
+
+  @override
+  String homeShoppingUrgent(String count) {
+    return '$count urgent';
+  }
+
+  @override
+  String get homeMealsTitle => 'Today\'s meals';
+
+  @override
+  String get homeNoMeals => 'No meal planned for today';
+
+  @override
+  String get homePlanMeal => 'Plan a meal';
+
+  @override
+  String get homeMealCooked => 'Cooked';
+
+  @override
+  String get homeBudgetTitle => 'This month\'s budget';
+
+  @override
+  String homeBudgetSpent(String amount) {
+    return 'Spent $amount';
+  }
+
+  @override
+  String homeBudgetOfLimit(String limit) {
+    return 'of $limit limit';
+  }
+
+  @override
+  String get homeBudgetNoSpend => 'No expenses yet this month';
+
+  @override
+  String homeBudgetOver(String amount) {
+    return 'Over the limit by $amount';
+  }
+
+  @override
+  String get homeManageHousehold => 'Manage household';
 }
