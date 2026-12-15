@@ -5225,6 +5225,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم قبول دعوة البيت'**
   String get notificationEventInvitation;
+
+  /// No description provided for @homeAttention.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاج انتباه'**
+  String get homeAttention;
+
+  /// No description provided for @homeAllGood.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل حاجة تمام النهارده'**
+  String get homeAllGood;
+
+  /// No description provided for @homeTasksOverdue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مهام متأخرة'**
+  String homeTasksOverdue(String count);
+
+  /// No description provided for @homeTasksToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مهام النهارده'**
+  String homeTasksToday(String count);
+
+  /// No description provided for @homeStockOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أصناف خلصت من المخزون'**
+  String homeStockOut(String count);
+
+  /// No description provided for @homeStockLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أصناف قرب تخلص'**
+  String homeStockLow(String count);
+
+  /// No description provided for @homeStockExpiring.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أصناف صلاحيتها قربت تنتهي'**
+  String homeStockExpiring(String count);
+
+  /// No description provided for @homeStockExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أصناف منتهية الصلاحية'**
+  String homeStockExpired(String count);
+
+  /// No description provided for @homeShoppingPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أصناف مستنية في قوائم التسوق'**
+  String homeShoppingPending(String count);
+
+  /// No description provided for @homeShoppingUrgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} منهم عاجل'**
+  String homeShoppingUrgent(String count);
+
+  /// No description provided for @homeMealsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجبات النهارده'**
+  String get homeMealsTitle;
+
+  /// No description provided for @homeNoMeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش وجبة متخططة النهارده'**
+  String get homeNoMeals;
+
+  /// No description provided for @homePlanMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط وجبة'**
+  String get homePlanMeal;
+
+  /// No description provided for @homeMealCooked.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتطبخت'**
+  String get homeMealCooked;
+
+  /// No description provided for @homeBudgetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الشهر'**
+  String get homeBudgetTitle;
+
+  /// No description provided for @homeBudgetSpent.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفتوا {amount}'**
+  String homeBudgetSpent(String amount);
+
+  /// No description provided for @homeBudgetOfLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'من حد {limit}'**
+  String homeBudgetOfLimit(String limit);
+
+  /// No description provided for @homeBudgetNoSpend.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش مصروفات الشهر ده'**
+  String get homeBudgetNoSpend;
+
+  /// No description provided for @homeBudgetOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّيتوا الحد بـ {amount}'**
+  String homeBudgetOver(String amount);
+
+  /// No description provided for @homeManageHousehold.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة البيت'**
+  String get homeManageHousehold;
 }
 
 class _AppLocalizationsDelegate
